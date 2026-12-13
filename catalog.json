@@ -1,12 +1,47 @@
 {
  "v": 1,
- "app": {"name": {"lo": "ທັມມະວົງສ໌", "th": "ธรรมะวงศ์"}},
+ "app": {
+  "name": {
+   "lo": "ທັມມະວົງສ໌",
+   "th": "ธรรมะวงศ์"
+  }
+ },
  "cats": [
-  {"id": "lao", "name": {"lo": "ປຶ້ມລາວ", "th": "หนังสือลาว"}},
-  {"id": "thai", "name": {"lo": "ປຶ້ມໄທ", "th": "หนังสือไทย"}}
+  {
+   "id": "lao",
+   "name": {
+    "lo": "ປຶ້ມລາວ",
+    "th": "หนังสือลาว",
+    "en": "Lao books"
+   }
+  },
+  {
+   "id": "thai",
+   "name": {
+    "lo": "ປຶ້ມໄທ",
+    "th": "หนังสือไทย",
+    "en": "Thai books"
+   }
+  }
  ],
- "books": [],
+ "books": [
+  {
+   "id": "mxm4gn8q5lxw",
+   "added": 1797183178154,
+   "t": "ປຶ້ມສາທະຍາຍທັມ",
+   "a": "ວັດຊຳປັກແຮດ",
+   "cat": "lao",
+   "file": "files/books/mxm4gn8q5lxw-mxm4gn8q.pdf",
+   "type": "pdf"
+  }
+ ],
  "albums": [],
  "tracks": [],
- "yt": []
+ "yt": [],
+ "menu": {
+  "news": [],
+  "groups": [],
+  "contact": ""
+ },
+ "updated": "2026-12-13T17:32:58.154Z"
 }
