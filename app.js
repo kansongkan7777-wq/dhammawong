@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.13-2';
+const VER = '2026.12.13-3';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -122,6 +122,18 @@ const R = repoInfo();
 const API = 'https://api.github.com/repos/' + R.o + '/' + R.r;
 let lang = LS.get('lang', /^th/i.test(navigator.language || '') ? 'th' : 'lo');
 if (!['lo', 'th', 'en'].includes(lang)) lang = 'lo';
+/* ---------- opening splash: gold logo, app name, the owner's tagline in Lao ---------- */
+const APPNAME = { lo: 'ທັມມະວົງສ໌', th: 'ธรรมะวงศ์', en: 'Dhammawong' };
+const TAGLINE = 'ລວບລວມ ເຜີຍແຜ່ ຊົງຈຳໄວ້ ຊຶ່ງຄຳສອນຂອງພຣະພຸດທະເຈົ້າ';
+(function splash() {
+ const sp = document.getElementById('splash'); if (!sp) return;
+ document.getElementById('spName').textContent = APPNAME[lang];
+ document.getElementById('spQ').textContent = TAGLINE;
+ let gone = false;
+ const hide = () => { if (gone) return; gone = true; sp.classList.add('out'); setTimeout(() => sp.remove(), 600); };
+ sp.addEventListener('click', hide);
+ setTimeout(hide, window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches ? 1200 : 3000);
+})();
 let tok = LS.get('tok', '');
 let owner = !!tok;
 let tab = LS.get('tab', 'books');
