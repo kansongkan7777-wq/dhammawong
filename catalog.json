@@ -42,7 +42,8 @@
    "a": "ວັດປ່າໄທຍະພອນວະນາຣາມ",
    "cat": "lao",
    "file": "files/books/mxm4pzhpka9w-mxm4pzhp.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxm4pzhpka9w-mxm4rul3.jpg"
   },
   {
    "id": "mxm4qgioobjh",
@@ -62,5 +63,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-13T17:40:36.000Z"
+ "updated": "2026-12-13T17:41:40.887Z"
 }
