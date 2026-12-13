@@ -34,6 +34,15 @@
    "file": "files/books/mxm4gn8q5lxw-mxm4gn8q.pdf",
    "type": "pdf",
    "cover": "files/covers/mxm4gn8q5lxw-mxm4npeh.jpg"
+  },
+  {
+   "id": "mxm4pzhpka9w",
+   "added": 1797183613933,
+   "t": "ໜັງສືໄຫວ້ພຣະສູດມົນຕ໌",
+   "a": "ວັດປ່າໄທຍະພອນວະນາຣາມ",
+   "cat": "lao",
+   "file": "files/books/mxm4pzhpka9w-mxm4pzhp.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -44,5 +53,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-13T17:38:27.545Z"
+ "updated": "2026-12-13T17:40:13.933Z"
 }
