@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.13-1';
+const VER = '2026.12.13-2';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -31,7 +31,7 @@ const L = {
   keySteps:'ວິທີສ້າງກະແຈ (ເຮັດຄັ້ງດຽວ)', keyNote:'ກະແຈເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ຢ່າສົ່ງໃຫ້ໃຜ. ຄົນອື່ນທີ່ເປີດແອັບຈະເຫັນແຕ່ໜ້າເບິ່ງ.',
   linkCantDl:'ລິ້ງນີ້ເກັບໄວ້ໃນເຄື່ອງບໍ່ໄດ້ ຟັງໄດ້ຕອນມີເນັດ', fileBadType:'ໄຟລ໌ນີ້ບໍ່ແມ່ນ', words:'ຕົວອັກສອນ', ofTotal:'ຈາກ',
   dlOk:'ເກັບໄວ້ໃນເຄື່ອງແລ້ວ', bookN:'ປຶ້ມ', albumN:'ອັລບັ້ມ', video:'ວິດີໂອ', channel:'ຊ່ອງ', playlist:'ລາຍການ', fontSize:'ຂະໜາດຕົວໜັງສື',
-  moveTo:'ຍ້າຍໄປໝວດ', cont:'ອ່ານຕໍ່', savePhone:'ບັນທຶກໄຟລ໌ PDF ລົງໂທລະສັບ', savedPhone:'ບັນທຶກແລ້ວ ເບິ່ງໃນໂຟນເດີ Download', playAll:'ຫຼິ້ນທັງໝົດ', newer:'ມີເວີຊັນໃໝ່ ແຕະເພື່ອໂຫຼດ', added:'ເພີ່ມແລ້ວ', autoTitle:'ດຶງຊື່ອັດຕະໂນມັດ',
+  moveTo:'ຍ້າຍໄປໝວດ', cont:'ອ່ານຕໍ່', savePhone:'ບັນທຶກໄຟລ໌ PDF ລົງໂທລະສັບ', savedPhone:'ບັນທຶກແລ້ວ ເບິ່ງໃນໂຟນເດີ Download', playAll:'ຫຼິ້ນທັງໝົດ', newer:'ມີເວີຊັນໃໝ່ ແຕະເພື່ອໂຫຼດ', added:'ເພີ່ມແລ້ວ', autoTitle:'ດຶງຊື່ອັດຕະໂນມັດ', nameEn:'ຊື່ພາສາອັງກິດ (ບໍ່ໃສ່ກໍໄດ້)', chooseLang:'ເລືອກພາສາ',
  },
  th: {
   audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด',
@@ -55,7 +55,32 @@ const L = {
   keySteps:'วิธีสร้างกุญแจ (ทำครั้งเดียว)', keyNote:'กุญแจเก็บไว้ในเครื่องนี้เท่านั้น อย่าส่งให้ใคร คนอื่นที่เปิดแอปจะเห็นแค่หน้าผู้ชม',
   linkCantDl:'ลิงก์นี้เก็บไว้ในเครื่องไม่ได้ ฟังได้ตอนมีเน็ต', fileBadType:'ไฟล์นี้ไม่ใช่', words:'ตัวอักษร', ofTotal:'จาก',
   dlOk:'เก็บไว้ในเครื่องแล้ว', bookN:'เล่ม', albumN:'อัลบั้ม', video:'วิดีโอ', channel:'ช่อง', playlist:'เพลย์ลิสต์', fontSize:'ขนาดตัวอักษร',
-  moveTo:'ย้ายไปหมวด', cont:'อ่านต่อ', savePhone:'บันทึกไฟล์ PDF ลงโทรศัพท์', savedPhone:'บันทึกแล้ว ดูในโฟลเดอร์ Download', playAll:'เล่นทั้งหมด', newer:'มีเวอร์ชันใหม่ แตะเพื่อโหลด', added:'เพิ่มแล้ว', autoTitle:'ดึงชื่ออัตโนมัติ',
+  moveTo:'ย้ายไปหมวด', cont:'อ่านต่อ', savePhone:'บันทึกไฟล์ PDF ลงโทรศัพท์', savedPhone:'บันทึกแล้ว ดูในโฟลเดอร์ Download', playAll:'เล่นทั้งหมด', newer:'มีเวอร์ชันใหม่ แตะเพื่อโหลด', added:'เพิ่มแล้ว', autoTitle:'ดึงชื่ออัตโนมัติ', nameEn:'ชื่อภาษาอังกฤษ (ไม่ใส่ก็ได้)', chooseLang:'เลือกภาษา',
+ },
+ en: {
+  audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All',
+  favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
+  noFound:'Nothing found', ownerAdd:'Tap ＋ to add', noTracks:'No audio clips yet', read:'Read', open:'Open',
+  download:'Download to this phone', downloaded:'On this phone', removeDl:'Remove from phone', edit:'Edit', del:'Delete',
+  save:'Save', cancel:'Cancel', close:'Close', addBook:'Add book', editBook:'Edit book', addAlbum:'Add audio album', editAlbum:'Edit album',
+  addTracks:'Add audio clips', editTrack:'Edit audio clip', addYt:'Add YouTube link', editYt:'Edit YouTube link', addCat:'Add category', manageCats:'Manage categories',
+  title:'Title', author:'Author / compiler', teacher:'Teacher', category:'Category', kind:'Type', kPdf:'PDF file', kText:'Type / paste text', kLink:'Link',
+  pickPdf:'Tap to choose a PDF file', keepFile:'Nothing chosen = keep the current file', cover:'Cover picture (optional)', pickImg:'Tap to choose a picture', noCover:'No cover picture',
+  text:'Text', url:'Link (https://...)', pickAudio:'Tap to choose audio files (you can pick several)', orLink:'Or add an audio link', linkTitle:'Clip title',
+  saving:'Saving…', uploading:'Uploading', savedNote:'Saved. Others will see it within a few minutes', saveErr:'Could not save',
+  settings:'Settings', language:'Language', owner:'Owner', ownerMode:'Owner mode (can edit)', ownerKey:'Owner key from GitHub',
+  ownerIn:'Enter owner mode', ownerOn:'Owner mode is on', ownerOff:'Leave owner mode', keyBad:'This key does not work or cannot edit this app',
+  checking:'Checking…', offline:'No internet · only downloaded items open', needOnline:'Connect to the internet to save',
+  appName:'App name', nameLo:'Lao name', nameTh:'Thai name', storage:'Files kept on this phone', clearDl:'Remove all downloaded files',
+  openYt:'Open in YouTube', clips:'clips', speed:'Speed', sleep:'Sleep timer', min:'min', off:'Off', endClip:'End of this clip',
+  page:'Page', confirmDel:'Delete this?', tooBig:'File is larger than '+MAXMB+' MB. Make it smaller or add it as a link', dlFail:'Could not download',
+  loading:'Loading…', openErr:'Cannot open. Connect to the internet or download it first', up:'Move up', down:'Move down',
+  catNotEmpty:'This category still has books. Move them out first', need:'Please enter', share:'Share app', version:'Version',
+  keySteps:'How to make the key (once)', keyNote:'The key stays on this phone only. Do not send it to anyone. Others who open the app only see the viewer page.',
+  linkCantDl:'This link cannot be kept on the phone. It plays when online', fileBadType:'This file is not', words:'characters', ofTotal:'of',
+  dlOk:'Kept on this phone', bookN:'books', albumN:'albums', video:'Video', channel:'Channel', playlist:'Playlist', fontSize:'Text size',
+  moveTo:'Move to category', cont:'Continue reading', savePhone:'Save PDF file to phone', savedPhone:'Saved. Look in the Download folder', playAll:'Play all', newer:'New version available. Tap to load', added:'Added', autoTitle:'Title filled in automatically',
+  nameEn:'English name (optional)', chooseLang:'Choose language'
  }
 };
 const KEYSTEPS = {
@@ -68,7 +93,12 @@ const KEYSTEPS = {
       'Token name: ใส่ <code>dhammawong</code> · Expiration: เลือก 1 ปี (หรือ No expiration)',
       'Repository access: เลือก <code>Only select repositories</code> แล้วเลือก <code>REPO</code>',
       'Permissions › Repository permissions › <code>Contents</code> เลือก <code>Read and write</code>',
-      'กด <code>Generate token</code> แล้วคัดลอกกุญแจ (ขึ้นต้นด้วย github_pat_) มาวางในช่องด้านบน']
+      'กด <code>Generate token</code> แล้วคัดลอกกุญแจ (ขึ้นต้นด้วย github_pat_) มาวางในช่องด้านบน'],
+ en: ['Open this link and sign in to GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">make a new key</a>',
+      'Token name: type <code>dhammawong</code> · Expiration: choose 1 year (or No expiration)',
+      'Repository access: choose <code>Only select repositories</code> and pick <code>REPO</code>',
+      'Permissions › Repository permissions › <code>Contents</code> choose <code>Read and write</code>',
+      'Tap <code>Generate token</code>, copy the key (it starts with github_pat_) and paste it in the box above']
 };
 
 /* ---------- storage ---------- */
@@ -91,6 +121,7 @@ function repoInfo() {
 const R = repoInfo();
 const API = 'https://api.github.com/repos/' + R.o + '/' + R.r;
 let lang = LS.get('lang', /^th/i.test(navigator.language || '') ? 'th' : 'lo');
+if (!['lo', 'th', 'en'].includes(lang)) lang = 'lo';
 let tok = LS.get('tok', '');
 let owner = !!tok;
 let tab = LS.get('tab', 'books');
@@ -100,15 +131,16 @@ let pos = LS.get('pos', {});
 let DL = new Set();
 let C = null;
 const t = k => (L[lang] && L[lang][k]) || L.lo[k] || k;
+const LANGS = [['lo', 'ພາສາລາວ', 'ລາວ'], ['th', 'ภาษาไทย', 'ไทย'], ['en', 'English', 'EN']];
 const nm = o => !o ? '' : typeof o === 'string' ? o : (o[lang] || o.lo || o.th || '');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
 function defCat() {
  return { v: 1, app: { name: { lo: 'ທັມມະວົງສ໌', th: 'ธรรมะวงศ์' } },
-  cats: [{ id: 'lao', name: { lo: 'ປຶ້ມລາວ', th: 'หนังสือลาว' } }, { id: 'thai', name: { lo: 'ປຶ້ມໄທ', th: 'หนังสือไทย' } }],
+  cats: [{ id: 'lao', name: { lo: 'ປຶ້ມລາວ', th: 'หนังสือลาว', en: 'Lao books' } }, { id: 'thai', name: { lo: 'ປຶ້ມໄທ', th: 'หนังสือไทย', en: 'Thai books' } }],
   books: [], albums: [], tracks: [], yt: [] };
 }
-function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt']) if (!c[k]) c[k] = d[k]; if (!c.app.name) c.app.name = d.app.name; return c; }
+function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt']) if (!c[k]) c[k] = d[k]; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
 const catOf = id => C.cats.find(c => c.id === id);
 const albumOf = id => C.albums.find(a => a.id === id);
 const tracksOf = id => C.tracks.filter(x => x.al === id);
@@ -145,7 +177,7 @@ function sheet(html, opts = {}) {
  s.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>';
  document.body.appendChild(s);
  const close = () => { s.remove(); opts.onClose && opts.onClose(); };
- s.addEventListener('click', e => { if (e.target === s && !opts.sticky) close(); });
+ s.addEventListener('click', e => { if (e.target === s && !opts.sticky) done(s); });
  s.close = close; s.q = sel => s.querySelector(sel);
  pushH({ sh: 1 }); s._pop = true;
  stack.push(s);
@@ -282,6 +314,7 @@ async function loadCatalog() {
 
 /* ---------- render ---------- */
 function applyLang() {
+ const lb = $('#langL'); if (lb) lb.textContent = (LANGS.find(x => x[0] === lang) || LANGS[0])[2];
  document.documentElement.lang = lang;
  qa('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
  qa('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
@@ -551,7 +584,7 @@ async function openBook(b) {
  window.addEventListener('resize', onRs);
  layout(); reobserve();
  const start = pos[key] > 1 ? Math.min(n, pos[key]) : 1;
- requestAnimationFrame(() => { goto(start); upd(); if (start > 1) toast((lang === 'lo' ? 'ອ່ານຕໍ່ ໜ້າ ' : 'อ่านต่อ หน้า ') + start); });
+ requestAnimationFrame(() => { goto(start); upd(); if (start > 1) toast(t('cont') + ' · ' + t('page') + ' ' + start); });
 }
 let posT; function savePosSoon() { clearTimeout(posT); posT = setTimeout(() => LS.set('pos', pos), 800); }
 
@@ -577,11 +610,12 @@ function catForm(id, parent) {
  const s = sheet(`<h2>${esc(t(id ? 'edit' : 'addCat'))}</h2>
   <div class="fld"><label>${esc(t('nameLo'))}</label><input id="nL" value="${esc(c0 ? c0.name.lo || '' : '')}"></div>
   <div class="fld"><label>${esc(t('nameTh'))}</label><input id="nT" value="${esc(c0 ? c0.name.th || '' : '')}"></div>
+  <div class="fld"><label>${esc(t('nameEn'))}</label><input id="nE" value="${esc(c0 ? c0.name.en || '' : '')}"></div>
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
  s.q('#cx').onclick = () => done(s);
  s.q('#ok').onclick = async () => {
   const lo = s.q('#nL').value.trim(), th = s.q('#nT').value.trim(); if (!lo && !th) { alert(t('need') + ' ' + t('title')); return; }
-  const name = { lo: lo || th, th: th || lo }; done(s);
+  const en = s.q('#nE').value.trim(); const name = { lo: lo || th, th: th || lo }; if (en) name.en = en; done(s);
   await save(c => { if (id) { const x = c.cats.find(y => y.id === id); if (x) x.name = name; } else c.cats.push({ id: uid(), name }); }, 'category');
   parent && parent._draw && parent._draw();
  };
@@ -840,7 +874,7 @@ async function settingsSheet() {
  let used = 0; try { for (const k of DL) { const b = await fget(k); if (b) used += b.size; } } catch (e) {}
  const steps = KEYSTEPS[lang].map(x => '<li>' + x.replace('REPO', esc(R.r)) + '</li>').join('');
  const s = sheet(`<h2>${esc(t('settings'))}</h2>
-  <div class="fld"><label>${esc(t('language'))}</label><div class="seg" id="sL"><button data-l="lo">ພາສາລາວ</button><button data-l="th">ภาษาไทย</button></div></div>
+  <div class="fld"><label>${esc(t('language'))}</label><div class="seg" id="sL">${LANGS.map(([k, n]) => `<button data-l="${k}">${n}</button>`).join('')}</div></div>
   <div class="fld"><label>${esc(t('storage'))}</label><div>${DL.size} · ${fmtMB(used)}</div>${DL.size ? `<button class="btn red" id="sC">${esc(t('clearDl'))}</button>` : ''}</div>
   ${navigator.share ? `<button class="btn" id="sS">${IC.share} ${esc(t('share'))}</button>` : ''}
   <div class="secT">${esc(t('ownerMode'))}</div>
@@ -870,6 +904,11 @@ async function settingsSheet() {
 /* ---------- events ---------- */
 qa('nav button').forEach(b => b.onclick = () => { tab = b.dataset.tab; LS.set('tab', tab); render(); window.scrollTo(0, 0); });
 $('#setBtn').onclick = settingsSheet;
+function langSheet() {
+ const s = sheet(`<h2>${esc(t('chooseLang'))}</h2><div class="langs">${LANGS.map(([k, n]) => `<button class="lrow ${k === lang ? 'on' : ''}" data-l="${k}"><span>${n}</span><span class="tick">${k === lang ? '✓' : ''}</span></button>`).join('')}</div>`);
+ s.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; LS.set('lang', lang); done(s); render(); });
+}
+$('#langBtn').onclick = langSheet;
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
 $('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } catSel = b.dataset.c; LS.set('catSel', catSel); rBooks(); };
 $('#bBody').onclick = e => { const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
