@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.13-7';
+const VER = '2026.12.13-8';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -553,11 +553,11 @@ async function openBook(b) {
   const tx = body.firstChild; tx.textContent = await blob.text();
   const ap = () => { tx.style.fontSize = fs + 'px'; LS.set('fs', fs); };
   ap();
-  r.querySelector('#rM').onclick = () => { fs = Math.max(14, fs - 2); ap(); };
+  r.querySelector('#rM').onclick = () => { fs = Math.max(16, fs - 2); ap(); };
   r.querySelector('#rL').onclick = () => { fs = Math.min(44, fs + 2); ap(); };
   let fs0 = fs, raf = 0;
-  pinch(body, s => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { tx.style.fontSize = Math.max(14, Math.min(44, fs0 * s)) + 'px'; }); },
-   s => { fs = Math.round(Math.max(14, Math.min(44, fs0 * s))); fs0 = fs; ap(); });
+  pinch(body, s => { cancelAnimationFrame(raf); raf = requestAnimationFrame(() => { tx.style.fontSize = Math.max(16, Math.min(44, fs0 * s)) + 'px'; }); },
+   s => { fs = Math.round(Math.max(16, Math.min(44, fs0 * s))); fs0 = fs; ap(); });
   const sp = pos[key]; if (sp) setTimeout(() => body.scrollTop = sp * body.scrollHeight, 60);
   const upd = () => { const f = body.scrollTop / Math.max(1, body.scrollHeight - body.clientHeight); pos[key] = body.scrollTop / Math.max(1, body.scrollHeight); savePosSoon(); r.querySelector('#rP').textContent = Math.round(f * 100) + '%'; setProg(b.id, Math.round(f * 100), 100); };
   body.onscroll = upd; setTimeout(upd, 100);
@@ -569,7 +569,8 @@ async function openBook(b) {
  } catch (e) { console.error(e); body.innerHTML = `<div id="rload">${esc(t('openErr'))}<br><small>${esc(e.message || '')}</small></div>`; return; }
  if (!alive) return;
  const n = doc.numPages, p1 = await doc.getPage(1), vp1 = p1.getViewport({ scale: 1 }), ratio = vp1.height / vp1.width;
- let zoom = LS.get('zoom', 1), mode = LS.get('rmode', 'v');
+ const ZMIN = 1, ZMAX = 3, clampZ = z => Math.max(ZMIN, Math.min(ZMAX, +(+z || 1).toFixed(2)));
+ let zoom = clampZ(LS.get('zoom', 1)), mode = LS.get('rmode', 'v'); LS.set('zoom', zoom);
  body.innerHTML = '<div id="rin"></div>';
  const rin = body.firstChild, slots = [], pages = [];
  for (let i = 1; i <= n; i++) { const s = document.createElement('div'); s.className = 'slot'; const d = document.createElement('div'); d.className = 'pg'; d.dataset.n = i; d.innerHTML = `<span class="pn">${i}</span>`; s.appendChild(d); rin.appendChild(s); slots.push(s); pages.push(d); }
@@ -607,18 +608,40 @@ async function openBook(b) {
  body.onscroll = upd;
  const goto = k => { k = Math.max(1, Math.min(n, k)); if (mode === 'h') body.scrollLeft = (k - 1) * body.clientWidth; else body.scrollTop = slots[k - 1].offsetTop - 6; };
  const relayout = (k = cur()) => { rendered.clear(); pages.forEach(d => d.querySelectorAll('canvas').forEach(x => x.remove())); layout(); goto(k); reobserve(); upd(); };
- const setZoom = z => { const k = cur(); zoom = Math.max(.6, Math.min(4, +z.toFixed(2))); LS.set('zoom', zoom); relayout(k); };
+ const zb = () => { r.querySelector('#rM').disabled = zoom <= ZMIN; r.querySelector('#rL').disabled = zoom >= ZMAX; };
+ // zoom to z, keeping the point (cx, cy) of the reading area still
+ const zoomTo = (z, cx = body.clientWidth / 2, cy = body.clientHeight / 3) => {
+  z = clampZ(z); const z0 = zoom; if (z === z0) { zb(); return; } const k = cur();
+  const sc = mode === 'h' ? slots[k - 1] : body, sx = sc.scrollLeft + cx, sy = sc.scrollTop + cy;
+  zoom = z; LS.set('zoom', zoom); rendered.clear(); pages.forEach(d => d.querySelectorAll('canvas').forEach(x => x.remove())); layout();
+  if (mode === 'h') { goto(k); const s2 = slots[k - 1]; s2.scrollLeft = sx * z / z0 - cx; s2.scrollTop = sy * z / z0 - cy; }
+  else { body.scrollLeft = sx * z / z0 - cx; body.scrollTop = sy * z / z0 - cy; }
+  reobserve(); upd(); zb();
+ };
+ const setZoom = z => zoomTo(z);
  r.querySelector('#rM').onclick = () => setZoom(zoom - .25);
  r.querySelector('#rL').onclick = () => setZoom(zoom + .25);
- r.querySelector('#rO').onclick = () => { const k = cur(); mode = mode === 'h' ? 'v' : 'h'; LS.set('rmode', mode); zoom = 1; LS.set('zoom', 1); relayout(k); };
+ r.querySelector('#rO').onclick = () => { const k = cur(); mode = mode === 'h' ? 'v' : 'h'; LS.set('rmode', mode); zoom = 1; LS.set('zoom', 1); relayout(k); zb(); };
  r.querySelector('#rPrev').onclick = () => body.scrollTo({ left: (cur() - 2) * body.clientWidth, behavior: 'smooth' });
  r.querySelector('#rNext').onclick = () => body.scrollTo({ left: cur() * body.clientWidth, behavior: 'smooth' });
  // pinch zoom: scale the pages live, then re-render sharp at the new size
- pinch(body, (sc, cx, cy) => { rin.style.transformOrigin = (body.scrollLeft + cx) + 'px ' + (body.scrollTop + cy) + 'px'; rin.style.transform = 'scale(' + sc + ')'; },
-  sc => { const k = cur(); rin.style.transform = ''; zoom = Math.max(.6, Math.min(4, +(zoom * sc).toFixed(2))); LS.set('zoom', zoom); relayout(k); });
+ let pc = [0, 0];
+ pinch(body, (sc, cx, cy) => { pc = [cx, cy]; sc = Math.max(ZMIN / zoom, Math.min(ZMAX / zoom, sc)); rin.style.transformOrigin = (body.scrollLeft + cx) + 'px ' + (body.scrollTop + cy) + 'px'; rin.style.transform = 'scale(' + sc + ')'; },
+  sc => { rin.style.transform = ''; zoomTo(zoom * sc, pc[0], pc[1]); });
+ // double tap: fit the screen width <-> zoom in where tapped
+ const dtap = (cx, cy) => zoomTo(zoom > 1.05 ? 1 : 2, cx, cy);
+ let lt = 0, lx = 0, ly = 0, moved = false, lastTouch = 0;
+ body.addEventListener('touchstart', e => { moved = e.touches.length > 1; }, { passive: true });
+ body.addEventListener('touchmove', () => { moved = true; }, { passive: true });
+ body.addEventListener('touchend', e => {
+  lastTouch = Date.now(); if (moved || e.touches.length || e.changedTouches.length !== 1) { lt = 0; return; }
+  const t0 = e.changedTouches[0], rc = body.getBoundingClientRect(), x = t0.clientX - rc.left, y = t0.clientY - rc.top, now = Date.now();
+  if (now - lt < 320 && Math.hypot(x - lx, y - ly) < 40) { lt = 0; e.preventDefault(); dtap(x, y); } else { lt = now; lx = x; ly = y; }
+ });
+ body.addEventListener('dblclick', e => { if (Date.now() - lastTouch < 800) return; const rc = body.getBoundingClientRect(); dtap(e.clientX - rc.left, e.clientY - rc.top); });
  onRs = () => { if (alive) { clearTimeout(onRs._t); const k = cur(); onRs._t = setTimeout(() => relayout(k), 200); } };
  window.addEventListener('resize', onRs);
- layout(); reobserve();
+ layout(); reobserve(); zb();
  const start = pos[key] > 1 ? Math.min(n, pos[key]) : 1;
  requestAnimationFrame(() => { goto(start); upd(); if (start > 1) toast(t('cont') + ' · ' + t('page') + ' ' + start); });
 }
@@ -1031,6 +1054,9 @@ async function settingsSheet() {
 }
 
 /* ---------- events ---------- */
+// the app always fits the phone screen: no pinch or double-tap zoom of the whole page (the book reader has its own zoom)
+['gesturestart', 'gesturechange'].forEach(k => document.addEventListener(k, e => { if (!(e.target.closest && e.target.closest('#rbody'))) e.preventDefault(); }, { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1 && !(e.target.closest && e.target.closest('#rbody'))) e.preventDefault(); }, { passive: false });
 qa('nav button').forEach(b => b.onclick = () => { tab = b.dataset.tab; LS.set('tab', tab); render(); window.scrollTo(0, 0); });
 $('#setBtn').onclick = settingsSheet;
 $('#menuBtn').onclick = menuDrawer;

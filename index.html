@@ -2,7 +2,7 @@
 <html lang="lo">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14110d">
 <title>ທັມມະວົງສ໌</title>
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,9 @@
 @font-face{font-family:"DW Serif";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/serif-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
 :root{--serif:"DW Serif","Noto Serif Lao","Noto Serif Thai",Georgia,serif;--hair:rgba(231,194,74,.16);--bg:#17130f;--s1:#221d17;--s2:#2d261e;--line:#3d3328;--tx:#f1ece4;--tx2:#b9b0a4;--tx3:#857c71;--gold:#e7c24a;--gold2:#f5d978;--red:#e07a6a;--nav:72px;--mini:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:#110e0b}
+html{background:#110e0b;overflow-x:hidden;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,iframe{max-width:100%}
+main,.sheet,.page,.drawer{overflow-x:hidden;overflow-wrap:anywhere}
 html,body{margin:0;color:var(--tx);font-family:"Noto Sans Lao","Noto Sans Thai","Phetsarath OT","Saysettha OT",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55}
 body{padding-bottom:calc(var(--nav) + var(--mini) + env(safe-area-inset-bottom));background:transparent}
 body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(130% 55% at 50% -8%,rgba(214,169,58,.20),transparent 60%),radial-gradient(90% 50% at 50% 110%,rgba(120,80,30,.18),transparent 70%),linear-gradient(180deg,#1b1611,#120f0c)}
@@ -204,6 +206,7 @@ nav button.on i{background:linear-gradient(180deg,rgba(231,194,74,.24),rgba(231,
 .pgnav.l{left:10px;transform:rotate(-90deg)}
 .pgnav.r{right:10px;transform:rotate(90deg)}
 #reader .zb{font-size:26px;font-weight:600;color:var(--tx)}
+#reader .zb:disabled{opacity:.3}
 #rO{font-size:24px;color:var(--gold2)}
 .pb{height:4px;border-radius:4px;background:#ffffff22;margin-top:6px;overflow:hidden}
 .pb i{display:block;height:100%;background:var(--gold)}
