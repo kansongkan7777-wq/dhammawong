@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.13-6';
+const VER = '2026.12.13-7';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -197,6 +197,7 @@ const IC = {
  news: '<svg viewBox="0 0 24 24"><path d="M20 3H4a1 1 0 0 0-1 1v15a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V4a1 1 0 0 0-1-1zm-1 16H5V5h14zM7 7h10v3H7zm0 5h4v5H7zm6 0h4v1.5h-4zm0 3.5h4V17h-4z"/></svg>',
  chat: '<svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0h-1c1.2.8 2 1.9 2 3.5V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>',
  phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/></svg>',
+ globe: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg>',
  sync: '<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.2 9l1.5 1.5A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.2-9L5.3 7.5A8 8 0 0 0 12 20v3l4-4-4-4z"/></svg>',
  add: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
  share: '<svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2 .8l-7.1-4.1a3 3 0 0 0 0-1.4L16 7.2A3 3 0 1 0 15 5l-7 4.1a3 3 0 1 0 0 5.8l7.1 4.2A3 3 0 1 0 18 16z"/></svg>'
@@ -251,9 +252,10 @@ async function undownload(path) { await fdel(path); DL.delete(path); const u = u
 function hydrate(root = document) {
  root.querySelectorAll('img[data-p]').forEach(async im => { const p = im.dataset.p; im.removeAttribute('data-p'); im.src = await srcOf(p); });
 }
+const COVH = [8, 28, 350, 165, 215, 285, 40];
 function coverHTML(it, cls = '') {
- if (it.cover) return `<img class="cv ${cls}" data-p="${esc(it.cover)}" alt="" loading="lazy">`;
- return `<div class="cv auto ${cls}" style="--h:${hue(it.id)}"><span>${esc(it.t)}</span><img src="icons/logo.png" alt=""></div>`;
+ if (it.cover) return `<div class="cv pic ${cls}"><img class="cvi" data-p="${esc(it.cover)}" alt="" loading="lazy"></div>`;
+ return `<div class="cv auto ${cls}" style="--h:${COVH[hue(it.id) % COVH.length]}"><span class="ct">${esc(it.t)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
 }
 function readFileB64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(b); }); }
 function resizeImg(file, max = 600) {
@@ -371,7 +373,7 @@ function rBooks() {
  const body = $('#bBody');
  if (!C.books.length) { body.innerHTML = emptyHTML('noBooks'); return; }
  if (!list.length) { body.innerHTML = `<div class="empty">${esc(t('noFound'))}</div>`; return; }
- const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b)}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : ''}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl">● ${esc(t('downloaded'))}</div>` : ''}</button>`; };
+ const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : ''}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl">● ${esc(t('downloaded'))}</div>` : ''}</button>`; };
  const cont = C.books.filter(b => prog[b.id] && progPct(b.id) < 100 && prog[b.id].p > (prog[b.id].n === 100 ? 1 : 1)).sort((x, y) => prog[y.id].ts - prog[x.id].ts).slice(0, 12);
  const shelf = (!q && catSel === 'all' && cont.length) ? `<div class="secT">${esc(t('cont'))}</div><div class="shelf">${cont.map(card).join('')}</div>` : '';
  if (catSel === 'all' && !q && C.cats.length > 1) {
@@ -423,7 +425,7 @@ function bookSheet(id) {
  const b = C.books.find(x => x.id === id); if (!b) return;
  const cat = catOf(b.cat), isDl = b.file && DL.has(b.file);
  const kind = b.type === 'pdf' ? t('kPdf') : b.type === 'text' ? t('kText') : t('kLink');
- const s = sheet(`<div class="det">${coverHTML(b)}<div><h3>${esc(b.t)}</h3><p>${esc(b.a || '')}</p><p>${esc(cat ? nm(cat.name) : '')} · ${esc(kind)}</p></div></div>
+ const s = sheet(`<div class="det">${coverHTML(b, 'book')}<div><h3>${esc(b.t)}</h3><p>${esc(b.a || '')}</p><p>${esc(cat ? nm(cat.name) : '')} · ${esc(kind)}</p></div></div>
   <button class="btn pri" id="rd">${IC.book} ${esc(b.type === 'link' ? t('open') : (prog[b.id] && progPct(b.id) > 0 && progPct(b.id) < 100) ? t('cont') + (b.type === 'pdf' ? ' · ' + t('page') + ' ' + prog[b.id].p : ' · ' + progPct(b.id) + '%') : t('read'))}</button>
   ${b.file ? `<button class="btn" id="dlb">${isDl ? IC.done + ' ' + esc(t('downloaded')) + ' · ' + esc(t('removeDl')) : IC.dl + ' ' + esc(t('download'))}</button>` : ''}
   ${b.type === 'pdf' ? `<button class="btn" id="sv">${IC.dl} ${esc(t('savePhone'))}</button>` : ''}
@@ -914,11 +916,12 @@ function menuDrawer() {
  const show = k => owner || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
  const it = (id, ic, k, sub) => `<button class="dr-it" data-m="${id}">${ic}<span><b>${esc(t(k))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
  const items = [show('news') && it('news', IC.news, 'mNews', nw ? nw.t : ''), show('groups') && it('groups', IC.chat, 'mGroups'), show('contact') && it('contact', IC.phone, 'mContact')].filter(Boolean);
- const s = sheet(`<div class="dr-hd"><img src="icons/logo.png" alt=""><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><small lang="lo">${esc(TAGLINE)}</small></div>
-  ${items.join('')}${items.length ? '<div class="dr-sep"></div>' : ''}${it('upd', IC.sync, 'mUpd')}
+ const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1];
+ const s = sheet(`<div class="dr-hd"><img src="icons/logo.png" alt=""><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><small lang="lo">${esc(TAGLINE)}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
+  ${items.join('')}${items.length ? '<div class="dr-sep"></div>' : ''}${it('lang', IC.globe, 'language', ln)}${it('upd', IC.sync, 'mUpd')}
   <div class="dr-ver">${esc(t('version'))} ${VER}</div>`, { drawer: true });
  s.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; done(s);
-  if (k === 'news') newsSheet(); else if (k === 'groups') linksSheet(k); else if (k === 'contact') contactSheet(); else checkUpd(); };
+  if (k === 'news') newsSheet(); else if (k === 'groups') linksSheet(k); else if (k === 'contact') contactSheet(); else if (k === 'lang') langSheet(); else checkUpd(); };
 }
 function addBtn(k) { return owner ? `<button class="btn pri" id="mAdd">${IC.add} ${esc(t(k))}</button>` : ''; }
 function moreBtn(kind, id) { return owner ? `<button class="ib" data-mm="${kind}:${id}" aria-label="more">${IC.more}</button>` : ''; }
@@ -1035,7 +1038,6 @@ function langSheet() {
  const s = sheet(`<h2>${esc(t('chooseLang'))}</h2><div class="langs">${LANGS.map(([k, n]) => `<button class="lrow ${k === lang ? 'on' : ''}" data-l="${k}"><span>${n}</span><span class="tick">${k === lang ? '✓' : ''}</span></button>`).join('')}</div>`);
  s.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; LS.set('lang', lang); done(s); render(); });
 }
-$('#langBtn').onclick = langSheet;
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
 $('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } catSel = b.dataset.c; LS.set('catSel', catSel); rBooks(); };
 $('#bBody').onclick = e => { const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
