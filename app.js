@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.13-4';
+const VER = '2026.12.13-5';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -32,6 +32,9 @@ const L = {
   linkCantDl:'ລິ້ງນີ້ເກັບໄວ້ໃນເຄື່ອງບໍ່ໄດ້ ຟັງໄດ້ຕອນມີເນັດ', fileBadType:'ໄຟລ໌ນີ້ບໍ່ແມ່ນ', words:'ຕົວອັກສອນ', ofTotal:'ຈາກ',
   dlOk:'ເກັບໄວ້ໃນເຄື່ອງແລ້ວ', bookN:'ປຶ້ມ', albumN:'ອັລບັ້ມ', video:'ວິດີໂອ', channel:'ຊ່ອງ', playlist:'ລາຍການ', fontSize:'ຂະໜາດຕົວໜັງສື',
   moveTo:'ຍ້າຍໄປໝວດ', cont:'ອ່ານຕໍ່', savePhone:'ບັນທຶກໄຟລ໌ PDF ລົງໂທລະສັບ', savedPhone:'ບັນທຶກແລ້ວ ເບິ່ງໃນໂຟນເດີ Download', playAll:'ຫຼິ້ນທັງໝົດ', newer:'ມີເວີຊັນໃໝ່ ແຕະເພື່ອໂຫຼດ', added:'ເພີ່ມແລ້ວ', autoTitle:'ດຶງຊື່ອັດຕະໂນມັດ', nameEn:'ຊື່ພາສາອັງກິດ (ບໍ່ໃສ່ກໍໄດ້)', chooseLang:'ເລືອກພາສາ',
+  menu:'ເມນູ', mNews:'ຂ່າວສານ', mGroups:'ກຸ່ມສົນທະນາທັມ', mContact:'ຂໍ້ມູນຕິດຕໍ່', mUpd:'ອັບເດດຂໍ້ມູນໃໝ່',
+  noNews:'ຍັງບໍ່ມີຂ່າວສານ', noLinks:'ຍັງບໍ່ມີລິ້ງ', noContact:'ຍັງບໍ່ມີຂໍ້ມູນຕິດຕໍ່', addNews:'ເພີ່ມຂ່າວ', editNews:'ແກ້ໄຂຂ່າວ', addLink:'ເພີ່ມລິ້ງ', editLink:'ແກ້ໄຂລິ້ງ', editContact:'ແກ້ໄຂຂໍ້ມູນຕິດຕໍ່',
+  body:'ເນື້ອຂ່າວ', updating:'ກຳລັງອັບເດດ…', updated:'ອັບເດດແລ້ວ ຂໍ້ມູນເປັນລ່າສຸດ', offUpd:'ບໍ່ມີອິນເຕີເນັດ ອັບເດດບໍ່ໄດ້', newerQ:'ມີເວີຊັນໃໝ່ ໂຫຼດດຽວນີ້ບໍ?', contactHint:'ເບີໂທ, Facebook, WhatsApp, ທີ່ຢູ່ …', linkName:'ຊື່ເວັບ / ຊື່ກຸ່ມ',
  },
  th: {
   audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด',
@@ -56,6 +59,9 @@ const L = {
   linkCantDl:'ลิงก์นี้เก็บไว้ในเครื่องไม่ได้ ฟังได้ตอนมีเน็ต', fileBadType:'ไฟล์นี้ไม่ใช่', words:'ตัวอักษร', ofTotal:'จาก',
   dlOk:'เก็บไว้ในเครื่องแล้ว', bookN:'เล่ม', albumN:'อัลบั้ม', video:'วิดีโอ', channel:'ช่อง', playlist:'เพลย์ลิสต์', fontSize:'ขนาดตัวอักษร',
   moveTo:'ย้ายไปหมวด', cont:'อ่านต่อ', savePhone:'บันทึกไฟล์ PDF ลงโทรศัพท์', savedPhone:'บันทึกแล้ว ดูในโฟลเดอร์ Download', playAll:'เล่นทั้งหมด', newer:'มีเวอร์ชันใหม่ แตะเพื่อโหลด', added:'เพิ่มแล้ว', autoTitle:'ดึงชื่ออัตโนมัติ', nameEn:'ชื่อภาษาอังกฤษ (ไม่ใส่ก็ได้)', chooseLang:'เลือกภาษา',
+  menu:'เมนู', mNews:'ข่าวสาร', mGroups:'กลุ่มสนทนาธรรม', mContact:'ข้อมูลติดต่อ', mUpd:'อัปเดตข้อมูลใหม่',
+  noNews:'ยังไม่มีข่าวสาร', noLinks:'ยังไม่มีลิงก์', noContact:'ยังไม่มีข้อมูลติดต่อ', addNews:'เพิ่มข่าว', editNews:'แก้ไขข่าว', addLink:'เพิ่มลิงก์', editLink:'แก้ไขลิงก์', editContact:'แก้ไขข้อมูลติดต่อ',
+  body:'เนื้อข่าว', updating:'กำลังอัปเดต…', updated:'อัปเดตแล้ว ข้อมูลเป็นล่าสุด', offUpd:'ไม่มีอินเทอร์เน็ต อัปเดตไม่ได้', newerQ:'มีเวอร์ชันใหม่ โหลดตอนนี้ไหม?', contactHint:'เบอร์โทร, Facebook, WhatsApp, ที่อยู่ …', linkName:'ชื่อเว็บ / ชื่อกลุ่ม',
  },
  en: {
   audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All',
@@ -80,7 +86,10 @@ const L = {
   linkCantDl:'This link cannot be kept on the phone. It plays when online', fileBadType:'This file is not', words:'characters', ofTotal:'of',
   dlOk:'Kept on this phone', bookN:'books', albumN:'albums', video:'Video', channel:'Channel', playlist:'Playlist', fontSize:'Text size',
   moveTo:'Move to category', cont:'Continue reading', savePhone:'Save PDF file to phone', savedPhone:'Saved. Look in the Download folder', playAll:'Play all', newer:'New version available. Tap to load', added:'Added', autoTitle:'Title filled in automatically',
-  nameEn:'English name (optional)', chooseLang:'Choose language'
+  nameEn:'English name (optional)', chooseLang:'Choose language',
+  menu:'Menu', mNews:'News', mGroups:'Dharma discussion groups', mContact:'Contact', mUpd:'Check for updates',
+  noNews:'No news yet', noLinks:'No links yet', noContact:'No contact info yet', addNews:'Add news', editNews:'Edit news', addLink:'Add link', editLink:'Edit link', editContact:'Edit contact info',
+  body:'News text', updating:'Updating…', updated:'Up to date. You have the latest content', offUpd:'No internet, so updates can\'t be checked', newerQ:'A new version is available. Load it now?', contactHint:'Phone, Facebook, WhatsApp, address …', linkName:'Website or group name'
  }
 };
 const KEYSTEPS = {
@@ -150,9 +159,9 @@ function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCode
 function defCat() {
  return { v: 1, app: { name: { lo: 'ທັມມະວົງສ໌', th: 'ธรรมะวงศ์' } },
   cats: [{ id: 'lao', name: { lo: 'ປຶ້ມລາວ', th: 'หนังสือลาว', en: 'Lao books' } }, { id: 'thai', name: { lo: 'ປຶ້ມໄທ', th: 'หนังสือไทย', en: 'Thai books' } }],
-  books: [], albums: [], tracks: [], yt: [] };
+  books: [], albums: [], tracks: [], yt: [], menu: { news: [], groups: [], contact: '' } };
 }
-function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt']) if (!c[k]) c[k] = d[k]; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
+function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
 const catOf = id => C.cats.find(c => c.id === id);
 const albumOf = id => C.albums.find(a => a.id === id);
 const tracksOf = id => C.tracks.filter(x => x.al === id);
@@ -182,11 +191,16 @@ const IC = {
  book: '<svg viewBox="0 0 24 24"><path d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2zM6 4h5v8l-2.5-1.5L6 12z"/></svg>',
  note: '<svg viewBox="0 0 24 24"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h4V3z"/></svg>',
  yt: '<svg viewBox="0 0 24 24"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 0 0-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z" fill="#fff"/><path d="M10 15V9l5.2 3z" fill="#e33"/></svg>',
+ news: '<svg viewBox="0 0 24 24"><path d="M20 3H4a1 1 0 0 0-1 1v15a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V4a1 1 0 0 0-1-1zm-1 16H5V5h14zM7 7h10v3H7zm0 5h4v5H7zm6 0h4v1.5h-4zm0 3.5h4V17h-4z"/></svg>',
+ chat: '<svg viewBox="0 0 24 24"><path d="M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-8 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 2c-2.3 0-7 1.2-7 3.5V19h14v-2.5C15 14.2 10.3 13 8 13zm8 0h-1c1.2.8 2 1.9 2 3.5V19h6v-2.5c0-2.3-4.7-3.5-7-3.5z"/></svg>',
+ phone: '<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.3 1z"/></svg>',
+ sync: '<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.2 9l1.5 1.5A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.2-9L5.3 7.5A8 8 0 0 0 12 20v3l4-4-4-4z"/></svg>',
+ add: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
  share: '<svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2 .8l-7.1-4.1a3 3 0 0 0 0-1.4L16 7.2A3 3 0 1 0 15 5l-7 4.1a3 3 0 1 0 0 5.8l7.1 4.2A3 3 0 1 0 18 16z"/></svg>'
 };
 function sheet(html, opts = {}) {
- const s = document.createElement('div'); s.className = 'scrim';
- s.innerHTML = '<div class="sheet"><div class="grab"></div>' + html + '</div>';
+ const s = document.createElement('div'); s.className = opts.drawer ? 'scrim dr' : 'scrim';
+ s.innerHTML = opts.drawer ? '<div class="drawer">' + html + '</div>' : '<div class="sheet"><div class="grab"></div>' + html + '</div>';
  document.body.appendChild(s);
  const close = () => { s.remove(); opts.onClose && opts.onClose(); };
  s.addEventListener('click', e => { if (e.target === s && !opts.sticky) done(s); });
@@ -342,7 +356,7 @@ function render() {
  const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
  $('#offbar').classList.toggle('hide', navigator.onLine);
 }
-function emptyHTML(k) { return `<div class="empty"><img src="icons/logo.png" alt=""><div>${esc(t(k))}</div>${owner ? `<div class="note">${esc(t('ownerAdd'))}</div>` : ''}</div>`; }
+function emptyHTML(k) { return `<div class="empty"><div class="eart"><img src="icons/logo.png" alt=""></div><div>${esc(t(k))}</div>${owner ? `<div class="note">${esc(t('ownerAdd'))}</div>` : ''}</div>`; }
 function rBooks() {
  const cats = $('#cats');
  if (catSel !== 'all' && !catOf(catSel)) catSel = 'all';
@@ -369,7 +383,7 @@ function rBooks() {
 function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
  const favN = C.tracks.filter(x => favs.has(x.id)).length, dlN = C.tracks.filter(x => x.file && DL.has(x.file)).length;
- let h = `<button class="row" data-open="favs"><span class="ic" style="color:#9db8ff">${IC.heart}</span><span class="tt"><b>${esc(t('favs'))}</b><small>${favN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>
+ let h = `<button class="row" data-open="favs"><span class="ic">${IC.heart}</span><span class="tt"><b>${esc(t('favs'))}</b><small>${favN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>
   <button class="row" data-open="dls"><span class="ic">${IC.dl}</span><span class="tt"><b>${esc(t('downloads'))}</b><small>${dlN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
  const list = C.albums.filter(a => !q || (a.t + ' ' + (a.a || '') + ' ' + tracksOf(a.id).map(x => x.t).join(' ')).toLowerCase().includes(q));
  if (!C.albums.length) h += emptyHTML('noAlbums');
@@ -881,6 +895,98 @@ function ytMenu(id) {
  s.q('#mX').onclick = () => { if (!confirmDel(y.t)) return; done(s); save(c => { c.yt = c.yt.filter(z => z.id !== id); }, 'delete youtube'); };
 }
 
+/* ---------- side menu ---------- */
+const LOC = () => lang === 'th' ? 'th-TH' : lang === 'en' ? 'en-GB' : 'lo-LA';
+function fmtD(s, o = { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) { try { return new Date(s + 'T00:00:00').toLocaleDateString(LOC(), o); } catch (e) { return s; } }
+const okUrl = u => /^https?:\/\/[^\s]+$/i.test(String(u || '').trim());
+const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+function linkify(x) { return esc(x).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`); }
+function menuDrawer() {
+ const m = C.menu, nw = [...m.news].sort((a, b) => (b.at || 0) - (a.at || 0))[0];
+ const show = k => owner || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
+ const it = (id, ic, k, sub) => `<button class="dr-it" data-m="${id}">${ic}<span><b>${esc(t(k))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
+ const items = [show('news') && it('news', IC.news, 'mNews', nw ? nw.t : ''), show('groups') && it('groups', IC.chat, 'mGroups'), show('contact') && it('contact', IC.phone, 'mContact')].filter(Boolean);
+ const s = sheet(`<div class="dr-hd"><img src="icons/logo.png" alt=""><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><small lang="lo">${esc(TAGLINE)}</small></div>
+  ${items.join('')}${items.length ? '<div class="dr-sep"></div>' : ''}${it('upd', IC.sync, 'mUpd')}
+  <div class="dr-ver">${esc(t('version'))} ${VER}</div>`, { drawer: true });
+ s.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; done(s);
+  if (k === 'news') newsSheet(); else if (k === 'groups') linksSheet(k); else if (k === 'contact') contactSheet(); else checkUpd(); };
+}
+function addBtn(k) { return owner ? `<button class="btn pri" id="mAdd">${IC.add} ${esc(t(k))}</button>` : ''; }
+function moreBtn(kind, id) { return owner ? `<button class="ib" data-mm="${kind}:${id}" aria-label="more">${IC.more}</button>` : ''; }
+function wireList(s, kind) {
+ s.q('#cC').onclick = () => done(s);
+ const a = s.q('#mAdd'); if (a) a.onclick = () => { done(s); itemForm(kind); };
+ s.addEventListener('click', e => { const b = e.target.closest('[data-mm]'); if (!b) return; e.preventDefault(); const [k, id] = b.dataset.mm.split(':'); done(s); itemMenu(k, id); });
+}
+function newsSheet() {
+ const ns = [...C.menu.news].sort((a, b) => (b.at || 0) - (a.at || 0));
+ const s = sheet(`<h2>${esc(t('mNews'))}</h2>${!ns.length ? `<div class="note">${esc(t('noNews'))}</div>` : ''}
+  ${ns.map(n => `<div class="nw"><div class="nwh"><div class="tt"><b>${esc(n.t)}</b><small>${esc(fmtD(new Date(n.at || Date.now()).toISOString().slice(0, 10)))}</small></div>${moreBtn('news', n.id)}</div>${n.b ? `<p>${linkify(n.b)}</p>` : ''}</div>`).join('')}
+  ${addBtn('addNews')}<button class="btn" id="cC">${esc(t('close'))}</button>`);
+ wireList(s, 'news');
+}
+function linksSheet(kind) {
+ const ls = C.menu[kind].filter(x => okUrl(x.u)), ic = IC.chat;
+ const s = sheet(`<h2>${esc(t('mGroups'))}</h2>${!ls.length ? `<div class="note">${esc(t('noLinks'))}</div>` : ''}
+  ${ls.map(x => `<div class="lkr"><a class="row" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><span class="ic">${ic}</span><span class="tt"><b>${esc(x.t)}</b><small>${esc(hostOf(x.u))}</small></span><span class="chev">${IC.chev}</span></a>${moreBtn(kind, x.id)}</div>`).join('')}
+  ${addBtn('addLink')}<button class="btn" id="cC">${esc(t('close'))}</button>`);
+ wireList(s, kind);
+}
+function contactSheet() {
+ const c = C.menu.contact.trim();
+ const s = sheet(`<h2>${esc(t('mContact'))}</h2>${c ? `<div class="ctc">${linkify(c)}</div>` : `<div class="note">${esc(t('noContact'))}</div>`}
+  ${owner ? `<button class="btn pri" id="cE">${IC.edit} ${esc(t('editContact'))}</button>` : ''}<button class="btn" id="cC">${esc(t('close'))}</button>`);
+ s.q('#cC').onclick = () => done(s);
+ const e = s.q('#cE'); if (e) e.onclick = () => {
+  done(s);
+  const f = sheet(`<h2>${esc(t('editContact'))}</h2><div class="fld"><textarea id="cT" placeholder="${esc(t('contactHint'))}">${esc(C.menu.contact)}</textarea></div>
+   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
+  f.q('#cx').onclick = () => done(f);
+  f.q('#ok').onclick = async () => { const v = f.q('#cT').value.trim(); done(f); await save(c => { c.menu.contact = v; }, 'contact info'); };
+ };
+}
+function itemForm(kind, id) {
+ const arr = C.menu[kind], x = id ? arr.find(z => z.id === id) : null;
+ const isLink = kind === 'groups';
+ const head = t(kind === 'news' ? (x ? 'editNews' : 'addNews') : (x ? 'editLink' : 'addLink'));
+ const s = sheet(`<h2>${esc(head)}</h2>
+  <div class="fld"><label>${esc(isLink ? t('linkName') : t('title'))} *</label><input id="fT" value="${esc(x ? x.t : '')}"></div>
+  ${isLink ? `<div class="fld"><label>${esc(t('url'))} *</label><input id="fU" type="url" inputmode="url" value="${esc(x ? x.u : '')}" placeholder="https://..."></div>` : ''}
+  ${kind === 'news' ? `<div class="fld"><label>${esc(t('body'))}</label><textarea id="fN">${esc(x ? x.b || '' : '')}</textarea></div>` : ''}
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
+ s.q('#cx').onclick = () => done(s);
+ s.q('#ok').onclick = async () => {
+  const tt = s.q('#fT').value.trim(), u = isLink ? s.q('#fU').value.trim() : '', n = s.q('#fN') ? s.q('#fN').value.trim() : '';
+  if (!tt) { alert(t('need') + ' ' + (isLink ? t('linkName') : t('title'))); return; }
+  if (isLink && !okUrl(u)) { alert(t('need') + ' ' + t('url')); return; }
+  done(s);
+  await save(c => { const a = c.menu[kind]; let y = id ? a.find(z => z.id === id) : null; if (!y) { y = { id: uid(), at: Date.now() }; a.push(y); }
+   y.t = tt; if (kind === 'news') y.b = n; else y.u = u; }, 'menu ' + kind);
+  reopen(kind);
+ };
+}
+function reopen(kind) { if (kind === 'news') newsSheet(); else linksSheet(kind); }
+function itemMenu(kind, id) {
+ const x = C.menu[kind].find(z => z.id === id); if (!x) return;
+ const s = sheet(`<h2 style="font-size:17px">${esc(x.t)}</h2><div class="menu"><button id="mE">${IC.edit} ${esc(t('edit'))}</button>${kind === 'groups' ? `<button id="mU">${IC.up} ${esc(t('up'))}</button><button id="mD">${IC.down} ${esc(t('down'))}</button>` : ''}<button id="mX" class="red">${IC.del} ${esc(t('del'))}</button></div><button class="btn" id="cC">${esc(t('close'))}</button>`);
+ const mv = async d => { await save(c => { const a = c.menu[kind], i = a.findIndex(z => z.id === id), j = i + d; if (i < 0 || j < 0 || j >= a.length) return; [a[i], a[j]] = [a[j], a[i]]; }, 'reorder ' + kind); reopen(kind); };
+ s.q('#cC').onclick = () => { done(s); reopen(kind); };
+ s.q('#mE').onclick = () => { done(s); itemForm(kind, id); };
+ if (s.q('#mU')) { s.q('#mU').onclick = () => { done(s); mv(-1); }; s.q('#mD').onclick = () => { done(s); mv(1); }; }
+ s.q('#mX').onclick = async () => { if (!confirmDel(x.t)) return; done(s); await save(c => { c.menu[kind] = c.menu[kind].filter(z => z.id !== id); }, 'delete ' + kind); reopen(kind); };
+}
+async function checkUpd() {
+ if (!navigator.onLine) { toast(t('offUpd')); return; }
+ busy(t('updating'));
+ let newer = false;
+ try {
+  try { const r = navigator.serviceWorker && await navigator.serviceWorker.getRegistration(); if (r) await r.update(); } catch (e) {}
+  await loadCatalog(); render();
+  try { const tx = await (await fetch('app.js', { cache: 'no-store' })).text(); const m = /const VER = '([^']+)'/.exec(tx); newer = !!(m && m[1] !== VER); } catch (e) {}
+ } finally { busy(false); }
+ if (newer) { if (confirm(t('newerQ'))) location.reload(); } else toast(t('updated'));
+}
 /* ---------- settings ---------- */
 async function settingsSheet() {
  let used = 0; try { for (const k of DL) { const b = await fget(k); if (b) used += b.size; } } catch (e) {}
@@ -916,6 +1022,7 @@ async function settingsSheet() {
 /* ---------- events ---------- */
 qa('nav button').forEach(b => b.onclick = () => { tab = b.dataset.tab; LS.set('tab', tab); render(); window.scrollTo(0, 0); });
 $('#setBtn').onclick = settingsSheet;
+$('#menuBtn').onclick = menuDrawer;
 function langSheet() {
  const s = sheet(`<h2>${esc(t('chooseLang'))}</h2><div class="langs">${LANGS.map(([k, n]) => `<button class="lrow ${k === lang ? 'on' : ''}" data-l="${k}"><span>${n}</span><span class="tick">${k === lang ? '✓' : ''}</span></button>`).join('')}</div>`);
  s.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; LS.set('lang', lang); done(s); render(); });
