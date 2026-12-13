@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.13-5';
+const VER = '2026.12.13-6';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -32,6 +32,7 @@ const L = {
   linkCantDl:'ລິ້ງນີ້ເກັບໄວ້ໃນເຄື່ອງບໍ່ໄດ້ ຟັງໄດ້ຕອນມີເນັດ', fileBadType:'ໄຟລ໌ນີ້ບໍ່ແມ່ນ', words:'ຕົວອັກສອນ', ofTotal:'ຈາກ',
   dlOk:'ເກັບໄວ້ໃນເຄື່ອງແລ້ວ', bookN:'ປຶ້ມ', albumN:'ອັລບັ້ມ', video:'ວິດີໂອ', channel:'ຊ່ອງ', playlist:'ລາຍການ', fontSize:'ຂະໜາດຕົວໜັງສື',
   moveTo:'ຍ້າຍໄປໝວດ', cont:'ອ່ານຕໍ່', savePhone:'ບັນທຶກໄຟລ໌ PDF ລົງໂທລະສັບ', savedPhone:'ບັນທຶກແລ້ວ ເບິ່ງໃນໂຟນເດີ Download', playAll:'ຫຼິ້ນທັງໝົດ', newer:'ມີເວີຊັນໃໝ່ ແຕະເພື່ອໂຫຼດ', added:'ເພີ່ມແລ້ວ', autoTitle:'ດຶງຊື່ອັດຕະໂນມັດ', nameEn:'ຊື່ພາສາອັງກິດ (ບໍ່ໃສ່ກໍໄດ້)', chooseLang:'ເລືອກພາສາ',
+  bigT:'ໄຟລ໌ນີ້ໃຫຍ່ເກີນ '+MAXMB+' MB ແອັບເກັບເອງບໍ່ໄດ້ ໃຫ້ໃສ່ເປັນລິ້ງ Google Drive ແທນ:', bigS1:'ເປີດແອັບ Google Drive ກົດ ＋ ແລ້ວອັບໂຫລດໄຟລ໌ນີ້', bigS2:'ກົດ ⋮ ທີ່ໄຟລ໌ > ແບ່ງປັນ > ການເຂົ້າເຖິງ: ທຸກຄົນທີ່ມີລິ້ງ', bigS3:'ກົດສຳເນົາລິ້ງ ແລ້ວມາວາງໃນຊ່ອງລິ້ງຂ້າງລຸ່ມນີ້',
   menu:'ເມນູ', mNews:'ຂ່າວສານ', mGroups:'ກຸ່ມສົນທະນາທັມ', mContact:'ຂໍ້ມູນຕິດຕໍ່', mUpd:'ອັບເດດຂໍ້ມູນໃໝ່',
   noNews:'ຍັງບໍ່ມີຂ່າວສານ', noLinks:'ຍັງບໍ່ມີລິ້ງ', noContact:'ຍັງບໍ່ມີຂໍ້ມູນຕິດຕໍ່', addNews:'ເພີ່ມຂ່າວ', editNews:'ແກ້ໄຂຂ່າວ', addLink:'ເພີ່ມລິ້ງ', editLink:'ແກ້ໄຂລິ້ງ', editContact:'ແກ້ໄຂຂໍ້ມູນຕິດຕໍ່',
   body:'ເນື້ອຂ່າວ', updating:'ກຳລັງອັບເດດ…', updated:'ອັບເດດແລ້ວ ຂໍ້ມູນເປັນລ່າສຸດ', offUpd:'ບໍ່ມີອິນເຕີເນັດ ອັບເດດບໍ່ໄດ້', newerQ:'ມີເວີຊັນໃໝ່ ໂຫຼດດຽວນີ້ບໍ?', contactHint:'ເບີໂທ, Facebook, WhatsApp, ທີ່ຢູ່ …', linkName:'ຊື່ເວັບ / ຊື່ກຸ່ມ',
@@ -59,6 +60,7 @@ const L = {
   linkCantDl:'ลิงก์นี้เก็บไว้ในเครื่องไม่ได้ ฟังได้ตอนมีเน็ต', fileBadType:'ไฟล์นี้ไม่ใช่', words:'ตัวอักษร', ofTotal:'จาก',
   dlOk:'เก็บไว้ในเครื่องแล้ว', bookN:'เล่ม', albumN:'อัลบั้ม', video:'วิดีโอ', channel:'ช่อง', playlist:'เพลย์ลิสต์', fontSize:'ขนาดตัวอักษร',
   moveTo:'ย้ายไปหมวด', cont:'อ่านต่อ', savePhone:'บันทึกไฟล์ PDF ลงโทรศัพท์', savedPhone:'บันทึกแล้ว ดูในโฟลเดอร์ Download', playAll:'เล่นทั้งหมด', newer:'มีเวอร์ชันใหม่ แตะเพื่อโหลด', added:'เพิ่มแล้ว', autoTitle:'ดึงชื่ออัตโนมัติ', nameEn:'ชื่อภาษาอังกฤษ (ไม่ใส่ก็ได้)', chooseLang:'เลือกภาษา',
+  bigT:'ไฟล์นี้ใหญ่เกิน '+MAXMB+' MB แอปเก็บเองไม่ได้ ให้ใส่เป็นลิงก์ Google Drive แทน:', bigS1:'เปิดแอป Google Drive กด ＋ แล้วอัปโหลดไฟล์นี้', bigS2:'กด ⋮ ที่ไฟล์ > แชร์ > การเข้าถึง: ทุกคนที่มีลิงก์', bigS3:'กดคัดลอกลิงก์ แล้วมาวางในช่องลิงก์ด้านล่าง',
   menu:'เมนู', mNews:'ข่าวสาร', mGroups:'กลุ่มสนทนาธรรม', mContact:'ข้อมูลติดต่อ', mUpd:'อัปเดตข้อมูลใหม่',
   noNews:'ยังไม่มีข่าวสาร', noLinks:'ยังไม่มีลิงก์', noContact:'ยังไม่มีข้อมูลติดต่อ', addNews:'เพิ่มข่าว', editNews:'แก้ไขข่าว', addLink:'เพิ่มลิงก์', editLink:'แก้ไขลิงก์', editContact:'แก้ไขข้อมูลติดต่อ',
   body:'เนื้อข่าว', updating:'กำลังอัปเดต…', updated:'อัปเดตแล้ว ข้อมูลเป็นล่าสุด', offUpd:'ไม่มีอินเทอร์เน็ต อัปเดตไม่ได้', newerQ:'มีเวอร์ชันใหม่ โหลดตอนนี้ไหม?', contactHint:'เบอร์โทร, Facebook, WhatsApp, ที่อยู่ …', linkName:'ชื่อเว็บ / ชื่อกลุ่ม',
@@ -89,7 +91,8 @@ const L = {
   nameEn:'English name (optional)', chooseLang:'Choose language',
   menu:'Menu', mNews:'News', mGroups:'Dharma discussion groups', mContact:'Contact', mUpd:'Check for updates',
   noNews:'No news yet', noLinks:'No links yet', noContact:'No contact info yet', addNews:'Add news', editNews:'Edit news', addLink:'Add link', editLink:'Edit link', editContact:'Edit contact info',
-  body:'News text', updating:'Updating…', updated:'Up to date. You have the latest content', offUpd:'No internet, so updates can\'t be checked', newerQ:'A new version is available. Load it now?', contactHint:'Phone, Facebook, WhatsApp, address …', linkName:'Website or group name'
+  body:'News text', updating:'Updating…', updated:'Up to date. You have the latest content', offUpd:'No internet, so updates can\'t be checked', newerQ:'A new version is available. Load it now?', contactHint:'Phone, Facebook, WhatsApp, address …', linkName:'Website or group name',
+  bigT:'This file is over '+MAXMB+' MB, too big for the app to store. Add it as a Google Drive link instead:', bigS1:'Open the Google Drive app, tap ＋ and upload this file', bigS2:'Tap ⋮ on the file > Share > General access: Anyone with the link', bigS3:'Tap Copy link, then paste it in the link box below'
  }
 };
 const KEYSTEPS = {
@@ -458,12 +461,17 @@ async function bookForm(id) {
   <div class="fld"><label>${esc(t('kind'))}</label><div class="seg" id="fK"><button data-k="pdf">${esc(t('kPdf'))}</button><button data-k="text">${esc(t('kText'))}</button><button data-k="link">${esc(t('kLink'))}</button></div></div>
   <div class="fld" id="kpdf">${fileBox('fP', t('pickPdf'), 'application/pdf,.pdf')}${b && b.type === 'pdf' ? `<div class="note">${esc(t('keepFile'))}</div>` : ''}</div>
   <div class="fld" id="ktext"><label>${esc(t('text'))}</label><textarea id="fX"></textarea><div class="note" id="fXn"></div></div>
+  <div class="bighelp hide" id="bigH"></div>
   <div class="fld" id="klink"><label>${esc(t('url'))}</label><input id="fU" type="url" inputmode="url" value="${esc(b && b.type === 'link' ? b.url : '')}"></div>
   <div class="fld"><label>${esc(t('cover'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div>${b && b.cover ? `<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fVx" style="width:auto"> ${esc(t('noCover'))}</label>` : ''}</div>
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
- const setK = k => { type = k; s.querySelectorAll('#fK button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); ['pdf', 'text', 'link'].forEach(x => s.q('#k' + x).classList.toggle('hide', x !== k)); };
+ const setK = k => { type = k; s.querySelectorAll('#fK button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); ['pdf', 'text', 'link'].forEach(x => s.q('#k' + x).classList.toggle('hide', x !== k)); if (k !== 'link') s.q('#bigH').classList.add('hide'); };
  s.querySelectorAll('#fK button').forEach(x => x.onclick = () => setK(x.dataset.k)); setK(type);
- s.q('#fP').onchange = e => { const f = e.target.files[0]; s.q('#fPL').innerHTML = f ? `<b>${esc(f.name)}</b> · ${fmtMB(f.size)}` : esc(t('pickPdf')); if (f && !s.q('#fT').value.trim()) s.q('#fT').value = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' '); };
+ s.q('#fP').onchange = e => { const f = e.target.files[0]; s.q('#fPL').innerHTML = f ? `<b>${esc(f.name)}</b> · ${fmtMB(f.size)}` : esc(t('pickPdf')); if (f && !s.q('#fT').value.trim()) s.q('#fT').value = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ');
+  const big = !!(f && f.size > MAXMB * 1048576), h = s.q('#bigH');
+  h.innerHTML = big ? `<b>${esc(f.name)} · ${fmtMB(f.size)}</b><p>${esc(t('bigT'))}</p><ol><li>${esc(t('bigS1'))}</li><li>${esc(t('bigS2'))}</li><li>${esc(t('bigS3'))}</li></ol>` : '';
+  h.classList.toggle('hide', !big);
+  if (big) { e.target.value = ''; setK('link'); s.q('#fU').focus(); } };
  s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
  const fx = s.q('#fX'); fx.oninput = () => s.q('#fXn').textContent = fx.value.length.toLocaleString() + ' ' + t('words');
  if (b && b.type === 'text' && b.file) { fx.value = t('loading'); try { fx.value = await (await blobOf(b.file)).text(); } catch (e) { fx.value = ''; } fx.oninput(); }
@@ -475,7 +483,7 @@ async function bookForm(id) {
   if (type === 'pdf' && pf && !/\.pdf$/i.test(pf.name) && pf.type !== 'application/pdf') { alert(t('fileBadType') + ' PDF'); return; }
   if (type === 'link' && !/^https?:\/\//i.test(url)) { alert(t('need') + ' ' + t('url')); return; }
   if (type === 'text' && !txt.trim()) { alert(t('need') + ' ' + t('text')); return; }
-  if (tooBig(pf)) return;
+  if (type === 'pdf' && tooBig(pf)) return;
   let cvBlob = null; if (vf) { try { cvBlob = await resizeImg(vf); } catch (e) { cvBlob = null; } }
   const noCv = s.q('#fVx') && s.q('#fVx').checked;
   const fields = { t: title, a: s.q('#fA').value.trim(), cat: s.q('#fC').value };
