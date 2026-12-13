@@ -32,7 +32,8 @@
    "a": "ວັດຊຳປັກແຮດ",
    "cat": "lao",
    "file": "files/books/mxm4gn8q5lxw-mxm4gn8q.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxm4gn8q5lxw-mxm4npeh.jpg"
   }
  ],
  "albums": [],
@@ -43,5 +44,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-13T17:32:58.154Z"
+ "updated": "2026-12-13T17:38:27.545Z"
 }
