@@ -43,6 +43,15 @@
    "cat": "lao",
    "file": "files/books/mxm4pzhpka9w-mxm4pzhp.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxm4qgioobjh",
+   "added": 1797183636000,
+   "t": "ລັດຖະທຳມະນູນສົງລາວ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxm4qgioobjh-mxm4qgio.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -53,5 +62,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-13T17:40:13.933Z"
+ "updated": "2026-12-13T17:40:36.000Z"
 }
