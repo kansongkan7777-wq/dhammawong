@@ -161,6 +161,15 @@
    "cat": "lao",
    "file": "files/books/mxn97opqdon6-mxn97opq.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn9jtf3p0c7",
+   "added": 1797252190383,
+   "t": "ອຸປະມາດ້ວຍຜ້າ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn9jtf3p0c7-mxn9jtf4.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -171,5 +180,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T12:33:44.414Z"
+ "updated": "2026-12-14T12:43:10.384Z"
 }
