@@ -89,6 +89,15 @@
    "cat": "lao",
    "file": "files/books/mxn73ws3w5io-mxn73ws3.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn78woruxce",
+   "added": 1797248322171,
+   "t": "ຄູ່ມືຈະເຣີນເມຕຕາ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn78woruxce-mxn78wor.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -99,5 +108,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T11:34:49.011Z"
+ "updated": "2026-12-14T11:38:42.171Z"
 }
