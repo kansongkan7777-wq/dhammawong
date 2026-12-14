@@ -179,6 +179,15 @@
    "cat": "lao",
    "file": "files/books/mxn9ludlhinl-mxn9ludl.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn9ma5gf7p4",
+   "added": 1797252305380,
+   "t": "ເຫດໃຫ້ໄປສູ່ອະບາຍ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn9ma5gf7p4-mxn9ma5g.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -189,5 +198,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T12:44:44.937Z"
+ "updated": "2026-12-14T12:45:05.380Z"
 }
