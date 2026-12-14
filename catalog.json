@@ -170,6 +170,15 @@
    "cat": "lao",
    "file": "files/books/mxn9jtf3p0c7-mxn9jtf4.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn9ludlhinl",
+   "added": 1797252284937,
+   "t": "ຄຸນສົມບັດຂອງອຸປາສົກ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn9ludlhinl-mxn9ludl.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -180,5 +189,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T12:43:10.384Z"
+ "updated": "2026-12-14T12:44:44.937Z"
 }
