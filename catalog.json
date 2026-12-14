@@ -188,6 +188,15 @@
    "cat": "lao",
    "file": "files/books/mxn9ma5gf7p4-mxn9ma5g.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn9ntex4nbv",
+   "added": 1797252377001,
+   "t": "ອຸປັດຊາຍະວັດ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn9ntex4nbv-mxn9ntex.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -198,5 +207,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T12:45:05.380Z"
+ "updated": "2026-12-14T12:46:17.001Z"
 }
