@@ -215,6 +215,15 @@
    "cat": "lao",
    "file": "files/books/mxn9x6m54pat-mxn9x6m5.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxnd777r7t1k",
+   "added": 1797258320199,
+   "t": "ທັມມະນູນສົງ ສະບັບປັບປຸງ 2565",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxnd777r7t1k-mxnd777r.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -225,5 +234,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T12:53:34.013Z"
+ "updated": "2026-12-14T14:25:20.199Z"
 }
