@@ -116,6 +116,15 @@
    "cat": "lao",
    "file": "files/books/mxn7d6er1hpn-mxn7d6er.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn7dnmn1dkk",
+   "added": 1797248543711,
+   "t": "ສະຕິປັດຖານ໔",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn7dnmn1dkk-mxn7dnmn.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -126,5 +135,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T11:42:01.395Z"
+ "updated": "2026-12-14T11:42:23.711Z"
 }
