@@ -71,6 +71,15 @@
    "cat": "lao",
    "file": "files/books/mxn71x8z5ovc-mxn71x90.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn73id8cf5l",
+   "added": 1797248070332,
+   "t": "ຄາລະວາດຊັ້ນເລີດ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn73id8cf5l-mxn73id8.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -81,5 +90,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T11:33:16.308Z"
+ "updated": "2026-12-14T11:34:30.332Z"
 }
