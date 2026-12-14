@@ -98,6 +98,15 @@
    "cat": "lao",
    "file": "files/books/mxn78woruxce-mxn78wor.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn7be2mdmm9",
+   "added": 1797248438014,
+   "t": "ສາລະນະຊາວພຸທ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn7be2mdmm9-mxn7be2m.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -108,5 +117,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T11:38:42.171Z"
+ "updated": "2026-12-14T11:40:38.014Z"
 }
