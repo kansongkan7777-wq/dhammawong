@@ -107,6 +107,15 @@
    "cat": "lao",
    "file": "files/books/mxn7be2mdmm9-mxn7be2m.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn7d6er1hpn",
+   "added": 1797248521395,
+   "t": "ເລື່ອງລິງຕິດຕັງ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn7d6er1hpn-mxn7d6er.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -117,5 +126,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T11:40:38.014Z"
+ "updated": "2026-12-14T11:42:01.395Z"
 }
