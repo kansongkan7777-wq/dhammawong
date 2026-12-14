@@ -206,6 +206,15 @@
    "cat": "lao",
    "file": "files/books/mxn9vhzyyyfg-mxn9vhzy.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn9x6m54pat",
+   "added": 1797252814013,
+   "t": "ຄູ່ມືໂສດາບັນ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn9x6m54pat-mxn9x6m5.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -216,5 +225,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T12:52:15.454Z"
+ "updated": "2026-12-14T12:53:34.013Z"
 }
