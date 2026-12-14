@@ -134,6 +134,15 @@
    "cat": "lao",
    "file": "files/books/mxn7fffwvi5m-mxn7fffw.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn7p40e3ryy",
+   "added": 1797249078158,
+   "t": "ປະຕິຈະສະມຸບາທ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn7p40e3ryy-mxn7p40e.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -144,5 +153,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T11:45:11.954Z"
+ "updated": "2026-12-14T11:51:18.159Z"
 }
