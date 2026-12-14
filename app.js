@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.13-8';
+const VER = '2026.12.13-9';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -36,6 +36,7 @@ const L = {
   menu:'ເມນູ', mNews:'ຂ່າວສານ', mGroups:'ກຸ່ມສົນທະນາທັມ', mContact:'ຂໍ້ມູນຕິດຕໍ່', mUpd:'ອັບເດດຂໍ້ມູນໃໝ່',
   noNews:'ຍັງບໍ່ມີຂ່າວສານ', noLinks:'ຍັງບໍ່ມີລິ້ງ', noContact:'ຍັງບໍ່ມີຂໍ້ມູນຕິດຕໍ່', addNews:'ເພີ່ມຂ່າວ', editNews:'ແກ້ໄຂຂ່າວ', addLink:'ເພີ່ມລິ້ງ', editLink:'ແກ້ໄຂລິ້ງ', editContact:'ແກ້ໄຂຂໍ້ມູນຕິດຕໍ່',
   body:'ເນື້ອຂ່າວ', updating:'ກຳລັງອັບເດດ…', updated:'ອັບເດດແລ້ວ ຂໍ້ມູນເປັນລ່າສຸດ', offUpd:'ບໍ່ມີອິນເຕີເນັດ ອັບເດດບໍ່ໄດ້', newerQ:'ມີເວີຊັນໃໝ່ ໂຫຼດດຽວນີ້ບໍ?', contactHint:'ເບີໂທ, Facebook, WhatsApp, ທີ່ຢູ່ …', linkName:'ຊື່ເວັບ / ຊື່ກຸ່ມ',
+  cal:"ປະຕິທິນ", calTitle:"ປະຕິທິນພຸດ", calOf:"ປະຕິທິນ", otherMonths:"ເບິ່ງເດືອນອື່ນໆ", vMonth:"ເດືອນ", vYear:"ປີ", be:"ພ.ສ.", today:"ມື້ນີ້", tomorrow:"ມື້ອື່ນ", yesterday:"ມື້ວານ", inDays:"ອີກ {n} ມື້", daysAgo:"{n} ມື້ກ່ອນ", sutta:"ພຣະສູດ", source:"ທີ່ມາ", readSutta:"ອ່ານພຣະສູດ", suttaSoon:"ຄຳແປພາສາລາວຂອງພຣະສູດນີ້ ກຳລັງກວດທານ ແລະ ຈະເພີ່ມໃນໄວໆນີ້", suttaOwner:"ວາງຄຳແປພຣະສູດຈາກພຣະໄຕປິດົກພາສາລາວທີ່ເຊື່ອຖືໄດ້ ໂດຍກົດ ⋮ › ແກ້ໄຂ", importantDays:"ວັນສຳຄັນ", inMonth:"ວັນພຣະ ແລະ ວັນສຳຄັນໃນເດືອນນີ້", noEvent:"ມື້ນີ້ບໍ່ແມ່ນວັນພຣະ ຫຼື ວັນສຳຄັນ", addCal:"ເພີ່ມໃສ່ປະຕິທິນໂທລະສັບ", gcalNote:"ເປີດ Google Calendar ແລ້ວກົດບັນທຶກ. ຕັ້ງການແຈ້ງເຕືອນໄດ້ໃນນັ້ນ.", icsBtn:"ດາວໂຫຼດໄຟລ໌ປະຕິທິນ (.ics)", icsNote:"ເປີດໄຟລ໌ແລ້ວກົດເພີ່ມ. ໂທລະສັບຈະແຈ້ງເຕືອນ 6 ໂມງແລງມື້ກ່ອນ ແລະ 6 ໂມງເຊົ້າມື້ນັ້ນ ເຖິງວ່າຈະບໍ່ໄດ້ເປີດແອັບ.", icsDone:"ດາວໂຫຼດແລ້ວ ເປີດໄຟລ໌ເພື່ອເພີ່ມໃສ່ປະຕິທິນ", icsYear:"ເພີ່ມວັນສຳຄັນປີ {y} ໃສ່ໂທລະສັບ", icsYearPhra:"ເພີ່ມວັນສຳຄັນ ແລະ ວັນພຣະທັງປີ {y}", fromCal:"ຈາກປະຕິທິນ", openCal:"ເປີດປະຕິທິນ", addDay:"ເພີ່ມວັນສຳຄັນ", editDay:"ແກ້ໄຂວັນສຳຄັນ", date:"ວັນທີ", meaning:"ຄວາມໝາຍ ແລະ ປະຫວັດ", timeL:"ເວລາ", suttaName:"ຊື່ພຣະສູດ", suttaRef:"ທີ່ມາໃນພຣະໄຕປິດົກ", suttaText:"ຄຳແປພຣະສູດ (ວາງຈາກພຣະໄຕປິດົກພາສາລາວ)", allYears:"ຊື່ ຄວາມໝາຍ ແລະ ພຣະສູດ ໃຊ້ທຸກປີ. ວັນທີແມ່ນສະເພາະປີນີ້.", allPhra:"ໃຊ້ກັບວັນພຣະທຸກມື້.", hiddenDay:"ເຊື່ອງໄວ້", restore:"ກົດເພື່ອສະແດງຄືນ", calRange:"ປະຕິທິນມີຂໍ້ມູນປີ 2025–2031", calSrc:"ວັນພຣະ ແລະ ວັນສຳຄັນ ຄຳນວນຕາມຈັນທະຄະຕິລາວ ແລະ ກວດກັບວັນບຸນທາງການຂອງລາວ.", dateOutYear:"ວັນທີຕ້ອງຢູ່ໃນປີ", phraShort:"ວັນພຣະ",
  },
  th: {
   audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด',
@@ -64,6 +65,7 @@ const L = {
   menu:'เมนู', mNews:'ข่าวสาร', mGroups:'กลุ่มสนทนาธรรม', mContact:'ข้อมูลติดต่อ', mUpd:'อัปเดตข้อมูลใหม่',
   noNews:'ยังไม่มีข่าวสาร', noLinks:'ยังไม่มีลิงก์', noContact:'ยังไม่มีข้อมูลติดต่อ', addNews:'เพิ่มข่าว', editNews:'แก้ไขข่าว', addLink:'เพิ่มลิงก์', editLink:'แก้ไขลิงก์', editContact:'แก้ไขข้อมูลติดต่อ',
   body:'เนื้อข่าว', updating:'กำลังอัปเดต…', updated:'อัปเดตแล้ว ข้อมูลเป็นล่าสุด', offUpd:'ไม่มีอินเทอร์เน็ต อัปเดตไม่ได้', newerQ:'มีเวอร์ชันใหม่ โหลดตอนนี้ไหม?', contactHint:'เบอร์โทร, Facebook, WhatsApp, ที่อยู่ …', linkName:'ชื่อเว็บ / ชื่อกลุ่ม',
+  cal:"ปฏิทิน", calTitle:"ปฏิทินพุทธ", calOf:"ปฏิทิน", otherMonths:"ดูเดือนอื่นๆ", vMonth:"เดือน", vYear:"ปี", be:"พ.ศ.", today:"วันนี้", tomorrow:"พรุ่งนี้", yesterday:"เมื่อวาน", inDays:"อีก {n} วัน", daysAgo:"{n} วันก่อน", sutta:"พระสูตร", source:"ที่มา", readSutta:"อ่านพระสูตร", suttaSoon:"คำแปลของพระสูตรนี้กำลังตรวจทาน และจะเพิ่มเร็วๆ นี้", suttaOwner:"วางคำแปลพระสูตรจากพระไตรปิฎกฉบับที่เชื่อถือได้ โดยกด ⋮ › แก้ไข", importantDays:"วันสำคัญ", inMonth:"วันพระและวันสำคัญในเดือนนี้", noEvent:"วันนี้ไม่ใช่วันพระหรือวันสำคัญ", addCal:"เพิ่มลงปฏิทินโทรศัพท์", gcalNote:"เปิด Google Calendar แล้วกดบันทึก ตั้งการแจ้งเตือนได้ในนั้น", icsBtn:"ดาวน์โหลดไฟล์ปฏิทิน (.ics)", icsNote:"เปิดไฟล์แล้วกดเพิ่ม โทรศัพท์จะแจ้งเตือน 6 โมงเย็นวันก่อน และ 6 โมงเช้าวันนั้น แม้ไม่ได้เปิดแอป", icsDone:"ดาวน์โหลดแล้ว เปิดไฟล์เพื่อเพิ่มลงปฏิทิน", icsYear:"เพิ่มวันสำคัญปี {y} ลงโทรศัพท์", icsYearPhra:"เพิ่มวันสำคัญและวันพระทั้งปี {y}", fromCal:"จากปฏิทิน", openCal:"เปิดปฏิทิน", addDay:"เพิ่มวันสำคัญ", editDay:"แก้ไขวันสำคัญ", date:"วันที่", meaning:"ความหมายและประวัติ", timeL:"เวลา", suttaName:"ชื่อพระสูตร", suttaRef:"ที่มาในพระไตรปิฎก", suttaText:"คำแปลพระสูตร (วางจากพระไตรปิฎก)", allYears:"ชื่อ ความหมาย และพระสูตร ใช้ทุกปี ส่วนวันที่ใช้เฉพาะปีนี้", allPhra:"ใช้กับวันพระทุกวัน", hiddenDay:"ซ่อนไว้", restore:"กดเพื่อแสดงอีกครั้ง", calRange:"ปฏิทินมีข้อมูลปี 2025–2031", calSrc:"วันพระและวันสำคัญคำนวณตามจันทรคติลาว และตรวจกับวันบุญทางการของลาว", dateOutYear:"วันที่ต้องอยู่ในปี", phraShort:"วันพระ",
  },
  en: {
   audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All',
@@ -92,7 +94,8 @@ const L = {
   menu:'Menu', mNews:'News', mGroups:'Dharma discussion groups', mContact:'Contact', mUpd:'Check for updates',
   noNews:'No news yet', noLinks:'No links yet', noContact:'No contact info yet', addNews:'Add news', editNews:'Edit news', addLink:'Add link', editLink:'Edit link', editContact:'Edit contact info',
   body:'News text', updating:'Updating…', updated:'Up to date. You have the latest content', offUpd:'No internet, so updates can\'t be checked', newerQ:'A new version is available. Load it now?', contactHint:'Phone, Facebook, WhatsApp, address …', linkName:'Website or group name',
-  bigT:'This file is over '+MAXMB+' MB, too big for the app to store. Add it as a Google Drive link instead:', bigS1:'Open the Google Drive app, tap ＋ and upload this file', bigS2:'Tap ⋮ on the file > Share > General access: Anyone with the link', bigS3:'Tap Copy link, then paste it in the link box below'
+  bigT:'This file is over '+MAXMB+' MB, too big for the app to store. Add it as a Google Drive link instead:', bigS1:'Open the Google Drive app, tap ＋ and upload this file', bigS2:'Tap ⋮ on the file > Share > General access: Anyone with the link', bigS3:'Tap Copy link, then paste it in the link box below',
+  cal:"Calendar", calTitle:"Buddhist calendar", calOf:"Calendar", otherMonths:"Other months", vMonth:"Month", vYear:"Year", be:"BE", today:"Today", tomorrow:"Tomorrow", yesterday:"Yesterday", inDays:"In {n} days", daysAgo:"{n} days ago", sutta:"Sutta", source:"Source", readSutta:"Read the sutta", suttaSoon:"The translation of this sutta is being checked and will be added soon", suttaOwner:"Paste the sutta from a trusted Lao Tipitaka with ⋮ › Edit", importantDays:"Important days", inMonth:"Holy days this month", noEvent:"Not an Uposatha or important day", addCal:"Add to phone calendar", gcalNote:"Opens Google Calendar. Tap Save; you can set reminders there.", icsBtn:"Download calendar file (.ics)", icsNote:"Open the file and tap Add. Your phone reminds you at 6 pm the evening before and 6 am that day, even when the app is closed.", icsDone:"Downloaded. Open the file to add it to your calendar", icsYear:"Add {y} important days to phone", icsYearPhra:"Add all {y} important and Uposatha days", fromCal:"From the calendar", openCal:"Open calendar", addDay:"Add important day", editDay:"Edit important day", date:"Date", meaning:"Meaning and history", timeL:"Time", suttaName:"Sutta name", suttaRef:"Tipitaka reference", suttaText:"Sutta translation (paste from the Tipitaka)", allYears:"Name, meaning and sutta apply every year. The date is for this year only.", allPhra:"Applies to every Uposatha day.", hiddenDay:"hidden", restore:"tap to show again", calRange:"The calendar covers 2025–2031", calSrc:"Uposatha and important days follow the Lao lunar calendar and were checked against official Lao dates.", dateOutYear:"The date must be in", phraShort:"Uposatha"
  }
 };
 const KEYSTEPS = {
@@ -164,7 +167,7 @@ function defCat() {
   cats: [{ id: 'lao', name: { lo: 'ປຶ້ມລາວ', th: 'หนังสือลาว', en: 'Lao books' } }, { id: 'thai', name: { lo: 'ປຶ້ມໄທ', th: 'หนังสือไทย', en: 'Thai books' } }],
   books: [], albums: [], tracks: [], yt: [], menu: { news: [], groups: [], contact: '' } };
 }
-function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
+function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; calNorm(c); for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
 const catOf = id => C.cats.find(c => c.id === id);
 const albumOf = id => C.albums.find(a => a.id === id);
 const tracksOf = id => C.tracks.filter(x => x.al === id);
@@ -200,6 +203,10 @@ const IC = {
  globe: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg>',
  sync: '<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.2 9l1.5 1.5A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.2-9L5.3 7.5A8 8 0 0 0 12 20v3l4-4-4-4z"/></svg>',
  add: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
+ buddha: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="3.1" r="1.1"/><circle cx="12" cy="6.3" r="2.4"/><path d="M12 9.3c-2.6 0-4 1.6-4.4 4l-.8 4.2c-2 .3-3.4 1.1-3.4 2.2 0 1.3 4.1 2.3 8.6 2.3s8.6-1 8.6-2.3c0-1.1-1.4-1.9-3.4-2.2l-.8-4.2c-.4-2.4-1.8-4-4.4-4z"/></svg>',
+ cal: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM7 12h5v5H7z"/></svg>',
+ clock: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg>',
+ lotus: '<svg viewBox="0 0 24 14" fill="currentColor"><path d="M12 1c-1.8 2-2.6 4.3-2.6 6.4 0 2.4 1.2 4.3 2.6 5.6 1.4-1.3 2.6-3.2 2.6-5.6C14.6 5.3 13.8 3 12 1zM6 4.5c-.3 2.6.4 5.2 2.5 7 1 .9 2.2 1.4 3.3 1.5-1.5-1.7-2.6-3.8-2.8-6.2C8 5.8 7 5 6 4.5zm12 0c-1 .5-2 1.3-3 2.3-.2 2.4-1.3 4.5-2.8 6.2 1.1-.1 2.3-.6 3.3-1.5 2.1-1.8 2.8-4.4 2.5-7zM1 8.5c1 2.6 3.6 4.5 7 4.5-.9-.4-1.7-1-2.4-1.7C4.4 10.1 2.8 9 1 8.5zm22 0c-1.8.5-3.4 1.6-4.6 2.8-.7.7-1.5 1.3-2.4 1.7 3.4 0 6-1.9 7-4.5z"/></svg>',
  share: '<svg viewBox="0 0 24 24"><path d="M18 16a3 3 0 0 0-2 .8l-7.1-4.1a3 3 0 0 0 0-1.4L16 7.2A3 3 0 1 0 15 5l-7 4.1a3 3 0 1 0 0 5.8l7.1 4.2A3 3 0 1 0 18 16z"/></svg>'
 };
 function sheet(html, opts = {}) {
@@ -359,6 +366,7 @@ function render() {
  $('#fab').classList.toggle('hide', !owner);
  if (tab === 'books') rBooks(); else if (tab === 'audio') rAudio(); else rYt();
  const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
+ calCache = {}; rCal();
  $('#offbar').classList.toggle('hide', navigator.onLine);
 }
 function emptyHTML(k) { return `<div class="empty"><div class="eart"><img src="icons/logo.png" alt=""></div><div>${esc(t(k))}</div>${owner ? `<div class="note">${esc(t('ownerAdd'))}</div>` : ''}</div>`; }
@@ -935,17 +943,29 @@ const okUrl = u => /^https?:\/\/[^\s]+$/i.test(String(u || '').trim());
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
 function linkify(x) { return esc(x).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`); }
 function menuDrawer() {
- const m = C.menu, nw = [...m.news].sort((a, b) => (b.at || 0) - (a.at || 0))[0];
- const show = k => owner || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
+ const m = C.menu, nw = [...m.news].sort((a, b) => (b.at || 0) - (a.at || 0))[0], up = calUpcoming(1)[0];
+ const show = k => owner || k === 'news' || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
  const it = (id, ic, k, sub) => `<button class="dr-it" data-m="${id}">${ic}<span><b>${esc(t(k))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
- const items = [show('news') && it('news', IC.news, 'mNews', nw ? nw.t : ''), show('groups') && it('groups', IC.chat, 'mGroups'), show('contact') && it('contact', IC.phone, 'mContact')].filter(Boolean);
- const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1];
- const s = sheet(`<div class="dr-hd"><img src="icons/logo.png" alt=""><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><small lang="lo">${esc(TAGLINE)}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
+ const nsub = up && (!nw || (nw.at || 0) < Date.now() - 3 * DAYMS) ? evName(up) + ' · ' + relTxt(up.date) : nw ? nw.t : '';
+ const items = [show('news') && it('news', IC.news, 'mNews', nsub), show('groups') && it('groups', IC.chat, 'mGroups'), show('contact') && it('contact', IC.phone, 'mContact')].filter(Boolean);
+ const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1], td = dOf(todayISO());
+ const s = sheet(`<div class="dr-hd"><div class="dr-logo"><img src="icons/logo.png" alt=""></div><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><div class="orn"><i></i>${IC.lotus}<i></i></div><small lang="lo">${esc(TAGLINE)}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
   ${items.join('')}${items.length ? '<div class="dr-sep"></div>' : ''}${it('lang', IC.globe, 'language', ln)}${it('upd', IC.sync, 'mUpd')}
+  <div class="dcal" id="dCal">${calCardHTML(td.getFullYear(), td.getMonth())}</div>
   <div class="dr-ver">${esc(t('version'))} ${VER}</div>`, { drawer: true });
- s.onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; done(s);
-  if (k === 'news') newsSheet(); else if (k === 'groups') linksSheet(k); else if (k === 'contact') contactSheet(); else if (k === 'lang') langSheet(); else checkUpd(); };
+ s.onclick = e => {
+  const c = e.target.closest('[data-day],[data-cn],[data-cy],[data-cmo]');
+  if (c) { const d = c.dataset;
+   if (d.day) return daySheet(d.day);
+   if (d.cn) { const [y, mm] = d.cn.split('-').map(Number); s.q('#dCal').innerHTML = calCardHTML(y, mm); return; }
+   if (d.cy) { done(s); return openCal('year', +d.cy); }
+   if (d.cmo) { const [y, mm] = d.cmo.split('-').map(Number); done(s); return openCal('month', y, mm); }
+  }
+  const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; done(s);
+  if (k === 'news') newsSheet(); else if (k === 'groups') linksSheet(k); else if (k === 'contact') contactSheet(); else if (k === 'lang') langSheet(); else checkUpd();
+ };
 }
+
 function addBtn(k) { return owner ? `<button class="btn pri" id="mAdd">${IC.add} ${esc(t(k))}</button>` : ''; }
 function moreBtn(kind, id) { return owner ? `<button class="ib" data-mm="${kind}:${id}" aria-label="more">${IC.more}</button>` : ''; }
 function wireList(s, kind) {
@@ -954,11 +974,16 @@ function wireList(s, kind) {
  s.addEventListener('click', e => { const b = e.target.closest('[data-mm]'); if (!b) return; e.preventDefault(); const [k, id] = b.dataset.mm.split(':'); done(s); itemMenu(k, id); });
 }
 function newsSheet() {
- const ns = [...C.menu.news].sort((a, b) => (b.at || 0) - (a.at || 0));
- const s = sheet(`<h2>${esc(t('mNews'))}</h2>${!ns.length ? `<div class="note">${esc(t('noNews'))}</div>` : ''}
+ const ns = [...C.menu.news].sort((a, b) => (b.at || 0) - (a.at || 0)), np = nextPhra();
+ const ce = [...calUpcoming(4), ...(np ? [{ key: 'phra-' + np, type: 'phra', date: np }] : [])].sort((a, b) => a.date.localeCompare(b.date));
+ const s = sheet(`<h2>${esc(t('mNews'))}</h2>
+  ${ce.length ? `<div class="secT">${esc(t('fromCal'))}</div><div class="cevs">${ce.map(evRow).join('')}</div><button class="btn" id="nOC">${IC.cal} ${esc(t('openCal'))}</button>` : ''}
+  ${ns.length || owner ? `<div class="secT">${esc(t('mNews'))}</div>` : ''}${!ns.length && !ce.length ? `<div class="note">${esc(t('noNews'))}</div>` : ''}
   ${ns.map(n => `<div class="nw"><div class="nwh"><div class="tt"><b>${esc(n.t)}</b><small>${esc(fmtD(new Date(n.at || Date.now()).toISOString().slice(0, 10)))}</small></div>${moreBtn('news', n.id)}</div>${n.b ? `<p>${linkify(n.b)}</p>` : ''}</div>`).join('')}
   ${addBtn('addNews')}<button class="btn" id="cC">${esc(t('close'))}</button>`);
  wireList(s, 'news');
+ s.addEventListener('click', e => { const d = e.target.closest('[data-day]'); if (d) daySheet(d.dataset.day); });
+ const oc = s.q('#nOC'); if (oc) oc.onclick = () => { done(s); openCal('month'); };
 }
 function linksSheet(kind) {
  const ls = C.menu[kind].filter(x => okUrl(x.u)), ic = IC.chat;
@@ -1064,6 +1089,362 @@ function langSheet() {
  const s = sheet(`<h2>${esc(t('chooseLang'))}</h2><div class="langs">${LANGS.map(([k, n]) => `<button class="lrow ${k === lang ? 'on' : ''}" data-l="${k}"><span>${n}</span><span class="tick">${k === lang ? '✓' : ''}</span></button>`).join('')}</div>`);
  s.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; LS.set('lang', lang); done(s); render(); });
 }
+/* ---------- Buddhist calendar (Lao lunar calendar) ----------
+   Lunar months come from the traditional Lao/Thai lunisolar rules (computed with pythaidate), checked against
+   official Lao dates for 2026–2027. Important days follow Lao practice (Khao Phansa on the 8th full moon).
+   The owner can move, edit, hide or add any important day; text and sutta apply to every year. */
+const LUNAR = { base: '2024-12-01', m: [1,2,3,4,5,6,7,8,9,10,11,12,1,2,3,4,5,6,7,8,88,9,10,11,12,1,2,3,4,5,6,7,8,9,10,11,12,1,2,3,4,5,6,7,8,9,10,11,12,1,2,3,4,5,6,7,8,88,9,10,11,12,1,2,3,4,5,6,7,8,9,10,11,12,1,2,3,4,5,6,7,8,88,9,10,11,12,1], n: '9090900090909090909009090909090909090909090909090909090900909090909000909090909090090909' };
+const DAYMS = 864e5;
+const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dOf = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const dnum = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / DAYMS); };
+const isoN = n => new Date(n * DAYMS).toISOString().slice(0, 10);
+const todayISO = () => isoOf(new Date());
+const LM = (() => { let s = dnum(LUNAR.base); return LUNAR.m.map((m, i) => { const len = LUNAR.n[i] === '9' ? 29 : 30, r = { m, s, len }; s += len; return r; }); })();
+const LMIN = LM[0].s, LMAX = LM[LM.length - 1].s + LM[LM.length - 1].len;
+const CAL_Y0 = 2025, CAL_Y1 = 2031;
+function lunarOf(iso) {
+ const n = dnum(iso); if (n < LMIN || n >= LMAX) return null;
+ let lo = 0, hi = LM.length - 1; while (lo < hi) { const mid = (lo + hi + 1) >> 1; if (LM[mid].s <= n) lo = mid; else hi = mid - 1; }
+ const x = LM[lo], day = n - x.s + 1, wax = day <= 15;
+ return { m: x.m, day, wax, k: wax ? day : day - 15, len: x.len, phra: day === 8 || day === 15 || day === 23 || day === x.len };
+}
+const GM = {
+ lo: ['ມັງກອນ', 'ກຸມພາ', 'ມີນາ', 'ເມສາ', 'ພຶດສະພາ', 'ມິຖຸນາ', 'ກໍລະກົດ', 'ສິງຫາ', 'ກັນຍາ', 'ຕຸລາ', 'ພະຈິກ', 'ທັນວາ'],
+ th: ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'],
+ en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+};
+const WD = { lo: ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'], th: ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
+const WS = { lo: ['ຈັນ', 'ຄານ', 'ພຸດ', 'ພະຫັດ', 'ສຸກ', 'ເສົາ', 'ທິດ'], th: ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'], en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] };
+const ANIMAL = { lo: ['ຊວດ', 'ສະຫຼູ', 'ຂານ', 'ເຖາະ', 'ມະໂລງ', 'ມະເສງ', 'ມະເມຍ', 'ມະແມ', 'ວອກ', 'ລະກາ', 'ຈໍ', 'ກຸນ'], th: ['ชวด', 'ฉลู', 'ขาล', 'เถาะ', 'มะโรง', 'มะเส็ง', 'มะเมีย', 'มะแม', 'วอก', 'ระกา', 'จอ', 'กุน'], en: ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'] };
+// the animal year turns at Lao New Year (14 April)
+function animalOf(iso) { const [y, m, d] = iso.split('-').map(Number); const yy = (m < 4 || (m === 4 && d < 14)) ? y - 1 : y; return ANIMAL[lang][((yy - 2020) % 12 + 12) % 12]; }
+const yearTxt = iso => lang === 'en' ? 'Year of the ' + animalOf(iso) : (lang === 'th' ? 'ปี' : 'ປີ') + animalOf(iso);
+function lunarParts(l, iso) {
+ if (!l) return ['', ''];
+ const mo = l.m === 88 ? (lang === 'th' ? '8 หลัง' : lang === 'en' ? '8 (second)' : '8 ຫຼັງ') : String(l.m);
+ if (lang === 'th') return [(l.wax ? 'ขึ้น ' : 'แรม ') + l.k + ' ค่ำ', 'เดือน ' + mo + (iso ? ' ' + yearTxt(iso) : '')];
+ if (lang === 'en') return [(l.wax ? 'Waxing moon, day ' : 'Waning moon, day ') + l.k, 'Lunar month ' + mo + (iso ? ' · ' + yearTxt(iso) : '')];
+ return [(l.wax ? 'ຂຶ້ນ ' : 'ແຮມ ') + l.k + ' ຄ່ຳ', 'ເດືອນ ' + mo + (iso ? ' ' + yearTxt(iso) : '')];
+}
+const lunarTxt = (l, iso) => lunarParts(l, iso).filter(Boolean).join(' ');
+const monthTitle = (Y, M) => `${GM[lang][M]} ${Y} | ${lang === 'en' ? 'BE ' : ''}${Y + 543}`;
+function relTxt(iso) {
+ const n = dnum(iso) - dnum(todayISO());
+ if (n === 0) return t('today'); if (n === 1) return t('tomorrow'); if (n === -1) return t('yesterday');
+ return (n > 0 ? t('inDays') : t('daysAgo')).replace('{n}', Math.abs(n));
+}
+/* the days themselves: default text (owner can change it), the lunar rule, and the related sutta */
+const L3 = (lo, th, en) => ({ lo, th, en });
+const W_BUCHA = L3('ເຊົ້າ: ຕັກບາດ ຟັງທຳ · ແລງ: ວຽນທຽນ 3 ຮອບ', 'เช้า: ตักบาตร ฟังธรรม · ค่ำ: เวียนเทียน 3 รอบ', 'Morning: alms and a Dhamma talk · Evening: candle procession three times around the temple');
+const CT = {
+ phra: { name: L3('ວັນພຣະ', 'วันพระ', 'Uposatha day'),
+  info: L3('ວັນສິນ ມີເດືອນລະ 4 ເທື່ອ: ຂຶ້ນ 8 ຄ່ຳ, ຂຶ້ນ 15 ຄ່ຳ, ແຮມ 8 ຄ່ຳ ແລະ ແຮມ 14 ຫຼື 15 ຄ່ຳ (ທ້າຍເດືອນ). ຊາວພຸດໄປວັດ ຕັກບາດ ຮັກສາສິນ 5 ຫຼື ສິນ 8 ຟັງທຳ ແລະ ພາວະນາ.',
+   'วันพระมีเดือนละ 4 ครั้ง คือ ขึ้น 8 ค่ำ ขึ้น 15 ค่ำ แรม 8 ค่ำ และแรม 14 หรือ 15 ค่ำ (สิ้นเดือน) ชาวพุทธไปวัด ตักบาตร รักษาศีล 5 หรือศีล 8 ฟังธรรม และเจริญภาวนา',
+   'The Uposatha comes four times each lunar month: the 8th and 15th days of the waxing moon, the 8th day of the waning moon and the last day of the month. Buddhists go to the temple, give alms, keep the five or eight precepts, listen to the Dhamma and meditate.'),
+  when: L3('ເຊົ້າ: ຕັກບາດ ຮັບສິນ · ກາງເວັນ: ຟັງທຳ · ແລງ: ສູດມົນ ພາວະນາ', 'เช้า: ตักบาตร รับศีล · กลางวัน: ฟังธรรม · เย็น: สวดมนต์ เจริญภาวนา', 'Morning: alms and precepts · Day: Dhamma talk · Evening: chanting and meditation'),
+  sn: L3('ອຸໂປສະຖະສູດ', 'อุโปสถสูตร', 'Uposatha Sutta'), ref: 'AN 3.70' },
+ newyear: { name: L3('ບຸນປີໃໝ່ລາວ', 'ปีใหม่ลาว (สงกรานต์)', 'Lao New Year (Pi Mai)'),
+  info: L3('ບຸນປີໃໝ່ລາວ ຫຼື ບຸນສົງການ ປົກກະຕິວັນທີ 14–16 ເມສາ (ລັດຖະບານປະກາດວັນພັກແຕ່ລະປີ). ສົງນ້ຳພຣະພຸດທະຮູບ ແລະ ພຣະສົງ, ຢາດນ້ຳຂໍພອນຜູ້ໃຫຍ່, ກໍ່ພຣະທາດຊາຍ ແລະ ປ່ອຍສັດ ເພື່ອຄວາມເປັນສິລິມົງຄຸນ.',
+   'ปีใหม่ลาวหรือบุญสงกรานต์ ปกติวันที่ 14–16 เมษายน (รัฐบาลลาวประกาศวันหยุดแต่ละปี) สรงน้ำพระพุทธรูปและพระสงฆ์ รดน้ำขอพรผู้ใหญ่ ก่อเจดีย์ทราย และปล่อยสัตว์เพื่อความเป็นสิริมงคล',
+   'Lao New Year (Boun Songkan), usually 14–16 April (the government announces the holidays each year). People bathe Buddha images and monks, pour water to ask elders\' blessings, build sand stupas and release animals for good fortune.'),
+  when: L3('14–16 ເມສາ · ເຊົ້າ: ຕັກບາດ ສົງນ້ຳພຣະ', '14–16 เมษายน · เช้า: ตักบาตร สรงน้ำพระ', '14–16 April · Morning: alms, bathing Buddha images'),
+  sn: L3('ມົງຄະລະສູດ', 'มงคลสูตร', 'Maṅgala Sutta'), ref: 'Khp 5; Snp 2.4' },
+ makha: { name: L3('ວັນມາຂະບູຊາ', 'วันมาฆบูชา', 'Makha Bucha'),
+  info: L3('ວັນເພັງເດືອນ 3 (ປີທີ່ມີເດືອນ 8 ສອງຫົນ ເລື່ອນເປັນເດືອນ 4). ລະນຶກເຖິງວັນທີ່ພຣະອໍລະຫັນ 1.250 ອົງ ມາປະຊຸມກັນເອງໂດຍບໍ່ໄດ້ນັດໝາຍ ແລະ ພຣະພຸດທະເຈົ້າສະແດງໂອວາດປາຕິໂມກ ເຊິ່ງເປັນຫົວໃຈຂອງພຣະພຸດທະສາສະໜາ: ບໍ່ເຮັດບາບທັງປວງ, ເຮັດກຸສົນໃຫ້ພ້ອມ, ຊຳລະຈິດໃຈໃຫ້ຜ່ອງໃສ.',
+   'วันเพ็ญเดือน 3 (ปีที่มีเดือน 8 สองหน เลื่อนเป็นเดือน 4) ระลึกถึงวันที่พระอรหันต์ 1,250 รูปมาประชุมกันโดยมิได้นัดหมาย และพระพุทธเจ้าทรงแสดงโอวาทปาติโมกข์ หัวใจของพระพุทธศาสนา คือ ไม่ทำบาปทั้งปวง ทำกุศลให้ถึงพร้อม ทำใจให้ผ่องใส',
+   'Full moon of the 3rd lunar month (the 4th in years with a second 8th month). It recalls the day 1,250 arahants gathered without being called and the Buddha gave the Ovāda Pātimokkha, the heart of the teaching: avoid all evil, cultivate good, purify the mind.'),
+  when: W_BUCHA, sn: L3('ໂອວາດປາຕິໂມກ (ມະຫາປະທານະສູດ)', 'โอวาทปาติโมกข์ (มหาปทานสูตร)', 'Ovāda Pātimokkha (Mahāpadāna Sutta)'), ref: 'DN 14; Dhp 183–185' },
+ visakha: { name: L3('ວັນວິສາຂະບູຊາ', 'วันวิสาขบูชา', 'Visakha Bucha (Vesak)'),
+  info: L3('ວັນເພັງເດືອນ 6 (ປີທີ່ມີເດືອນ 8 ສອງຫົນ ເລື່ອນເປັນເດືອນ 7). ລະນຶກເຖິງ 3 ເຫດການທີ່ເກີດໃນວັນດຽວກັນ: ພຣະພຸດທະເຈົ້າປະສູດ, ຕັດສະຣູ້ ແລະ ເຂົ້າປະຣິນິບພານ. ອົງການສະຫະປະຊາຊາດ ຮັບຮອງເປັນວັນສຳຄັນສາກົນ.',
+   'วันเพ็ญเดือน 6 (ปีที่มีเดือน 8 สองหน เลื่อนเป็นเดือน 7) ระลึกถึง 3 เหตุการณ์ที่ตรงกันในวันเดียว คือ พระพุทธเจ้าประสูติ ตรัสรู้ และปรินิพพาน องค์การสหประชาชาติรับรองเป็นวันสำคัญสากล',
+   'Full moon of the 6th lunar month (the 7th in years with a second 8th month). It marks three events on the same day: the Buddha\'s birth, enlightenment and passing into parinibbāna. The United Nations recognises it as an international day.'),
+  when: W_BUCHA, sn: L3('ມະຫາປະຣິນິບພານະສູດ', 'มหาปรินิพพานสูตร', 'Mahāparinibbāna Sutta'), ref: 'DN 16' },
+ atthami: { name: L3('ວັນອັດຖະມີບູຊາ', 'วันอัฏฐมีบูชา', 'Atthami Bucha'),
+  info: L3('ແຮມ 8 ຄ່ຳ, 8 ມື້ຫຼັງວັນວິສາຂະບູຊາ. ລະນຶກເຖິງວັນຖວາຍພຣະເພີງພຣະສະລີຣະຂອງພຣະພຸດທະເຈົ້າ ທີ່ເມືອງກຸສິນາຣາ.',
+   'แรม 8 ค่ำ หลังวันวิสาขบูชา 8 วัน ระลึกถึงวันถวายพระเพลิงพระพุทธสรีระ ที่เมืองกุสินารา',
+   'The 8th day of the waning moon, eight days after Visakha Bucha. It recalls the cremation of the Buddha\'s body at Kusinārā.'),
+  when: L3('ແລງ: ສູດມົນ ວຽນທຽນ', 'ค่ำ: สวดมนต์ เวียนเทียน', 'Evening: chanting and candle procession'),
+  sn: L3('ມະຫາປະຣິນິບພານະສູດ (ຕອນຖວາຍພຣະເພີງ)', 'มหาปรินิพพานสูตร (ตอนถวายพระเพลิง)', 'Mahāparinibbāna Sutta (the cremation)'), ref: 'DN 16' },
+ asalha: { name: L3('ວັນອາສາລະຫະບູຊາ', 'วันอาสาฬหบูชา', 'Asalha Bucha'),
+  info: L3('ວັນເພັງເດືອນ 8 (ປີທີ່ມີເດືອນ 8 ສອງຫົນ ແມ່ນເດືອນ 8 ຫຼັງ). ລະນຶກເຖິງວັນທີ່ພຣະພຸດທະເຈົ້າສະແດງປະຖົມເທດສະໜາ ແກ່ປັນຈະວັກຄີ ທີ່ປ່າອິສິປະຕະນະມິຄະທາຍະວັນ. ພຣະອັນຍາໂກນທັນຍະ ໄດ້ບວດເປັນພຣະສົງອົງທຳອິດ ພຣະຣັດຕະນະໄຕຈຶ່ງຄົບ.',
+   'วันเพ็ญเดือน 8 (ปีที่มีเดือน 8 สองหน เป็นเดือน 8 หลัง) ระลึกถึงวันที่พระพุทธเจ้าทรงแสดงปฐมเทศนาแก่ปัญจวัคคีย์ ณ ป่าอิสิปตนมฤคทายวัน พระอัญญาโกณฑัญญะบวชเป็นพระสงฆ์รูปแรก พระรัตนตรัยจึงครบ',
+   'Full moon of the 8th lunar month (the second 8th month in leap years). It recalls the Buddha\'s first sermon to the five ascetics in the Deer Park at Isipatana. Aññā Koṇḍañña became the first monk, completing the Triple Gem.'),
+  when: W_BUCHA, sn: L3('ທຳມະຈັກກັປປະວັດຕະນະສູດ', 'ธัมมจักกัปปวัตตนสูตร', 'Dhammacakkappavattana Sutta'), ref: 'SN 56.11' },
+ khaophansa: { name: L3('ວັນເຂົ້າພັນສາ', 'วันเข้าพรรษา', 'Khao Phansa (Rains Retreat begins)'),
+  info: L3('ພຣະສົງເລີ່ມຈຳພັນສາ ຢູ່ວັດໃດວັດໜຶ່ງຕະຫຼອດ 3 ເດືອນລະດູຝົນ ຈົນຮອດວັນອອກພັນສາ. ຢູ່ລາວແມ່ນວັນດຽວກັບວັນອາສາລະຫະບູຊາ. ຊາວພຸດຖວາຍທຽນພັນສາ ແລະ ເຄື່ອງໃຊ້ແກ່ພຣະສົງ, ຫຼາຍຄົນຕັ້ງໃຈຮັກສາສິນ ແລະ ເລີກອົບາຍມຸກຕະຫຼອດພັນສາ.',
+   'พระสงฆ์เริ่มจำพรรษาอยู่ประจำวัดตลอด 3 เดือนฤดูฝน จนถึงวันออกพรรษา ในลาวตรงกับวันอาสาฬหบูชา (ในไทยเป็นวันถัดไป) ชาวพุทธถวายเทียนพรรษาและเครื่องใช้แด่พระสงฆ์ หลายคนตั้งใจรักษาศีลและเลิกอบายมุขตลอดพรรษา',
+   'Monks begin the three-month Rains Retreat, staying at one temple until Ok Phansa. In Laos it falls on the same day as Asalha Bucha (in Thailand, the day after). People offer Lent candles and requisites to the monks, and many keep precepts or give up a vice for the whole retreat.'),
+  when: L3('ເຊົ້າ: ຕັກບາດ ຖວາຍທຽນພັນສາ · ແລງ: ວຽນທຽນ', 'เช้า: ตักบาตร ถวายเทียนพรรษา · ค่ำ: เวียนเทียน', 'Morning: alms and Lent candles · Evening: candle procession'),
+  sn: L3('ວັສສູປະນາຍິກະຂັນທະກະ (ພຣະວິໄນ ມະຫາວັກ)', 'วัสสูปนายิกขันธกะ (พระวินัย มหาวรรค)', 'Vassūpanāyika-khandhaka (Vinaya, Mahāvagga)'), ref: 'Vin Mv III' },
+ padapdin: { name: L3('ບຸນຫໍ່ເຂົ້າປະດັບດິນ', 'บุญข้าวประดับดิน', 'Boun Haw Khao Padap Din'),
+  info: L3('ແຮມ 14 ຄ່ຳ ເດືອນ 9. ຊາວບ້ານຫໍ່ເຂົ້າ ອາຫານ ເຂົ້າໜົມ ແລະ ໝາກໄມ້ ດ້ວຍໃບຕອງ ໄປວາງໄວ້ຕາມພື້ນດິນ ແລະ ອ້ອມວັດ ເພື່ອອຸທິດສ່ວນບຸນໃຫ້ຍາດພີ່ນ້ອງທີ່ລ່ວງລັບ ແລະ ຜູ້ບໍ່ມີຍາດ, ແລ້ວທຳບຸນຕັກບາດຢູ່ວັດ.',
+   'แรม 14 ค่ำ เดือน 9 ชาวบ้านห่อข้าว อาหาร ขนม และผลไม้ด้วยใบตอง ไปวางไว้ตามพื้นดินและรอบวัด เพื่ออุทิศส่วนกุศลแก่ญาติผู้ล่วงลับและผู้ไม่มีญาติ แล้วทำบุญตักบาตรที่วัด',
+   '14th day of the waning moon of the 9th lunar month. Families wrap rice, food, sweets and fruit in banana leaves and lay them on the ground around the temple, dedicating merit to departed relatives and to spirits with no one to remember them, then make offerings at the temple.'),
+  when: L3('ເຊົ້າມືດ (ປະມານ 4–5 ໂມງ): ວາງຫໍ່ເຂົ້າ · ເຊົ້າ: ທຳບຸນທີ່ວັດ', 'เช้ามืด (ราวตี 4–5): วางห่อข้าว · เช้า: ทำบุญที่วัด', 'Before dawn (about 4–5 am): lay out the parcels · Morning: offerings at the temple'),
+  sn: L3('ຕິໂຣກຸດດະສູດ', 'ติโรกุฑฑสูตร', 'Tirokuḍḍa Sutta'), ref: 'Khp 7; Pv 1.5' },
+ salak: { name: L3('ບຸນຫໍ່ເຂົ້າສະຫຼາກ', 'บุญข้าวสาก (สลากภัต)', 'Boun Haw Khao Salak'),
+  info: L3('ວັນເພັງເດືອນ 10. ຊາວພຸດຖວາຍທານແບບຈັບສະຫຼາກ: ຂຽນຊື່ໃສ່ສະຫຼາກ ແລ້ວພຣະສົງຈັບໄດ້ຂອງຜູ້ໃດກໍຮັບຂອງຜູ້ນັ້ນ ເປັນທານທີ່ບໍ່ເລືອກໜ້າ, ແລະ ອຸທິດສ່ວນບຸນໃຫ້ຜູ້ລ່ວງລັບ.',
+   'วันเพ็ญเดือน 10 ชาวพุทธถวายสลากภัต เขียนชื่อลงในสลาก พระสงฆ์จับได้ของผู้ใดก็รับของผู้นั้น เป็นทานที่ไม่เจาะจงผู้รับ และอุทิศส่วนกุศลแก่ผู้ล่วงลับ',
+   'Full moon of the 10th lunar month. Offerings are given by lot: donors write their names on slips and each monk receives the offering whose slip he draws, a gift given without choosing the receiver, with merit dedicated to the departed.'),
+  when: L3('ເຊົ້າ: ຖວາຍທານສະຫຼາກ ແລະ ຕັກບາດ', 'เช้า: ถวายสลากภัตและตักบาตร', 'Morning: lot offerings and alms'),
+  sn: L3('ທັກຂິນາວິພັງຄະສູດ', 'ทักขิณาวิภังคสูตร', 'Dakkhiṇāvibhaṅga Sutta'), ref: 'MN 142' },
+ okphansa: { name: L3('ວັນອອກພັນສາ', 'วันออกพรรษา', 'Ok Phansa (Rains Retreat ends)'),
+  info: L3('ວັນເພັງເດືອນ 11. ພຣະສົງອອກພັນສາ ແລະ ເຮັດພິທີປະວາຣະນາ ຄືເປີດໂອກາດໃຫ້ກັນວ່າກ່າວຕັກເຕືອນໄດ້. ຄ່ຳຄືນມີບຸນໄຫຼເຮືອໄຟ ແລະ ມື້ຕໍ່ມາມີບຸນຊ່ວງເຮືອໃນຫຼາຍແຂວງ. ແຕ່ມື້ຕໍ່ມາຮອດວັນເພັງເດືອນ 12 ແມ່ນລະດູບຸນກະຖິນ.',
+   'วันเพ็ญเดือน 11 พระสงฆ์ออกพรรษาและทำพิธีปวารณา คือเปิดโอกาสให้ว่ากล่าวตักเตือนกันได้ ค่ำคืนมีบุญไหลเรือไฟ และวันรุ่งขึ้นมีงานแข่งเรือในหลายแขวง ตั้งแต่วันรุ่งขึ้นถึงวันเพ็ญเดือน 12 เป็นช่วงทอดกฐิน',
+   'Full moon of the 11th lunar month. Monks end the Rains Retreat with the Pavāraṇā, inviting one another to point out faults. That night there are illuminated boat festivals (Lai Heua Fai), and boat races follow in many provinces. From the next day until the 12th full moon is the Kathina season.'),
+  when: L3('ເຊົ້າ: ຕັກບາດ · ແລງ: ວຽນທຽນ ໄຫຼເຮືອໄຟ', 'เช้า: ตักบาตร · ค่ำ: เวียนเทียน ไหลเรือไฟ', 'Morning: alms · Evening: candle procession and illuminated boats'),
+  sn: L3('ປະວາຣະນາສູດ', 'ปวารณาสูตร', 'Pavāraṇā Sutta'), ref: 'SN 8.7' },
+ thatluang: { name: L3('ບຸນທາດຫຼວງ', 'บุญพระธาตุหลวง', 'That Luang Festival'),
+  info: L3('ວັນເພັງເດືອນ 12, ວັນບຸນໃຫຍ່ຂອງງານບຸນທາດຫຼວງ ນະຄອນຫຼວງວຽງຈັນ. ມີການແຫ່ຜາສາດເຜິ້ງ, ຕັກບາດພຣະສົງຈຳນວນຫຼາຍທີ່ລານທາດຫຼວງ ແລະ ວຽນທຽນ. ພຣະທາດຫຼວງເປັນສັນຍາລັກຂອງຊາດລາວ ແລະ ພຣະພຸດທະສາສະໜາ.',
+   'วันเพ็ญเดือน 12 วันสำคัญของงานบุญพระธาตุหลวง นครหลวงเวียงจันทน์ มีขบวนแห่ปราสาทผึ้ง ตักบาตรพระสงฆ์จำนวนมากที่ลานพระธาตุหลวง และเวียนเทียน พระธาตุหลวงเป็นสัญลักษณ์ของชาติลาวและพระพุทธศาสนา',
+   'Full moon of the 12th lunar month, the main day of the That Luang Festival in Vientiane, with wax-castle processions, mass alms-giving to monks at the stupa grounds and candlelit processions. Pha That Luang is a symbol of the Lao nation and of Buddhism.'),
+  when: L3('ເຊົ້າ: ຕັກບາດທີ່ລານທາດຫຼວງ · ແລງ: ວຽນທຽນ', 'เช้า: ตักบาตรที่ลานพระธาตุหลวง · ค่ำ: เวียนเทียน', 'Morning: alms at the That Luang grounds · Evening: candle procession'),
+  sn: L3('ມະຫາປະຣິນິບພານະສູດ (ຕອນແບ່ງພຣະທາດ)', 'มหาปรินิพพานสูตร (ตอนแบ่งพระธาตุ)', 'Mahāparinibbāna Sutta (sharing the relics)'), ref: 'DN 16' }
+};
+const CORDER = ['newyear', 'makha', 'visakha', 'atthami', 'asalha', 'khaophansa', 'padapdin', 'salak', 'okphansa', 'thatluang'];
+const fmYear = r => new Date((r.s + 14) * DAYMS).getUTCFullYear();
+const leapY = Y => LM.some(r => r.m === 88 && fmYear(r) === Y);
+function lday(Y, m, day) { const x = LM.find(r => r.m === m && fmYear(r) === Y); return x ? isoN(x.s + Math.min(day, x.len) - 1) : ''; }
+const CRULE = {
+ newyear: Y => Y + '-04-14',
+ makha: Y => lday(Y, leapY(Y) ? 4 : 3, 15),
+ visakha: Y => lday(Y, leapY(Y) ? 7 : 6, 15),
+ atthami: Y => lday(Y, leapY(Y) ? 7 : 6, 23),
+ asalha: Y => lday(Y, leapY(Y) ? 88 : 8, 15),
+ khaophansa: Y => lday(Y, leapY(Y) ? 88 : 8, 15), // Laos: same day as Asalha Bucha
+ padapdin: Y => lday(Y, 9, 29),
+ salak: Y => lday(Y, 10, 15),
+ okphansa: Y => lday(Y, 11, 15),
+ thatluang: Y => lday(Y, 12, 15)
+};
+function calNorm(c) {
+ if (!c.cal || typeof c.cal !== 'object' || Array.isArray(c.cal)) c.cal = {};
+ const k = c.cal;
+ if (!k.info || typeof k.info !== 'object') k.info = {};
+ if (!k.dates || typeof k.dates !== 'object') k.dates = {};
+ if (!Array.isArray(k.extra)) k.extra = [];
+ return k;
+}
+let calCache = {};
+function calYear(Y) {
+ if (calCache[Y]) return calCache[Y];
+ const k = calNorm(C), ev = [];
+ if (Y >= CAL_Y0 && Y <= CAL_Y1) for (const ty of CORDER) {
+  const key = ty + '-' + Y, def = CRULE[ty](Y), ov = k.dates[key], date = typeof ov === 'string' ? ov : def;
+  ev.push({ key, type: ty, date, def, hidden: !date });
+ }
+ for (const x of k.extra) if (x && x.d && +x.d.slice(0, 4) === Y) ev.push({ key: 'x-' + x.id, type: 'x', date: x.d, x });
+ ev.sort((a, b) => (a.date || a.def || '9').localeCompare(b.date || b.def || '9'));
+ return (calCache[Y] = ev);
+}
+const eventsOn = iso => calYear(+iso.slice(0, 4)).filter(e => !e.hidden && e.date === iso);
+function dayItems(iso) { const l = lunarOf(iso), a = eventsOn(iso); return l && l.phra ? [...a, { key: 'phra-' + iso, type: 'phra', date: iso }] : a; }
+const pickL = o => !o ? '' : typeof o === 'string' ? o : (o[lang] || '');
+function evF(e, f) {
+ const ov = e.x ? e.x[f] : (calNorm(C).info[e.type] || {})[f], def = e.x ? null : CT[e.type][f];
+ if (f === 'ref') return String(ov || def || '');
+ return pickL(ov) || pickL(def) || nm(ov) || nm(def) || '';
+}
+const evName = e => evF(e, 'name');
+function calUpcoming(n) { const td = todayISO(), Y = +td.slice(0, 4); return [...calYear(Y), ...calYear(Y + 1)].filter(e => !e.hidden && e.date >= td).slice(0, n); }
+function nextPhra(from) { const s = dnum(from || todayISO()); for (let i = 0; i < 40; i++) { const iso = isoN(s + i), l = lunarOf(iso); if (l && l.phra) return iso; } return ''; }
+
+/* ---------- calendar views ---------- */
+function heroHTML(iso) {
+ const d = dOf(iso), l = lunarOf(iso), its = dayItems(iso), [a, b] = lunarParts(l, iso);
+ return `<div class="ch" data-day="${iso}"><div class="ch-n">${d.getDate()}</div><div class="ch-t"><b>${esc(WD[lang][d.getDay()])}</b>${a ? `<span>${esc(a)}</span><span>${esc(b)}</span>` : `<span>${esc(yearTxt(iso))}</span>`}${its.length ? `<em>${IC.buddha}${esc(its.map(evName).join(' · '))}</em>` : ''}</div></div>`;
+}
+function monthGrid(Y, M, mini) {
+ const off = (new Date(Y, M, 1).getDay() + 6) % 7, days = new Date(Y, M + 1, 0).getDate(), weeks = Math.ceil((off + days) / 7), td = todayISO();
+ let h = `<div class="cg-w">${WS[lang].map((w, i) => `<span${i > 4 ? ' class="we"' : ''}>${esc(w)}</span>`).join('')}</div><div class="cg-d">`;
+ for (let i = 0; i < weeks * 7; i++) {
+  const d = new Date(Y, M, 1 - off + i), iso = isoOf(d), l = lunarOf(iso), ev = eventsOn(iso).length > 0, ph = !!(l && l.phra);
+  const cls = `cd${d.getMonth() !== M ? ' ot' : ''}${iso === td ? ' td' : ''}${ev ? ' ev' : ''}${ph ? ' ph' : ''}`;
+  h += mini ? `<span class="${cls}"><b>${d.getDate()}</b></span>` : `<button class="${cls}" data-day="${iso}" aria-label="${iso}"><b>${d.getDate()}</b>${ph ? IC.buddha : ''}</button>`;
+ }
+ return h + '</div>';
+}
+const inRange = (Y, M) => (Y > CAL_Y0 || (Y === CAL_Y0 && M >= 0)) && Y <= CAL_Y1;
+function navBtns(Y, M, html) {
+ const p = new Date(Y, M - 1, 1), n = new Date(Y, M + 1, 1);
+ return `<div class="cm"><button data-cn="${p.getFullYear()}-${p.getMonth()}" ${inRange(p.getFullYear(), p.getMonth()) ? '' : 'disabled'} aria-label="prev">‹</button><b>${html}</b><button data-cn="${n.getFullYear()}-${n.getMonth()}" ${inRange(n.getFullYear(), n.getMonth()) ? '' : 'disabled'} aria-label="next">›</button></div>`;
+}
+function calCardHTML(Y, M) {
+ return `${heroHTML(todayISO())}${navBtns(Y, M, esc(monthTitle(Y, M)))}<div class="cg">${monthGrid(Y, M)}</div>
+  <div class="cbtn"><button class="btn" data-cy="${Y}">${esc(t('calOf'))} ${Y}</button><button class="btn" data-cmo="${Y}-${M}">${esc(t('otherMonths'))}</button></div>`;
+}
+function evRow(e) {
+ const d = dOf(e.date || e.def), l = lunarOf(e.date || e.def);
+ return `<button class="cev${e.hidden ? ' hid' : ''}" ${e.hidden ? `data-rs="${esc(e.key)}"` : `data-day="${e.date}"`}><span class="cdb"><b>${d.getDate()}</b><small>${esc(GM[lang][d.getMonth()])}</small></span><span class="tt"><b>${e.type === 'phra' ? IC.buddha : ''}${esc(evName(e))}</b><small>${esc(WD[lang][d.getDay()])}${l ? ' · ' + esc(lunarTxt(l)) : ''}${e.hidden ? ' · ' + esc(t('hiddenDay')) + ' — ' + esc(t('restore')) : ' · ' + esc(relTxt(e.date))}</small></span>${IC.chev}</button>`;
+}
+function openCal(mode, Y, M) {
+ let pg = $('#calPage');
+ if (!pg) { pg = document.createElement('div'); pg.className = 'page calpg'; pg.id = 'calPage'; document.body.appendChild(pg); pushH({ pg: 1 }); stack.push({ close: () => pg.remove() }); wireCal(pg); }
+ const td = dOf(todayISO());
+ pg.dataset.mode = mode || 'month'; pg.dataset.y = Y || td.getFullYear(); pg.dataset.m = M != null ? M : td.getMonth();
+ rCal(); pg.scrollTop = 0;
+}
+function rCal() {
+ const pg = $('#calPage'); if (!pg) return;
+ const mode = pg.dataset.mode, Y = +pg.dataset.y, M = +pg.dataset.m;
+ let body;
+ if (mode === 'year') {
+  const ev = calYear(Y).filter(e => owner || !e.hidden);
+  body = `<div class="cm yr"><button data-yn="${Y - 1}" ${Y - 1 < CAL_Y0 ? 'disabled' : ''}>‹</button><b>${Y} | ${lang === 'en' ? 'BE ' : ''}${Y + 543}</b><button data-yn="${Y + 1}" ${Y + 1 > CAL_Y1 ? 'disabled' : ''}>›</button></div>
+   <div class="yg">${GM[lang].map((mn, m) => `<div class="ym" role="button" tabindex="0" data-ym="${m}"><h4>${esc(mn)}</h4><div class="cg">${monthGrid(Y, m, true)}</div></div>`).join('')}</div>
+   <div class="secT">${esc(t('importantDays'))} ${Y}</div><div class="cevs">${ev.map(evRow).join('') || `<div class="note">${esc(t('calRange'))}</div>`}</div>
+   <button class="btn pri" data-ics="${Y}">${IC.cal} ${esc(t('icsYear').replace('{y}', Y))}</button>
+   <button class="btn" data-icsp="${Y}">${IC.cal} ${esc(t('icsYearPhra').replace('{y}', Y))}</button>
+   <div class="note">${esc(t('icsNote'))}</div>`;
+ } else {
+  const days = new Date(Y, M + 1, 0).getDate(), list = [];
+  for (let d = 1; d <= days; d++) { const iso = isoOf(new Date(Y, M, d)); for (const e of dayItems(iso)) list.push(e); }
+  body = `<div class="dcal big">${heroHTML(todayISO())}${navBtns(Y, M, esc(monthTitle(Y, M)))}<div class="cg">${monthGrid(Y, M)}</div>
+   <div class="lgd"><span>${IC.buddha} ${esc(t('phraShort'))}</span><span><i class="dot"></i> ${esc(t('importantDays'))}</span><span><i class="box"></i> ${esc(t('today'))}</span></div></div>
+   <div class="secT">${esc(t('inMonth'))}</div><div class="cevs">${list.map(evRow).join('') || `<div class="note">${esc(t('calRange'))}</div>`}</div>`;
+ }
+ pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(t('calTitle'))}</h1></header>
+  <div class="calwrap"><div class="seg" id="cMode"><button data-mode="month" class="${mode !== 'year' ? 'on' : ''}">${esc(t('vMonth'))}</button><button data-mode="year" class="${mode === 'year' ? 'on' : ''}">${esc(t('vYear'))}</button></div>
+  ${body}${owner ? `<button class="btn" id="cAdd">${IC.add} ${esc(t('addDay'))}</button>` : ''}<div class="note csrc">${esc(t('calSrc'))}</div></div>`;
+}
+function wireCal(pg) {
+ pg.addEventListener('click', async e => {
+  const b = e.target.closest('button,[data-ym]'); if (!b) return;
+  const ds = b.dataset;
+  if (b.id === 'pgX') return history.back();
+  if (ds.day) return daySheet(ds.day);
+  if (ds.mode) { pg.dataset.mode = ds.mode; return rCal(); }
+  if (ds.cn) { const [y, m] = ds.cn.split('-').map(Number); pg.dataset.y = y; pg.dataset.m = m; return rCal(); }
+  if (ds.yn) { pg.dataset.y = ds.yn; return rCal(); }
+  if (ds.ym != null) { pg.dataset.mode = 'month'; pg.dataset.m = ds.ym; rCal(); pg.scrollTop = 0; return; }
+  if (ds.ics) return icsYear(+ds.ics, false);
+  if (ds.icsp) return icsYear(+ds.icsp, true);
+  if (ds.rs) { if (!owner) return; const key = ds.rs; await save(c => { delete calNorm(c).dates[key]; }, 'calendar: restore ' + key); return; }
+  if (b.id === 'cAdd') { const Y = +pg.dataset.y, M = pg.dataset.mode === 'year' ? null : +pg.dataset.m, td = todayISO(), [ty, tm] = td.split('-').map(Number);
+   return evForm(null, ty === Y && (M == null || tm - 1 === M) ? td : isoOf(new Date(Y, M == null ? 0 : M, 1))); }
+ });
+}
+function daySheet(iso) {
+ const d = dOf(iso), Y = d.getFullYear(), l = lunarOf(iso), its = dayItems(iso), [a, b] = lunarParts(l, iso);
+ const evH = e => {
+  const info = evF(e, 'info'), when = evF(e, 'when'), sn = evF(e, 'sn'), ref = evF(e, 'ref'), tx = evF(e, 'text');
+  return `<div class="dev"><div class="dev-h">${IC.buddha}<b>${esc(evName(e))}</b>${owner ? `<button class="ib" data-ev="${esc(e.key)}" aria-label="more">${IC.more}</button>` : ''}</div>
+   ${info ? `<p>${esc(info)}</p>` : ''}${when ? `<div class="dwhen">${IC.clock}<span><b>${esc(t('timeL'))}</b> ${esc(when)}</span></div>` : ''}
+   ${sn || ref || tx ? `<div class="sut"><div class="sut-h">${IC.book}<span><b>${esc(t('sutta'))}: ${esc(sn)}</b>${ref ? `<small>${esc(t('source'))}: ${esc(ref)}</small>` : ''}</span></div>
+    ${tx ? `<details><summary>${esc(t('readSutta'))}</summary><div class="stx">${esc(tx)}</div></details>` : `<div class="note">${esc(owner ? t('suttaOwner') : t('suttaSoon'))}</div>`}</div>` : ''}</div>`;
+ };
+ const rel = relTxt(iso);
+ const s = sheet(`<div class="dhero"><div class="ch-n">${d.getDate()}</div><div class="ch-t"><b>${esc(WD[lang][d.getDay()])}</b><span>${esc(GM[lang][d.getMonth()])} ${Y} · ${esc(t('be'))} ${Y + 543}</span>${a ? `<span>${esc(a)} ${esc(b)}</span>` : `<span>${esc(yearTxt(iso))}</span>`}<em class="rel">${esc(rel)}</em></div></div>
+  ${its.length ? its.map(evH).join('') : `<div class="note" style="margin:4px 0 8px">${esc(t('noEvent'))}</div>`}
+  ${its.length ? `<button class="btn pri" id="dCal">${IC.cal} ${esc(t('addCal'))}</button>` : ''}
+  ${owner ? `<button class="btn" id="dAdd">${IC.add} ${esc(t('addDay'))}</button>` : ''}
+  <button class="btn" id="cC">${esc(t('close'))}</button>`);
+ s.q('#cC').onclick = () => done(s);
+ const dc = s.q('#dCal'); if (dc) dc.onclick = () => addCalSheet(iso);
+ const da = s.q('#dAdd'); if (da) da.onclick = () => { done(s); evForm(null, iso); };
+ s.querySelectorAll('[data-ev]').forEach(x => x.onclick = () => { const e = its.find(y => y.key === x.dataset.ev); if (e) { done(s); evMenu(e, iso); } });
+}
+function evMenu(e, iso) {
+ const s = sheet(`<h2 style="font-size:17px">${esc(evName(e))}</h2><div class="menu"><button id="mE">${IC.edit} ${esc(t('edit'))}</button>${e.type !== 'phra' ? `<button id="mX" class="red">${IC.del} ${esc(t('del'))}</button>` : ''}</div><button class="btn" id="cC">${esc(t('close'))}</button>`);
+ s.q('#cC').onclick = () => { done(s); daySheet(iso); };
+ s.q('#mE').onclick = () => { done(s); evForm(e, iso); };
+ const x = s.q('#mX'); if (x) x.onclick = async () => {
+  if (!confirmDel(evName(e))) return; done(s);
+  await save(c => { const k = calNorm(c); if (e.x) k.extra = k.extra.filter(y => y.id !== e.x.id); else k.dates[e.key] = ''; }, 'calendar: remove ' + e.key);
+  daySheet(iso);
+ };
+}
+function evForm(e, iso) {
+ const isNew = !e, isPhra = e && e.type === 'phra', Y = +iso.slice(0, 4);
+ const v = f => e ? evF(e, f) : '';
+ const s = sheet(`<h2>${esc(t(isNew ? 'addDay' : 'editDay'))}</h2>
+  ${!isNew && !e.x ? `<div class="note" style="margin:-8px 0 12px">${esc(t(isPhra ? 'allPhra' : 'allYears'))}</div>` : ''}
+  <div class="fld"><label>${esc(t('title'))} *</label><input id="fT" value="${esc(v('name'))}"></div>
+  ${isPhra ? '' : `<div class="fld"><label>${esc(t('date'))} *</label><input id="fD" type="date" value="${esc(e ? e.date || e.def : iso)}" ${e && !e.x ? `min="${Y}-01-01" max="${Y}-12-31"` : ''}></div>`}
+  <div class="fld"><label>${esc(t('meaning'))}</label><textarea id="fI">${esc(v('info'))}</textarea></div>
+  <div class="fld"><label>${esc(t('timeL'))}</label><input id="fW" value="${esc(v('when'))}"></div>
+  <div class="fld"><label>${esc(t('suttaName'))}</label><input id="fS" value="${esc(v('sn'))}"></div>
+  <div class="fld"><label>${esc(t('suttaRef'))}</label><input id="fR" value="${esc(v('ref'))}"></div>
+  <div class="fld"><label>${esc(t('suttaText'))}</label><textarea id="fX" style="min-height:180px">${esc(v('text'))}</textarea></div>
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
+ s.q('#cx').onclick = () => { done(s); daySheet(iso); };
+ s.q('#ok').onclick = async () => {
+  const val = id => s.q(id) ? s.q(id).value.trim() : '';
+  const nmv = val('#fT'), dv = isPhra ? iso : val('#fD');
+  if (!nmv) { alert(t('need') + ' ' + t('title')); return; }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(dv)) { alert(t('need') + ' ' + t('date')); return; }
+  if (e && !e.x && !isPhra && +dv.slice(0, 4) !== Y) { alert(t('dateOutYear') + ' ' + Y); return; }
+  const F = { name: nmv, info: val('#fI'), when: val('#fW'), sn: val('#fS'), text: val('#fX') }, ref = val('#fR');
+  done(s);
+  await save(c => {
+   const k = calNorm(c);
+   const setL = (o, f, x, def) => { if (!o[f] || typeof o[f] !== 'object') o[f] = {}; if (!x || (def && x === pickL(def))) delete o[f][lang]; else o[f][lang] = x; if (!Object.keys(o[f]).length) delete o[f]; };
+   if (isNew || e.x) {
+    let x = e ? k.extra.find(y => y.id === e.x.id) : null; if (!x) { x = { id: uid() }; k.extra.push(x); }
+    x.d = dv; for (const f in F) setL(x, f, F[f]); if (ref) x.ref = ref; else delete x.ref;
+   } else {
+    const o = k.info[e.type] || (k.info[e.type] = {}), def = CT[e.type];
+    for (const f in F) setL(o, f, F[f], def[f]);
+    if (ref && ref !== def.ref) o.ref = ref; else delete o.ref;
+    if (!Object.keys(o).length) delete k.info[e.type];
+    if (!isPhra) { if (dv === e.def) delete k.dates[e.key]; else k.dates[e.key] = dv; }
+   }
+  }, 'calendar: ' + nmv);
+  daySheet(dv);
+ };
+}
+/* ---------- reminders: the phone's own calendar does the alerting, even when this app is closed ---------- */
+const icsEsc = s => String(s || '').replace(/\\/g, '\\\\').replace(/\r?\n/g, '\\n').replace(/([,;])/g, '\\$1');
+function icsFold(line) { const enc = new TextEncoder(); let out = '', cur = '', n = 0; for (const ch of line) { const b = enc.encode(ch).length; if (n + b > 74) { out += cur + '\r\n '; cur = ''; n = 1; } cur += ch; n += b; } return out + cur; }
+function dayInfo(iso) {
+ const its = dayItems(iso), l = lunarOf(iso), first = its.find(e => e.type !== 'phra') || its[0];
+ const title = its.map(evName).join(' · ');
+ const desc = [lunarTxt(l, iso), first ? evF(first, 'info') : '', first && evF(first, 'when') ? t('timeL') + ': ' + evF(first, 'when') : '', first && evF(first, 'sn') ? t('sutta') + ': ' + evF(first, 'sn') + (evF(first, 'ref') ? ' (' + evF(first, 'ref') + ')' : '') : '', APPNAME[lang]].filter(Boolean).join('\n');
+ return { title, desc, uid: iso + '-' + its.map(e => e.type).join('-') };
+}
+function icsEvent(iso) {
+ const { title, desc, uid } = dayInfo(iso), d = iso.replace(/-/g, ''), nx = isoN(dnum(iso) + 1).replace(/-/g, '');
+ const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+ const al = tr => ['BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + icsEsc(title), 'TRIGGER:' + tr, 'END:VALARM'];
+ return ['BEGIN:VEVENT', 'UID:' + uid + '@dhammawong', 'DTSTAMP:' + stamp, 'DTSTART;VALUE=DATE:' + d, 'DTEND;VALUE=DATE:' + nx, 'SUMMARY:' + icsEsc(title), 'DESCRIPTION:' + icsEsc(desc), 'TRANSP:TRANSPARENT', ...al('-PT6H'), ...al('PT6H'), 'END:VEVENT'];
+}
+function icsText(days) {
+ const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Dhammawong//Buddhist calendar//' + lang.toUpperCase(), 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + icsEsc(APPNAME[lang]), ...days.flatMap(icsEvent), 'END:VCALENDAR'];
+ return lines.map(icsFold).join('\r\n') + '\r\n';
+}
+function dlText(txt, name, type) {
+ const u = URL.createObjectURL(new Blob([txt], { type: type + ';charset=utf-8' })), a = document.createElement('a');
+ a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && 'ontouchend' in document);
+function addCalSheet(iso) {
+ const { title, desc } = dayInfo(iso); if (!title) return;
+ const ics = () => { dlText(icsText([iso]), 'dhammawong-' + iso + '.ics', 'text/calendar'); toast(t('icsDone'), 5000); };
+ if (isIOS()) return ics();
+ const g = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(title) + '&dates=' + iso.replace(/-/g, '') + '/' + isoN(dnum(iso) + 1).replace(/-/g, '') + '&details=' + encodeURIComponent(desc);
+ const s = sheet(`<h2>${esc(t('addCal'))}</h2><div class="note" style="margin:-8px 0 6px">${esc(title)} · ${esc(fmtD(iso))}</div>
+  <a class="btn pri" id="aG" href="${esc(g)}" target="_blank" rel="noopener">${IC.cal} Google Calendar</a><div class="note">${esc(t('gcalNote'))}</div>
+  <button class="btn" id="aI">${IC.dl} ${esc(t('icsBtn'))}</button><div class="note">${esc(t('icsNote'))}</div>
+  <button class="btn" id="cC">${esc(t('close'))}</button>`);
+ s.q('#cC').onclick = () => done(s);
+ s.q('#aG').addEventListener('click', () => setTimeout(() => done(s), 300));
+ s.q('#aI').onclick = () => { ics(); done(s); };
+}
+function icsYear(Y, withPhra) {
+ const days = new Set(calYear(Y).filter(e => !e.hidden && e.date).map(e => e.date));
+ if (withPhra) for (let n = dnum(Y + '-01-01'), e = dnum(Y + '-12-31'); n <= e; n++) { const iso = isoN(n), l = lunarOf(iso); if (l && l.phra) days.add(iso); }
+ if (!days.size) { toast(t('calRange')); return; }
+ dlText(icsText([...days].sort()), 'dhammawong-' + Y + (withPhra ? '-phra' : '') + '.ics', 'text/calendar'); toast(t('icsDone'), 5000);
+}
+/* a gentle note when the app opens on, or the day before, a holy day */
+function calNotice() {
+ const td = todayISO(); if (LS.get('calN', '') === td) return;
+ let its = dayItems(td), w = t('today'); if (!its.length) { its = dayItems(isoN(dnum(td) + 1)); w = t('tomorrow'); }
+ if (!its.length) return;
+ LS.set('calN', td); toast(w + ': ' + its.map(evName).join(' · '), 6000);
+}
+
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
 $('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } catSel = b.dataset.c; LS.set('catSel', catSel); rBooks(); };
 $('#bBody').onclick = e => { const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
@@ -1081,6 +1462,7 @@ window.addEventListener('offline', render);
  C = normalize(LS.get('cat', null) || defCat());
  render();
  await loadCatalog(); render();
+ setTimeout(calNotice, 3300);
  if (owner && navigator.onLine) verifyKey(tok).then(ok => { if (!ok) toast(t('keyBad'), 6000); }).catch(() => {});
  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 })();
