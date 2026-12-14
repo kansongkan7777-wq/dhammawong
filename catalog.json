@@ -197,6 +197,15 @@
    "cat": "lao",
    "file": "files/books/mxn9ntex4nbv-mxn9ntex.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn9vhzyyyfg",
+   "added": 1797252735454,
+   "t": "ແຜ່ນພັບ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn9vhzyyyfg-mxn9vhzy.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -207,5 +216,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T12:46:17.001Z"
+ "updated": "2026-12-14T12:52:15.454Z"
 }
