@@ -143,6 +143,15 @@
    "cat": "lao",
    "file": "files/books/mxn7p40e3ryy-mxn7p40e.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn93km7up0o",
+   "added": 1797251432479,
+   "t": "ອະຣິຍະສັຈພາກຕົ້ນ ໒໐໑໘ 1",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn93km7up0o-mxn93km7.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -153,5 +162,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T11:55:47.285Z"
+ "updated": "2026-12-14T12:30:32.479Z"
 }
