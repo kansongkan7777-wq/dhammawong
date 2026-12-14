@@ -80,6 +80,15 @@
    "cat": "lao",
    "file": "files/books/mxn73id8cf5l-mxn73id8.pdf",
    "type": "pdf"
+  },
+  {
+   "id": "mxn73ws3w5io",
+   "added": 1797248089011,
+   "t": "ທານ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn73ws3w5io-mxn73ws3.pdf",
+   "type": "pdf"
   }
  ],
  "albums": [],
@@ -90,5 +99,5 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-14T11:34:30.332Z"
+ "updated": "2026-12-14T11:34:49.011Z"
 }
