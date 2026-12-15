@@ -160,18 +160,6 @@
    "cover": "files/covers/mxn7fffwvi5m-mxoqtchr.jpg"
   },
   {
-   "id": "mxn9jtf3p0c7",
-   "added": 1797252190383,
-   "t": "ອຸປະມາດ້ວຍຜ້າ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn9jtf3p0c7-mxn9jtf4.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn9jtf3p0c7-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7047
-  },
-  {
    "id": "mxn7p40e3ryy",
    "added": 1797249078158,
    "t": "ປະຕິຈະສະມຸບາທ",
@@ -325,7 +313,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:08:39.986Z",
+ "updated": "2026-12-15T15:09:43.513Z",
  "cal": {
   "info": {},
   "dates": {},
