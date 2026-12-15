@@ -46,18 +46,6 @@
    "cover": "files/covers/mxm4pzhpka9w-mxovrx1t.jpg"
   },
   {
-   "id": "mxnd777r7t1k",
-   "added": 1797258320199,
-   "t": "ທັມມະນູນສົງ ສະບັບປັບປຸງ 2565",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxnd777r7t1k-mxnd777r.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxnd777r7t1k-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7286
-  },
-  {
    "id": "mxn73id8cf5l",
    "added": 1797248070332,
    "t": "ຄາລະວາດຊັ້ນເລີດ",
@@ -238,6 +226,18 @@
    "file": "files/books/mxo779zf3iaw-mxo779zf.pdf",
    "type": "pdf",
    "cover": "files/covers/mxo779zf3iaw-mxovk80i.jpg"
+  },
+  {
+   "id": "mxnd777r7t1k",
+   "added": 1797258320199,
+   "t": "ທັມມະນູນສົງ ສະບັບປັບປຸງ 2565",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxnd777r7t1k-mxnd777r.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxnd777r7t1k-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7286
   }
  ],
  "albums": [
@@ -255,7 +255,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:54:07.536Z",
+ "updated": "2026-12-15T15:54:30.637Z",
  "cal": {
   "info": {},
   "dates": {},
