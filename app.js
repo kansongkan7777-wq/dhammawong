@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-17';
+const VER = '2026.12.15-18';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -13,7 +13,7 @@ const L = {
   donName:'ຊື່ບັນຊີ', donNo:'ເລກບັນຊີ', donCur:'ສະກຸນເງິນ', donBank:'ທະນາຄານ', donAccs:'ບັນຊີ ແລະ QR ຮັບບໍລິຈາກ', donAdd:'ເພີ່ມບັນຊີ / ສະກຸນເງິນ', donRm:'ລົບບັນຊີນີ້', copyNo:'ສຳເນົາເລກບັນຊີ', donNoAcc:'ຍັງບໍ່ມີບັນຊີ ຫຼື QR. ກົດ “ແກ້ໄຂ” ເພື່ອເພີ່ມ', optional:'ບໍ່ບັງຄັບ', lblEdit:'ແກ້ໄຂຊື່ປຸ່ມ ແລະ ເມນູ', lblNote:'ຊື່ໃໝ່ຈະເຫັນທຸກຄົນ. ປ່ອຍວ່າງ = ໃຊ້ຊື່ເດີມ. ພາສາ:', lblDef:'ຊື່ເດີມ', lblReset:'ກັບຄືນຊື່ເດີມທັງໝົດ', home:'ໜ້າຫຼັກ', hListen:'ຟັງສຽງທັມ', hRead:'ອ່ານປຶ້ມ', hNext:'ວັນພະຖັດໄປ', hMsg:'ສົ່ງຂໍ້ຄວາມ', hContact:'ຕິດຕໍ່ພວກເຮົາ',
   radio:'ວິທະຍຸທັມ', radioSub:'ກົດເທື່ອດຽວ ຟັງທັມຕໍ່ເນື່ອງ', radioOn:'ກຳລັງຫຼິ້ນ', radioPause:'ຢຸດໄວ້', noRadio:'ຍັງບໍ່ມີສຽງທັມ', noRadioOff:'ບໍ່ມີອິນເຕີເນັດ ແລະ ຍັງບໍ່ໄດ້ເກັບສຽງໄວ້ໃນເຄື່ອງ',
   contHead:'ເຮັດຕໍ່ຈາກເທື່ອກ່ອນ', contListen:'ຟັງຕໍ່', searchAll:'ຄົ້ນຫາ ປຶ້ມ ສຽງທັມ ອາຈານ…', sTeachers:'ອາຈານ', sFolders:'ໂຟນເດີ', sClips:'ສຽງທັມ',
-  tz0:'ປົກກະຕິ', tz1:'ໃຫຍ່', tz2:'ໃຫຍ່ຫຼາຍ', tzA:'ກ', srch:'ຄົ້ນຫາ', shareIt:'ແບ່ງປັນ', shareVia:'ແບ່ງປັນຜ່ານ', copyLink:'ກັອບປີ້ລິ້ງ', linkCopied:'ກັອບປີ້ລິ້ງແລ້ວ',
+  tz0:'ປົກກະຕິ', tz1:'ໃຫຍ່', tz2:'ໃຫຍ່ຫຼາຍ', tzA:'ກ', srch:'ຄົ້ນຫາ', shrinkN:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB · ແອັບຈະຫຍໍ້ໃຫ້ເອງຕອນກົດບັນທຶກ (ໜ້າປຶ້ມຈະເປັນຮູບ ອ່ານໄດ້ຄືເກົ່າ)', shrinkP:'ກຳລັງຫຍໍ້ໄຟລ໌', shrinkOk:'ຫຍໍ້ໄຟລ໌ແລ້ວ', shrinkNo:'ຫຍໍ້ແລ້ວກໍຍັງໃຫຍ່ເກີນ '+MAXMB+' MB', shareIt:'ແບ່ງປັນ', shareVia:'ແບ່ງປັນຜ່ານ', copyLink:'ກັອບປີ້ລິ້ງ', linkCopied:'ກັອບປີ້ລິ້ງແລ້ວ',
   mLinks:'ຕິດຕໍ່ ແລະ ກຸ່ມ', mGroupsH:'ກຸ່ມສົນທະນາ', mDon:'ຮ່ວມບໍລິຈາກ', donNoQr:'ຍັງບໍ່ມີຮູບ QR', donEdit:'ແກ້ໄຂຂໍ້ຄວາມ ແລະ QR', donTitle:'ຫົວຂໍ້', donBody:'ຂໍ້ຄວາມ',
   donQr:'ຮູບ QR ຮັບບໍລິຈາກ', donQrRm:'ເອົາຮູບ QR ອອກ', donSaveQr:'ບັນທຶກຮູບ QR ລົງເຄື່ອງ', donHint:'ບັນທຶກຮູບນີ້ ແລ້ວເປີດໃນແອັບທະນາຄານເພື່ອສະແກນ', donReset:'ໃຊ້ຂໍ້ຄວາມເດີມ',
   icsAll:"ເຕືອນທຸກວັນພຣະ (ກົດເທື່ອດຽວ)", icsAllSub:"ວັນພຣະ ແລະ ວັນສຳຄັນ ທັງໝົດຮອດປີ {y} ລົງປະຕິທິນໃນໂທລະສັບ", icsAllNote:"ໂທລະສັບຈະເຕືອນ 18:00 ມື້ກ່ອນ ແລະ 06:00 ຂອງມື້ນັ້ນ, ເຖິງບໍ່ໄດ້ເປີດແອັບ. iPhone: ກົດ “ເພີ່ມທັງໝົດ”. Android: ເປີດໄຟລ໌ດ້ວຍແອັບປະຕິທິນຂອງເຄື່ອງ", icsAllDone:"ດາວໂຫຼດແລ້ວ {n} ມື້. ເປີດໄຟລ໌ ແລ້ວກົດເພີ່ມທັງໝົດ", myNote:"ບັນທຶກຂອງຂ້ອຍ", notePh:"ຂຽນບັນທຶກສຳລັບມື້ນີ້...", noteSaved:"ບັນທຶກແລ້ວ", noteDel:"ລຶບບັນທຶກ", notePriv:"ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ, ບໍ່ມີໃຜເຫັນ", noteMark:"ມີບັນທຶກ",
@@ -52,7 +52,7 @@ const L = {
   donName:'ชื่อบัญชี', donNo:'เลขบัญชี', donCur:'สกุลเงิน', donBank:'ธนาคาร', donAccs:'บัญชีและ QR รับบริจาค', donAdd:'เพิ่มบัญชี / สกุลเงิน', donRm:'ลบบัญชีนี้', copyNo:'คัดลอกเลขบัญชี', donNoAcc:'ยังไม่มีบัญชีหรือ QR กด “แก้ไข” เพื่อเพิ่ม', optional:'ไม่บังคับ', lblEdit:'แก้ไขชื่อปุ่มและเมนู', lblNote:'ชื่อใหม่ทุกคนจะเห็น เว้นว่าง = ใช้ชื่อเดิม ภาษา:', lblDef:'ชื่อเดิม', lblReset:'กลับเป็นชื่อเดิมทั้งหมด', home:'หน้าแรก', hListen:'ฟังเสียงธรรม', hRead:'อ่านหนังสือ', hNext:'วันพระถัดไป', hMsg:'ส่งข้อความ', hContact:'ติดต่อเรา',
   radio:'วิทยุธรรมะ', radioSub:'กดครั้งเดียว ฟังธรรมต่อเนื่อง', radioOn:'กำลังเล่น', radioPause:'หยุดไว้', noRadio:'ยังไม่มีเสียงธรรม', noRadioOff:'ไม่มีอินเทอร์เน็ต และยังไม่ได้เก็บเสียงไว้ในเครื่อง',
   contHead:'ทำต่อจากครั้งก่อน', contListen:'ฟังต่อ', searchAll:'ค้นหา หนังสือ เสียงธรรม อาจารย์…', sTeachers:'อาจารย์', sFolders:'โฟลเดอร์', sClips:'เสียงธรรม',
-  tz0:'ปกติ', tz1:'ใหญ่', tz2:'ใหญ่มาก', tzA:'ก', srch:'ค้นหา', shareIt:'แชร์', shareVia:'แชร์ผ่าน', copyLink:'คัดลอกลิงก์', linkCopied:'คัดลอกลิงก์แล้ว',
+  tz0:'ปกติ', tz1:'ใหญ่', tz2:'ใหญ่มาก', tzA:'ก', srch:'ค้นหา', shrinkN:'ไฟล์ใหญ่เกิน '+MAXMB+' MB · แอปจะย่อให้เองตอนกดบันทึก (หน้าหนังสือจะเป็นรูป อ่านได้เหมือนเดิม)', shrinkP:'กำลังย่อไฟล์', shrinkOk:'ย่อไฟล์แล้ว', shrinkNo:'ย่อแล้วยังใหญ่เกิน '+MAXMB+' MB', shareIt:'แชร์', shareVia:'แชร์ผ่าน', copyLink:'คัดลอกลิงก์', linkCopied:'คัดลอกลิงก์แล้ว',
   mLinks:'ติดต่อและกลุ่ม', mGroupsH:'กลุ่มสนทนา', mDon:'ร่วมบริจาค', donNoQr:'ยังไม่มีรูป QR', donEdit:'แก้ไขข้อความและ QR', donTitle:'หัวข้อ', donBody:'ข้อความ',
   donQr:'รูป QR รับบริจาค', donQrRm:'เอารูป QR ออก', donSaveQr:'บันทึกรูป QR ลงเครื่อง', donHint:'บันทึกรูปนี้ แล้วเปิดในแอปธนาคารเพื่อสแกน', donReset:'ใช้ข้อความเดิม',
   icsAll:"เตือนทุกวันพระ (กดครั้งเดียว)", icsAllSub:"วันพระและวันสำคัญทั้งหมดถึงปี {y} ลงปฏิทินในโทรศัพท์", icsAllNote:"โทรศัพท์จะเตือน 18:00 วันก่อน และ 06:00 ของวันนั้น แม้ไม่ได้เปิดแอป iPhone: กด “เพิ่มทั้งหมด” Android: เปิดไฟล์ด้วยแอปปฏิทินของเครื่อง", icsAllDone:"ดาวน์โหลดแล้ว {n} วัน เปิดไฟล์แล้วกดเพิ่มทั้งหมด", myNote:"บันทึกของฉัน", notePh:"เขียนบันทึกสำหรับวันนี้...", noteSaved:"บันทึกแล้ว", noteDel:"ลบบันทึก", notePriv:"เก็บไว้ในเครื่องนี้เท่านั้น ไม่มีใครเห็น", noteMark:"มีบันทึก",
@@ -91,7 +91,7 @@ const L = {
   donName:'Account name', donNo:'Account number', donCur:'Currency', donBank:'Bank', donAccs:'Donation accounts and QR', donAdd:'Add an account / currency', donRm:'Remove this account', copyNo:'Copy number', donNoAcc:'No account or QR yet. Tap Edit to add one', optional:'optional', lblEdit:'Rename buttons and menu', lblNote:'Everyone sees the new names. Leave empty to keep the original. Language:', lblDef:'Original', lblReset:'Back to the original names', home:'Home', hListen:'Listen', hRead:'Read books', hNext:'Next holy day', hMsg:'Send a message', hContact:'Contact us',
   radio:'Dhamma radio', radioSub:'One tap plays talks one after another', radioOn:'Playing', radioPause:'Paused', noRadio:'No talks yet', noRadioOff:'No internet, and no talks kept on this phone',
   contHead:'Pick up where you left off', contListen:'Keep listening', searchAll:'Search books, talks, teachers…', sTeachers:'Teachers', sFolders:'Folders', sClips:'Talks',
-  tz0:'Normal', tz1:'Large', tz2:'Extra large', tzA:'A', srch:'Search', shareIt:'Share', shareVia:'Share via', copyLink:'Copy link', linkCopied:'Link copied',
+  tz0:'Normal', tz1:'Large', tz2:'Extra large', tzA:'A', srch:'Search', shrinkN:'Over '+MAXMB+' MB · the app will shrink it when you save (pages become pictures and read the same)', shrinkP:'Shrinking the file', shrinkOk:'File shrunk', shrinkNo:'Still over '+MAXMB+' MB after shrinking', shareIt:'Share', shareVia:'Share via', copyLink:'Copy link', linkCopied:'Link copied',
   mLinks:'Contact & groups', mGroupsH:'Discussion groups', mDon:'Donate', donNoQr:'No QR picture yet', donEdit:'Edit text and QR', donTitle:'Title', donBody:'Text',
   donQr:'Donation QR picture', donQrRm:'Remove the QR picture', donSaveQr:'Save the QR picture', donHint:'Save this picture, then open it in your bank app to scan', donReset:'Use the original text',
   icsAll:"Remind me of every holy day (one tap)", icsAllSub:"All holy days and important days up to {y}, into your phone calendar", icsAllNote:"Your phone reminds you at 18:00 the day before and 06:00 on the day, even with this app closed. iPhone: tap “Add All”. Android: open the file with your phone's calendar app", icsAllDone:"Downloaded {n} days. Open the file and add them all", myNote:"My note", notePh:"Write a note for this day...", noteSaved:"Saved", noteDel:"Delete note", notePriv:"Kept on this phone only. Nobody else sees it", noteMark:"Note",
@@ -826,21 +826,28 @@ async function bookForm(id) {
  s.querySelectorAll('#fK button').forEach(x => x.onclick = () => setK(x.dataset.k)); setK(type);
  s.q('#fP').onchange = e => { const f = e.target.files[0]; s.q('#fPL').innerHTML = f ? `<b>${esc(f.name)}</b> · ${fmtMB(f.size)}` : esc(t('pickPdf')); if (f && !s.q('#fT').value.trim()) s.q('#fT').value = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ');
   const big = !!(f && f.size > MAXMB * 1048576), h = s.q('#bigH');
-  h.innerHTML = big ? `<b>${esc(f.name)} · ${fmtMB(f.size)}</b><p>${esc(t('bigT'))}</p><ol><li>${esc(t('bigS1'))}</li><li>${esc(t('bigS2'))}</li><li>${esc(t('bigS3'))}</li></ol>` : '';
-  h.classList.toggle('hide', !big);
-  if (big) { e.target.value = ''; setK('link'); s.q('#fU').focus(); } };
+  h.innerHTML = big ? `<b>${esc(f.name)} · ${fmtMB(f.size)}</b><p>${esc(t('shrinkN'))}</p>` : '';
+  h.classList.toggle('hide', !big); };
+ const bigHelp = f => { const h = s.q('#bigH'); h.innerHTML = `<b>${esc(f.name)} · ${fmtMB(f.size)}</b><p>${esc(t('shrinkNo'))}. ${esc(t('bigT'))}</p><ol><li>${esc(t('bigS1'))}</li><li>${esc(t('bigS2'))}</li><li>${esc(t('bigS3'))}</li></ol>`; s.q('#fP').value = ''; s.q('#fPL').textContent = t('pickPdf'); setK('link'); h.classList.remove('hide'); s.q('#fU').focus(); };
  s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
  const fx = s.q('#fX'); fx.oninput = () => s.q('#fXn').textContent = fx.value.length.toLocaleString() + ' ' + t('words');
  if (b && b.type === 'text' && b.file) { fx.value = t('loading'); try { fx.value = await (await blobOf(b.file)).text(); } catch (e) { fx.value = ''; } fx.oninput(); }
  s.q('#cx').onclick = () => done(s);
  s.q('#ok').onclick = async () => {
   const title = s.q('#fT').value.trim(); if (!title) { alert(t('need') + ' ' + t('title')); return; }
-  const pf = s.q('#fP').files[0], vf = s.q('#fV').files[0], url = s.q('#fU').value.trim(), txt = fx.value;
+  let pf = s.q('#fP').files[0]; const vf = s.q('#fV').files[0], url = s.q('#fU').value.trim(), txt = fx.value;
   if (type === 'pdf' && !pf && !(b && b.type === 'pdf' && b.file)) { alert(t('need') + ' ' + t('kPdf')); return; }
   if (type === 'pdf' && pf && !/\.pdf$/i.test(pf.name) && pf.type !== 'application/pdf') { alert(t('fileBadType') + ' PDF'); return; }
   if (type === 'link' && !/^https?:\/\//i.test(url)) { alert(t('need') + ' ' + t('url')); return; }
   if (type === 'text' && !txt.trim()) { alert(t('need') + ' ' + t('text')); return; }
-  if (type === 'pdf' && tooBig(pf)) return;
+  if (type === 'pdf' && pf && pf.size > MAXMB * 1048576) {
+   const big = pf; let r = null;
+   try { r = await shrinkPdf(big, MAXMB * 1048576, (i, n) => busy(t('shrinkP') + ' · ' + t('page') + ' ' + i + '/' + n)); } catch (e) { r = null; }
+   busy(false);
+   if (!r) { bigHelp(big); return; }
+   pf = new File([r], big.name.replace(/\.pdf$/i, '') + '.pdf', { type: 'application/pdf' });
+   toast(t('shrinkOk') + ': ' + fmtMB(big.size) + ' → ' + fmtMB(pf.size));
+  }
   let cvBlob = null; if (vf) { try { cvBlob = await resizeImg(vf); } catch (e) { cvBlob = null; } }
   const noCv = s.q('#fVx') && s.q('#fVx').checked;
   let auto = null;
@@ -890,6 +897,56 @@ async function pdfCover(blob, max = 800) {
   const b = await new Promise((res, rej) => c.toBlob(z => z ? res(z) : rej(new Error('img')), 'image/jpeg', .84));
   return { blob: b, r: Math.round(v1.width / v1.height * 10000) / 10000 };
  } finally { try { doc.destroy(); } catch (e) {} }
+}
+/* a PDF over the size limit: each page drawn again as a JPEG picture and put in a new, smaller PDF */
+async function shrinkPdf(f, lim, prog) {
+ const lib = await getPdfjs();
+ const doc = await lib.getDocument({ data: new Uint8Array(await f.arrayBuffer()), standardFontDataUrl: new URL('vendor/standard_fonts/', location.href).href }).promise;
+ try {
+  const n = doc.numPages, B = lim * 0.9 / n, out = [], c = document.createElement('canvas'), x = c.getContext('2d');
+  let W = 1240, q = 0.72, tot = 0;
+  for (let i = 1; i <= n; i++) {
+   if (prog) prog(i, n);
+   const pg = await doc.getPage(i), v1 = pg.getViewport({ scale: 1 });
+   let jpg = null;
+   for (let k = 0; k < 4; k++) {
+    const vp = pg.getViewport({ scale: Math.min(W, Math.max(v1.width, 1) * 2.5) / v1.width });
+    c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+    x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    await pg.render({ canvasContext: x, viewport: vp }).promise;
+    const b = await new Promise((res, rej) => c.toBlob(z => z ? res(z) : rej(new Error('img')), 'image/jpeg', q));
+    jpg = { w: v1.width, h: v1.height, iw: c.width, ih: c.height, jpg: new Uint8Array(await b.arrayBuffer()) };
+    if (b.size <= B * 1.2 || k === 3) break;
+    q = Math.max(0.35, q - 0.12); W = Math.max(560, Math.round(W * 0.85));
+   }
+   try { pg.cleanup(); } catch (e) {}
+   out.push(jpg); tot += jpg.jpg.length;
+   if (tot > lim) return null;
+  }
+  c.width = c.height = 1;
+  const r = jpegsToPdf(out);
+  return r.size <= lim ? r : null;
+ } finally { try { doc.destroy(); } catch (e) {} }
+}
+function jpegsToPdf(pages) {
+ const enc = new TextEncoder(), parts = [], offs = []; let pos = 0;
+ const add = v => { const b = typeof v === 'string' ? enc.encode(v) : v; parts.push(b); pos += b.length; };
+ const num = v => (Math.round(v * 100) / 100).toString();
+ const obj = (id, body) => { offs[id] = pos; add(id + ' 0 obj\n'); body(); add('\nendobj\n'); };
+ add(new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a, 0x25, 0xe2, 0xe3, 0xcf, 0xd3, 0x0a]));
+ const n = pages.length, N = 3 + 3 * n;
+ obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+ obj(2, () => add('<< /Type /Pages /Count ' + n + ' /Kids [' + pages.map((p, i) => (3 + 3 * i) + ' 0 R').join(' ') + '] >>'));
+ pages.forEach((p, i) => {
+  const a = 3 + 3 * i, cs = 'q ' + num(p.w) + ' 0 0 ' + num(p.h) + ' 0 0 cm /Im0 Do Q';
+  obj(a, () => add('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + num(p.w) + ' ' + num(p.h) + '] /Resources << /XObject << /Im0 ' + (a + 2) + ' 0 R >> >> /Contents ' + (a + 1) + ' 0 R >>'));
+  obj(a + 1, () => { add('<< /Length ' + cs.length + ' >>\nstream\n'); add(cs); add('\nendstream'); });
+  obj(a + 2, () => { add('<< /Type /XObject /Subtype /Image /Width ' + p.iw + ' /Height ' + p.ih + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + p.jpg.length + ' >>\nstream\n'); add(p.jpg); add('\nendstream'); });
+ });
+ const xr = pos; add('xref\n0 ' + N + '\n0000000000 65535 f \n');
+ for (let id = 1; id < N; id++) add(String(offs[id]).padStart(10, '0') + ' 00000 n \n');
+ add('trailer\n<< /Size ' + N + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF\n');
+ return new Blob(parts, { type: 'application/pdf' });
 }
 async function getPdfjs() { if (!pdfjs) { pdfjs = await import('./vendor/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdf.worker.min.mjs', location.href).href; } return pdfjs; }
 let prog = LS.get('prog', {});
