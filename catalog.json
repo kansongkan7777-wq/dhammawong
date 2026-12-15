@@ -361,14 +361,23 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T04:28:48.871Z",
+ "updated": "2026-12-15T13:00:58.941Z",
  "cal": {
   "info": {},
   "dates": {},
   "extra": []
  },
  "chat": {},
- "donate": {},
+ "donate": {
+  "acc": [
+   {
+    "id": "mxopmjox2zxz",
+    "cur": "ກີບ (LAK)",
+    "no": "018120001443240001",
+    "qr": "files/donate/qr-mxopmkl9kwc2.jpg"
+   }
+  ]
+ },
  "teachers": {},
  "labels": {
   "lo": {
