@@ -125,9 +125,7 @@
    "cat": "lao",
    "file": "files/books/mxn97opqdon6-mxn97opq.pdf",
    "type": "pdf",
-   "cover": "files/covers/mxn97opqdon6-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7071
+   "cover": "files/covers/mxn97opqdon6-mxovpowr.jpg"
   },
   {
    "id": "mxn71x8z5ovc",
@@ -275,7 +273,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:51:02.439Z",
+ "updated": "2026-12-15T15:51:22.203Z",
  "cal": {
   "info": {},
   "dates": {},
