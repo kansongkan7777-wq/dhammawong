@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-14';
+const VER = '2026.12.15-15';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -418,7 +418,7 @@ function render() {
  qa('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
  ['home', 'audio', 'books', 'yt'].forEach(v => $('#v-' + v).classList.toggle('hide', v !== tab));
  $('#fab').classList.toggle('hide', !owner || tab === 'home');
- $('#donBtn').classList.toggle('hide', tab !== 'home'); $('#donBtn').setAttribute('aria-label', t('mDon')); $('#donBtn').title = t('mDon'); $('#hd').classList.toggle('dn', tab === 'home');
+ $('#donBtn').classList.toggle('hide', tab !== 'home'); $('#donBtn').setAttribute('aria-label', t('mDon')); $('#donBtn').title = t('mDon');
  if (tab === 'home') rHome(); else if (tab === 'books') rBooks(); else if (tab === 'audio') rAudio(); else rYt();
  rTeacher();
  const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
