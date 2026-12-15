@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#14110d">
 <title>ທັມມະວົງສ໌</title>
+<meta name="description" content="ລວບລວມ ເຜີຍແຜ່ ຊົງຈຳໄວ້ ຊຶ່ງຄຳສອນຂອງພຣະພຸດທະເຈົ້າ">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ທັມມະວົງສ໌ ธรรมะวงศ์">
+<meta property="og:title" content="ທັມມະວົງສ໌ · ธรรมะวงศ์">
+<meta property="og:description" content="ລວບລວມ ເຜີຍແຜ່ ຊົງຈຳໄວ້ ຊຶ່ງຄຳສອນຂອງພຣະພຸດທະເຈົ້າ">
+<meta property="og:image" content="https://kansongkan7777-wq.github.io/dhammawong/icons/icon-512.png">
+<meta property="og:url" content="https://kansongkan7777-wq.github.io/dhammawong/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -407,10 +414,57 @@ main{position:relative;z-index:1}
 .alb.tch .cv{border-radius:50%}
 .alb .fo{width:17px;height:17px;fill:var(--gold);vertical-align:-3px;margin-right:6px;opacity:.85}
 .tools .btn svg{width:18px;height:18px;fill:currentColor;vertical-align:-3px}
-@media (prefers-reduced-motion:reduce){.crn{animation:none!important;opacity:.55}#splash .crn{opacity:.6}}
+/* v13: home page, radio, text size, donation */
+.hsr{display:flex;gap:8px;align-items:center}.hsr .search{flex:1;margin:0}
+.tzb{flex:none;width:52px;height:46px;border-radius:14px;border:1px solid rgba(231,194,74,.45);color:var(--gold2);display:flex;align-items:baseline;justify-content:center;gap:1px;font-weight:700;background:rgba(231,194,74,.06)}
+.tzb span:first-child{font-size:15px}.tzb span:last-child{font-size:22px}
+#hBody{padding-top:12px}
+.radio{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(231,194,74,.24),rgba(120,84,30,.18));border:1px solid rgba(231,194,74,.5);box-shadow:0 6px 22px rgba(0,0,0,.35)}
+.radio .ri{width:54px;height:54px;flex:none;border-radius:16px;display:grid;place-items:center;background:rgba(0,0,0,.25);color:var(--gold2)}
+.radio .ri svg{width:32px;height:32px;fill:currentColor}
+.radio .tt{flex:1;min-width:0}.radio .tt b{display:block;font-family:var(--serif);font-size:22px;color:var(--gold2);line-height:1.4}
+.radio .tt small{display:block;font-size:15px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.radio .rp{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff1b8 0,#f1cf6a 30%,#d4a63c 70%,#a87a22 100%);color:#2a1d08;box-shadow:0 0 18px rgba(231,194,74,.35)}
+.radio .rp svg{width:28px;height:28px;fill:currentColor}
+.radio.on .rp{animation:rpG 1.6s ease-in-out infinite alternate}@keyframes rpG{from{box-shadow:0 0 8px rgba(231,194,74,.3)}to{box-shadow:0 0 26px rgba(231,194,74,.75)}}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:130px;padding:14px 10px;border-radius:20px;background:linear-gradient(180deg,var(--s2),var(--s1));border:1px solid var(--hair);text-align:center}
+.tile .ti{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(231,194,74,.12);color:var(--gold)}
+.tile .ti svg{width:28px;height:28px;fill:currentColor}
+.tile b{font-size:19px;color:var(--tx);line-height:1.35}
+.tile small{font-size:14px;color:var(--gold);line-height:1.4}
+.tile.wide{flex-direction:row;min-height:0;width:100%;margin-top:12px;padding:14px 16px;gap:14px;justify-content:flex-start;background:linear-gradient(135deg,rgba(231,194,74,.14),rgba(231,194,74,.04));border-color:rgba(231,194,74,.4)}
+.tile.wide .ti{width:46px;height:46px}.tile.wide b{color:var(--gold2)}
+.row.hc .tt b{font-size:16px}
+.trk.hl{background:rgba(231,194,74,.14);border-radius:12px}
+.seg.tzs button.z0{font-size:15px}.seg.tzs button.z1{font-size:18px}.seg.tzs button.z2{font-size:21px}
+.don{text-align:center}.don h2{font-family:var(--serif);color:var(--gold2);margin:6px 0 0}.don .orn{margin:4px auto 8px}
+.don-ic{width:56px;height:56px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;background:rgba(231,194,74,.12);color:var(--gold)}.don-ic svg{width:30px;height:30px;fill:currentColor}
+.don-b{font-size:17px;line-height:1.75;color:var(--tx);text-align:left;white-space:pre-line;margin:4px 0 12px}
+.don-qr{background:#fff;border-radius:16px;padding:12px;width:min(78%,300px);margin:6px auto 0}.don-qr img{display:block;width:100%;height:auto}
+body.tz1 :is(#hd,main,nav,#mini,.fab,#toast,.scrim,.page){zoom:1.15}
+body.tz2 :is(#hd,main,nav,#mini,.fab,#toast,.scrim,.page){zoom:1.3}
+body:is(.tz1,.tz2) .drawer{max-width:88%}
+body:is(.tz1,.tz2) .sheet{max-height:92%}
+body:is(.tz1,.tz2) .shelf .bk{width:26%}
+/* opening homage: the Namo verse in Lao script, a few seconds, tap to skip */
+#namo{position:fixed;inset:0;z-index:101;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:radial-gradient(ellipse at 50% 45%,#2e271f 0%,#1c1813 58%,#120f0c 100%);transition:opacity .7s ease;cursor:pointer}
+#namo.out{opacity:0;pointer-events:none}
+#namo .crn{--cs:min(30vw,130px);opacity:.55}
+#namo .crn.tl,#namo .crn.tr{top:max(10px,env(safe-area-inset-top))}#namo .crn.bl,#namo .crn.br{bottom:max(10px,env(safe-area-inset-bottom))}
+#namo .crn.tl,#namo .crn.bl{left:10px}#namo .crn.tr,#namo .crn.br{right:10px}
+.nm-orn{display:flex;align-items:center;gap:10px;width:min(70vw,300px);color:#e7c24a;opacity:0;animation:spUp .9s ease .1s forwards}
+.nm-orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,#e7c24a)}.nm-orn i:last-child{background:linear-gradient(90deg,#e7c24a,transparent)}
+.nm-orn svg{width:54px;height:34px;fill:currentColor;filter:drop-shadow(0 0 8px rgba(231,194,74,.5))}
+.nm-v{margin-top:18px;text-align:center}
+.nm-v p{margin:0;font-family:"DW Serif","Noto Serif Lao",serif;font-weight:700;font-size:clamp(30px,9vw,46px);line-height:1.75;letter-spacing:.6px;background:linear-gradient(180deg,#fbe9a6 10%,#e2b648 60%,#c28f2c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(0,0,0,.5));opacity:0;transform:translateY(8px);animation:spUp .8s ease forwards}
+.nm-v p:nth-child(1){animation-delay:.3s}.nm-v p:nth-child(2){animation-delay:.75s}.nm-v p:nth-child(3){animation-delay:1.2s}.nm-v p:nth-child(4){animation-delay:1.65s}
+@media (prefers-reduced-motion:reduce){#namo *{animation-duration:.01s!important;animation-delay:0s!important}}
+@media (prefers-reduced-motion:reduce){.crn{animation:none!important;opacity:.55}#splash .crn{opacity:.6}.radio.on .rp{animation:none}}
 </style>
 </head>
 <body>
+<div id="namo" aria-label="ນະໂມ ຕັສສະ ພະຄະວະໂຕ ອະຣະຫະໂຕ ສັມມາສັມພຸດທັສສະ"><i class="crn tl"></i><i class="crn tr"></i><i class="crn bl"></i><i class="crn br"></i><div class="nm-orn"><i></i><svg viewBox="0 0 64 40"><path d="M32 4c5 6 7 13 6 20-1 6-4 9-6 11-2-2-5-5-6-11-1-7 1-14 6-20zM14 14c7 1 12 5 15 11 2 4 2 8 1 11-4-1-8-3-11-8-3-4-5-9-5-14zm36 0c0 5-2 10-5 14-3 5-7 7-11 8-1-3-1-7 1-11 3-6 8-10 15-11zM4 26c6-1 12 1 17 5 2 2 4 4 5 7-5 1-11 0-16-3-3-2-5-5-6-9zm56 0c-1 4-3 7-6 9-5 3-11 4-16 3 1-3 3-5 5-7 5-4 11-6 17-5z"/></svg><i></i></div><div class="nm-v" lang="lo"><p>ນະໂມ ຕັສສະ</p><p>ພະຄະວະໂຕ</p><p>ອະຣະຫະໂຕ</p><p>ສັມມາສັມພຸດທັສສະ</p></div></div>
 <div id="splash" aria-hidden="true"><i class="crn tl"></i><i class="crn tr"></i><i class="crn bl"></i><i class="crn br"></i><div class="sp-logo"><img src="icons/splash-tree.png" alt=""><img class="sp-wheel" src="icons/splash-wheel.png" alt=""></div><div class="sp-name" id="spName"></div><div class="sp-line"></div><div class="sp-q"><p id="spQ" lang="lo"></p></div></div>
 <div id="decor" aria-hidden="true"><i class="crn tl"></i><i class="crn tr"></i><i class="crn bl"></i><i class="crn br"></i></div>
 <div id="offbar" class="off hide" data-t="offline"></div>
@@ -420,11 +474,15 @@ main{position:relative;z-index:1}
   <button class="ib" id="setBtn" aria-label="settings"><svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.3 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1l.3 2.6h4l.3-2.6a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg><span id="ownerBadge" class="odot hide"></span></button>
 </header>
 <main>
+  <section id="v-home">
+    <div class="hsr"><input class="search" id="hq" data-tp="searchAll" autocomplete="off" type="search"><button class="tzb" id="hTz" aria-label="text size"><span data-t="tzA"></span><span data-t="tzA"></span></button></div>
+    <div id="hBody"></div>
+  </section>
   <section id="v-audio" class="hide">
     <input class="search" id="aq" data-tp="searchAlbums" autocomplete="off">
     <div id="aBody"></div>
   </section>
-  <section id="v-books">
+  <section id="v-books" class="hide">
     <input class="search" id="bq" data-tp="searchBooks" autocomplete="off">
     <div class="chips" id="cats"></div>
     <div id="bBody"></div>
@@ -440,6 +498,7 @@ main{position:relative;z-index:1}
   <div class="bar"><i id="miniBar"></i></div>
 </div>
 <nav>
+  <button data-tab="home"><i><svg viewBox="0 0 24 24"><path d="M12 3 2 11.5l1.3 1.5L5 11.6V20a1 1 0 0 0 1 1h4.5v-6h3v6H18a1 1 0 0 0 1-1v-8.4l1.7 1.4 1.3-1.5z"/></svg></i><span data-t="home"></span></button>
   <button data-tab="audio"><i><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h3v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg></i><span data-t="audio"></span></button>
   <button data-tab="books"><i><svg viewBox="0 0 24 24"><path d="M21 5c-1.1-.4-2.3-.5-3.5-.5-1.9 0-4 .4-5.5 1.5-1.4-1.1-3.6-1.5-5.5-1.5S2.5 4.9 1 6v14.6c0 .3.3.5.5.5h.3c1.4-.7 3.3-1.1 4.7-1.1 1.9 0 4.1.4 5.5 1.5 1.4-.9 3.8-1.5 5.5-1.5 1.6 0 3.3.3 4.7 1.1h.3c.3 0 .5-.3.5-.5V6c-.6-.4-1.2-.7-2-1zm0 13.5c-1.1-.3-2.3-.5-3.5-.5-1.7 0-4.1.6-5.5 1.5V8c1.4-.9 3.8-1.5 5.5-1.5 1.2 0 2.4.1 3.5.5z"/></svg></i><span data-t="books"></span></button>
   <button data-tab="yt"><i><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-2 14.5v-9l6 4.5z"/></svg></i><span data-t="yt"></span></button>
