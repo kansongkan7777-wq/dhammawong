@@ -94,18 +94,6 @@
    "cr": 0.705
   },
   {
-   "id": "mxn7dnmn1dkk",
-   "added": 1797248543711,
-   "t": "ສະຕິປັດຖານ໔",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn7dnmn1dkk-mxn7dnmn.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn7dnmn1dkk-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7047
-  },
-  {
    "id": "mxn93km7up0o",
    "added": 1797251432479,
    "t": "ອະຣິຍະສັຈພາກຕົ້ນ ໒໐໑໘ 1",
@@ -136,6 +124,18 @@
    "file": "files/books/mxn71x8z5ovc-mxn71x90.pdf",
    "type": "pdf",
    "cover": "files/covers/mxn71x8z5ovc-mxovp9no.jpg"
+  },
+  {
+   "id": "mxn7dnmn1dkk",
+   "added": 1797248543711,
+   "t": "ສະຕິປັດຖານ໔",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn7dnmn1dkk-mxn7dnmn.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxn7dnmn1dkk-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7047
   },
   {
    "id": "mxn73ws3w5io",
@@ -273,7 +273,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:51:22.203Z",
+ "updated": "2026-12-15T15:51:37.267Z",
  "cal": {
   "info": {},
   "dates": {},
