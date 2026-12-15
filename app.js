@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-19';
+const VER = '2026.12.15-20';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -14,7 +14,7 @@ const L = {
   radio:'ວິທະຍຸທັມ', radioSub:'ກົດເທື່ອດຽວ ຟັງທັມຕໍ່ເນື່ອງ', radioOn:'ກຳລັງຫຼິ້ນ', radioPause:'ຢຸດໄວ້', noRadio:'ຍັງບໍ່ມີສຽງທັມ', noRadioOff:'ບໍ່ມີອິນເຕີເນັດ ແລະ ຍັງບໍ່ໄດ້ເກັບສຽງໄວ້ໃນເຄື່ອງ',
   contHead:'ເຮັດຕໍ່ຈາກເທື່ອກ່ອນ', contListen:'ຟັງຕໍ່', searchAll:'ຄົ້ນຫາ ປຶ້ມ ສຽງທັມ ອາຈານ…', sTeachers:'ອາຈານ', sFolders:'ໂຟນເດີ', sClips:'ສຽງທັມ',
   tz0:'ປົກກະຕິ', tz1:'ໃຫຍ່', tz2:'ໃຫຍ່ຫຼາຍ', tzA:'ກ', srch:'ຄົ້ນຫາ', shrinkN:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB · ແອັບຈະຫຍໍ້ໃຫ້ເອງຕອນກົດບັນທຶກ (ໜ້າປຶ້ມຈະເປັນຮູບ ອ່ານໄດ້ຄືເກົ່າ)', shrinkA:'ໄຟລ໌ທີ່ເກີນ '+MAXMB+' MB ແອັບຈະຫຍໍ້ເປັນ MP3 ສຽງເວົ້າໃຫ້ເອງຕອນກົດບັນທຶກ', shrinkP:'ກຳລັງຫຍໍ້ໄຟລ໌', shrinkOk:'ຫຍໍ້ໄຟລ໌ແລ້ວ', shrinkNo:'ຫຍໍ້ແລ້ວກໍຍັງໃຫຍ່ເກີນ '+MAXMB+' MB', shareIt:'ແບ່ງປັນ', shareVia:'ແບ່ງປັນຜ່ານ', copyLink:'ກັອບປີ້ລິ້ງ', linkCopied:'ກັອບປີ້ລິ້ງແລ້ວ',
-  mLinks:'ຕິດຕໍ່ ແລະ ກຸ່ມ', mGroupsH:'ກຸ່ມສົນທະນາ', mDon:'ຮ່ວມບໍລິຈາກ', donNoQr:'ຍັງບໍ່ມີຮູບ QR', donEdit:'ແກ້ໄຂຂໍ້ຄວາມ ແລະ QR', donTitle:'ຫົວຂໍ້', donBody:'ຂໍ້ຄວາມ',
+  mLinks:'ຕິດຕໍ່ ແລະ ກຸ່ມ', mGroupsH:'ກຸ່ມສົນທະນາ', mDon:'ຮ່ວມບໍລິຈາກ', donNoQr:'ຍັງບໍ່ມີຮູບ QR', donEdit:'ແກ້ໄຂຂໍ້ຄວາມ ແລະ QR', donTitle:'ຫົວຂໍ້', donBody:'ຂໍ້ຄວາມ', donInt:'ສິ່ງທີ່ຄວນຮູ້ກ່ອນຖວາຍຈາຄະ', donNoteL:'ສິ່ງທີ່ຄວນຮູ້ (ຂຶ້ນກ່ອນເມື່ອກົດຈາຄະ)', donIntH:'ຕົວຢ່າງຄຳຕັ້ງເຈດຕະນາ', donIntL:'ຕົວຢ່າງຄຳຕັ້ງເຈດຕະນາ', donGo:'ຕັ້ງເຈດຕະນາແລ້ວ · ໄປຕໍ່',
   donQr:'ຮູບ QR ຮັບບໍລິຈາກ', donQrRm:'ເອົາຮູບ QR ອອກ', donSaveQr:'ບັນທຶກຮູບ QR ລົງເຄື່ອງ', donHint:'ບັນທຶກຮູບນີ້ ແລ້ວເປີດໃນແອັບທະນາຄານເພື່ອສະແກນ', donReset:'ໃຊ້ຂໍ້ຄວາມເດີມ',
   icsAll:"ເຕືອນທຸກວັນພຣະ (ກົດເທື່ອດຽວ)", icsAllSub:"ວັນພຣະ ແລະ ວັນສຳຄັນ ທັງໝົດຮອດປີ {y} ລົງປະຕິທິນໃນໂທລະສັບ", icsAllNote:"ໂທລະສັບຈະເຕືອນ 18:00 ມື້ກ່ອນ ແລະ 06:00 ຂອງມື້ນັ້ນ, ເຖິງບໍ່ໄດ້ເປີດແອັບ. iPhone: ກົດ “ເພີ່ມທັງໝົດ”. Android: ເປີດໄຟລ໌ດ້ວຍແອັບປະຕິທິນຂອງເຄື່ອງ", icsAllDone:"ດາວໂຫຼດແລ້ວ {n} ມື້. ເປີດໄຟລ໌ ແລ້ວກົດເພີ່ມທັງໝົດ", myNote:"ບັນທຶກຂອງຂ້ອຍ", notePh:"ຂຽນບັນທຶກສຳລັບມື້ນີ້...", noteSaved:"ບັນທຶກແລ້ວ", noteDel:"ລຶບບັນທຶກ", notePriv:"ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ, ບໍ່ມີໃຜເຫັນ", noteMark:"ມີບັນທຶກ",
   mChat:"ຂໍ້ຄວາມ ແລະ ຄຳຄິດເຫັນ", chatSub:"ພິມຫາເຈົ້າຂອງແອັບ ແລະ ອ່ານຄຳຕອບ", chatPriv:"ຂໍ້ຄວາມຂອງທ່ານ ມີແຕ່ເຈົ້າຂອງແອັບທີ່ອ່ານໄດ້", chatPh:"ພິມຂໍ້ຄວາມ...", yourName:"ຊື່ຂອງທ່ານ (ບໍ່ໃສ່ກໍ່ໄດ້)", send:"ສົ່ງ", chatEmpty:"ຍັງບໍ່ມີຂໍ້ຄວາມ. ຖາມ ຫຼື ສະແດງຄຳຄິດເຫັນໄດ້ເລີຍ", chatOff:"ຫ້ອງສົນທະນາຍັງບໍ່ເປີດ", chatErr:"ສົ່ງບໍ່ໄດ້. ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່", chatSlow:"ລໍຖ້າບຶດໜຶ່ງ ແລ້ວສົ່ງໃໝ່", chatLoadErr:"ໂຫຼດຂໍ້ຄວາມບໍ່ໄດ້. ກວດອິນເຕີເນັດ", inbox:"ກ່ອງຂໍ້ຄວາມ", noThreads:"ຍັງບໍ່ມີໃຜສົ່ງຂໍ້ຄວາມມາ", guest:"ຜູ້ຊົມ", ownerName:"ເຈົ້າຂອງແອັບ", delThread:"ລຶບການສົນທະນານີ້", chatSet:"ຕັ້ງຄ່າຫ້ອງສົນທະນາ", chatUrl:"ລິ້ງ Web app (https://script.google.com/...)", chatKey:"ລະຫັດເຈົ້າຂອງ", chatKeyNote:"ລະຫັດນີ້ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ. ໃຊ້ມັນເມື່ອຕັ້ງຫ້ອງສົນທະນາໃນໂທລະສັບເຄື່ອງອື່ນ. ຢ່າສົ່ງໃຫ້ຄົນອື່ນ.", chatHow:"ວິທີເປີດຫ້ອງສົນທະນາ (ເຮັດຄັ້ງດຽວ, ໃນຄອມງ່າຍກວ່າ)", chatS1:"ເປີດ script.google.com ດ້ວຍບັນຊີ Google ຂອງທ່ານ, ກົດ New project", chatS2:"ລຶບໂຄດທີ່ມີຢູ່ ແລ້ວວາງໂຄດທີ່ກ໊ອບຈາກປຸ່ມລຸ່ມນີ້, ກົດບັນທຶກ", chatS3:"ກົດ Deploy › New deployment › ເລືອກ Web app. Execute as: Me, Who has access: Anyone. ກົດ Deploy ແລ້ວກົດ Authorize ເພື່ອອະນຸຍາດ", chatS4:"ກ໊ອບລິ້ງ Web app ມາວາງໃນຊ່ອງນີ້ ແລ້ວກົດບັນທຶກ", copyCode:"ກ໊ອບໂຄດ", copied:"ກ໊ອບແລ້ວ", chatBadUrl:"ລິ້ງບໍ່ຖືກ. ຕ້ອງເປັນລິ້ງ Web app ທີ່ລົງທ້າຍດ້ວຍ /exec", chatNoReach:"ເຊື່ອມຕໍ່ລິ້ງນີ້ບໍ່ໄດ້. ກວດວ່າເລືອກ Who has access: Anyone", chatTaken:"ຫ້ອງນີ້ຕັ້ງໄວ້ໃນເຄື່ອງອື່ນແລ້ວ. ໃສ່ລະຫັດເຈົ້າຂອງຈາກເຄື່ອງນັ້ນ", chatOn:"ເປີດຫ້ອງສົນທະນາແລ້ວ", chatNoKey:"ເຄື່ອງນີ້ຍັງບໍ່ມີລະຫັດເຈົ້າຂອງ. ເປີດ ຕັ້ງຄ່າຫ້ອງສົນທະນາ",
@@ -53,7 +53,7 @@ const L = {
   radio:'วิทยุธรรมะ', radioSub:'กดครั้งเดียว ฟังธรรมต่อเนื่อง', radioOn:'กำลังเล่น', radioPause:'หยุดไว้', noRadio:'ยังไม่มีเสียงธรรม', noRadioOff:'ไม่มีอินเทอร์เน็ต และยังไม่ได้เก็บเสียงไว้ในเครื่อง',
   contHead:'ทำต่อจากครั้งก่อน', contListen:'ฟังต่อ', searchAll:'ค้นหา หนังสือ เสียงธรรม อาจารย์…', sTeachers:'อาจารย์', sFolders:'โฟลเดอร์', sClips:'เสียงธรรม',
   tz0:'ปกติ', tz1:'ใหญ่', tz2:'ใหญ่มาก', tzA:'ก', srch:'ค้นหา', shrinkN:'ไฟล์ใหญ่เกิน '+MAXMB+' MB · แอปจะย่อให้เองตอนกดบันทึก (หน้าหนังสือจะเป็นรูป อ่านได้เหมือนเดิม)', shrinkA:'ไฟล์ที่เกิน '+MAXMB+' MB แอปจะย่อเป็น MP3 เสียงพูดให้เองตอนกดบันทึก', shrinkP:'กำลังย่อไฟล์', shrinkOk:'ย่อไฟล์แล้ว', shrinkNo:'ย่อแล้วยังใหญ่เกิน '+MAXMB+' MB', shareIt:'แชร์', shareVia:'แชร์ผ่าน', copyLink:'คัดลอกลิงก์', linkCopied:'คัดลอกลิงก์แล้ว',
-  mLinks:'ติดต่อและกลุ่ม', mGroupsH:'กลุ่มสนทนา', mDon:'ร่วมบริจาค', donNoQr:'ยังไม่มีรูป QR', donEdit:'แก้ไขข้อความและ QR', donTitle:'หัวข้อ', donBody:'ข้อความ',
+  mLinks:'ติดต่อและกลุ่ม', mGroupsH:'กลุ่มสนทนา', mDon:'ร่วมบริจาค', donNoQr:'ยังไม่มีรูป QR', donEdit:'แก้ไขข้อความและ QR', donTitle:'หัวข้อ', donBody:'ข้อความ', donInt:'สิ่งที่ควรทราบก่อนถวายจาคะ', donNoteL:'สิ่งที่ควรทราบ (ขึ้นก่อนเมื่อกดจาคะ)', donIntH:'ตัวอย่างคำตั้งเจตนา', donIntL:'ตัวอย่างคำตั้งเจตนา', donGo:'ตั้งเจตนาแล้ว · ไปต่อ',
   donQr:'รูป QR รับบริจาค', donQrRm:'เอารูป QR ออก', donSaveQr:'บันทึกรูป QR ลงเครื่อง', donHint:'บันทึกรูปนี้ แล้วเปิดในแอปธนาคารเพื่อสแกน', donReset:'ใช้ข้อความเดิม',
   icsAll:"เตือนทุกวันพระ (กดครั้งเดียว)", icsAllSub:"วันพระและวันสำคัญทั้งหมดถึงปี {y} ลงปฏิทินในโทรศัพท์", icsAllNote:"โทรศัพท์จะเตือน 18:00 วันก่อน และ 06:00 ของวันนั้น แม้ไม่ได้เปิดแอป iPhone: กด “เพิ่มทั้งหมด” Android: เปิดไฟล์ด้วยแอปปฏิทินของเครื่อง", icsAllDone:"ดาวน์โหลดแล้ว {n} วัน เปิดไฟล์แล้วกดเพิ่มทั้งหมด", myNote:"บันทึกของฉัน", notePh:"เขียนบันทึกสำหรับวันนี้...", noteSaved:"บันทึกแล้ว", noteDel:"ลบบันทึก", notePriv:"เก็บไว้ในเครื่องนี้เท่านั้น ไม่มีใครเห็น", noteMark:"มีบันทึก",
   mChat:"ข้อความและความคิดเห็น", chatSub:"พิมพ์หาเจ้าของแอป และอ่านคำตอบ", chatPriv:"ข้อความของคุณ มีแต่เจ้าของแอปที่อ่านได้", chatPh:"พิมพ์ข้อความ...", yourName:"ชื่อของคุณ (ไม่ใส่ก็ได้)", send:"ส่ง", chatEmpty:"ยังไม่มีข้อความ ถามหรือแสดงความคิดเห็นได้เลย", chatOff:"ห้องสนทนายังไม่เปิด", chatErr:"ส่งไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่", chatSlow:"รอสักครู่ แล้วส่งใหม่", chatLoadErr:"โหลดข้อความไม่ได้ ตรวจอินเทอร์เน็ต", inbox:"กล่องข้อความ", noThreads:"ยังไม่มีใครส่งข้อความมา", guest:"ผู้ชม", ownerName:"เจ้าของแอป", delThread:"ลบการสนทนานี้", chatSet:"ตั้งค่าห้องสนทนา", chatUrl:"ลิงก์ Web app (https://script.google.com/...)", chatKey:"รหัสเจ้าของ", chatKeyNote:"รหัสนี้เก็บไว้ในเครื่องนี้เท่านั้น ใช้เมื่อตั้งห้องสนทนาในโทรศัพท์เครื่องอื่น อย่าส่งให้คนอื่น", chatHow:"วิธีเปิดห้องสนทนา (ทำครั้งเดียว ทำในคอมง่ายกว่า)", chatS1:"เปิด script.google.com ด้วยบัญชี Google ของคุณ กด New project", chatS2:"ลบโค้ดที่มีอยู่ แล้ววางโค้ดที่ก๊อปจากปุ่มด้านล่าง กดบันทึก", chatS3:"กด Deploy › New deployment › เลือก Web app ตั้ง Execute as: Me และ Who has access: Anyone กด Deploy แล้วกด Authorize เพื่ออนุญาต", chatS4:"ก๊อปลิงก์ Web app มาวางในช่องนี้ แล้วกดบันทึก", copyCode:"ก๊อปโค้ด", copied:"ก๊อปแล้ว", chatBadUrl:"ลิงก์ไม่ถูก ต้องเป็นลิงก์ Web app ที่ลงท้ายด้วย /exec", chatNoReach:"เชื่อมต่อลิงก์นี้ไม่ได้ ตรวจว่าเลือก Who has access: Anyone", chatTaken:"ห้องนี้ตั้งไว้ในเครื่องอื่นแล้ว ใส่รหัสเจ้าของจากเครื่องนั้น", chatOn:"เปิดห้องสนทนาแล้ว", chatNoKey:"เครื่องนี้ยังไม่มีรหัสเจ้าของ เปิด ตั้งค่าห้องสนทนา",
@@ -92,7 +92,7 @@ const L = {
   radio:'Dhamma radio', radioSub:'One tap plays talks one after another', radioOn:'Playing', radioPause:'Paused', noRadio:'No talks yet', noRadioOff:'No internet, and no talks kept on this phone',
   contHead:'Pick up where you left off', contListen:'Keep listening', searchAll:'Search books, talks, teachers…', sTeachers:'Teachers', sFolders:'Folders', sClips:'Talks',
   tz0:'Normal', tz1:'Large', tz2:'Extra large', tzA:'A', srch:'Search', shrinkN:'Over '+MAXMB+' MB · the app will shrink it when you save (pages become pictures and read the same)', shrinkA:'Files over '+MAXMB+' MB will be shrunk to speech-quality MP3 when you save', shrinkP:'Shrinking the file', shrinkOk:'File shrunk', shrinkNo:'Still over '+MAXMB+' MB after shrinking', shareIt:'Share', shareVia:'Share via', copyLink:'Copy link', linkCopied:'Link copied',
-  mLinks:'Contact & groups', mGroupsH:'Discussion groups', mDon:'Donate', donNoQr:'No QR picture yet', donEdit:'Edit text and QR', donTitle:'Title', donBody:'Text',
+  mLinks:'Contact & groups', mGroupsH:'Discussion groups', mDon:'Donate', donNoQr:'No QR picture yet', donEdit:'Edit text and QR', donTitle:'Title', donBody:'Text', donInt:'Good to know before you give', donNoteL:'Good to know (shown first when Dana is tapped)', donIntH:'An example intention', donIntL:'Example intention', donGo:'I have set my intention · Continue',
   donQr:'Donation QR picture', donQrRm:'Remove the QR picture', donSaveQr:'Save the QR picture', donHint:'Save this picture, then open it in your bank app to scan', donReset:'Use the original text',
   icsAll:"Remind me of every holy day (one tap)", icsAllSub:"All holy days and important days up to {y}, into your phone calendar", icsAllNote:"Your phone reminds you at 18:00 the day before and 06:00 on the day, even with this app closed. iPhone: tap “Add All”. Android: open the file with your phone's calendar app", icsAllDone:"Downloaded {n} days. Open the file and add them all", myNote:"My note", notePh:"Write a note for this day...", noteSaved:"Saved", noteDel:"Delete note", notePriv:"Kept on this phone only. Nobody else sees it", noteMark:"Note",
   mChat:"Messages & comments", chatSub:"Write to the app owner and read replies", chatPriv:"Only the app owner can read your messages", chatPh:"Type a message...", yourName:"Your name (optional)", send:"Send", chatEmpty:"No messages yet. Ask a question or leave a comment", chatOff:"The chat room is not open yet", chatErr:"Could not send. Check the internet and try again", chatSlow:"Wait a moment, then send again", chatLoadErr:"Could not load messages. Check the internet", inbox:"Inbox", noThreads:"Nobody has written yet", guest:"Viewer", ownerName:"App owner", delThread:"Delete this conversation", chatSet:"Chat room settings", chatUrl:"Web app link (https://script.google.com/...)", chatKey:"Owner key", chatKeyNote:"This key stays on this phone. Use it to set up the chat room on another phone. Do not share it.", chatHow:"How to open the chat room (once; easier on a computer)", chatS1:"Open script.google.com with your Google account and tap New project", chatS2:"Delete the code there, paste the code from the button below, and save", chatS3:"Deploy › New deployment › Web app. Execute as: Me, Who has access: Anyone. Tap Deploy, then Authorize", chatS4:"Copy the Web app link, paste it here and save", copyCode:"Copy code", copied:"Copied", chatBadUrl:"Wrong link. It must be a Web app link ending in /exec", chatNoReach:"Cannot reach this link. Check Who has access: Anyone", chatTaken:"This chat room was set up on another phone. Enter the owner key from that phone", chatOn:"Chat room is open", chatNoKey:"This phone has no owner key yet. Open chat room settings",
@@ -488,7 +488,7 @@ function homeClick(e) {
   if (k === 'audio' || k === 'books') return goTab(k);
   if (k === 'holy') { const nh = nextHoly(); return nh ? daySheet(nh.date) : openCal('month'); }
   if (k === 'msg') return (owner || chatUrl()) ? openChat() : linksSheet('groups');
-  if (k === 'donate') return donateSheet();
+  if (k === 'donate') return donIntent();
   if (k === 'lbl') return labelsForm();
  }
  if ((x = g('[data-ct]'))) return playTrackIn(x.dataset.ct);
@@ -532,13 +532,13 @@ const DON_T = 'ร่วมบุญเผยแพร่ธรรมะ';
 const DON_B = 'แอปธรรมะวงศ์เปิดให้ฟังและอ่านธรรมะฟรีสำหรับทุกคน เงินบริจาคจะนำไปใช้เผยแพร่ธรรมะ เช่น ค่าดูแลแอป ค่าบันทึกเสียงและจัดทำหนังสือ และช่วยให้ผู้จัดทำทำงานนี้ต่อไปได้ ร่วมบุญได้ตามกำลังศรัทธา อนุโมทนาบุญ';
 // default donation text for each language; Thai is the approved text, Lao and English say the same
 const DON = {
- th: { t: DON_T, b: DON_B },
- lo: { t: 'ຮ່ວມບຸນເຜີຍແຜ່ທັມມະ', b: 'ແອັບທັມມະວົງສ໌ ເປີດໃຫ້ຟັງ ແລະ ອ່ານທັມມະຟຣີ ສຳລັບທຸກຄົນ. ເງິນບໍລິຈາກຈະນຳໄປໃຊ້ເຜີຍແຜ່ທັມມະ ເຊັ່ນ ຄ່າດູແລແອັບ, ຄ່າບັນທຶກສຽງ ແລະ ຈັດທຳປຶ້ມ, ແລະ ຊ່ວຍໃຫ້ຜູ້ຈັດທຳເຮັດວຽກນີ້ຕໍ່ໄປໄດ້. ຮ່ວມບຸນໄດ້ຕາມກຳລັງສັດທາ. ອະນຸໂມທະນາບຸນ.' },
- en: { t: 'Support the spreading of the Dhamma', b: 'The Dhammawong app lets everyone listen to and read the Dhamma for free. Donations are used to spread the Dhamma, such as looking after the app, recording talks and making books, and they help the makers keep doing this work. Give as your faith allows. Anumodana.' }
+ th: { t: DON_T, b: DON_B, n: 'ผู้จัดทำแอปธรรมะวงศ์เป็นฆราวาสธรรมดา ไม่ใช่พระภิกษุ และไม่ใช่วัด ปัจจัยที่ท่านร่วมบุญจะนำไปใช้เผยแผ่ธรรมะผ่านแอปนี้\nขอให้ท่านตั้งเจตนาของท่านเองก่อนให้ ให้ด้วยความเต็มใจ ไม่เดือดร้อน ตามกำลังศรัทธา', i: 'ข้าพเจ้าขอสละทรัพย์นี้เป็นจาคะ ด้วยศรัทธาและใจที่บริสุทธิ์ เพื่อการเผยแผ่พระธรรม ขอบุญกุศลนี้จงเป็นปัจจัยให้ข้าพเจ้าและสรรพสัตว์ทั้งหลาย พ้นจากทุกข์ ถึงซึ่งพระนิพพานในอนาคตกาลเทอญ' },
+ lo: { t: 'ຮ່ວມບຸນເຜີຍແຜ່ທັມມະ', n: 'ຜູ້ຈັດທຳແອັບທັມມະວົງສ໌ ເປັນຄະລາວາດທຳມະດາ ບໍ່ແມ່ນພຣະສົງ ແລະ ບໍ່ແມ່ນວັດ. ປັດໄຈທີ່ທ່ານຮ່ວມບຸນ ຈະນຳໄປໃຊ້ເຜີຍແຜ່ທັມມະຜ່ານແອັບນີ້.\nຂໍໃຫ້ທ່ານຕັ້ງເຈດຕະນາຂອງທ່ານເອງກ່ອນໃຫ້ ໃຫ້ດ້ວຍຄວາມເຕັມໃຈ ບໍ່ເດືອດຮ້ອນ ຕາມກຳລັງສັດທາ.', b: 'ແອັບທັມມະວົງສ໌ ເປີດໃຫ້ຟັງ ແລະ ອ່ານທັມມະຟຣີ ສຳລັບທຸກຄົນ. ເງິນບໍລິຈາກຈະນຳໄປໃຊ້ເຜີຍແຜ່ທັມມະ ເຊັ່ນ ຄ່າດູແລແອັບ, ຄ່າບັນທຶກສຽງ ແລະ ຈັດທຳປຶ້ມ, ແລະ ຊ່ວຍໃຫ້ຜູ້ຈັດທຳເຮັດວຽກນີ້ຕໍ່ໄປໄດ້. ຮ່ວມບຸນໄດ້ຕາມກຳລັງສັດທາ. ອະນຸໂມທະນາບຸນ.', i: 'ຂ້າພະເຈົ້າ ຂໍສະລະຊັບນີ້ເປັນຈາຄະ ດ້ວຍສັດທາ ແລະ ໃຈທີ່ບໍລິສຸດ ເພື່ອການເຜີຍແຜ່ພຣະທັມ. ຂໍໃຫ້ບຸນກຸສົນນີ້ ເປັນປັດໄຈໃຫ້ຂ້າພະເຈົ້າ ແລະ ສັບພະສັດທັງຫຼາຍ ພົ້ນຈາກທຸກ ເຖິງພຣະນິບພານ ໃນອະນາຄົດກາລ ເທີ້ນ.' },
+ en: { t: 'Support the spreading of the Dhamma', n: 'The maker of the Dhammawong app is an ordinary lay person, not a monk and not a temple. What you give is used to spread the Dhamma through this app.\nPlease set your own intention before you give, and give willingly, without hardship, as your faith allows.', b: 'The Dhammawong app lets everyone listen to and read the Dhamma for free. Donations are used to spread the Dhamma, such as looking after the app, recording talks and making books, and they help the makers keep doing this work. Give as your faith allows. Anumodana.', i: 'With faith and a pure heart, I give this as Dana for the spreading of the Dhamma. May this merit be a condition for me and all beings to be free from suffering and to reach Nibbana in the future.' }
 };
 const DON_L = ['lo', 'th', 'en'];
 const donTx = (k, lg) => { lg = DON[lg] ? lg : 'lo'; const v = C.donate[k]; if (typeof v === 'string') return lg === 'th' ? v : DON[lg][k]; if (v && typeof v === 'object' && typeof v[lg] === 'string') return v[lg]; return DON[lg][k]; };
-const donT = lg => donTx('t', lg || lang), donB = lg => donTx('b', lg || lang);
+const donT = lg => donTx('t', lg || lang), donB = lg => donTx('b', lg || lang), donI = lg => donTx('i', lg || lang), donN = lg => donTx('n', lg || lang);
 // donation accounts: the owner types each one in the app (currency, bank, account name, number, QR); nothing is filled in for them
 const donAccs = () => { const d = C.donate || {}; if (Array.isArray(d.acc)) return d.acc; return d.qr ? [{ id: 'q0', cur: '', qr: d.qr }] : []; };
 const DON_CUR = ['ກີບ (LAK)', 'ບາດ (THB)', 'ໂດລາ (USD)', 'ຢວນ (CNY)', 'ດົ່ງ (VND)', 'ຢູໂຣ (EUR)'];
@@ -546,6 +546,17 @@ async function copyTxt(v) { try { await navigator.clipboard.writeText(v); } catc
 async function saveQr(p) {
  try { const bl = await blobOf(p); const u = URL.createObjectURL(bl), x = document.createElement('a'); x.href = u; x.download = 'dhammawong-qr.' + (extOf(p) || 'jpg'); document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
  catch (e) { alert(t('dlFail') + ' ' + e.message); }
+}
+// the giver states their intention first, then sees the donation details
+function donIntent() {
+ const ii = donI(), nn = donN();
+ if (!ii && !nn) return donateSheet();
+ const s = sheet(`<div class="don don-int"><div class="don-ic">${IC.lotus}</div><h2>${esc(t('donInt'))}</h2><div class="orn"><i></i>${IC.lotus}<i></i></div>
+  ${nn ? `<p class="don-b don-nt">${esc(nn)}</p>` : ''}
+  ${ii ? `<div class="don-ih">${esc(t('donIntH'))}</div><p class="don-b don-iv">${esc(ii)}</p>` : ''}</div>
+  <button class="btn pri" id="iGo">${esc(t('donGo'))}</button><button class="btn" id="cC">${esc(t('close'))}</button>`);
+ s.q('#cC').onclick = () => done(s);
+ s.q('#iGo').onclick = () => { done(s); donateSheet(); };
 }
 function donateSheet() {
  const tt = donT(), bb = donB(), ac = donAccs();
@@ -585,7 +596,9 @@ function donateForm() {
  const s = sheet(`<h2>${esc(t('donEdit'))}</h2>
   ${DON_L.map(lg => `<div class="secT">${esc((LANGS.find(x => x[0] === lg) || [lg, lg])[1])}</div>
   <div class="fld"><label>${esc(t('donTitle'))}</label><input id="fT_${lg}" value="${esc(donT(lg))}"></div>
-  <div class="fld"><label>${esc(t('donBody'))}</label><textarea id="fB_${lg}" rows="5">${esc(donB(lg))}</textarea></div>`).join('')}
+  <div class="fld"><label>${esc(t('donBody'))}</label><textarea id="fB_${lg}" rows="5">${esc(donB(lg))}</textarea></div>
+  <div class="fld"><label>${esc(t('donNoteL'))}</label><textarea id="fN_${lg}" rows="5">${esc(donN(lg))}</textarea></div>
+  <div class="fld"><label>${esc(t('donIntL'))}</label><textarea id="fI_${lg}" rows="4">${esc(donI(lg))}</textarea></div>`).join('')}
   <button class="btn" id="fR">${esc(t('donReset'))}</button>
   <div class="secT">${esc(t('donAccs'))}</div><datalist id="curL">${DON_CUR.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
   <div id="fA">${old.map(ent).join('')}</div>
@@ -593,7 +606,7 @@ function donateForm() {
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
  hydrate(s);
  const box = s.q('#fA');
- s.q('#fR').onclick = () => DON_L.forEach(lg => { s.q('#fT_' + lg).value = DON[lg].t; s.q('#fB_' + lg).value = DON[lg].b; });
+ s.q('#fR').onclick = () => DON_L.forEach(lg => { s.q('#fT_' + lg).value = DON[lg].t; s.q('#fB_' + lg).value = DON[lg].b; s.q('#fI_' + lg).value = DON[lg].i; s.q('#fN_' + lg).value = DON[lg].n; });
  s.q('#fAdd').onclick = () => { box.insertAdjacentHTML('beforeend', ent({})); const l = box.lastElementChild; const i = l && l.querySelector('.eCur'); if (i) i.focus(); };
  box.addEventListener('click', e => { const r = e.target.closest('[data-rm]'); if (r) { const el = box.querySelector(`[data-k="${r.dataset.rm}"]`); if (el) el.remove(); } });
  box.addEventListener('change', e => {
@@ -603,7 +616,7 @@ function donateForm() {
  });
  s.q('#cx').onclick = () => done(s);
  s.q('#ok').onclick = async () => {
-  const nt = {}, nb = {}, rows = []; DON_L.forEach(lg => { const a = s.q('#fT_' + lg).value.trim(), b = s.q('#fB_' + lg).value.trim(); if (a !== DON[lg].t) nt[lg] = a; if (b !== DON[lg].b) nb[lg] = b; });
+  const nt = {}, nb = {}, ni = {}, nn = {}, rows = []; DON_L.forEach(lg => { const a = s.q('#fT_' + lg).value.trim(), b = s.q('#fB_' + lg).value.trim(), i = s.q('#fI_' + lg).value.trim(); if (a !== DON[lg].t) nt[lg] = a; if (b !== DON[lg].b) nb[lg] = b; if (i !== DON[lg].i) ni[lg] = i; const m = s.q('#fN_' + lg).value.trim(); if (m !== DON[lg].n) nn[lg] = m; });
   for (const el of box.querySelectorAll('.dacc')) {
    const v = c => (el.querySelector(c).value || '').trim();
    const f = el.querySelector('input[type=file]').files[0], rm = el.querySelector('.eQx') && el.querySelector('.eQx').checked;
@@ -617,6 +630,8 @@ function donateForm() {
    const files = [], dn = c.donate || (c.donate = {});
    if (Object.keys(nt).length) dn.t = nt; else delete dn.t;
    if (Object.keys(nb).length) dn.b = nb; else delete dn.b;
+   if (Object.keys(ni).length) dn.i = ni; else delete dn.i;
+   if (Object.keys(nn).length) dn.n = nn; else delete dn.n;
    const before = new Set((Array.isArray(dn.acc) ? dn.acc : []).map(e => e.qr).concat(dn.qr ? [dn.qr] : []).filter(Boolean)), keep = new Set();
    dn.acc = rows.map(r => {
     const e = { id: r.id }; ['cur', 'bank', 'name', 'no'].forEach(k => { if (r[k]) e[k] = r[k]; });
@@ -1761,7 +1776,7 @@ $('#hq').oninput = rHome;
 const hGo = () => { const i = $('#hq'); if (!i.value.trim()) { i.focus(); return; } rHome(); i.blur(); window.scrollTo(0, 0); };
 $('#hGo').onclick = hGo; $('#hq').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); hGo(); } };
 $('#setBtn').onclick = settingsSheet;
-$('#donBtn').innerHTML = IC.donbox + '<span lang="lo">ຈາຄະ</span>'; $('#donBtn').onclick = () => donateSheet();
+$('#donBtn').innerHTML = IC.donbox + '<span lang="lo">ຈາຄະ</span>'; $('#donBtn').onclick = () => donIntent();
 $('#menuBtn').onclick = menuDrawer;
 function langSheet() {
  const s = sheet(`<h2>${esc(t('chooseLang'))}</h2><div class="langs">${LANGS.map(([k, n]) => `<button class="lrow ${k === lang ? 'on' : ''}" data-l="${k}"><span>${n}</span><span class="tick">${k === lang ? '✓' : ''}</span></button>`).join('')}</div>`);
