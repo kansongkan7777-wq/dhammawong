@@ -332,6 +332,18 @@
    "cover": "files/covers/mxo7a3ijuz31-mxo7a3ij.jpg",
    "autoCover": true,
    "cr": 0.7048
+  },
+  {
+   "id": "mxo7bx47s1ev",
+   "added": 1797308928871,
+   "t": "ພົບພູມ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxo7bx47s1ev-mxo7bx47.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxo7bx47s1ev-mxo7bx47.jpg",
+   "autoCover": true,
+   "cr": 0.7048
   }
  ],
  "albums": [
@@ -349,7 +361,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T04:27:23.851Z",
+ "updated": "2026-12-15T04:28:48.871Z",
  "cal": {
   "info": {},
   "dates": {},
