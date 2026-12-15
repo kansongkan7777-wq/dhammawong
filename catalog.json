@@ -160,18 +160,6 @@
    "cover": "files/covers/mxn7fffwvi5m-mxoqtchr.jpg"
   },
   {
-   "id": "mxn7p40e3ryy",
-   "added": 1797249078158,
-   "t": "ປະຕິຈະສະມຸບາທ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn7p40e3ryy-mxn7p40e.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn7p40e3ryy-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.707
-  },
-  {
    "id": "mxn93km7up0o",
    "added": 1797251432479,
    "t": "ອະຣິຍະສັຈພາກຕົ້ນ ໒໐໑໘ 1",
@@ -313,7 +301,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:09:43.513Z",
+ "updated": "2026-12-15T15:09:55.778Z",
  "cal": {
   "info": {},
   "dates": {},
