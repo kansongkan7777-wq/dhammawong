@@ -82,18 +82,6 @@
    "cr": 0.7727
   },
   {
-   "id": "mxn71x8z5ovc",
-   "added": 1797247996308,
-   "t": "ພຸທທະປະຫວັດ - ຈາກພຣະໂອຖ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn71x8z5ovc-mxn71x90.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn71x8z5ovc-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7727
-  },
-  {
    "id": "mxn73id8cf5l",
    "added": 1797248070332,
    "t": "ຄາລະວາດຊັ້ນເລີດ",
@@ -206,6 +194,18 @@
    "cover": "files/covers/mxn97opqdon6-mxnyxlu1.jpg",
    "autoCover": true,
    "cr": 0.7071
+  },
+  {
+   "id": "mxn71x8z5ovc",
+   "added": 1797247996308,
+   "t": "ພຸທທະປະຫວັດ - ຈາກພຣະໂອຖ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn71x8z5ovc-mxn71x90.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxn71x8z5ovc-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7727
   },
   {
    "id": "mxn9jtf3p0c7",
@@ -325,7 +325,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:06:48.715Z",
+ "updated": "2026-12-15T15:07:14.059Z",
  "cal": {
   "info": {},
   "dates": {},
