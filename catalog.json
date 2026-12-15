@@ -94,16 +94,6 @@
    "cr": 0.7048
   },
   {
-   "id": "mxn73ws3w5io",
-   "added": 1797248089011,
-   "t": "ທານ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn73ws3w5io-mxn73ws3.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn73ws3w5io-mxos4u8e.jpg"
-  },
-  {
    "id": "mxn78woruxce",
    "added": 1797248322171,
    "t": "ຄູ່ມືຈະເຣີນເມຕຕາ",
@@ -114,16 +104,6 @@
    "cover": "files/covers/mxn78woruxce-mxnyxlu1.jpg",
    "autoCover": true,
    "cr": 0.705
-  },
-  {
-   "id": "mxn7be2mdmm9",
-   "added": 1797248438014,
-   "t": "ສາລະນະຊາວພຸທ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn7be2mdmm9-mxn7be2m.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn7be2mdmm9-mxorm8iw.jpg"
   },
   {
    "id": "mxn7d6er1hpn",
@@ -148,6 +128,26 @@
    "cover": "files/covers/mxn7dnmn1dkk-mxnyxlu1.jpg",
    "autoCover": true,
    "cr": 0.7047
+  },
+  {
+   "id": "mxn73ws3w5io",
+   "added": 1797248089011,
+   "t": "ທານ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn73ws3w5io-mxn73ws3.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxn73ws3w5io-mxos4u8e.jpg"
+  },
+  {
+   "id": "mxn7be2mdmm9",
+   "added": 1797248438014,
+   "t": "ສາລະນະຊາວພຸທ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn7be2mdmm9-mxn7be2m.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxn7be2mdmm9-mxorm8iw.jpg"
   },
   {
    "id": "mxn7fffwvi5m",
@@ -325,7 +325,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:07:49.180Z",
+ "updated": "2026-12-15T15:08:39.986Z",
  "cal": {
   "info": {},
   "dates": {},
