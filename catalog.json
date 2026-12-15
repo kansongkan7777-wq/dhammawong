@@ -70,18 +70,6 @@
    "cr": 0.7277
   },
   {
-   "id": "mxn71fekjfrk",
-   "added": 1797247973180,
-   "t": "ນາຍໂຄບານ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn71fekjfrk-mxn71fek.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn71fekjfrk-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7727
-  },
-  {
    "id": "mxn73id8cf5l",
    "added": 1797248070332,
    "t": "ຄາລະວາດຊັ້ນເລີດ",
@@ -289,7 +277,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:10:46.696Z",
+ "updated": "2026-12-15T15:10:58.817Z",
  "cal": {
   "info": {},
   "dates": {},
