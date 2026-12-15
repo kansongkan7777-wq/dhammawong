@@ -320,6 +320,18 @@
    "cover": "files/covers/mxo78ppspxp6-mxo78pps.jpg",
    "autoCover": true,
    "cr": 0.7048
+  },
+  {
+   "id": "mxo7a3ijuz31",
+   "added": 1797308843851,
+   "t": "ແກ້ກັມ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxo7a3ijuz31-mxo7a3ij.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxo7a3ijuz31-mxo7a3ij.jpg",
+   "autoCover": true,
+   "cr": 0.7048
   }
  ],
  "albums": [
@@ -337,7 +349,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T04:26:19.312Z",
+ "updated": "2026-12-15T04:27:23.851Z",
  "cal": {
   "info": {},
   "dates": {},
