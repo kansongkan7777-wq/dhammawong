@@ -101,9 +101,7 @@
    "cat": "lao",
    "file": "files/books/mxn73ws3w5io-mxn73ws3.pdf",
    "type": "pdf",
-   "cover": "files/covers/mxn73ws3w5io-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7048
+   "cover": "files/covers/mxn73ws3w5io-mxos4u8e.jpg"
   },
   {
    "id": "mxn78woruxce",
@@ -327,7 +325,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T14:04:25.964Z",
+ "updated": "2026-12-15T14:11:10.478Z",
  "cal": {
   "info": {},
   "dates": {},
