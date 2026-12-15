@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-18';
+const VER = '2026.12.15-19';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -13,7 +13,7 @@ const L = {
   donName:'ຊື່ບັນຊີ', donNo:'ເລກບັນຊີ', donCur:'ສະກຸນເງິນ', donBank:'ທະນາຄານ', donAccs:'ບັນຊີ ແລະ QR ຮັບບໍລິຈາກ', donAdd:'ເພີ່ມບັນຊີ / ສະກຸນເງິນ', donRm:'ລົບບັນຊີນີ້', copyNo:'ສຳເນົາເລກບັນຊີ', donNoAcc:'ຍັງບໍ່ມີບັນຊີ ຫຼື QR. ກົດ “ແກ້ໄຂ” ເພື່ອເພີ່ມ', optional:'ບໍ່ບັງຄັບ', lblEdit:'ແກ້ໄຂຊື່ປຸ່ມ ແລະ ເມນູ', lblNote:'ຊື່ໃໝ່ຈະເຫັນທຸກຄົນ. ປ່ອຍວ່າງ = ໃຊ້ຊື່ເດີມ. ພາສາ:', lblDef:'ຊື່ເດີມ', lblReset:'ກັບຄືນຊື່ເດີມທັງໝົດ', home:'ໜ້າຫຼັກ', hListen:'ຟັງສຽງທັມ', hRead:'ອ່ານປຶ້ມ', hNext:'ວັນພະຖັດໄປ', hMsg:'ສົ່ງຂໍ້ຄວາມ', hContact:'ຕິດຕໍ່ພວກເຮົາ',
   radio:'ວິທະຍຸທັມ', radioSub:'ກົດເທື່ອດຽວ ຟັງທັມຕໍ່ເນື່ອງ', radioOn:'ກຳລັງຫຼິ້ນ', radioPause:'ຢຸດໄວ້', noRadio:'ຍັງບໍ່ມີສຽງທັມ', noRadioOff:'ບໍ່ມີອິນເຕີເນັດ ແລະ ຍັງບໍ່ໄດ້ເກັບສຽງໄວ້ໃນເຄື່ອງ',
   contHead:'ເຮັດຕໍ່ຈາກເທື່ອກ່ອນ', contListen:'ຟັງຕໍ່', searchAll:'ຄົ້ນຫາ ປຶ້ມ ສຽງທັມ ອາຈານ…', sTeachers:'ອາຈານ', sFolders:'ໂຟນເດີ', sClips:'ສຽງທັມ',
-  tz0:'ປົກກະຕິ', tz1:'ໃຫຍ່', tz2:'ໃຫຍ່ຫຼາຍ', tzA:'ກ', srch:'ຄົ້ນຫາ', shrinkN:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB · ແອັບຈະຫຍໍ້ໃຫ້ເອງຕອນກົດບັນທຶກ (ໜ້າປຶ້ມຈະເປັນຮູບ ອ່ານໄດ້ຄືເກົ່າ)', shrinkP:'ກຳລັງຫຍໍ້ໄຟລ໌', shrinkOk:'ຫຍໍ້ໄຟລ໌ແລ້ວ', shrinkNo:'ຫຍໍ້ແລ້ວກໍຍັງໃຫຍ່ເກີນ '+MAXMB+' MB', shareIt:'ແບ່ງປັນ', shareVia:'ແບ່ງປັນຜ່ານ', copyLink:'ກັອບປີ້ລິ້ງ', linkCopied:'ກັອບປີ້ລິ້ງແລ້ວ',
+  tz0:'ປົກກະຕິ', tz1:'ໃຫຍ່', tz2:'ໃຫຍ່ຫຼາຍ', tzA:'ກ', srch:'ຄົ້ນຫາ', shrinkN:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB · ແອັບຈະຫຍໍ້ໃຫ້ເອງຕອນກົດບັນທຶກ (ໜ້າປຶ້ມຈະເປັນຮູບ ອ່ານໄດ້ຄືເກົ່າ)', shrinkA:'ໄຟລ໌ທີ່ເກີນ '+MAXMB+' MB ແອັບຈະຫຍໍ້ເປັນ MP3 ສຽງເວົ້າໃຫ້ເອງຕອນກົດບັນທຶກ', shrinkP:'ກຳລັງຫຍໍ້ໄຟລ໌', shrinkOk:'ຫຍໍ້ໄຟລ໌ແລ້ວ', shrinkNo:'ຫຍໍ້ແລ້ວກໍຍັງໃຫຍ່ເກີນ '+MAXMB+' MB', shareIt:'ແບ່ງປັນ', shareVia:'ແບ່ງປັນຜ່ານ', copyLink:'ກັອບປີ້ລິ້ງ', linkCopied:'ກັອບປີ້ລິ້ງແລ້ວ',
   mLinks:'ຕິດຕໍ່ ແລະ ກຸ່ມ', mGroupsH:'ກຸ່ມສົນທະນາ', mDon:'ຮ່ວມບໍລິຈາກ', donNoQr:'ຍັງບໍ່ມີຮູບ QR', donEdit:'ແກ້ໄຂຂໍ້ຄວາມ ແລະ QR', donTitle:'ຫົວຂໍ້', donBody:'ຂໍ້ຄວາມ',
   donQr:'ຮູບ QR ຮັບບໍລິຈາກ', donQrRm:'ເອົາຮູບ QR ອອກ', donSaveQr:'ບັນທຶກຮູບ QR ລົງເຄື່ອງ', donHint:'ບັນທຶກຮູບນີ້ ແລ້ວເປີດໃນແອັບທະນາຄານເພື່ອສະແກນ', donReset:'ໃຊ້ຂໍ້ຄວາມເດີມ',
   icsAll:"ເຕືອນທຸກວັນພຣະ (ກົດເທື່ອດຽວ)", icsAllSub:"ວັນພຣະ ແລະ ວັນສຳຄັນ ທັງໝົດຮອດປີ {y} ລົງປະຕິທິນໃນໂທລະສັບ", icsAllNote:"ໂທລະສັບຈະເຕືອນ 18:00 ມື້ກ່ອນ ແລະ 06:00 ຂອງມື້ນັ້ນ, ເຖິງບໍ່ໄດ້ເປີດແອັບ. iPhone: ກົດ “ເພີ່ມທັງໝົດ”. Android: ເປີດໄຟລ໌ດ້ວຍແອັບປະຕິທິນຂອງເຄື່ອງ", icsAllDone:"ດາວໂຫຼດແລ້ວ {n} ມື້. ເປີດໄຟລ໌ ແລ້ວກົດເພີ່ມທັງໝົດ", myNote:"ບັນທຶກຂອງຂ້ອຍ", notePh:"ຂຽນບັນທຶກສຳລັບມື້ນີ້...", noteSaved:"ບັນທຶກແລ້ວ", noteDel:"ລຶບບັນທຶກ", notePriv:"ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ, ບໍ່ມີໃຜເຫັນ", noteMark:"ມີບັນທຶກ",
@@ -52,7 +52,7 @@ const L = {
   donName:'ชื่อบัญชี', donNo:'เลขบัญชี', donCur:'สกุลเงิน', donBank:'ธนาคาร', donAccs:'บัญชีและ QR รับบริจาค', donAdd:'เพิ่มบัญชี / สกุลเงิน', donRm:'ลบบัญชีนี้', copyNo:'คัดลอกเลขบัญชี', donNoAcc:'ยังไม่มีบัญชีหรือ QR กด “แก้ไข” เพื่อเพิ่ม', optional:'ไม่บังคับ', lblEdit:'แก้ไขชื่อปุ่มและเมนู', lblNote:'ชื่อใหม่ทุกคนจะเห็น เว้นว่าง = ใช้ชื่อเดิม ภาษา:', lblDef:'ชื่อเดิม', lblReset:'กลับเป็นชื่อเดิมทั้งหมด', home:'หน้าแรก', hListen:'ฟังเสียงธรรม', hRead:'อ่านหนังสือ', hNext:'วันพระถัดไป', hMsg:'ส่งข้อความ', hContact:'ติดต่อเรา',
   radio:'วิทยุธรรมะ', radioSub:'กดครั้งเดียว ฟังธรรมต่อเนื่อง', radioOn:'กำลังเล่น', radioPause:'หยุดไว้', noRadio:'ยังไม่มีเสียงธรรม', noRadioOff:'ไม่มีอินเทอร์เน็ต และยังไม่ได้เก็บเสียงไว้ในเครื่อง',
   contHead:'ทำต่อจากครั้งก่อน', contListen:'ฟังต่อ', searchAll:'ค้นหา หนังสือ เสียงธรรม อาจารย์…', sTeachers:'อาจารย์', sFolders:'โฟลเดอร์', sClips:'เสียงธรรม',
-  tz0:'ปกติ', tz1:'ใหญ่', tz2:'ใหญ่มาก', tzA:'ก', srch:'ค้นหา', shrinkN:'ไฟล์ใหญ่เกิน '+MAXMB+' MB · แอปจะย่อให้เองตอนกดบันทึก (หน้าหนังสือจะเป็นรูป อ่านได้เหมือนเดิม)', shrinkP:'กำลังย่อไฟล์', shrinkOk:'ย่อไฟล์แล้ว', shrinkNo:'ย่อแล้วยังใหญ่เกิน '+MAXMB+' MB', shareIt:'แชร์', shareVia:'แชร์ผ่าน', copyLink:'คัดลอกลิงก์', linkCopied:'คัดลอกลิงก์แล้ว',
+  tz0:'ปกติ', tz1:'ใหญ่', tz2:'ใหญ่มาก', tzA:'ก', srch:'ค้นหา', shrinkN:'ไฟล์ใหญ่เกิน '+MAXMB+' MB · แอปจะย่อให้เองตอนกดบันทึก (หน้าหนังสือจะเป็นรูป อ่านได้เหมือนเดิม)', shrinkA:'ไฟล์ที่เกิน '+MAXMB+' MB แอปจะย่อเป็น MP3 เสียงพูดให้เองตอนกดบันทึก', shrinkP:'กำลังย่อไฟล์', shrinkOk:'ย่อไฟล์แล้ว', shrinkNo:'ย่อแล้วยังใหญ่เกิน '+MAXMB+' MB', shareIt:'แชร์', shareVia:'แชร์ผ่าน', copyLink:'คัดลอกลิงก์', linkCopied:'คัดลอกลิงก์แล้ว',
   mLinks:'ติดต่อและกลุ่ม', mGroupsH:'กลุ่มสนทนา', mDon:'ร่วมบริจาค', donNoQr:'ยังไม่มีรูป QR', donEdit:'แก้ไขข้อความและ QR', donTitle:'หัวข้อ', donBody:'ข้อความ',
   donQr:'รูป QR รับบริจาค', donQrRm:'เอารูป QR ออก', donSaveQr:'บันทึกรูป QR ลงเครื่อง', donHint:'บันทึกรูปนี้ แล้วเปิดในแอปธนาคารเพื่อสแกน', donReset:'ใช้ข้อความเดิม',
   icsAll:"เตือนทุกวันพระ (กดครั้งเดียว)", icsAllSub:"วันพระและวันสำคัญทั้งหมดถึงปี {y} ลงปฏิทินในโทรศัพท์", icsAllNote:"โทรศัพท์จะเตือน 18:00 วันก่อน และ 06:00 ของวันนั้น แม้ไม่ได้เปิดแอป iPhone: กด “เพิ่มทั้งหมด” Android: เปิดไฟล์ด้วยแอปปฏิทินของเครื่อง", icsAllDone:"ดาวน์โหลดแล้ว {n} วัน เปิดไฟล์แล้วกดเพิ่มทั้งหมด", myNote:"บันทึกของฉัน", notePh:"เขียนบันทึกสำหรับวันนี้...", noteSaved:"บันทึกแล้ว", noteDel:"ลบบันทึก", notePriv:"เก็บไว้ในเครื่องนี้เท่านั้น ไม่มีใครเห็น", noteMark:"มีบันทึก",
@@ -91,7 +91,7 @@ const L = {
   donName:'Account name', donNo:'Account number', donCur:'Currency', donBank:'Bank', donAccs:'Donation accounts and QR', donAdd:'Add an account / currency', donRm:'Remove this account', copyNo:'Copy number', donNoAcc:'No account or QR yet. Tap Edit to add one', optional:'optional', lblEdit:'Rename buttons and menu', lblNote:'Everyone sees the new names. Leave empty to keep the original. Language:', lblDef:'Original', lblReset:'Back to the original names', home:'Home', hListen:'Listen', hRead:'Read books', hNext:'Next holy day', hMsg:'Send a message', hContact:'Contact us',
   radio:'Dhamma radio', radioSub:'One tap plays talks one after another', radioOn:'Playing', radioPause:'Paused', noRadio:'No talks yet', noRadioOff:'No internet, and no talks kept on this phone',
   contHead:'Pick up where you left off', contListen:'Keep listening', searchAll:'Search books, talks, teachers…', sTeachers:'Teachers', sFolders:'Folders', sClips:'Talks',
-  tz0:'Normal', tz1:'Large', tz2:'Extra large', tzA:'A', srch:'Search', shrinkN:'Over '+MAXMB+' MB · the app will shrink it when you save (pages become pictures and read the same)', shrinkP:'Shrinking the file', shrinkOk:'File shrunk', shrinkNo:'Still over '+MAXMB+' MB after shrinking', shareIt:'Share', shareVia:'Share via', copyLink:'Copy link', linkCopied:'Link copied',
+  tz0:'Normal', tz1:'Large', tz2:'Extra large', tzA:'A', srch:'Search', shrinkN:'Over '+MAXMB+' MB · the app will shrink it when you save (pages become pictures and read the same)', shrinkA:'Files over '+MAXMB+' MB will be shrunk to speech-quality MP3 when you save', shrinkP:'Shrinking the file', shrinkOk:'File shrunk', shrinkNo:'Still over '+MAXMB+' MB after shrinking', shareIt:'Share', shareVia:'Share via', copyLink:'Copy link', linkCopied:'Link copied',
   mLinks:'Contact & groups', mGroupsH:'Discussion groups', mDon:'Donate', donNoQr:'No QR picture yet', donEdit:'Edit text and QR', donTitle:'Title', donBody:'Text',
   donQr:'Donation QR picture', donQrRm:'Remove the QR picture', donSaveQr:'Save the QR picture', donHint:'Save this picture, then open it in your bank app to scan', donReset:'Use the original text',
   icsAll:"Remind me of every holy day (one tap)", icsAllSub:"All holy days and important days up to {y}, into your phone calendar", icsAllNote:"Your phone reminds you at 18:00 the day before and 06:00 on the day, even with this app closed. iPhone: tap “Add All”. Android: open the file with your phone's calendar app", icsAllDone:"Downloaded {n} days. Open the file and add them all", myNote:"My note", notePh:"Write a note for this day...", noteSaved:"Saved", noteDel:"Delete note", notePriv:"Kept on this phone only. Nobody else sees it", noteMark:"Note",
@@ -948,6 +948,84 @@ function jpegsToPdf(pages) {
  add('trailer\n<< /Size ' + N + ' /Root 1 0 R >>\nstartxref\n' + xr + '\n%%EOF\n');
  return new Blob(parts, { type: 'application/pdf' });
 }
+let lameP = null;
+function getLame() {
+ if (!lameP) lameP = new Promise((res, rej) => {
+  if (window.lamejs) { res(window.lamejs); return; }
+  const sc = document.createElement('script'); sc.src = 'vendor/lame.min.js';
+  sc.onload = () => window.lamejs ? res(window.lamejs) : rej(new Error('lame'));
+  sc.onerror = () => { lameP = null; rej(new Error('lame')); };
+  document.head.appendChild(sc);
+ });
+ return lameP;
+}
+/* Shrink one audio file to a speech-quality mono MP3 (22050 Hz) that fits under lim bytes.
+   MP3 and WAV are decoded a slice at a time so long talks do not fill the phone's memory. */
+async function shrinkAudio(f, lim, prog) {
+ const AC = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!AC) return null;
+ const L = await getLame(), SR = 22050, ctx = new AC(1, 1, SR), SL = 8 * 1048576;
+ const dec = ab => new Promise((res, rej) => { const p = ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
+ const head = new Uint8Array(await f.slice(0, Math.min(f.size, 65536)).arrayBuffer()), tag = String.fromCharCode(...head.subarray(0, 12));
+ const isWav = tag.startsWith('RIFF') && tag.slice(8) === 'WAVE';
+ const isMp3 = !isWav && (/\.mp3$/i.test(f.name) || /mpeg|mp3/i.test(f.type) || tag.startsWith('ID3') || (head[0] === 0xff && (head[1] & 0xe0) === 0xe0));
+ let parts; // list of async () => AudioBuffer, plus how many bytes each covers
+ let dur = 0;
+ if (isWav) {
+  const dv = new DataView(head.buffer); let o = 12, fmt = null, dOff = 0, dLen = 0;
+  while (o + 8 <= head.length) { const id = String.fromCharCode(...head.subarray(o, o + 4)), sz = dv.getUint32(o + 4, true);
+   if (id === 'fmt ') fmt = head.slice(o, o + 8 + sz); else if (id === 'data') { dOff = o + 8; dLen = Math.min(sz, f.size - dOff); break; }
+   o += 8 + sz + (sz & 1); }
+  if (!fmt || !dOff) return null;
+  const fv = new DataView(fmt.buffer), rate = fv.getUint32(12, true), ba = fv.getUint16(20, true) || 1;
+  dur = dLen / (rate * ba); const step = Math.max(ba, SL - SL % ba);
+  parts = []; for (let p = 0; p < dLen; p += step) { const a = dOff + p, n = Math.min(step, dLen - p);
+   parts.push({ n, get: async () => { const body = new Uint8Array(await f.slice(a, a + n).arrayBuffer()), out = new Uint8Array(12 + fmt.length + 8 + n), v = new DataView(out.buffer);
+    out.set([82, 73, 70, 70]); v.setUint32(4, out.length - 8, true); out.set([87, 65, 86, 69], 8); out.set(fmt, 12); out.set([100, 97, 116, 97], 12 + fmt.length); v.setUint32(16 + fmt.length, n, true); out.set(body, 20 + fmt.length); return dec(out.buffer); } }); }
+ } else if (isMp3) {
+  parts = []; for (let p = 0; p < f.size; p += SL) { const a = p, n = Math.min(SL, f.size - p); parts.push({ n, get: async () => dec(await f.slice(a, a + n).arrayBuffer()) }); }
+ } else {
+  if (f.size > 200 * 1048576) return null;
+  parts = [{ n: f.size, get: async () => dec(await f.arrayBuffer()) }];
+ }
+ let enc = null, tot = 0, done = 0; const out = [];
+ for (const pt of parts) {
+  const buf = await pt.get();
+  if (!enc) {
+   if (!dur) dur = parts.length > 1 ? buf.duration * f.size / pt.n * 1.03 : buf.duration;
+   const kb = [64, 48, 40, 32, 24, 16].find(k => k * 125 * dur <= lim * 0.92); if (!kb) return null;
+   enc = new L.Mp3Encoder(1, SR, kb);
+  }
+  const ch = buf.numberOfChannels, len = buf.length, cs = []; for (let c = 0; c < ch; c++) cs.push(buf.getChannelData(c));
+  const B = 11520, pcm = new Int16Array(B);
+  for (let i = 0; i < len; i += B) {
+   const m = Math.min(B, len - i);
+   for (let j = 0; j < m; j++) { let x = 0; for (let c = 0; c < ch; c++) x += cs[c][i + j]; x /= ch; pcm[j] = x >= 1 ? 32767 : x <= -1 ? -32768 : Math.round(x * 32767); }
+   const r = enc.encodeBuffer(m === B ? pcm : pcm.subarray(0, m)); if (r.length) { out.push(new Uint8Array(r)); tot += r.length; }
+   if (tot > lim) return null;
+   if ((i / B) % 40 === 39) await new Promise(z => setTimeout(z));
+  }
+  done += pt.n; if (prog) prog(Math.min(99, Math.round(done * 100 / f.size)));
+  await new Promise(z => setTimeout(z));
+ }
+ if (!enc) return null;
+ const r = enc.flush(); if (r.length) { out.push(new Uint8Array(r)); tot += r.length; }
+ return tot <= lim ? new Blob(out, { type: 'audio/mpeg' }) : null;
+}
+/* Shrink every audio file over the limit; null if one cannot fit (the caller keeps the form open). */
+async function shrinkAudios(files) {
+ const lim = MAXMB * 1048576, big = files.filter(f => f.size > lim); if (!big.length) return files;
+ const res = []; let k = 0;
+ for (const f of files) {
+  if (f.size <= lim) { res.push(f); continue; }
+  k++; let r = null;
+  try { r = await (window.__SA || shrinkAudio)(f, lim, p => busy(t('shrinkP') + (big.length > 1 ? ' ' + k + '/' + big.length : '') + ' · ' + p + '%')); } catch (e) { r = null; }
+  busy(false);
+  if (!r) { alert(t('shrinkNo') + '\n' + f.name + ' (' + fmtMB(f.size) + ')\n' + t('tooBig')); return null; }
+  const nf = new File([r], f.name.replace(/\.[a-z0-9]{1,5}$/i, '') + '.mp3', { type: 'audio/mpeg' });
+  toast(t('shrinkOk') + ': ' + fmtMB(f.size) + ' → ' + fmtMB(nf.size)); res.push(nf);
+ }
+ return res;
+}
 async function getPdfjs() { if (!pdfjs) { pdfjs = await import('./vendor/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdf.worker.min.mjs', location.href).href; } return pdfjs; }
 let prog = LS.get('prog', {});
 function setProg(id, p, n) { prog[id] = { p, n, ts: Date.now() }; clearTimeout(setProg._t); setProg._t = setTimeout(() => LS.set('prog', prog), 600); }
@@ -1215,7 +1293,7 @@ function audioUpload(tch) {
  s.q('#fF').onchange = e => {
   files = [...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
   s.q('#fFL').textContent = files.length ? files.length + ' ' + t('clips') : t('pickAudio');
-  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(f.name.replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' '))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('');
+  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(f.name.replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' '))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('') + (files.some(f => f.size > MAXMB * 1048576) ? `<div class="note">${esc(t('shrinkA'))}</div>` : '');
  };
  s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
  s.q('#cx').onclick = () => done(s);
@@ -1223,7 +1301,7 @@ function audioUpload(tch) {
   const isNew = !sel.value, title = isNew ? s.q('#fT').value.trim() : '';
   if (!files.length && !isNew) { alert(t('need') + ' ' + t('pickAudio')); return; }
   if (isNew && !title) { alert(t('need') + ' ' + t('newAlbumN')); s.q('#fT').focus(); return; }
-  for (const f of files) if (tooBig(f)) return;
+  { const sh = await shrinkAudios(files); if (!sh) return; files = sh; }
   const names = [...s.querySelectorAll('#fl input')].map(x => x.value.trim());
   const vf = s.q('#fV').files[0]; let cv = null; if (vf) { try { cv = await resizeImg(vf); } catch (e) {} }
   const alId = sel.value || uid(), teacher = isNew ? s.q('#fA').value.trim() : '';
@@ -1252,14 +1330,14 @@ function tracksForm(alId) {
  s.q('#fF').onchange = e => {
   files = [...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
   s.q('#fFL').textContent = files.length ? files.length + ' ' + t('clips') : t('pickAudio');
-  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(f.name.replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' '))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('');
+  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(f.name.replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' '))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('') + (files.some(f => f.size > MAXMB * 1048576) ? `<div class="note">${esc(t('shrinkA'))}</div>` : '');
  };
  s.q('#cx').onclick = () => done(s);
  s.q('#ok').onclick = async () => {
   const lu = s.q('#lU').value.trim(), lt = s.q('#lT').value.trim();
   if (!files.length && !lu) { alert(t('need') + ' ' + t('pickAudio')); return; }
   if (lu && !/^https?:\/\//i.test(lu)) { alert(t('need') + ' ' + t('url')); return; }
-  for (const f of files) if (tooBig(f)) return;
+  { const sh = await shrinkAudios(files); if (!sh) return; files = sh; }
   const names = [...s.querySelectorAll('#fl input')].map(x => x.value.trim());
   done(s);
   await save(c => {
