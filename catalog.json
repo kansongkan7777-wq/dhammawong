@@ -308,6 +308,18 @@
    "cover": "files/covers/mxo779zf3iaw-mxo779zf.jpg",
    "autoCover": true,
    "cr": 0.7448
+  },
+  {
+   "id": "mxo78ppspxp6",
+   "added": 1797308779312,
+   "t": "ອານາປານະສະຕິ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxo78ppspxp6-mxo78pps.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxo78ppspxp6-mxo78pps.jpg",
+   "autoCover": true,
+   "cr": 0.7048
   }
  ],
  "albums": [
@@ -325,7 +337,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T04:25:12.267Z",
+ "updated": "2026-12-15T04:26:19.312Z",
  "cal": {
   "info": {},
   "dates": {},
