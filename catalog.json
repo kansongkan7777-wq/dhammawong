@@ -58,18 +58,6 @@
    "cr": 0.7286
   },
   {
-   "id": "mxm4qgioobjh",
-   "added": 1797183636000,
-   "t": "ລັດຖະດຳລັດຂອງປະທານປະເທດ",
-   "a": "ລັດຖະດຳລັດຂອງປະທານປະເທດ 02 ສິງກາ 2029",
-   "cat": "lao",
-   "file": "files/books/mxm4qgioobjh-mxm4qgio.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxm4qgioobjh-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7277
-  },
-  {
    "id": "mxn73id8cf5l",
    "added": 1797248070332,
    "t": "ຄາລະວາດຊັ້ນເລີດ",
@@ -267,7 +255,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:53:29.714Z",
+ "updated": "2026-12-15T15:54:07.536Z",
  "cal": {
   "info": {},
   "dates": {},
