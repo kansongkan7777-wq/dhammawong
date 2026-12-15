@@ -46,6 +46,18 @@
    "cover": "files/covers/mxm4pzhpka9w-mxm4rul3.jpg"
   },
   {
+   "id": "mxnd777r7t1k",
+   "added": 1797258320199,
+   "t": "ທັມມະນູນສົງ ສະບັບປັບປຸງ 2565",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxnd777r7t1k-mxnd777r.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxnd777r7t1k-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7286
+  },
+  {
    "id": "mxm4qgioobjh",
    "added": 1797183636000,
    "t": "ລັດຖະດຳລັດຂອງປະທານປະເທດ",
@@ -248,18 +260,6 @@
    "cover": "files/covers/mxn9x6m54pat-mxoqnbw0.jpg"
   },
   {
-   "id": "mxnd777r7t1k",
-   "added": 1797258320199,
-   "t": "ທັມມະນູນສົງ ສະບັບປັບປຸງ 2565",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxnd777r7t1k-mxnd777r.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxnd777r7t1k-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7286
-  },
-  {
    "id": "mxnd8yy1uvqi",
    "added": 1797258402793,
    "t": "ຄູ່ມືເຍົາວະຊົນ",
@@ -325,7 +325,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T14:11:10.478Z",
+ "updated": "2026-12-15T15:06:48.715Z",
  "cal": {
   "info": {},
   "dates": {},
