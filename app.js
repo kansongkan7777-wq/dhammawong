@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-11';
+const VER = '2026.12.15-12';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -10,6 +10,7 @@ const MAXMB = 50;
 /* ---------- text ---------- */
 const L = {
  lo: {
+  icsAll:"ເຕືອນທຸກວັນພຣະ (ກົດເທື່ອດຽວ)", icsAllSub:"ວັນພຣະ ແລະ ວັນສຳຄັນ ທັງໝົດຮອດປີ {y} ລົງປະຕິທິນໃນໂທລະສັບ", icsAllNote:"ໂທລະສັບຈະເຕືອນ 18:00 ມື້ກ່ອນ ແລະ 06:00 ຂອງມື້ນັ້ນ, ເຖິງບໍ່ໄດ້ເປີດແອັບ. iPhone: ກົດ “ເພີ່ມທັງໝົດ”. Android: ເປີດໄຟລ໌ດ້ວຍແອັບປະຕິທິນຂອງເຄື່ອງ", icsAllDone:"ດາວໂຫຼດແລ້ວ {n} ມື້. ເປີດໄຟລ໌ ແລ້ວກົດເພີ່ມທັງໝົດ", myNote:"ບັນທຶກຂອງຂ້ອຍ", notePh:"ຂຽນບັນທຶກສຳລັບມື້ນີ້...", noteSaved:"ບັນທຶກແລ້ວ", noteDel:"ລຶບບັນທຶກ", notePriv:"ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ, ບໍ່ມີໃຜເຫັນ", noteMark:"ມີບັນທຶກ",
   mChat:"ຂໍ້ຄວາມ ແລະ ຄຳຄິດເຫັນ", chatSub:"ພິມຫາເຈົ້າຂອງແອັບ ແລະ ອ່ານຄຳຕອບ", chatPriv:"ຂໍ້ຄວາມຂອງທ່ານ ມີແຕ່ເຈົ້າຂອງແອັບທີ່ອ່ານໄດ້", chatPh:"ພິມຂໍ້ຄວາມ...", yourName:"ຊື່ຂອງທ່ານ (ບໍ່ໃສ່ກໍ່ໄດ້)", send:"ສົ່ງ", chatEmpty:"ຍັງບໍ່ມີຂໍ້ຄວາມ. ຖາມ ຫຼື ສະແດງຄຳຄິດເຫັນໄດ້ເລີຍ", chatOff:"ຫ້ອງສົນທະນາຍັງບໍ່ເປີດ", chatErr:"ສົ່ງບໍ່ໄດ້. ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່", chatSlow:"ລໍຖ້າບຶດໜຶ່ງ ແລ້ວສົ່ງໃໝ່", chatLoadErr:"ໂຫຼດຂໍ້ຄວາມບໍ່ໄດ້. ກວດອິນເຕີເນັດ", inbox:"ກ່ອງຂໍ້ຄວາມ", noThreads:"ຍັງບໍ່ມີໃຜສົ່ງຂໍ້ຄວາມມາ", guest:"ຜູ້ຊົມ", ownerName:"ເຈົ້າຂອງແອັບ", delThread:"ລຶບການສົນທະນານີ້", chatSet:"ຕັ້ງຄ່າຫ້ອງສົນທະນາ", chatUrl:"ລິ້ງ Web app (https://script.google.com/...)", chatKey:"ລະຫັດເຈົ້າຂອງ", chatKeyNote:"ລະຫັດນີ້ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ. ໃຊ້ມັນເມື່ອຕັ້ງຫ້ອງສົນທະນາໃນໂທລະສັບເຄື່ອງອື່ນ. ຢ່າສົ່ງໃຫ້ຄົນອື່ນ.", chatHow:"ວິທີເປີດຫ້ອງສົນທະນາ (ເຮັດຄັ້ງດຽວ, ໃນຄອມງ່າຍກວ່າ)", chatS1:"ເປີດ script.google.com ດ້ວຍບັນຊີ Google ຂອງທ່ານ, ກົດ New project", chatS2:"ລຶບໂຄດທີ່ມີຢູ່ ແລ້ວວາງໂຄດທີ່ກ໊ອບຈາກປຸ່ມລຸ່ມນີ້, ກົດບັນທຶກ", chatS3:"ກົດ Deploy › New deployment › ເລືອກ Web app. Execute as: Me, Who has access: Anyone. ກົດ Deploy ແລ້ວກົດ Authorize ເພື່ອອະນຸຍາດ", chatS4:"ກ໊ອບລິ້ງ Web app ມາວາງໃນຊ່ອງນີ້ ແລ້ວກົດບັນທຶກ", copyCode:"ກ໊ອບໂຄດ", copied:"ກ໊ອບແລ້ວ", chatBadUrl:"ລິ້ງບໍ່ຖືກ. ຕ້ອງເປັນລິ້ງ Web app ທີ່ລົງທ້າຍດ້ວຍ /exec", chatNoReach:"ເຊື່ອມຕໍ່ລິ້ງນີ້ບໍ່ໄດ້. ກວດວ່າເລືອກ Who has access: Anyone", chatTaken:"ຫ້ອງນີ້ຕັ້ງໄວ້ໃນເຄື່ອງອື່ນແລ້ວ. ໃສ່ລະຫັດເຈົ້າຂອງຈາກເຄື່ອງນັ້ນ", chatOn:"ເປີດຫ້ອງສົນທະນາແລ້ວ", chatNoKey:"ເຄື່ອງນີ້ຍັງບໍ່ມີລະຫັດເຈົ້າຂອງ. ເປີດ ຕັ້ງຄ່າຫ້ອງສົນທະນາ",
   teachers:"ພຣະອາຈານ", folders:"ໂຟນເດີ", folder:"ໂຟນເດີ", newFolder:"＋ ໂຟນເດີໃໝ່", otherFolders:"ໂຟນເດີອື່ນໆ", teacherN:"ຊື່ພຣະອາຈານ", editTeacher:"ແກ້ໄຂຊື່ ແລະ ປົກພຣະອາຈານ", cvTeacher:"ຮູບພຣະອາຈານ (ບໍ່ໃສ່ = ໃຊ້ປົກສີທອງ)", folderN:"ຊື່ໂຟນເດີ (ຫົວຂໍ້)", addFolder:"ເພີ່ມໂຟນເດີ", editFolder:"ແກ້ໄຂໂຟນເດີ",
   cvAuto:"ຖ້າບໍ່ໃສ່ຮູບປົກ ແອັບຈະໃຊ້ໜ້າທຳອິດຂອງ PDF ເປັນປົກ ຕາມຂະໜາດເດີມ", mkCover:"ກຳລັງສ້າງປົກຈາກ PDF", upAudio:"ອັບໂຫຼດສຽງ", upAudioS:"ເລືອກໄຟລ໌ສຽງຈາກໂທລະສັບ, ເລືອກພຣະອາຈານ ແລະ ໂຟນເດີ", albumN2:"ໃສ່ໃນໂຟນເດີ", newAlbum:"＋ ໂຟນເດີໃໝ່", newAlbumN:"ຊື່ໂຟນເດີໃໝ່", cvAlbum:"ຮູບປົກໂຟນເດີ (ບໍ່ໃສ່ = ແອັບສ້າງປົກສີທອງຈາກຊື່ໃຫ້)", cvKeep:"ບໍ່ເລືອກ = ໃຊ້ປົກເດີມ", changeCover:"ປ່ຽນປົກ",
@@ -42,6 +43,7 @@ const L = {
   cal:"ປະຕິທິນ", calTitle:"ປະຕິທິນພຸດ", calOf:"ປະຕິທິນ", otherMonths:"ເບິ່ງເດືອນອື່ນໆ", vMonth:"ເດືອນ", vYear:"ປີ", be:"ພ.ສ.", today:"ມື້ນີ້", tomorrow:"ມື້ອື່ນ", yesterday:"ມື້ວານ", inDays:"ອີກ {n} ມື້", daysAgo:"{n} ມື້ກ່ອນ", sutta:"ພຣະສູດ", source:"ທີ່ມາ", readSutta:"ອ່ານພຣະສູດ", suttaSoon:"ຄຳແປພາສາລາວຂອງພຣະສູດນີ້ ກຳລັງກວດທານ ແລະ ຈະເພີ່ມໃນໄວໆນີ້", suttaOwner:"ວາງຄຳແປພຣະສູດຈາກພຣະໄຕປິດົກພາສາລາວທີ່ເຊື່ອຖືໄດ້ ໂດຍກົດ ⋮ › ແກ້ໄຂ", importantDays:"ວັນສຳຄັນ", inMonth:"ວັນພຣະ ແລະ ວັນສຳຄັນໃນເດືອນນີ້", noEvent:"ມື້ນີ້ບໍ່ແມ່ນວັນພຣະ ຫຼື ວັນສຳຄັນ", addCal:"ເພີ່ມໃສ່ປະຕິທິນໂທລະສັບ", gcalNote:"ເປີດ Google Calendar ແລ້ວກົດບັນທຶກ. ຕັ້ງການແຈ້ງເຕືອນໄດ້ໃນນັ້ນ.", icsBtn:"ດາວໂຫຼດໄຟລ໌ປະຕິທິນ (.ics)", icsNote:"ເປີດໄຟລ໌ແລ້ວກົດເພີ່ມ. ໂທລະສັບຈະແຈ້ງເຕືອນ 6 ໂມງແລງມື້ກ່ອນ ແລະ 6 ໂມງເຊົ້າມື້ນັ້ນ ເຖິງວ່າຈະບໍ່ໄດ້ເປີດແອັບ.", icsDone:"ດາວໂຫຼດແລ້ວ ເປີດໄຟລ໌ເພື່ອເພີ່ມໃສ່ປະຕິທິນ", icsYear:"ເພີ່ມວັນສຳຄັນປີ {y} ໃສ່ໂທລະສັບ", icsYearPhra:"ເພີ່ມວັນສຳຄັນ ແລະ ວັນພຣະທັງປີ {y}", fromCal:"ຈາກປະຕິທິນ", openCal:"ເປີດປະຕິທິນ", addDay:"ເພີ່ມວັນສຳຄັນ", editDay:"ແກ້ໄຂວັນສຳຄັນ", date:"ວັນທີ", meaning:"ຄວາມໝາຍ ແລະ ປະຫວັດ", timeL:"ເວລາ", suttaName:"ຊື່ພຣະສູດ", suttaRef:"ທີ່ມາໃນພຣະໄຕປິດົກ", suttaText:"ຄຳແປພຣະສູດ (ວາງຈາກພຣະໄຕປິດົກພາສາລາວ)", allYears:"ຊື່ ຄວາມໝາຍ ແລະ ພຣະສູດ ໃຊ້ທຸກປີ. ວັນທີແມ່ນສະເພາະປີນີ້.", allPhra:"ໃຊ້ກັບວັນພຣະທຸກມື້.", hiddenDay:"ເຊື່ອງໄວ້", restore:"ກົດເພື່ອສະແດງຄືນ", calRange:"ປະຕິທິນມີຂໍ້ມູນປີ 2025–2031", calSrc:"ວັນພຣະ ແລະ ວັນສຳຄັນ ຄຳນວນຕາມຈັນທະຄະຕິລາວ ແລະ ກວດກັບວັນບຸນທາງການຂອງລາວ.", dateOutYear:"ວັນທີຕ້ອງຢູ່ໃນປີ", phraShort:"ວັນພຣະ",
  },
  th: {
+  icsAll:"เตือนทุกวันพระ (กดครั้งเดียว)", icsAllSub:"วันพระและวันสำคัญทั้งหมดถึงปี {y} ลงปฏิทินในโทรศัพท์", icsAllNote:"โทรศัพท์จะเตือน 18:00 วันก่อน และ 06:00 ของวันนั้น แม้ไม่ได้เปิดแอป iPhone: กด “เพิ่มทั้งหมด” Android: เปิดไฟล์ด้วยแอปปฏิทินของเครื่อง", icsAllDone:"ดาวน์โหลดแล้ว {n} วัน เปิดไฟล์แล้วกดเพิ่มทั้งหมด", myNote:"บันทึกของฉัน", notePh:"เขียนบันทึกสำหรับวันนี้...", noteSaved:"บันทึกแล้ว", noteDel:"ลบบันทึก", notePriv:"เก็บไว้ในเครื่องนี้เท่านั้น ไม่มีใครเห็น", noteMark:"มีบันทึก",
   mChat:"ข้อความและความคิดเห็น", chatSub:"พิมพ์หาเจ้าของแอป และอ่านคำตอบ", chatPriv:"ข้อความของคุณ มีแต่เจ้าของแอปที่อ่านได้", chatPh:"พิมพ์ข้อความ...", yourName:"ชื่อของคุณ (ไม่ใส่ก็ได้)", send:"ส่ง", chatEmpty:"ยังไม่มีข้อความ ถามหรือแสดงความคิดเห็นได้เลย", chatOff:"ห้องสนทนายังไม่เปิด", chatErr:"ส่งไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่", chatSlow:"รอสักครู่ แล้วส่งใหม่", chatLoadErr:"โหลดข้อความไม่ได้ ตรวจอินเทอร์เน็ต", inbox:"กล่องข้อความ", noThreads:"ยังไม่มีใครส่งข้อความมา", guest:"ผู้ชม", ownerName:"เจ้าของแอป", delThread:"ลบการสนทนานี้", chatSet:"ตั้งค่าห้องสนทนา", chatUrl:"ลิงก์ Web app (https://script.google.com/...)", chatKey:"รหัสเจ้าของ", chatKeyNote:"รหัสนี้เก็บไว้ในเครื่องนี้เท่านั้น ใช้เมื่อตั้งห้องสนทนาในโทรศัพท์เครื่องอื่น อย่าส่งให้คนอื่น", chatHow:"วิธีเปิดห้องสนทนา (ทำครั้งเดียว ทำในคอมง่ายกว่า)", chatS1:"เปิด script.google.com ด้วยบัญชี Google ของคุณ กด New project", chatS2:"ลบโค้ดที่มีอยู่ แล้ววางโค้ดที่ก๊อปจากปุ่มด้านล่าง กดบันทึก", chatS3:"กด Deploy › New deployment › เลือก Web app ตั้ง Execute as: Me และ Who has access: Anyone กด Deploy แล้วกด Authorize เพื่ออนุญาต", chatS4:"ก๊อปลิงก์ Web app มาวางในช่องนี้ แล้วกดบันทึก", copyCode:"ก๊อปโค้ด", copied:"ก๊อปแล้ว", chatBadUrl:"ลิงก์ไม่ถูก ต้องเป็นลิงก์ Web app ที่ลงท้ายด้วย /exec", chatNoReach:"เชื่อมต่อลิงก์นี้ไม่ได้ ตรวจว่าเลือก Who has access: Anyone", chatTaken:"ห้องนี้ตั้งไว้ในเครื่องอื่นแล้ว ใส่รหัสเจ้าของจากเครื่องนั้น", chatOn:"เปิดห้องสนทนาแล้ว", chatNoKey:"เครื่องนี้ยังไม่มีรหัสเจ้าของ เปิด ตั้งค่าห้องสนทนา",
   teachers:"พระอาจารย์", folders:"โฟลเดอร์", folder:"โฟลเดอร์", newFolder:"＋ โฟลเดอร์ใหม่", otherFolders:"โฟลเดอร์อื่นๆ", teacherN:"ชื่อพระอาจารย์", editTeacher:"แก้ไขชื่อและปกพระอาจารย์", cvTeacher:"รูปพระอาจารย์ (ไม่ใส่ = ใช้ปกสีทอง)", folderN:"ชื่อโฟลเดอร์ (หัวข้อ)", addFolder:"เพิ่มโฟลเดอร์", editFolder:"แก้ไขโฟลเดอร์",
   cvAuto:"ถ้าไม่ใส่รูปปก แอปจะใช้หน้าแรกของ PDF เป็นปก ตามขนาดเดิม", mkCover:"กำลังสร้างปกจาก PDF", upAudio:"อัปโหลดเสียง", upAudioS:"เลือกไฟล์เสียงจากโทรศัพท์ เลือกพระอาจารย์และโฟลเดอร์", albumN2:"ใส่ในโฟลเดอร์", newAlbum:"＋ โฟลเดอร์ใหม่", newAlbumN:"ชื่อโฟลเดอร์ใหม่", cvAlbum:"รูปปกโฟลเดอร์ (ไม่ใส่ = แอปสร้างปกสีทองจากชื่อให้)", cvKeep:"ไม่เลือก = ใช้ปกเดิม", changeCover:"เปลี่ยนปก",
@@ -74,6 +76,7 @@ const L = {
   cal:"ปฏิทิน", calTitle:"ปฏิทินพุทธ", calOf:"ปฏิทิน", otherMonths:"ดูเดือนอื่นๆ", vMonth:"เดือน", vYear:"ปี", be:"พ.ศ.", today:"วันนี้", tomorrow:"พรุ่งนี้", yesterday:"เมื่อวาน", inDays:"อีก {n} วัน", daysAgo:"{n} วันก่อน", sutta:"พระสูตร", source:"ที่มา", readSutta:"อ่านพระสูตร", suttaSoon:"คำแปลของพระสูตรนี้กำลังตรวจทาน และจะเพิ่มเร็วๆ นี้", suttaOwner:"วางคำแปลพระสูตรจากพระไตรปิฎกฉบับที่เชื่อถือได้ โดยกด ⋮ › แก้ไข", importantDays:"วันสำคัญ", inMonth:"วันพระและวันสำคัญในเดือนนี้", noEvent:"วันนี้ไม่ใช่วันพระหรือวันสำคัญ", addCal:"เพิ่มลงปฏิทินโทรศัพท์", gcalNote:"เปิด Google Calendar แล้วกดบันทึก ตั้งการแจ้งเตือนได้ในนั้น", icsBtn:"ดาวน์โหลดไฟล์ปฏิทิน (.ics)", icsNote:"เปิดไฟล์แล้วกดเพิ่ม โทรศัพท์จะแจ้งเตือน 6 โมงเย็นวันก่อน และ 6 โมงเช้าวันนั้น แม้ไม่ได้เปิดแอป", icsDone:"ดาวน์โหลดแล้ว เปิดไฟล์เพื่อเพิ่มลงปฏิทิน", icsYear:"เพิ่มวันสำคัญปี {y} ลงโทรศัพท์", icsYearPhra:"เพิ่มวันสำคัญและวันพระทั้งปี {y}", fromCal:"จากปฏิทิน", openCal:"เปิดปฏิทิน", addDay:"เพิ่มวันสำคัญ", editDay:"แก้ไขวันสำคัญ", date:"วันที่", meaning:"ความหมายและประวัติ", timeL:"เวลา", suttaName:"ชื่อพระสูตร", suttaRef:"ที่มาในพระไตรปิฎก", suttaText:"คำแปลพระสูตร (วางจากพระไตรปิฎก)", allYears:"ชื่อ ความหมาย และพระสูตร ใช้ทุกปี ส่วนวันที่ใช้เฉพาะปีนี้", allPhra:"ใช้กับวันพระทุกวัน", hiddenDay:"ซ่อนไว้", restore:"กดเพื่อแสดงอีกครั้ง", calRange:"ปฏิทินมีข้อมูลปี 2025–2031", calSrc:"วันพระและวันสำคัญคำนวณตามจันทรคติลาว และตรวจกับวันบุญทางการของลาว", dateOutYear:"วันที่ต้องอยู่ในปี", phraShort:"วันพระ",
  },
  en: {
+  icsAll:"Remind me of every holy day (one tap)", icsAllSub:"All holy days and important days up to {y}, into your phone calendar", icsAllNote:"Your phone reminds you at 18:00 the day before and 06:00 on the day, even with this app closed. iPhone: tap “Add All”. Android: open the file with your phone's calendar app", icsAllDone:"Downloaded {n} days. Open the file and add them all", myNote:"My note", notePh:"Write a note for this day...", noteSaved:"Saved", noteDel:"Delete note", notePriv:"Kept on this phone only. Nobody else sees it", noteMark:"Note",
   mChat:"Messages & comments", chatSub:"Write to the app owner and read replies", chatPriv:"Only the app owner can read your messages", chatPh:"Type a message...", yourName:"Your name (optional)", send:"Send", chatEmpty:"No messages yet. Ask a question or leave a comment", chatOff:"The chat room is not open yet", chatErr:"Could not send. Check the internet and try again", chatSlow:"Wait a moment, then send again", chatLoadErr:"Could not load messages. Check the internet", inbox:"Inbox", noThreads:"Nobody has written yet", guest:"Viewer", ownerName:"App owner", delThread:"Delete this conversation", chatSet:"Chat room settings", chatUrl:"Web app link (https://script.google.com/...)", chatKey:"Owner key", chatKeyNote:"This key stays on this phone. Use it to set up the chat room on another phone. Do not share it.", chatHow:"How to open the chat room (once; easier on a computer)", chatS1:"Open script.google.com with your Google account and tap New project", chatS2:"Delete the code there, paste the code from the button below, and save", chatS3:"Deploy › New deployment › Web app. Execute as: Me, Who has access: Anyone. Tap Deploy, then Authorize", chatS4:"Copy the Web app link, paste it here and save", copyCode:"Copy code", copied:"Copied", chatBadUrl:"Wrong link. It must be a Web app link ending in /exec", chatNoReach:"Cannot reach this link. Check Who has access: Anyone", chatTaken:"This chat room was set up on another phone. Enter the owner key from that phone", chatOn:"Chat room is open", chatNoKey:"This phone has no owner key yet. Open chat room settings",
   teachers:"Teachers", folders:"folders", folder:"Folder", newFolder:"＋ New folder", otherFolders:"Other folders", teacherN:"Teacher name", editTeacher:"Edit teacher name and picture", cvTeacher:"Teacher picture (none = gold cover)", folderN:"Folder name (topic)", addFolder:"Add folder", editFolder:"Edit folder",
   cvAuto:"No cover picture? The app uses the first page of the PDF, at its own size", mkCover:"Making the cover from the PDF", upAudio:"Upload audio", upAudioS:"Choose audio files from your phone, a teacher and a folder", albumN2:"Put in folder", newAlbum:"＋ New folder", newAlbumN:"New folder name", cvAlbum:"Folder cover picture (none = the app makes a gold title cover)", cvKeep:"Nothing chosen = keep the current cover", changeCover:"Change cover",
@@ -186,6 +189,7 @@ let toastT;
 function toast(msg, ms = 2600) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.add('hide'), ms); }
 function busy(msg) { const e = $('#busy'); if (msg === false) { e.classList.add('hide'); return; } $('#busyT').textContent = msg; e.classList.remove('hide'); }
 const IC = {
+ bell: '<svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>',
  msg: '<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8.5L4 21.5V18a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6v2h10V9zm0-3v2h10V6zm0 6v2h7v-2z"/></svg>',
  send: '<svg viewBox="0 0 24 24"><path d="M3 20.5 22 12 3 3.5 3 10l13 2-13 2z"/></svg>',
  upl: '<svg viewBox="0 0 24 24"><path d="M11 16V7.8l-3.3 3.3-1.4-1.4L12 4l5.7 5.7-1.4 1.4L13 7.8V16zM5 18h14v2H5z"/></svg>',
@@ -1514,12 +1518,14 @@ function heroHTML(iso) {
  const d = dOf(iso), l = lunarOf(iso), its = dayItems(iso), [a, b] = lunarParts(l, iso);
  return `<div class="ch" data-day="${iso}"><div class="ch-n">${d.getDate()}</div><div class="ch-t"><b>${esc(WD[lang][d.getDay()])}</b>${a ? `<span>${esc(a)}</span><span>${esc(b)}</span>` : `<span>${esc(yearTxt(iso))}</span>`}${its.length ? `<em>${IC.buddha}${esc(its.map(evName).join(' · '))}</em>` : ''}</div></div>`;
 }
+const dNotes = () => LS.get('dnotes', {});
 function monthGrid(Y, M, mini) {
+ const nts = mini ? {} : dNotes();
  const off = (new Date(Y, M, 1).getDay() + 6) % 7, days = new Date(Y, M + 1, 0).getDate(), weeks = Math.ceil((off + days) / 7), td = todayISO();
  let h = `<div class="cg-w">${WS[lang].map((w, i) => `<span${i > 4 ? ' class="we"' : ''}>${esc(w)}</span>`).join('')}</div><div class="cg-d">`;
  for (let i = 0; i < weeks * 7; i++) {
   const d = new Date(Y, M, 1 - off + i), iso = isoOf(d), l = lunarOf(iso), ev = eventsOn(iso).length > 0, ph = !!(l && l.phra);
-  const cls = `cd${d.getMonth() !== M ? ' ot' : ''}${iso === td ? ' td' : ''}${ev ? ' ev' : ''}${ph ? ' ph' : ''}`;
+  const cls = `cd${d.getMonth() !== M ? ' ot' : ''}${iso === td ? ' td' : ''}${ev ? ' ev' : ''}${ph ? ' ph' : ''}${nts[iso] ? ' nt' : ''}`;
   h += mini ? `<span class="${cls}"><b>${d.getDate()}</b></span>` : `<button class="${cls}" data-day="${iso}" aria-label="${iso}"><b>${d.getDate()}</b>${ph ? IC.buddha : ''}</button>`;
  }
  return h + '</div>';
@@ -1553,14 +1559,16 @@ function rCal() {
   body = `<div class="cm yr"><button data-yn="${Y - 1}" ${Y - 1 < CAL_Y0 ? 'disabled' : ''}>‹</button><b>${Y} | ${lang === 'en' ? 'BE ' : ''}${Y + 543}</b><button data-yn="${Y + 1}" ${Y + 1 > CAL_Y1 ? 'disabled' : ''}>›</button></div>
    <div class="yg">${GM[lang].map((mn, m) => `<div class="ym" role="button" tabindex="0" data-ym="${m}"><h4>${esc(mn)}</h4><div class="cg">${monthGrid(Y, m, true)}</div></div>`).join('')}</div>
    <div class="secT">${esc(t('importantDays'))} ${Y}</div><div class="cevs">${ev.map(evRow).join('') || `<div class="note">${esc(t('calRange'))}</div>`}</div>
-   <button class="btn pri" data-ics="${Y}">${IC.cal} ${esc(t('icsYear').replace('{y}', Y))}</button>
+   <button class="btn pri allph" data-icsall="1">${IC.bell}<span><b>${esc(t('icsAll'))}</b><small>${esc(t('icsAllSub').replace('{y}', CAL_Y1))}</small></span></button><div class="note">${esc(t('icsAllNote'))}</div>
+   <button class="btn" data-ics="${Y}">${IC.cal} ${esc(t('icsYear').replace('{y}', Y))}</button>
    <button class="btn" data-icsp="${Y}">${IC.cal} ${esc(t('icsYearPhra').replace('{y}', Y))}</button>
    <div class="note">${esc(t('icsNote'))}</div>`;
  } else {
   const days = new Date(Y, M + 1, 0).getDate(), list = [];
   for (let d = 1; d <= days; d++) { const iso = isoOf(new Date(Y, M, d)); for (const e of dayItems(iso)) list.push(e); }
   body = `<div class="dcal big">${heroHTML(todayISO())}${navBtns(Y, M, esc(monthTitle(Y, M)))}<div class="cg">${monthGrid(Y, M)}</div>
-   <div class="lgd"><span>${IC.buddha} ${esc(t('phraShort'))}</span><span><i class="dot"></i> ${esc(t('importantDays'))}</span><span><i class="box"></i> ${esc(t('today'))}</span></div></div>
+   <div class="lgd"><span>${IC.buddha} ${esc(t('phraShort'))}</span><span><i class="dot"></i> ${esc(t('importantDays'))}</span><span><i class="box"></i> ${esc(t('today'))}</span><span><i class="ntm"></i> ${esc(t('noteMark'))}</span></div></div>
+   <button class="btn pri allph" data-icsall="1">${IC.bell}<span><b>${esc(t('icsAll'))}</b><small>${esc(t('icsAllSub').replace('{y}', CAL_Y1))}</small></span></button><div class="note">${esc(t('icsAllNote'))}</div>
    <div class="secT">${esc(t('inMonth'))}</div><div class="cevs">${list.map(evRow).join('') || `<div class="note">${esc(t('calRange'))}</div>`}</div>`;
  }
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(t('calTitle'))}</h1></header>
@@ -1577,6 +1585,7 @@ function wireCal(pg) {
   if (ds.cn) { const [y, m] = ds.cn.split('-').map(Number); pg.dataset.y = y; pg.dataset.m = m; return rCal(); }
   if (ds.yn) { pg.dataset.y = ds.yn; return rCal(); }
   if (ds.ym != null) { pg.dataset.mode = 'month'; pg.dataset.m = ds.ym; rCal(); pg.scrollTop = 0; return; }
+  if (ds.icsall) return icsAll();
   if (ds.ics) return icsYear(+ds.ics, false);
   if (ds.icsp) return icsYear(+ds.icsp, true);
   if (ds.rs) { if (!owner) return; const key = ds.rs; await save(c => { delete calNorm(c).dates[key]; }, 'calendar: restore ' + key); return; }
@@ -1584,6 +1593,7 @@ function wireCal(pg) {
    return evForm(null, ty === Y && (M == null || tm - 1 === M) ? td : isoOf(new Date(Y, M == null ? 0 : M, 1))); }
  });
 }
+function markNote(iso) { const has = !!dNotes()[iso]; document.querySelectorAll(`.cd[data-day="${iso}"]`).forEach(c => c.classList.toggle('nt', has)); }
 function daySheet(iso) {
  const d = dOf(iso), Y = d.getFullYear(), l = lunarOf(iso), its = dayItems(iso), [a, b] = lunarParts(l, iso);
  const evH = e => {
@@ -1598,8 +1608,15 @@ function daySheet(iso) {
   ${its.length ? its.map(evH).join('') : `<div class="note" style="margin:4px 0 8px">${esc(t('noEvent'))}</div>`}
   ${its.length ? `<button class="btn pri" id="dCal">${IC.cal} ${esc(t('addCal'))}</button>` : ''}
   ${owner ? `<button class="btn" id="dAdd">${IC.add} ${esc(t('addDay'))}</button>` : ''}
-  <button class="btn" id="cC">${esc(t('close'))}</button>`);
+  <div class="dnote"><div class="dn-h">${IC.edit}<b>${esc(t('myNote'))}</b><small id="dNs"></small><button class="ib" id="dNd" aria-label="${esc(t('noteDel'))}" ${dNotes()[iso] ? '' : 'hidden'}>${IC.del}</button></div>
+   <textarea id="dN" rows="3" maxlength="3000" placeholder="${esc(t('notePh'))}">${esc(dNotes()[iso] || '')}</textarea><div class="note">${esc(t('notePriv'))}</div></div>
+  <button class="btn" id="cC">${esc(t('close'))}</button>`, { onClose: () => markNote(iso) });
  s.q('#cC').onclick = () => done(s);
+ const nTa = s.q('#dN'), nSt = s.q('#dNs'), nDl = s.q('#dNd'); let nT = 0;
+ const nSave = () => { const all = dNotes(), v = nTa.value.replace(/\s+$/, ''); if (v.trim()) all[iso] = v; else delete all[iso]; LS.set('dnotes', all); nDl.hidden = !all[iso]; nSt.textContent = all[iso] ? t('noteSaved') : ''; markNote(iso); };
+ nTa.oninput = () => { nSt.textContent = ''; clearTimeout(nT); nT = setTimeout(nSave, 400); };
+ nTa.onblur = () => { clearTimeout(nT); nSave(); };
+ nDl.onclick = () => { if (!confirmDel(t('myNote'))) return; nTa.value = ''; clearTimeout(nT); nSave(); };
  const dc = s.q('#dCal'); if (dc) dc.onclick = () => addCalSheet(iso);
  const da = s.q('#dAdd'); if (da) da.onclick = () => { done(s); evForm(null, iso); };
  s.querySelectorAll('[data-ev]').forEach(x => x.onclick = () => { const e = its.find(y => y.key === x.dataset.ev); if (e) { done(s); evMenu(e, iso); } });
@@ -1689,6 +1706,13 @@ function addCalSheet(iso) {
  s.q('#cC').onclick = () => done(s);
  s.q('#aG').addEventListener('click', () => setTimeout(() => done(s), 300));
  s.q('#aI').onclick = () => { ics(); done(s); };
+}
+function icsAll() {
+ const td = todayISO(), days = new Set();
+ for (let Y = Math.max(CAL_Y0, +td.slice(0, 4)); Y <= CAL_Y1; Y++) for (const e of calYear(Y)) if (!e.hidden && e.date && e.date >= td) days.add(e.date);
+ for (let n = dnum(td), e = dnum(CAL_Y1 + '-12-31'); n <= e; n++) { const iso = isoN(n), l = lunarOf(iso); if (l && l.phra) days.add(iso); }
+ if (!days.size) { toast(t('calRange')); return; }
+ dlText(icsText([...days].sort()), 'dhammawong-wanphra.ics', 'text/calendar'); toast(t('icsAllDone').replace('{n}', days.size), 6000);
 }
 function icsYear(Y, withPhra) {
  const days = new Set(calYear(Y).filter(e => !e.hidden && e.date).map(e => e.date));

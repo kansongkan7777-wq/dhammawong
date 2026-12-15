@@ -1,5 +1,5 @@
 /* ທັມມະວົງສ໌ service worker: app shell offline; book/audio files are kept by the app itself when the reader taps download */
-const CACHE = 'dw-v11';
+const CACHE = 'dw-v12';
 const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'catalog.json', 'icons/logo.png', 'icons/splash-tree.png', 'icons/splash-wheel.png', 'icons/empty-bg.webp', 'fonts/serif-lao-700.woff2', 'fonts/serif-thai-700.woff2', 'fonts/serif-latin-700.woff2', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.png', 'vendor/pdf.min.mjs', 'vendor/pdf.worker.min.mjs'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
