@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-10';
+const VER = '2026.12.15-11';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -10,6 +10,7 @@ const MAXMB = 50;
 /* ---------- text ---------- */
 const L = {
  lo: {
+  mChat:"ຂໍ້ຄວາມ ແລະ ຄຳຄິດເຫັນ", chatSub:"ພິມຫາເຈົ້າຂອງແອັບ ແລະ ອ່ານຄຳຕອບ", chatPriv:"ຂໍ້ຄວາມຂອງທ່ານ ມີແຕ່ເຈົ້າຂອງແອັບທີ່ອ່ານໄດ້", chatPh:"ພິມຂໍ້ຄວາມ...", yourName:"ຊື່ຂອງທ່ານ (ບໍ່ໃສ່ກໍ່ໄດ້)", send:"ສົ່ງ", chatEmpty:"ຍັງບໍ່ມີຂໍ້ຄວາມ. ຖາມ ຫຼື ສະແດງຄຳຄິດເຫັນໄດ້ເລີຍ", chatOff:"ຫ້ອງສົນທະນາຍັງບໍ່ເປີດ", chatErr:"ສົ່ງບໍ່ໄດ້. ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່", chatSlow:"ລໍຖ້າບຶດໜຶ່ງ ແລ້ວສົ່ງໃໝ່", chatLoadErr:"ໂຫຼດຂໍ້ຄວາມບໍ່ໄດ້. ກວດອິນເຕີເນັດ", inbox:"ກ່ອງຂໍ້ຄວາມ", noThreads:"ຍັງບໍ່ມີໃຜສົ່ງຂໍ້ຄວາມມາ", guest:"ຜູ້ຊົມ", ownerName:"ເຈົ້າຂອງແອັບ", delThread:"ລຶບການສົນທະນານີ້", chatSet:"ຕັ້ງຄ່າຫ້ອງສົນທະນາ", chatUrl:"ລິ້ງ Web app (https://script.google.com/...)", chatKey:"ລະຫັດເຈົ້າຂອງ", chatKeyNote:"ລະຫັດນີ້ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ. ໃຊ້ມັນເມື່ອຕັ້ງຫ້ອງສົນທະນາໃນໂທລະສັບເຄື່ອງອື່ນ. ຢ່າສົ່ງໃຫ້ຄົນອື່ນ.", chatHow:"ວິທີເປີດຫ້ອງສົນທະນາ (ເຮັດຄັ້ງດຽວ, ໃນຄອມງ່າຍກວ່າ)", chatS1:"ເປີດ script.google.com ດ້ວຍບັນຊີ Google ຂອງທ່ານ, ກົດ New project", chatS2:"ລຶບໂຄດທີ່ມີຢູ່ ແລ້ວວາງໂຄດທີ່ກ໊ອບຈາກປຸ່ມລຸ່ມນີ້, ກົດບັນທຶກ", chatS3:"ກົດ Deploy › New deployment › ເລືອກ Web app. Execute as: Me, Who has access: Anyone. ກົດ Deploy ແລ້ວກົດ Authorize ເພື່ອອະນຸຍາດ", chatS4:"ກ໊ອບລິ້ງ Web app ມາວາງໃນຊ່ອງນີ້ ແລ້ວກົດບັນທຶກ", copyCode:"ກ໊ອບໂຄດ", copied:"ກ໊ອບແລ້ວ", chatBadUrl:"ລິ້ງບໍ່ຖືກ. ຕ້ອງເປັນລິ້ງ Web app ທີ່ລົງທ້າຍດ້ວຍ /exec", chatNoReach:"ເຊື່ອມຕໍ່ລິ້ງນີ້ບໍ່ໄດ້. ກວດວ່າເລືອກ Who has access: Anyone", chatTaken:"ຫ້ອງນີ້ຕັ້ງໄວ້ໃນເຄື່ອງອື່ນແລ້ວ. ໃສ່ລະຫັດເຈົ້າຂອງຈາກເຄື່ອງນັ້ນ", chatOn:"ເປີດຫ້ອງສົນທະນາແລ້ວ", chatNoKey:"ເຄື່ອງນີ້ຍັງບໍ່ມີລະຫັດເຈົ້າຂອງ. ເປີດ ຕັ້ງຄ່າຫ້ອງສົນທະນາ",
   teachers:"ພຣະອາຈານ", folders:"ໂຟນເດີ", folder:"ໂຟນເດີ", newFolder:"＋ ໂຟນເດີໃໝ່", otherFolders:"ໂຟນເດີອື່ນໆ", teacherN:"ຊື່ພຣະອາຈານ", editTeacher:"ແກ້ໄຂຊື່ ແລະ ປົກພຣະອາຈານ", cvTeacher:"ຮູບພຣະອາຈານ (ບໍ່ໃສ່ = ໃຊ້ປົກສີທອງ)", folderN:"ຊື່ໂຟນເດີ (ຫົວຂໍ້)", addFolder:"ເພີ່ມໂຟນເດີ", editFolder:"ແກ້ໄຂໂຟນເດີ",
   cvAuto:"ຖ້າບໍ່ໃສ່ຮູບປົກ ແອັບຈະໃຊ້ໜ້າທຳອິດຂອງ PDF ເປັນປົກ ຕາມຂະໜາດເດີມ", mkCover:"ກຳລັງສ້າງປົກຈາກ PDF", upAudio:"ອັບໂຫຼດສຽງ", upAudioS:"ເລືອກໄຟລ໌ສຽງຈາກໂທລະສັບ, ເລືອກພຣະອາຈານ ແລະ ໂຟນເດີ", albumN2:"ໃສ່ໃນໂຟນເດີ", newAlbum:"＋ ໂຟນເດີໃໝ່", newAlbumN:"ຊື່ໂຟນເດີໃໝ່", cvAlbum:"ຮູບປົກໂຟນເດີ (ບໍ່ໃສ່ = ແອັບສ້າງປົກສີທອງຈາກຊື່ໃຫ້)", cvKeep:"ບໍ່ເລືອກ = ໃຊ້ປົກເດີມ", changeCover:"ປ່ຽນປົກ",
   audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ',
@@ -41,6 +42,7 @@ const L = {
   cal:"ປະຕິທິນ", calTitle:"ປະຕິທິນພຸດ", calOf:"ປະຕິທິນ", otherMonths:"ເບິ່ງເດືອນອື່ນໆ", vMonth:"ເດືອນ", vYear:"ປີ", be:"ພ.ສ.", today:"ມື້ນີ້", tomorrow:"ມື້ອື່ນ", yesterday:"ມື້ວານ", inDays:"ອີກ {n} ມື້", daysAgo:"{n} ມື້ກ່ອນ", sutta:"ພຣະສູດ", source:"ທີ່ມາ", readSutta:"ອ່ານພຣະສູດ", suttaSoon:"ຄຳແປພາສາລາວຂອງພຣະສູດນີ້ ກຳລັງກວດທານ ແລະ ຈະເພີ່ມໃນໄວໆນີ້", suttaOwner:"ວາງຄຳແປພຣະສູດຈາກພຣະໄຕປິດົກພາສາລາວທີ່ເຊື່ອຖືໄດ້ ໂດຍກົດ ⋮ › ແກ້ໄຂ", importantDays:"ວັນສຳຄັນ", inMonth:"ວັນພຣະ ແລະ ວັນສຳຄັນໃນເດືອນນີ້", noEvent:"ມື້ນີ້ບໍ່ແມ່ນວັນພຣະ ຫຼື ວັນສຳຄັນ", addCal:"ເພີ່ມໃສ່ປະຕິທິນໂທລະສັບ", gcalNote:"ເປີດ Google Calendar ແລ້ວກົດບັນທຶກ. ຕັ້ງການແຈ້ງເຕືອນໄດ້ໃນນັ້ນ.", icsBtn:"ດາວໂຫຼດໄຟລ໌ປະຕິທິນ (.ics)", icsNote:"ເປີດໄຟລ໌ແລ້ວກົດເພີ່ມ. ໂທລະສັບຈະແຈ້ງເຕືອນ 6 ໂມງແລງມື້ກ່ອນ ແລະ 6 ໂມງເຊົ້າມື້ນັ້ນ ເຖິງວ່າຈະບໍ່ໄດ້ເປີດແອັບ.", icsDone:"ດາວໂຫຼດແລ້ວ ເປີດໄຟລ໌ເພື່ອເພີ່ມໃສ່ປະຕິທິນ", icsYear:"ເພີ່ມວັນສຳຄັນປີ {y} ໃສ່ໂທລະສັບ", icsYearPhra:"ເພີ່ມວັນສຳຄັນ ແລະ ວັນພຣະທັງປີ {y}", fromCal:"ຈາກປະຕິທິນ", openCal:"ເປີດປະຕິທິນ", addDay:"ເພີ່ມວັນສຳຄັນ", editDay:"ແກ້ໄຂວັນສຳຄັນ", date:"ວັນທີ", meaning:"ຄວາມໝາຍ ແລະ ປະຫວັດ", timeL:"ເວລາ", suttaName:"ຊື່ພຣະສູດ", suttaRef:"ທີ່ມາໃນພຣະໄຕປິດົກ", suttaText:"ຄຳແປພຣະສູດ (ວາງຈາກພຣະໄຕປິດົກພາສາລາວ)", allYears:"ຊື່ ຄວາມໝາຍ ແລະ ພຣະສູດ ໃຊ້ທຸກປີ. ວັນທີແມ່ນສະເພາະປີນີ້.", allPhra:"ໃຊ້ກັບວັນພຣະທຸກມື້.", hiddenDay:"ເຊື່ອງໄວ້", restore:"ກົດເພື່ອສະແດງຄືນ", calRange:"ປະຕິທິນມີຂໍ້ມູນປີ 2025–2031", calSrc:"ວັນພຣະ ແລະ ວັນສຳຄັນ ຄຳນວນຕາມຈັນທະຄະຕິລາວ ແລະ ກວດກັບວັນບຸນທາງການຂອງລາວ.", dateOutYear:"ວັນທີຕ້ອງຢູ່ໃນປີ", phraShort:"ວັນພຣະ",
  },
  th: {
+  mChat:"ข้อความและความคิดเห็น", chatSub:"พิมพ์หาเจ้าของแอป และอ่านคำตอบ", chatPriv:"ข้อความของคุณ มีแต่เจ้าของแอปที่อ่านได้", chatPh:"พิมพ์ข้อความ...", yourName:"ชื่อของคุณ (ไม่ใส่ก็ได้)", send:"ส่ง", chatEmpty:"ยังไม่มีข้อความ ถามหรือแสดงความคิดเห็นได้เลย", chatOff:"ห้องสนทนายังไม่เปิด", chatErr:"ส่งไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่", chatSlow:"รอสักครู่ แล้วส่งใหม่", chatLoadErr:"โหลดข้อความไม่ได้ ตรวจอินเทอร์เน็ต", inbox:"กล่องข้อความ", noThreads:"ยังไม่มีใครส่งข้อความมา", guest:"ผู้ชม", ownerName:"เจ้าของแอป", delThread:"ลบการสนทนานี้", chatSet:"ตั้งค่าห้องสนทนา", chatUrl:"ลิงก์ Web app (https://script.google.com/...)", chatKey:"รหัสเจ้าของ", chatKeyNote:"รหัสนี้เก็บไว้ในเครื่องนี้เท่านั้น ใช้เมื่อตั้งห้องสนทนาในโทรศัพท์เครื่องอื่น อย่าส่งให้คนอื่น", chatHow:"วิธีเปิดห้องสนทนา (ทำครั้งเดียว ทำในคอมง่ายกว่า)", chatS1:"เปิด script.google.com ด้วยบัญชี Google ของคุณ กด New project", chatS2:"ลบโค้ดที่มีอยู่ แล้ววางโค้ดที่ก๊อปจากปุ่มด้านล่าง กดบันทึก", chatS3:"กด Deploy › New deployment › เลือก Web app ตั้ง Execute as: Me และ Who has access: Anyone กด Deploy แล้วกด Authorize เพื่ออนุญาต", chatS4:"ก๊อปลิงก์ Web app มาวางในช่องนี้ แล้วกดบันทึก", copyCode:"ก๊อปโค้ด", copied:"ก๊อปแล้ว", chatBadUrl:"ลิงก์ไม่ถูก ต้องเป็นลิงก์ Web app ที่ลงท้ายด้วย /exec", chatNoReach:"เชื่อมต่อลิงก์นี้ไม่ได้ ตรวจว่าเลือก Who has access: Anyone", chatTaken:"ห้องนี้ตั้งไว้ในเครื่องอื่นแล้ว ใส่รหัสเจ้าของจากเครื่องนั้น", chatOn:"เปิดห้องสนทนาแล้ว", chatNoKey:"เครื่องนี้ยังไม่มีรหัสเจ้าของ เปิด ตั้งค่าห้องสนทนา",
   teachers:"พระอาจารย์", folders:"โฟลเดอร์", folder:"โฟลเดอร์", newFolder:"＋ โฟลเดอร์ใหม่", otherFolders:"โฟลเดอร์อื่นๆ", teacherN:"ชื่อพระอาจารย์", editTeacher:"แก้ไขชื่อและปกพระอาจารย์", cvTeacher:"รูปพระอาจารย์ (ไม่ใส่ = ใช้ปกสีทอง)", folderN:"ชื่อโฟลเดอร์ (หัวข้อ)", addFolder:"เพิ่มโฟลเดอร์", editFolder:"แก้ไขโฟลเดอร์",
   cvAuto:"ถ้าไม่ใส่รูปปก แอปจะใช้หน้าแรกของ PDF เป็นปก ตามขนาดเดิม", mkCover:"กำลังสร้างปกจาก PDF", upAudio:"อัปโหลดเสียง", upAudioS:"เลือกไฟล์เสียงจากโทรศัพท์ เลือกพระอาจารย์และโฟลเดอร์", albumN2:"ใส่ในโฟลเดอร์", newAlbum:"＋ โฟลเดอร์ใหม่", newAlbumN:"ชื่อโฟลเดอร์ใหม่", cvAlbum:"รูปปกโฟลเดอร์ (ไม่ใส่ = แอปสร้างปกสีทองจากชื่อให้)", cvKeep:"ไม่เลือก = ใช้ปกเดิม", changeCover:"เปลี่ยนปก",
   audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด',
@@ -72,6 +74,7 @@ const L = {
   cal:"ปฏิทิน", calTitle:"ปฏิทินพุทธ", calOf:"ปฏิทิน", otherMonths:"ดูเดือนอื่นๆ", vMonth:"เดือน", vYear:"ปี", be:"พ.ศ.", today:"วันนี้", tomorrow:"พรุ่งนี้", yesterday:"เมื่อวาน", inDays:"อีก {n} วัน", daysAgo:"{n} วันก่อน", sutta:"พระสูตร", source:"ที่มา", readSutta:"อ่านพระสูตร", suttaSoon:"คำแปลของพระสูตรนี้กำลังตรวจทาน และจะเพิ่มเร็วๆ นี้", suttaOwner:"วางคำแปลพระสูตรจากพระไตรปิฎกฉบับที่เชื่อถือได้ โดยกด ⋮ › แก้ไข", importantDays:"วันสำคัญ", inMonth:"วันพระและวันสำคัญในเดือนนี้", noEvent:"วันนี้ไม่ใช่วันพระหรือวันสำคัญ", addCal:"เพิ่มลงปฏิทินโทรศัพท์", gcalNote:"เปิด Google Calendar แล้วกดบันทึก ตั้งการแจ้งเตือนได้ในนั้น", icsBtn:"ดาวน์โหลดไฟล์ปฏิทิน (.ics)", icsNote:"เปิดไฟล์แล้วกดเพิ่ม โทรศัพท์จะแจ้งเตือน 6 โมงเย็นวันก่อน และ 6 โมงเช้าวันนั้น แม้ไม่ได้เปิดแอป", icsDone:"ดาวน์โหลดแล้ว เปิดไฟล์เพื่อเพิ่มลงปฏิทิน", icsYear:"เพิ่มวันสำคัญปี {y} ลงโทรศัพท์", icsYearPhra:"เพิ่มวันสำคัญและวันพระทั้งปี {y}", fromCal:"จากปฏิทิน", openCal:"เปิดปฏิทิน", addDay:"เพิ่มวันสำคัญ", editDay:"แก้ไขวันสำคัญ", date:"วันที่", meaning:"ความหมายและประวัติ", timeL:"เวลา", suttaName:"ชื่อพระสูตร", suttaRef:"ที่มาในพระไตรปิฎก", suttaText:"คำแปลพระสูตร (วางจากพระไตรปิฎก)", allYears:"ชื่อ ความหมาย และพระสูตร ใช้ทุกปี ส่วนวันที่ใช้เฉพาะปีนี้", allPhra:"ใช้กับวันพระทุกวัน", hiddenDay:"ซ่อนไว้", restore:"กดเพื่อแสดงอีกครั้ง", calRange:"ปฏิทินมีข้อมูลปี 2025–2031", calSrc:"วันพระและวันสำคัญคำนวณตามจันทรคติลาว และตรวจกับวันบุญทางการของลาว", dateOutYear:"วันที่ต้องอยู่ในปี", phraShort:"วันพระ",
  },
  en: {
+  mChat:"Messages & comments", chatSub:"Write to the app owner and read replies", chatPriv:"Only the app owner can read your messages", chatPh:"Type a message...", yourName:"Your name (optional)", send:"Send", chatEmpty:"No messages yet. Ask a question or leave a comment", chatOff:"The chat room is not open yet", chatErr:"Could not send. Check the internet and try again", chatSlow:"Wait a moment, then send again", chatLoadErr:"Could not load messages. Check the internet", inbox:"Inbox", noThreads:"Nobody has written yet", guest:"Viewer", ownerName:"App owner", delThread:"Delete this conversation", chatSet:"Chat room settings", chatUrl:"Web app link (https://script.google.com/...)", chatKey:"Owner key", chatKeyNote:"This key stays on this phone. Use it to set up the chat room on another phone. Do not share it.", chatHow:"How to open the chat room (once; easier on a computer)", chatS1:"Open script.google.com with your Google account and tap New project", chatS2:"Delete the code there, paste the code from the button below, and save", chatS3:"Deploy › New deployment › Web app. Execute as: Me, Who has access: Anyone. Tap Deploy, then Authorize", chatS4:"Copy the Web app link, paste it here and save", copyCode:"Copy code", copied:"Copied", chatBadUrl:"Wrong link. It must be a Web app link ending in /exec", chatNoReach:"Cannot reach this link. Check Who has access: Anyone", chatTaken:"This chat room was set up on another phone. Enter the owner key from that phone", chatOn:"Chat room is open", chatNoKey:"This phone has no owner key yet. Open chat room settings",
   teachers:"Teachers", folders:"folders", folder:"Folder", newFolder:"＋ New folder", otherFolders:"Other folders", teacherN:"Teacher name", editTeacher:"Edit teacher name and picture", cvTeacher:"Teacher picture (none = gold cover)", folderN:"Folder name (topic)", addFolder:"Add folder", editFolder:"Edit folder",
   cvAuto:"No cover picture? The app uses the first page of the PDF, at its own size", mkCover:"Making the cover from the PDF", upAudio:"Upload audio", upAudioS:"Choose audio files from your phone, a teacher and a folder", albumN2:"Put in folder", newAlbum:"＋ New folder", newAlbumN:"New folder name", cvAlbum:"Folder cover picture (none = the app makes a gold title cover)", cvKeep:"Nothing chosen = keep the current cover", changeCover:"Change cover",
   audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All',
@@ -173,7 +176,7 @@ function defCat() {
   cats: [{ id: 'lao', name: { lo: 'ປຶ້ມລາວ', th: 'หนังสือลาว', en: 'Lao books' } }, { id: 'thai', name: { lo: 'ປຶ້ມໄທ', th: 'หนังสือไทย', en: 'Thai books' } }],
   books: [], albums: [], tracks: [], yt: [], menu: { news: [], groups: [], contact: '' } };
 }
-function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; calNorm(c); if (!c.teachers || typeof c.teachers !== 'object' || Array.isArray(c.teachers)) c.teachers = {}; for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
+function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; calNorm(c); if (!c.chat || typeof c.chat !== 'object') c.chat = {}; if (!c.teachers || typeof c.teachers !== 'object' || Array.isArray(c.teachers)) c.teachers = {}; for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
 const catOf = id => C.cats.find(c => c.id === id);
 const albumOf = id => C.albums.find(a => a.id === id);
 const tracksOf = id => C.tracks.filter(x => x.al === id);
@@ -183,6 +186,8 @@ let toastT;
 function toast(msg, ms = 2600) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.add('hide'), ms); }
 function busy(msg) { const e = $('#busy'); if (msg === false) { e.classList.add('hide'); return; } $('#busyT').textContent = msg; e.classList.remove('hide'); }
 const IC = {
+ msg: '<svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8.5L4 21.5V18a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm3 6v2h10V9zm0-3v2h10V6zm0 6v2h7v-2z"/></svg>',
+ send: '<svg viewBox="0 0 24 24"><path d="M3 20.5 22 12 3 3.5 3 10l13 2-13 2z"/></svg>',
  upl: '<svg viewBox="0 0 24 24"><path d="M11 16V7.8l-3.3 3.3-1.4-1.4L12 4l5.7 5.7-1.4 1.4L13 7.8V16zM5 18h14v2H5z"/></svg>',
  folder: '<svg class="fo" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>',
  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
@@ -1089,7 +1094,7 @@ function menuDrawer() {
  const show = k => owner || k === 'news' || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
  const it = (id, ic, k, sub) => `<button class="dr-it" data-m="${id}">${ic}<span><b>${esc(t(k))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
  const nsub = up && (!nw || (nw.at || 0) < Date.now() - 3 * DAYMS) ? evName(up) + ' · ' + relTxt(up.date) : nw ? nw.t : '';
- const items = [show('news') && it('news', IC.news, 'mNews', nsub), show('groups') && it('groups', IC.chat, 'mGroups'), show('contact') && it('contact', IC.phone, 'mContact')].filter(Boolean);
+ const items = [show('news') && it('news', IC.news, 'mNews', nsub), (owner || chatUrl()) && it('chat', IC.msg, 'mChat', t(owner ? 'inbox' : 'chatSub')), show('groups') && it('groups', IC.chat, 'mGroups'), show('contact') && it('contact', IC.phone, 'mContact')].filter(Boolean);
  const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1], td = dOf(todayISO());
  const s = sheet(`<div class="dr-hd"><div class="dr-logo"><img src="icons/logo.png" alt=""></div><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><div class="orn"><i></i>${IC.lotus}<i></i></div><small lang="lo">${esc(TAGLINE)}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
   ${items.join('')}${items.length ? '<div class="dr-sep"></div>' : ''}${it('lang', IC.globe, 'language', ln)}${it('upd', IC.sync, 'mUpd')}
@@ -1104,10 +1109,122 @@ function menuDrawer() {
    if (d.cmo) { const [y, mm] = d.cmo.split('-').map(Number); done(s); return openCal('month', y, mm); }
   }
   const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; done(s);
-  if (k === 'news') newsSheet(); else if (k === 'groups') linksSheet(k); else if (k === 'contact') contactSheet(); else if (k === 'lang') langSheet(); else checkUpd();
+  if (k === 'news') newsSheet(); else if (k === 'chat') openChat(); else if (k === 'groups') linksSheet(k); else if (k === 'contact') contactSheet(); else if (k === 'lang') langSheet(); else checkUpd();
  };
 }
 
+/* chat room: viewers write to the owner, the owner replies (Google Apps Script web app in the owner's account) */
+const chatUrl = () => (C.chat && C.chat.url) || '';
+const CHATRE = /^https:\/\/script\.google\.com\/(a\/macros\/[\w.-]+|macros)\/s\/[\w-]{20,}\/exec$/;
+function rndHex(n) { const a = new Uint8Array(n); crypto.getRandomValues(a); return [...a].map(x => x.toString(16).padStart(2, '0')).join(''); }
+function chatCid() { let c = LS.get('cid', ''); if (!/^[a-z0-9]{16,40}$/.test(c)) { c = rndHex(12); LS.set('cid', c); } return c; }
+async function chatCall(body, url = chatUrl()) {
+ const r = await fetch(url, { method: 'POST', cache: 'no-store', body: JSON.stringify(body), headers: { 'Content-Type': 'text/plain;charset=utf-8' } });
+ if (!r.ok) throw new Error('http ' + r.status); return r.json();
+}
+const chatK = () => LS.get('chatK', '');
+function chatTime(ts) { const d = new Date(ts), n = new Date(); return (d.toDateString() === n.toDateString() ? '' : d.toLocaleDateString(LOC(), { day: 'numeric', month: 'short' }) + ' ') + d.toLocaleTimeString(LOC(), { hour: '2-digit', minute: '2-digit' }); }
+function chatMsgs(list, mine) {
+ if (!list.length) return `<div class="empty" style="padding-top:30px">${esc(t('chatEmpty'))}</div>`;
+ return list.map(m => `<div class="msg ${m.f === mine ? 'me' : 'them'}">${m.f === 'o' && mine !== 'o' ? `<i>${esc(t('ownerName'))}</i>` : ''}${esc(m.x)}<small>${esc(chatTime(m.t))}</small></div>`).join('');
+}
+function chatShell(title, extra = '') {
+ const pg = document.createElement('div'); pg.className = 'page chatpg'; document.body.appendChild(pg); pushH({ pg: 1 });
+ const it = { close: () => { clearInterval(pg._t); pg.remove(); } }; stack.push(it);
+ pg.innerHTML = `<header><button class="ib" data-x="1">${IC.back}</button><h1>${esc(title)}</h1>${extra}</header><div class="cb"></div>`;
+ pg.querySelector('[data-x]').onclick = () => history.back();
+ return pg;
+}
+function chatComposer(pg, onSend, withName) {
+ const c = document.createElement('form'); c.className = 'ccomp';
+ c.innerHTML = `${withName ? `<input class="cname" maxlength="40" placeholder="${esc(t('yourName'))}" value="${esc(LS.get('cname', ''))}">` : ''}<input class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <div class="crow"><textarea rows="1" maxlength="600" placeholder="${esc(t('chatPh'))}"></textarea><button class="csend" aria-label="${esc(t('send'))}">${IC.send}</button></div>`;
+ pg.appendChild(c);
+ const ta = c.querySelector('textarea'); ta.oninput = () => { ta.style.height = 'auto'; ta.style.height = Math.min(ta.scrollHeight, 140) + 'px'; };
+ c.onsubmit = async e => {
+  e.preventDefault(); const x = ta.value.trim(); if (!x || c._busy) return;
+  const nmI = c.querySelector('.cname'); if (nmI) LS.set('cname', nmI.value.trim());
+  c._busy = true; c.classList.add('busy');
+  try { const r = await onSend(x, nmI ? nmI.value.trim() : '', c.querySelector('.hp').value); if (r && r.ok) { ta.value = ''; ta.oninput(); } else toast(t(r && r.err === 'slow' ? 'chatSlow' : 'chatErr'), 3500); }
+  catch (er) { toast(t('chatErr'), 3500); }
+  c._busy = false; c.classList.remove('busy');
+ };
+ ta.onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) c.requestSubmit ? c.requestSubmit() : c.onsubmit(new Event('submit')); };
+ return c;
+}
+function chatThread(cid, title, asOwner) {
+ const pg = chatShell(title, asOwner ? `<button class="ib" data-del="1" aria-label="${esc(t('delThread'))}">${IC.del}</button>` : '');
+ const cb = pg.querySelector('.cb'); let n = -1;
+ if (!asOwner) cb.insertAdjacentHTML('beforebegin', `<div class="cpriv">${esc(t('chatPriv'))}</div>`);
+ const load = async () => {
+  try {
+   const r = await chatCall({ a: 'list', cid, k: asOwner ? chatK() : undefined });
+   if (!r.ok) throw new Error(r.err);
+   const msgs = r.msgs || [];
+   if (msgs.length !== n) { const atEnd = cb.scrollTop + cb.clientHeight >= cb.scrollHeight - 40 || n < 0; n = msgs.length; cb.innerHTML = chatMsgs(msgs, asOwner ? 'o' : 'v'); if (atEnd) cb.scrollTop = cb.scrollHeight; }
+   const last = msgs[msgs.length - 1]; if (last) { if (asOwner) { const rd = LS.get('chatRead', {}); rd[cid] = last.t; LS.set('chatRead', rd); } else LS.set('chatSeen', last.t); }
+  } catch (e) { if (n < 0) cb.innerHTML = `<div class="empty">${esc(t('chatLoadErr'))}</div>`; }
+ };
+ chatComposer(pg, async (x, name, hp) => { const r = await chatCall({ a: 'send', cid, text: x, name, hp, k: asOwner ? chatK() : undefined }); if (r.ok) await load(); return r; }, !asOwner);
+ const dl = pg.querySelector('[data-del]');
+ if (dl) dl.onclick = async () => { if (!confirmDel(title)) return; busy(t('loading')); try { await chatCall({ a: 'del', cid, k: chatK() }); } catch (e) {} busy(false); history.back(); const ib = $('#chatInbox'); if (ib) ib._load(); };
+ load(); pg._t = setInterval(() => { if (!document.hidden) load(); }, 8000);
+ return pg;
+}
+function chatInbox() {
+ const pg = chatShell(t('inbox'), `<button class="ib" data-set="1" aria-label="${esc(t('chatSet'))}">${IC.edit}</button>`); pg.id = 'chatInbox';
+ const cb = pg.querySelector('.cb');
+ pg.querySelector('[data-set]').onclick = () => chatSettings();
+ pg._load = async () => {
+  if (!chatK()) { cb.innerHTML = `<div class="empty">${esc(t('chatNoKey'))}</div>`; return; }
+  try {
+   const r = await chatCall({ a: 'inbox', k: chatK() });
+   if (!r.ok) { cb.innerHTML = `<div class="empty">${esc(t(r.err === 'key' ? 'chatNoKey' : 'chatLoadErr'))}</div>`; return; }
+   const rd = LS.get('chatRead', {});
+   cb.innerHTML = r.threads.length ? r.threads.map(h => { const nmx = h.name || t('guest') + ' ' + h.cid.slice(0, 4).toUpperCase(), un = h.last.f === 'v' && h.last.t > (rd[h.cid] || 0);
+    return `<button class="row cth" data-c="${esc(h.cid)}" data-n="${esc(nmx)}"><span class="ic">${IC.msg}</span><span class="tt"><b>${esc(nmx)}</b><small>${h.last.f === 'o' ? '↩ ' : ''}${esc(h.last.x)}</small></span><span class="ctm">${esc(chatTime(h.last.t))}${un ? '<i class="cdot"></i>' : ''}</span></button>`; }).join('')
+    : `<div class="empty" style="padding-top:30px">${esc(t('noThreads'))}</div>`;
+  } catch (e) { cb.innerHTML = `<div class="empty">${esc(t('chatLoadErr'))}</div>`; }
+ };
+ cb.onclick = e => { const b = e.target.closest('[data-c]'); if (b) chatThread(b.dataset.c, b.dataset.n, true); };
+ pg._load(); pg._t = setInterval(() => { if (!document.hidden && !$('.chatpg:not(#chatInbox)')) pg._load(); }, 15000);
+}
+function openChat() {
+ if (owner) { if (!chatUrl() || !chatK()) return chatSettings(); return chatInbox(); }
+ if (!chatUrl()) return toast(t('chatOff'), 3000);
+ chatThread(chatCid(), t('mChat'), false);
+}
+function chatSettings() {
+ const s = sheet(`<h2>${esc(t('chatSet'))}</h2>
+  <div class="note" style="margin-bottom:6px"><b>${esc(t('chatHow'))}</b></div>
+  <ol class="csteps"><li>${esc(t('chatS1'))}</li><li>${esc(t('chatS2'))}</li><li>${esc(t('chatS3'))}</li><li>${esc(t('chatS4'))}</li></ol>
+  <button class="btn" id="cpC">${esc(t('copyCode'))}</button>
+  <textarea id="cCode" readonly rows="3" style="margin-top:8px;font-size:12px;font-family:monospace"></textarea>
+  <div class="fld"><label>${esc(t('chatUrl'))}</label><input id="cU" type="url" inputmode="url" value="${esc(chatUrl())}"></div>
+  <div class="fld"><label>${esc(t('chatKey'))}</label><input id="cK" autocomplete="off" value="${esc(chatK())}"><div class="note">${esc(t('chatKeyNote'))}</div></div>
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
+ let code = '';
+ fetch('tools/chat-backend.gs', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(x => { code = x; s.q('#cCode').value = x; }).catch(() => {});
+ s.q('#cpC').onclick = async () => { const ta = s.q('#cCode'); try { await navigator.clipboard.writeText(code || ta.value); toast(t('copied')); } catch (e) { ta.focus(); ta.select(); try { document.execCommand('copy'); toast(t('copied')); } catch (e2) {} } };
+ s.q('#cx').onclick = () => done(s);
+ s.q('#ok').onclick = async () => {
+  const url = s.q('#cU').value.trim(); let key = s.q('#cK').value.trim();
+  if (!CHATRE.test(url)) { alert(t('chatBadUrl')); return; }
+  busy(t('loading'));
+  try {
+   const pg = await chatCall({ a: 'ping' }, url);
+   if (!pg || !pg.ok) throw new Error('ping');
+   if (!pg.claimed && key.length < 32) key = rndHex(24);
+   const cl = await chatCall({ a: 'claim', k: key }, url);
+   busy(false);
+   if (!cl.ok) { alert(t('chatTaken')); return; }
+  } catch (e) { busy(false); alert(t('chatNoReach')); return; }
+  LS.set('chatK', key); done(s);
+  if (url !== chatUrl()) await save(c => { c.chat = Object.assign({}, c.chat, { url }); }, 'chat room link');
+  toast(t('chatOn'), 3000);
+  const ib = $('#chatInbox'); if (ib) ib._load(); else chatInbox();
+ };
+}
 function addBtn(k) { return owner ? `<button class="btn pri" id="mAdd">${IC.add} ${esc(t(k))}</button>` : ''; }
 function moreBtn(kind, id) { return owner ? `<button class="ib" data-mm="${kind}:${id}" aria-label="more">${IC.more}</button>` : ''; }
 function wireList(s, kind) {
