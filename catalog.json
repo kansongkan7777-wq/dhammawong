@@ -106,18 +106,6 @@
    "cr": 0.705
   },
   {
-   "id": "mxn7d6er1hpn",
-   "added": 1797248521395,
-   "t": "ເລື່ອງລິງຕິດຕັງ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn7d6er1hpn-mxn7d6er.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn7d6er1hpn-mxnyxlu1.jpg",
-   "autoCover": true,
-   "cr": 0.7047
-  },
-  {
    "id": "mxn7dnmn1dkk",
    "added": 1797248543711,
    "t": "ສະຕິປັດຖານ໔",
@@ -301,7 +289,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:10:19.052Z",
+ "updated": "2026-12-15T15:10:46.696Z",
  "cal": {
   "info": {},
   "dates": {},
