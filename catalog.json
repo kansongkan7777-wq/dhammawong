@@ -317,9 +317,7 @@
    "cat": "lao",
    "file": "files/books/mxo78ppspxp6-mxo78pps.pdf",
    "type": "pdf",
-   "cover": "files/covers/mxo78ppspxp6-mxo78pps.jpg",
-   "autoCover": true,
-   "cr": 0.7048
+   "cover": "files/covers/mxo78ppspxp6-mxoqc200.jpg"
   },
   {
    "id": "mxo7a3ijuz31",
@@ -357,7 +355,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T13:17:00.205Z",
+ "updated": "2026-12-15T13:20:47.904Z",
  "cal": {
   "info": {},
   "dates": {},
