@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-22';
+const VER = '2026.12.15-23';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -681,7 +681,7 @@ function rBooks() {
  const body = $('#bBody');
  if (!C.books.length) { body.innerHTML = emptyHTML('noBooks'); return; }
  if (!list.length) { body.innerHTML = `<div class="empty">${esc(t('noFound'))}</div>`; return; }
- const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : ''}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl">● ${esc(t('downloaded'))}</div>` : ''}</button>`; };
+ const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : ''}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}" title="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`; };
  const cont = C.books.filter(b => prog[b.id] && progPct(b.id) < 100 && prog[b.id].p > (prog[b.id].n === 100 ? 1 : 1)).sort((x, y) => prog[y.id].ts - prog[x.id].ts).slice(0, 12);
  const shelf = (!q && catSel === 'all' && cont.length) ? `<div class="secT">${esc(t('cont'))}</div><div class="shelf">${cont.map(card).join('')}</div>` : '';
  if (catSel === 'all' && !q && C.cats.length > 1) {
