@@ -296,6 +296,18 @@
    "cover": "files/covers/mxnd8yy1uvqi-mxnyxlu1.jpg",
    "autoCover": true,
    "cr": 0.7048
+  },
+  {
+   "id": "mxo779zf3iaw",
+   "added": 1797308712267,
+   "t": "ຄາຖາທຳມະບົທ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxo779zf3iaw-mxo779zf.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxo779zf3iaw-mxo779zf.jpg",
+   "autoCover": true,
+   "cr": 0.7448
   }
  ],
  "albums": [
@@ -313,7 +325,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T02:55:07.375Z",
+ "updated": "2026-12-15T04:25:12.267Z",
  "cal": {
   "info": {},
   "dates": {},
