@@ -222,16 +222,6 @@
    "cover": "files/covers/mxnd8yy1uvqi-mxoqj86h.jpg"
   },
   {
-   "id": "mxo779zf3iaw",
-   "added": 1797308712267,
-   "t": "ຄາຖາທຳມະບົທ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxo779zf3iaw-mxo779zf.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxo779zf3iaw-mxorw63w.jpg"
-  },
-  {
    "id": "mxo78ppspxp6",
    "added": 1797308779312,
    "t": "ອານາປານະສະຕິ",
@@ -260,6 +250,16 @@
    "file": "files/books/mxo7bx47s1ev-mxo7bx47.pdf",
    "type": "pdf",
    "cover": "files/covers/mxo7bx47s1ev-mxopqcd8.jpg"
+  },
+  {
+   "id": "mxo779zf3iaw",
+   "added": 1797308712267,
+   "t": "ຄາຖາທຳມະບົທ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxo779zf3iaw-mxo779zf.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxo779zf3iaw-mxorw63w.jpg"
   }
  ],
  "albums": [
@@ -277,7 +277,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:10:58.817Z",
+ "updated": "2026-12-15T15:12:00.343Z",
  "cal": {
   "info": {},
   "dates": {},
