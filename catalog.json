@@ -313,7 +313,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T02:19:39.905Z",
+ "updated": "2026-12-15T02:47:58.964Z",
  "cal": {
   "info": {},
   "dates": {},
@@ -321,5 +321,11 @@
  },
  "chat": {},
  "donate": {},
- "teachers": {}
+ "teachers": {},
+ "labels": {
+  "lo": {
+   "hNext": "ວັນພຣະ",
+   "mDon": "ຕູ້ຈາຄະ"
+  }
+ }
 }
