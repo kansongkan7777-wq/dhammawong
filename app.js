@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-13';
+const VER = '2026.12.15-14';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -10,7 +10,7 @@ const MAXMB = 50;
 /* ---------- text ---------- */
 const L = {
  lo: {
-  home:'ໜ້າຫຼັກ', hListen:'ຟັງສຽງທັມ', hRead:'ອ່ານປຶ້ມ', hNext:'ວັນພະຖັດໄປ', hMsg:'ສົ່ງຂໍ້ຄວາມ', hContact:'ຕິດຕໍ່ພວກເຮົາ',
+  donName:'ຊື່ບັນຊີ', donNo:'ເລກບັນຊີ', donCur:'ສະກຸນເງິນ', donBank:'ທະນາຄານ', donAccs:'ບັນຊີ ແລະ QR ຮັບບໍລິຈາກ', donAdd:'ເພີ່ມບັນຊີ / ສະກຸນເງິນ', donRm:'ລົບບັນຊີນີ້', copyNo:'ສຳເນົາເລກບັນຊີ', donNoAcc:'ຍັງບໍ່ມີບັນຊີ ຫຼື QR. ກົດ “ແກ້ໄຂ” ເພື່ອເພີ່ມ', optional:'ບໍ່ບັງຄັບ', lblEdit:'ແກ້ໄຂຊື່ປຸ່ມ ແລະ ເມນູ', lblNote:'ຊື່ໃໝ່ຈະເຫັນທຸກຄົນ. ປ່ອຍວ່າງ = ໃຊ້ຊື່ເດີມ. ພາສາ:', lblDef:'ຊື່ເດີມ', lblReset:'ກັບຄືນຊື່ເດີມທັງໝົດ', home:'ໜ້າຫຼັກ', hListen:'ຟັງສຽງທັມ', hRead:'ອ່ານປຶ້ມ', hNext:'ວັນພະຖັດໄປ', hMsg:'ສົ່ງຂໍ້ຄວາມ', hContact:'ຕິດຕໍ່ພວກເຮົາ',
   radio:'ວິທະຍຸທັມ', radioSub:'ກົດເທື່ອດຽວ ຟັງທັມຕໍ່ເນື່ອງ', radioOn:'ກຳລັງຫຼິ້ນ', radioPause:'ຢຸດໄວ້', noRadio:'ຍັງບໍ່ມີສຽງທັມ', noRadioOff:'ບໍ່ມີອິນເຕີເນັດ ແລະ ຍັງບໍ່ໄດ້ເກັບສຽງໄວ້ໃນເຄື່ອງ',
   contHead:'ເຮັດຕໍ່ຈາກເທື່ອກ່ອນ', contListen:'ຟັງຕໍ່', searchAll:'ຄົ້ນຫາ ປຶ້ມ ສຽງທັມ ອາຈານ…', sTeachers:'ອາຈານ', sFolders:'ໂຟນເດີ', sClips:'ສຽງທັມ',
   tz0:'ປົກກະຕິ', tz1:'ໃຫຍ່', tz2:'ໃຫຍ່ຫຼາຍ', tzA:'ກ', shareIt:'ແບ່ງປັນ', shareVia:'ແບ່ງປັນຜ່ານ', copyLink:'ກັອບປີ້ລິ້ງ', linkCopied:'ກັອບປີ້ລິ້ງແລ້ວ',
@@ -49,7 +49,7 @@ const L = {
   cal:"ປະຕິທິນ", calTitle:"ປະຕິທິນພຸດ", calOf:"ປະຕິທິນ", otherMonths:"ເບິ່ງເດືອນອື່ນໆ", vMonth:"ເດືອນ", vYear:"ປີ", be:"ພ.ສ.", today:"ມື້ນີ້", tomorrow:"ມື້ອື່ນ", yesterday:"ມື້ວານ", inDays:"ອີກ {n} ມື້", daysAgo:"{n} ມື້ກ່ອນ", sutta:"ພຣະສູດ", source:"ທີ່ມາ", readSutta:"ອ່ານພຣະສູດ", suttaSoon:"ຄຳແປພາສາລາວຂອງພຣະສູດນີ້ ກຳລັງກວດທານ ແລະ ຈະເພີ່ມໃນໄວໆນີ້", suttaOwner:"ວາງຄຳແປພຣະສູດຈາກພຣະໄຕປິດົກພາສາລາວທີ່ເຊື່ອຖືໄດ້ ໂດຍກົດ ⋮ › ແກ້ໄຂ", importantDays:"ວັນສຳຄັນ", inMonth:"ວັນພຣະ ແລະ ວັນສຳຄັນໃນເດືອນນີ້", noEvent:"ມື້ນີ້ບໍ່ແມ່ນວັນພຣະ ຫຼື ວັນສຳຄັນ", addCal:"ເພີ່ມໃສ່ປະຕິທິນໂທລະສັບ", gcalNote:"ເປີດ Google Calendar ແລ້ວກົດບັນທຶກ. ຕັ້ງການແຈ້ງເຕືອນໄດ້ໃນນັ້ນ.", icsBtn:"ດາວໂຫຼດໄຟລ໌ປະຕິທິນ (.ics)", icsNote:"ເປີດໄຟລ໌ແລ້ວກົດເພີ່ມ. ໂທລະສັບຈະແຈ້ງເຕືອນ 6 ໂມງແລງມື້ກ່ອນ ແລະ 6 ໂມງເຊົ້າມື້ນັ້ນ ເຖິງວ່າຈະບໍ່ໄດ້ເປີດແອັບ.", icsDone:"ດາວໂຫຼດແລ້ວ ເປີດໄຟລ໌ເພື່ອເພີ່ມໃສ່ປະຕິທິນ", icsYear:"ເພີ່ມວັນສຳຄັນປີ {y} ໃສ່ໂທລະສັບ", icsYearPhra:"ເພີ່ມວັນສຳຄັນ ແລະ ວັນພຣະທັງປີ {y}", fromCal:"ຈາກປະຕິທິນ", openCal:"ເປີດປະຕິທິນ", addDay:"ເພີ່ມວັນສຳຄັນ", editDay:"ແກ້ໄຂວັນສຳຄັນ", date:"ວັນທີ", meaning:"ຄວາມໝາຍ ແລະ ປະຫວັດ", timeL:"ເວລາ", suttaName:"ຊື່ພຣະສູດ", suttaRef:"ທີ່ມາໃນພຣະໄຕປິດົກ", suttaText:"ຄຳແປພຣະສູດ (ວາງຈາກພຣະໄຕປິດົກພາສາລາວ)", allYears:"ຊື່ ຄວາມໝາຍ ແລະ ພຣະສູດ ໃຊ້ທຸກປີ. ວັນທີແມ່ນສະເພາະປີນີ້.", allPhra:"ໃຊ້ກັບວັນພຣະທຸກມື້.", hiddenDay:"ເຊື່ອງໄວ້", restore:"ກົດເພື່ອສະແດງຄືນ", calRange:"ປະຕິທິນມີຂໍ້ມູນປີ 2025–2031", calSrc:"ວັນພຣະ ແລະ ວັນສຳຄັນ ຄຳນວນຕາມຈັນທະຄະຕິລາວ ແລະ ກວດກັບວັນບຸນທາງການຂອງລາວ.", dateOutYear:"ວັນທີຕ້ອງຢູ່ໃນປີ", phraShort:"ວັນພຣະ",
  },
  th: {
-  home:'หน้าแรก', hListen:'ฟังเสียงธรรม', hRead:'อ่านหนังสือ', hNext:'วันพระถัดไป', hMsg:'ส่งข้อความ', hContact:'ติดต่อเรา',
+  donName:'ชื่อบัญชี', donNo:'เลขบัญชี', donCur:'สกุลเงิน', donBank:'ธนาคาร', donAccs:'บัญชีและ QR รับบริจาค', donAdd:'เพิ่มบัญชี / สกุลเงิน', donRm:'ลบบัญชีนี้', copyNo:'คัดลอกเลขบัญชี', donNoAcc:'ยังไม่มีบัญชีหรือ QR กด “แก้ไข” เพื่อเพิ่ม', optional:'ไม่บังคับ', lblEdit:'แก้ไขชื่อปุ่มและเมนู', lblNote:'ชื่อใหม่ทุกคนจะเห็น เว้นว่าง = ใช้ชื่อเดิม ภาษา:', lblDef:'ชื่อเดิม', lblReset:'กลับเป็นชื่อเดิมทั้งหมด', home:'หน้าแรก', hListen:'ฟังเสียงธรรม', hRead:'อ่านหนังสือ', hNext:'วันพระถัดไป', hMsg:'ส่งข้อความ', hContact:'ติดต่อเรา',
   radio:'วิทยุธรรมะ', radioSub:'กดครั้งเดียว ฟังธรรมต่อเนื่อง', radioOn:'กำลังเล่น', radioPause:'หยุดไว้', noRadio:'ยังไม่มีเสียงธรรม', noRadioOff:'ไม่มีอินเทอร์เน็ต และยังไม่ได้เก็บเสียงไว้ในเครื่อง',
   contHead:'ทำต่อจากครั้งก่อน', contListen:'ฟังต่อ', searchAll:'ค้นหา หนังสือ เสียงธรรม อาจารย์…', sTeachers:'อาจารย์', sFolders:'โฟลเดอร์', sClips:'เสียงธรรม',
   tz0:'ปกติ', tz1:'ใหญ่', tz2:'ใหญ่มาก', tzA:'ก', shareIt:'แชร์', shareVia:'แชร์ผ่าน', copyLink:'คัดลอกลิงก์', linkCopied:'คัดลอกลิงก์แล้ว',
@@ -88,7 +88,7 @@ const L = {
   cal:"ปฏิทิน", calTitle:"ปฏิทินพุทธ", calOf:"ปฏิทิน", otherMonths:"ดูเดือนอื่นๆ", vMonth:"เดือน", vYear:"ปี", be:"พ.ศ.", today:"วันนี้", tomorrow:"พรุ่งนี้", yesterday:"เมื่อวาน", inDays:"อีก {n} วัน", daysAgo:"{n} วันก่อน", sutta:"พระสูตร", source:"ที่มา", readSutta:"อ่านพระสูตร", suttaSoon:"คำแปลของพระสูตรนี้กำลังตรวจทาน และจะเพิ่มเร็วๆ นี้", suttaOwner:"วางคำแปลพระสูตรจากพระไตรปิฎกฉบับที่เชื่อถือได้ โดยกด ⋮ › แก้ไข", importantDays:"วันสำคัญ", inMonth:"วันพระและวันสำคัญในเดือนนี้", noEvent:"วันนี้ไม่ใช่วันพระหรือวันสำคัญ", addCal:"เพิ่มลงปฏิทินโทรศัพท์", gcalNote:"เปิด Google Calendar แล้วกดบันทึก ตั้งการแจ้งเตือนได้ในนั้น", icsBtn:"ดาวน์โหลดไฟล์ปฏิทิน (.ics)", icsNote:"เปิดไฟล์แล้วกดเพิ่ม โทรศัพท์จะแจ้งเตือน 6 โมงเย็นวันก่อน และ 6 โมงเช้าวันนั้น แม้ไม่ได้เปิดแอป", icsDone:"ดาวน์โหลดแล้ว เปิดไฟล์เพื่อเพิ่มลงปฏิทิน", icsYear:"เพิ่มวันสำคัญปี {y} ลงโทรศัพท์", icsYearPhra:"เพิ่มวันสำคัญและวันพระทั้งปี {y}", fromCal:"จากปฏิทิน", openCal:"เปิดปฏิทิน", addDay:"เพิ่มวันสำคัญ", editDay:"แก้ไขวันสำคัญ", date:"วันที่", meaning:"ความหมายและประวัติ", timeL:"เวลา", suttaName:"ชื่อพระสูตร", suttaRef:"ที่มาในพระไตรปิฎก", suttaText:"คำแปลพระสูตร (วางจากพระไตรปิฎก)", allYears:"ชื่อ ความหมาย และพระสูตร ใช้ทุกปี ส่วนวันที่ใช้เฉพาะปีนี้", allPhra:"ใช้กับวันพระทุกวัน", hiddenDay:"ซ่อนไว้", restore:"กดเพื่อแสดงอีกครั้ง", calRange:"ปฏิทินมีข้อมูลปี 2025–2031", calSrc:"วันพระและวันสำคัญคำนวณตามจันทรคติลาว และตรวจกับวันบุญทางการของลาว", dateOutYear:"วันที่ต้องอยู่ในปี", phraShort:"วันพระ",
  },
  en: {
-  home:'Home', hListen:'Listen', hRead:'Read books', hNext:'Next holy day', hMsg:'Send a message', hContact:'Contact us',
+  donName:'Account name', donNo:'Account number', donCur:'Currency', donBank:'Bank', donAccs:'Donation accounts and QR', donAdd:'Add an account / currency', donRm:'Remove this account', copyNo:'Copy number', donNoAcc:'No account or QR yet. Tap Edit to add one', optional:'optional', lblEdit:'Rename buttons and menu', lblNote:'Everyone sees the new names. Leave empty to keep the original. Language:', lblDef:'Original', lblReset:'Back to the original names', home:'Home', hListen:'Listen', hRead:'Read books', hNext:'Next holy day', hMsg:'Send a message', hContact:'Contact us',
   radio:'Dhamma radio', radioSub:'One tap plays talks one after another', radioOn:'Playing', radioPause:'Paused', noRadio:'No talks yet', noRadioOff:'No internet, and no talks kept on this phone',
   contHead:'Pick up where you left off', contListen:'Keep listening', searchAll:'Search books, talks, teachers…', sTeachers:'Teachers', sFolders:'Folders', sClips:'Talks',
   tz0:'Normal', tz1:'Large', tz2:'Extra large', tzA:'A', shareIt:'Share', shareVia:'Share via', copyLink:'Copy link', linkCopied:'Link copied',
@@ -175,13 +175,22 @@ const TAGLINE = 'ລວບລວມ ເຜີຍແຜ່ ຊົງຈຳໄວ�
  document.getElementById('spName').textContent = APPNAME[lang];
  document.getElementById('spQ').textContent = TAGLINE;
  let gone = false;
- const nmo = document.getElementById('namo'), rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
- const namoOff = () => { if (nmo && !nmo.classList.contains('out')) { nmo.classList.add('out'); setTimeout(() => nmo.remove(), 800); } };
- const hide = () => { if (gone) return; gone = true; namoOff(); sp.classList.add('out'); setTimeout(() => sp.remove(), 600); };
- sp.addEventListener('click', hide); if (nmo) nmo.addEventListener('click', hide);
- // first the homage to the Buddha (Namo), then the logo; a tap anywhere skips both
- if (nmo) setTimeout(namoOff, rm ? 1500 : 3600);
- setTimeout(hide, (nmo ? (rm ? 1500 : 3600) : 0) + (rm ? 1200 : 2400));
+ const rm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+ // aim the light from the two top corners at the Bodhi tree
+ const aim = () => {
+  const lg = sp.querySelector('.sp-logo'); if (!lg || !lg.getBoundingClientRect) return;
+  const r = lg.getBoundingClientRect(), W = window.innerWidth || 390, H = window.innerHeight || 844;
+  const x = (r.left + r.width / 2) || W / 2, y = (r.top + r.height * 0.5) || H * 0.55;
+  const d = Math.hypot(x, y) || H;
+  sp.style.setProperty('--ba', (Math.atan2(y, x) * 180 / Math.PI).toFixed(1) + 'deg');
+  sp.style.setProperty('--bl', Math.round(d * 1.35) + 'px');
+  sp.style.setProperty('--bw', Math.round(Math.max(r.width || 0, Math.min(W, H) * 0.5) * 1.15) + 'px');
+ };
+ try { aim(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { aim(); } catch (e) {} }); window.addEventListener('resize', aim); } catch (e) {}
+ const hide = () => { if (gone) return; gone = true; window.removeEventListener('resize', aim); sp.classList.add('out'); setTimeout(() => sp.remove(), 600); };
+ // one opening page: the homage to the Buddha (Namo), the tree and the name; a tap anywhere skips it
+ sp.addEventListener('click', hide);
+ setTimeout(hide, rm ? 2600 : 6200);
 })();
 let tok = LS.get('tok', '');
 let owner = !!tok;
@@ -192,7 +201,7 @@ let favs = new Set(LS.get('favs', []));
 let pos = LS.get('pos', {});
 let DL = new Set();
 let C = null;
-const t = k => (L[lang] && L[lang][k]) || L.lo[k] || k;
+const t = k => { const o = C && C.labels && C.labels[lang]; return (o && typeof o[k] === 'string' && o[k]) || (L[lang] && L[lang][k]) || L.lo[k] || k; }; // owner's own names for buttons come first
 const LANGS = [['lo', 'ພາສາລາວ', 'ລາວ'], ['th', 'ภาษาไทย', 'ไทย'], ['en', 'English', 'EN']];
 const nm = o => !o ? '' : typeof o === 'string' ? o : (o[lang] || o.lo || o.th || '');
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -202,7 +211,7 @@ function defCat() {
   cats: [{ id: 'lao', name: { lo: 'ປຶ້ມລາວ', th: 'หนังสือลาว', en: 'Lao books' } }, { id: 'thai', name: { lo: 'ປຶ້ມໄທ', th: 'หนังสือไทย', en: 'Thai books' } }],
   books: [], albums: [], tracks: [], yt: [], menu: { news: [], groups: [], contact: '' } };
 }
-function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; calNorm(c); if (!c.chat || typeof c.chat !== 'object') c.chat = {}; if (!c.donate || typeof c.donate !== 'object') c.donate = {}; if (!c.teachers || typeof c.teachers !== 'object' || Array.isArray(c.teachers)) c.teachers = {}; for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
+function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; calNorm(c); if (!c.chat || typeof c.chat !== 'object') c.chat = {}; if (!c.donate || typeof c.donate !== 'object') c.donate = {}; if (c.labels && (typeof c.labels !== 'object' || Array.isArray(c.labels))) delete c.labels; if (!c.teachers || typeof c.teachers !== 'object' || Array.isArray(c.teachers)) c.teachers = {}; for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
 const catOf = id => C.cats.find(c => c.id === id);
 const albumOf = id => C.albums.find(a => a.id === id);
 const tracksOf = id => C.tracks.filter(x => x.al === id);
@@ -213,6 +222,8 @@ function toast(msg, ms = 2600) { const e = $('#toast'); e.textContent = msg; e.c
 function busy(msg) { const e = $('#busy'); if (msg === false) { e.classList.add('hide'); return; } $('#busyT').textContent = msg; e.classList.remove('hide'); }
 const IC = {
  radio: '<svg viewBox="0 0 24 24"><path d="M3.2 6.3 16.6 1l.7 1.9L8.9 6H20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8c0-.8.5-1.5 1.2-1.7zM7 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm6 0v2h7v-2zm0 4v2h5v-2z"/></svg>',
+ copy: '<svg viewBox="0 0 24 24"><path d="M16 1H5a2 2 0 0 0-2 2v13h2V3h11zm3 4H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H9V7h10z"/></svg>',
+ donbox: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.6a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zm0 1.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM3.6 7.6h16.8c.6 0 1.1.5 1.1 1.1v1.3c0 .6-.5 1.1-1.1 1.1H3.6c-.6 0-1.1-.5-1.1-1.1V8.7c0-.6.5-1.1 1.1-1.1zm5.4 1.05h6v.95H9zM4 11.8h16v8.1c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6zM12 19.9c-2.5-1.6-3.6-2.8-3.6-4.1 0-1 .8-1.7 1.7-1.7.8 0 1.4.4 1.9 1 .5-.6 1.1-1 1.9-1 .9 0 1.7.7 1.7 1.7 0 1.3-1.1 2.5-3.6 4.1z"/></svg>',
  gift: '<svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7h2v5h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1zm5 0V6a1 1 0 1 1 1 1zM4 13v7a1 1 0 0 0 1 1h6v-8zm9 8h6a1 1 0 0 0 1-1v-7h-7z"/></svg>',
  search: '<svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>',
  bell: '<svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.45-2h-4.9A2.5 2.5 0 0 0 12 22zm7-6V11a7 7 0 0 0-5.5-6.84V3.5a1.5 1.5 0 0 0-3 0v.66A7 7 0 0 0 5 11v5l-2 2v1h18v-1z"/></svg>',
@@ -407,6 +418,7 @@ function render() {
  qa('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
  ['home', 'audio', 'books', 'yt'].forEach(v => $('#v-' + v).classList.toggle('hide', v !== tab));
  $('#fab').classList.toggle('hide', !owner || tab === 'home');
+ $('#donBtn').classList.toggle('hide', tab !== 'home'); $('#donBtn').setAttribute('aria-label', t('mDon')); $('#donBtn').title = t('mDon'); $('#hd').classList.toggle('dn', tab === 'home');
  if (tab === 'home') rHome(); else if (tab === 'books') rBooks(); else if (tab === 'audio') rAudio(); else rYt();
  rTeacher();
  const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
@@ -439,7 +451,7 @@ function lastTrack() { const l = LS.get('lastT', null), tr = l && C.tracks.find(
 function rHome() {
  const b = $('#hBody'), q = ($('#hq').value || '').trim().toLowerCase();
  if (q) { b.innerHTML = searchAllHTML(q); hydrate(b); return; }
- const nh = nextHoly(), chatOk = owner || chatUrl();
+ const nh = nextHoly();
  const tile = (k, ic, lab, sub, cls = '') => `<button class="tile ${cls}" data-h="${k}"><span class="ti">${ic}</span><b>${esc(t(lab))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
  const lt = lastTrack(), cb = contBooks().slice(0, 3);
  const cont = (lt || cb.length) ? `<div class="secT">${esc(t('contHead'))}</div>` +
@@ -447,8 +459,7 @@ function rHome() {
   cb.map(x => `<button class="row hc" data-cb="${esc(x.id)}"><span class="ic">${IC.book}</span><span class="tt"><b>${esc(t('cont'))}: ${esc(x.t)}</b><small>${x.type === 'pdf' ? esc(t('page')) + ' ' + prog[x.id].p : progPct(x.id) + '%'}</small></span><span class="chev">${IC.chev}</span></button>`).join('') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
   <div class="tiles">${tile('audio', IC.play, 'hListen', C.tracks.length ? C.tracks.length + ' ' + t('clips') : '')}${tile('books', IC.book, 'hRead', C.books.length ? C.books.length + ' ' + t('bookN') : '')}
-  ${tile('holy', IC.buddha, 'hNext', nh ? evName(nh) + ' · ' + relTxt(nh.date) : '')}${tile('msg', IC.msg, chatOk ? 'hMsg' : 'hContact', '')}</div>
-  ${tile('donate', IC.gift, 'mDon', '', 'wide')}${cont}`;
+  ${tile('holy', IC.buddha, 'hNext', nh ? evName(nh) + ' · ' + relTxt(nh.date) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
  hydrate(b); updRadio();
 }
 function searchAllHTML(q) {
@@ -478,6 +489,7 @@ function homeClick(e) {
   if (k === 'holy') { const nh = nextHoly(); return nh ? daySheet(nh.date) : openCal('month'); }
   if (k === 'msg') return (owner || chatUrl()) ? openChat() : linksSheet('groups');
   if (k === 'donate') return donateSheet();
+  if (k === 'lbl') return labelsForm();
  }
  if ((x = g('[data-ct]'))) return playTrackIn(x.dataset.ct);
  if ((x = g('[data-cb]'))) { const bk = C.books.find(y => y.id === x.dataset.cb); if (bk) openBook(bk); return; }
@@ -519,46 +531,114 @@ function openHash() {
 const DON_T = 'ร่วมบุญเผยแพร่ธรรมะ';
 const DON_B = 'แอปธรรมะวงศ์เปิดให้ฟังและอ่านธรรมะฟรีสำหรับทุกคน เงินบริจาคจะนำไปใช้เผยแพร่ธรรมะ เช่น ค่าดูแลแอป ค่าบันทึกเสียงและจัดทำหนังสือ และช่วยให้ผู้จัดทำทำงานนี้ต่อไปได้ ร่วมบุญได้ตามกำลังศรัทธา อนุโมทนาบุญ';
 const donT = () => C.donate.t != null ? C.donate.t : DON_T, donB = () => C.donate.b != null ? C.donate.b : DON_B;
+// donation accounts: the owner types each one in the app (currency, bank, account name, number, QR); nothing is filled in for them
+const donAccs = () => { const d = C.donate || {}; if (Array.isArray(d.acc)) return d.acc; return d.qr ? [{ id: 'q0', cur: '', qr: d.qr }] : []; };
+const DON_CUR = ['ກີບ (LAK)', 'ບາດ (THB)', 'ໂດລາ (USD)', 'ຢວນ (CNY)', 'ດົ່ງ (VND)', 'ຢູໂຣ (EUR)'];
+async function copyTxt(v) { try { await navigator.clipboard.writeText(v); } catch (e) { const ta = document.createElement('textarea'); ta.value = v; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (x) {} ta.remove(); } toast(t('copied')); }
+async function saveQr(p) {
+ try { const bl = await blobOf(p); const u = URL.createObjectURL(bl), x = document.createElement('a'); x.href = u; x.download = 'dhammawong-qr.' + (extOf(p) || 'jpg'); document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
+ catch (e) { alert(t('dlFail') + ' ' + e.message); }
+}
 function donateSheet() {
- const d = C.donate, tt = donT(), bb = donB();
- const s = sheet(`<div class="don"><div class="don-ic">${IC.gift}</div>${tt ? `<h2>${esc(tt)}</h2>` : `<h2>${esc(t('mDon'))}</h2>`}<div class="orn"><i></i>${IC.lotus}<i></i></div>
+ const tt = donT(), bb = donB(), ac = donAccs();
+ const card = (e, i) => `<div class="dacc">
+  ${(e.cur || e.bank) ? `<div class="dah">${e.cur ? `<span class="dcur">${esc(e.cur)}</span>` : ''}${e.bank ? `<b>${esc(e.bank)}</b>` : ''}</div>` : ''}
+  ${e.name ? `<div class="dan">${esc(t('donName'))}: <b>${esc(e.name)}</b></div>` : ''}
+  ${e.no ? `<div class="dno"><span>${esc(e.no)}</span><button class="btn" data-cp="${i}">${IC.copy || ''} ${esc(t('copyNo'))}</button></div>` : ''}
+  ${e.qr ? `<div class="don-qr"><img data-p="${esc(e.qr)}" alt="QR"></div><button class="btn pri" data-sq="${i}">${IC.dl} ${esc(t('donSaveQr'))}</button>` : ''}
+ </div>`;
+ const s = sheet(`<div class="don"><div class="don-ic">${IC.donbox}</div>${tt ? `<h2>${esc(tt)}</h2>` : `<h2>${esc(t('mDon'))}</h2>`}<div class="orn"><i></i>${IC.lotus}<i></i></div>
   ${bb ? `<p class="don-b">${linkify(bb)}</p>` : ''}
-  ${d.qr ? `<div class="don-qr"><img data-p="${esc(d.qr)}" alt="QR"></div><button class="btn pri" id="dS">${IC.dl} ${esc(t('donSaveQr'))}</button><div class="note">${esc(t('donHint'))}</div>` : owner ? `<div class="note">${esc(t('donNoQr'))}</div>` : ''}</div>
+  ${ac.map(card).join('')}
+  ${ac.some(e => e.qr) ? `<div class="note">${esc(t('donHint'))}</div>` : ''}
+  ${!ac.length && owner ? `<div class="note">${esc(t('donNoAcc'))}</div>` : ''}</div>
   ${owner ? `<button class="btn" id="dE">${IC.edit} ${esc(t('donEdit'))}</button>` : ''}<button class="btn" id="cC">${esc(t('close'))}</button>`);
  hydrate(s);
  s.q('#cC').onclick = () => done(s);
- const sv = s.q('#dS'); if (sv) sv.onclick = async () => {
-  try { const bl = await blobOf(d.qr); const u = URL.createObjectURL(bl), x = document.createElement('a'); x.href = u; x.download = 'dhammawong-qr.' + (extOf(d.qr) || 'jpg'); document.body.appendChild(x); x.click(); x.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000); }
-  catch (e) { alert(t('dlFail') + ' ' + e.message); }
- };
+ s.addEventListener('click', e => {
+  const c = e.target.closest('[data-cp]'), q = e.target.closest('[data-sq]');
+  if (c) { const x = ac[+c.dataset.cp]; if (x && x.no) copyTxt(x.no); }
+  if (q) { const x = ac[+q.dataset.sq]; if (x && x.qr) saveQr(x.qr); }
+ });
  const ed = s.q('#dE'); if (ed) ed.onclick = () => { done(s); donateForm(); };
 }
 function donateForm() {
  if (!owner) return;
- const d = C.donate;
+ const old = donAccs().map(e => Object.assign({}, e));
+ let n = 0;
+ const ent = e => { const k = 'a' + (n++); return `<div class="dacc ed" data-k="${k}" data-id="${esc(e.id || '')}" data-qr="${esc(e.qr || '')}">
+  <button class="ib dx" data-rm="${k}" aria-label="${esc(t('donRm'))}" title="${esc(t('donRm'))}">${IC.close || '✕'}</button>
+  <div class="fld"><label>${esc(t('donCur'))}</label><input class="eCur" list="curL" value="${esc(e.cur || '')}"></div>
+  <div class="fld"><label>${esc(t('donBank'))} · ${esc(t('optional'))}</label><input class="eBank" value="${esc(e.bank || '')}"></div>
+  <div class="fld"><label>${esc(t('donName'))} · ${esc(t('optional'))}</label><input class="eName" value="${esc(e.name || '')}"></div>
+  <div class="fld"><label>${esc(t('donNo'))}</label><input class="eNo" inputmode="text" autocomplete="off" value="${esc(e.no || '')}"></div>
+  <div class="fld"><label>${esc(t('donQr'))} · ${esc(t('optional'))}</label>${fileBox('q' + k, t('pickImg'), 'image/*')}<div class="eQp" style="margin-top:8px">${e.qr ? `<img data-p="${esc(e.qr)}" style="width:110px;border-radius:8px;background:#fff">` : ''}</div>${e.qr ? `<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" class="eQx" style="width:auto"> ${esc(t('donQrRm'))}</label>` : ''}</div>
+ </div>`; };
  const s = sheet(`<h2>${esc(t('donEdit'))}</h2>
   <div class="fld"><label>${esc(t('donTitle'))}</label><input id="fT" value="${esc(donT())}"></div>
   <div class="fld"><label>${esc(t('donBody'))}</label><textarea id="fB" rows="6">${esc(donB())}</textarea><button class="btn" id="fR" style="margin-top:6px">${esc(t('donReset'))}</button></div>
-  <div class="fld"><label>${esc(t('donQr'))}</label>${fileBox('fQ', t('pickImg'), 'image/*')}<div id="fQp" style="margin-top:8px">${d.qr ? `<img data-p="${esc(d.qr)}" style="width:120px;border-radius:8px;background:#fff">` : ''}</div>${d.qr ? `<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fQx" style="width:auto"> ${esc(t('donQrRm'))}</label>` : ''}</div>
+  <div class="secT">${esc(t('donAccs'))}</div><datalist id="curL">${DON_CUR.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+  <div id="fA">${old.map(ent).join('')}</div>
+  <button class="btn" id="fAdd">＋ ${esc(t('donAdd'))}</button>
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
  hydrate(s);
+ const box = s.q('#fA');
  s.q('#fR').onclick = () => { s.q('#fT').value = DON_T; s.q('#fB').value = DON_B; };
- s.q('#fQ').onchange = e => { const f = e.target.files[0]; s.q('#fQp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:120px;border-radius:8px;background:#fff">` : ''; s.q('#fQL').textContent = f ? f.name : t('pickImg'); };
+ s.q('#fAdd').onclick = () => { box.insertAdjacentHTML('beforeend', ent({})); const l = box.lastElementChild; const i = l && l.querySelector('.eCur'); if (i) i.focus(); };
+ box.addEventListener('click', e => { const r = e.target.closest('[data-rm]'); if (r) { const el = box.querySelector(`[data-k="${r.dataset.rm}"]`); if (el) el.remove(); } });
+ box.addEventListener('change', e => {
+  const f = e.target.type === 'file' && e.target.files[0]; if (!e.target.closest('.filebox')) return;
+  const el = e.target.closest('.dacc'); el.querySelector('.eQp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:110px;border-radius:8px;background:#fff">` : '';
+  el.querySelector('.filebox span').textContent = f ? f.name : t('pickImg');
+ });
  s.q('#cx').onclick = () => done(s);
  s.q('#ok').onclick = async () => {
-  const nt = s.q('#fT').value.trim(), nb = s.q('#fB').value.trim(), f = s.q('#fQ').files[0], rm = s.q('#fQx') && s.q('#fQx').checked;
-  let blob = null, ext = 'jpg';
-  if (f) { if (f.size <= 2.5 * 1048576 && /^image\/(png|jpeg|webp)$/.test(f.type)) { blob = f; ext = f.type === 'image/png' ? 'png' : f.type === 'image/webp' ? 'webp' : 'jpg'; } else { try { blob = await resizeImg(f, 1400); } catch (e) { alert(t('dlFail')); return; } } }
+  const nt = s.q('#fT').value.trim(), nb = s.q('#fB').value.trim(), rows = [];
+  for (const el of box.querySelectorAll('.dacc')) {
+   const v = c => (el.querySelector(c).value || '').trim();
+   const f = el.querySelector('input[type=file]').files[0], rm = el.querySelector('.eQx') && el.querySelector('.eQx').checked;
+   const r = { id: el.dataset.id || uid(), cur: v('.eCur'), bank: v('.eBank'), name: v('.eName'), no: v('.eNo'), oldQr: el.dataset.qr || '', rm, blob: null, ext: 'jpg' };
+   if (f) { if (f.size <= 2.5 * 1048576 && /^image\/(png|jpeg|webp)$/.test(f.type)) { r.blob = f; r.ext = f.type === 'image/png' ? 'png' : f.type === 'image/webp' ? 'webp' : 'jpg'; } else { try { r.blob = await resizeImg(f, 1400); } catch (e) { alert(t('dlFail')); return; } } }
+   if (!r.no && !r.blob && (!r.oldQr || r.rm)) continue; // a card with no number and no QR is dropped
+   rows.push(r);
+  }
   done(s);
   const ok = await save(c => {
    const files = [], dn = c.donate || (c.donate = {});
    if (nt === DON_T) delete dn.t; else dn.t = nt;
    if (nb === DON_B) delete dn.b; else dn.b = nb;
-   if (blob) { if (dn.qr) files.push({ path: dn.qr, del: true }); dn.qr = 'files/donate/qr-' + uid() + '.' + ext; files.push({ path: dn.qr, blob, name: 'QR' }); }
-   else if (rm && dn.qr) { files.push({ path: dn.qr, del: true }); delete dn.qr; }
+   const before = new Set((Array.isArray(dn.acc) ? dn.acc : []).map(e => e.qr).concat(dn.qr ? [dn.qr] : []).filter(Boolean)), keep = new Set();
+   dn.acc = rows.map(r => {
+    const e = { id: r.id }; ['cur', 'bank', 'name', 'no'].forEach(k => { if (r[k]) e[k] = r[k]; });
+    if (r.blob) { e.qr = 'files/donate/qr-' + uid() + '.' + r.ext; files.push({ path: e.qr, blob: r.blob, name: 'QR' }); }
+    else if (r.oldQr && !r.rm) { e.qr = r.oldQr; keep.add(r.oldQr); }
+    return e;
+   });
+   delete dn.qr;
+   before.forEach(p => { if (!keep.has(p)) files.push({ path: p, del: true }); });
+   if (!dn.acc.length) delete dn.acc;
    return files;
   }, 'donation section');
   if (ok) donateSheet();
+ };
+}
+// owner renames the home buttons, the donation icon and the side-menu items; saved in the catalog so every viewer sees them (per language)
+const LBL_KEYS = [['home', ['radio', 'hListen', 'hRead', 'hNext', 'mDon']], ['menu', ['mNews', 'mChat', 'mLinks', 'settings']]];
+const defLbl = k => (L[lang] && L[lang][k]) || L.lo[k] || k;
+function labelsForm() {
+ if (!owner) return;
+ const cur = (C.labels && C.labels[lang]) || {}, ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1];
+ const s = sheet(`<h2>${esc(t('lblEdit'))}</h2><div class="note">${esc(t('lblNote'))} ${esc(ln)}</div>
+  ${LBL_KEYS.map(([g, ks]) => `<div class="secT">${esc(defLbl(g))}</div>` + ks.map(k => `<div class="fld"><label>${esc(t('lblDef'))}: ${esc(defLbl(k))}</label><input data-lk="${k}" placeholder="${esc(defLbl(k))}" value="${esc(cur[k] || '')}"></div>`).join('')).join('')}
+  <button class="btn" id="lR">${esc(t('lblReset'))}</button>
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
+ s.q('#lR').onclick = () => s.querySelectorAll('[data-lk]').forEach(i => { i.value = ''; });
+ s.q('#cx').onclick = () => done(s);
+ s.q('#ok').onclick = async () => {
+  const nv = {}; s.querySelectorAll('[data-lk]').forEach(i => { const v = i.value.trim(); if (v && v !== defLbl(i.dataset.lk)) nv[i.dataset.lk] = v; });
+  done(s);
+  const ok = await save(c => { if (!c.labels || typeof c.labels !== 'object') c.labels = {}; if (Object.keys(nv).length) c.labels[lang] = nv; else delete c.labels[lang]; if (!Object.keys(c.labels).length) delete c.labels; return []; }, 'button names');
+  if (ok) render();
  };
 }
 function emptyHTML(k) { return `<div class="empty"><div class="eart"><img src="icons/logo.png" alt=""></div><div>${esc(t(k))}</div>${owner ? `<div class="note">${esc(t('ownerAdd'))}</div>` : ''}</div>`; }
@@ -1159,7 +1239,7 @@ async function loadTrack(play) {
  if (play) au.play().catch(e => { if (!navigator.onLine && !DL.has(tr.file)) toast(t('openErr'), 4000); });
  if ('mediaSession' in navigator) {
   const a = albumOf(tr.al);
-  const art = [{ src: new URL('icons/icon-512.png', location.href).href, sizes: '512x512', type: 'image/png' }];
+  const art = [{ src: new URL('icons/app-512.png', location.href).href, sizes: '512x512', type: 'image/png' }];
   try { navigator.mediaSession.metadata = new MediaMetadata({ title: tr.t, artist: a ? (a.a || a.t) : '', album: a ? a.t : '', artwork: art }); } catch (e) {}
  }
  updPlayer(); const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
@@ -1535,6 +1615,7 @@ $('#hBody').onclick = homeClick;
 $('#hq').oninput = rHome;
 $('#hTz').onclick = () => { const z = (LS.get('tsz', 0) + 1) % 3; setTsz(z); toast(t('fontSize') + ': ' + t('tz' + z)); };
 $('#setBtn').onclick = settingsSheet;
+$('#donBtn').innerHTML = IC.donbox; $('#donBtn').onclick = () => donateSheet();
 $('#menuBtn').onclick = menuDrawer;
 function langSheet() {
  const s = sheet(`<h2>${esc(t('chooseLang'))}</h2><div class="langs">${LANGS.map(([k, n]) => `<button class="lrow ${k === lang ? 'on' : ''}" data-l="${k}"><span>${n}</span><span class="tick">${k === lang ? '✓' : ''}</span></button>`).join('')}</div>`);
