@@ -130,36 +130,6 @@
    "cr": 0.7047
   },
   {
-   "id": "mxn73ws3w5io",
-   "added": 1797248089011,
-   "t": "ທານ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn73ws3w5io-mxn73ws3.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn73ws3w5io-mxos4u8e.jpg"
-  },
-  {
-   "id": "mxn7be2mdmm9",
-   "added": 1797248438014,
-   "t": "ສາລະນະຊາວພຸທ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn7be2mdmm9-mxn7be2m.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn7be2mdmm9-mxorm8iw.jpg"
-  },
-  {
-   "id": "mxn7fffwvi5m",
-   "added": 1797248626412,
-   "t": "ອຸໂບສົດສີລ",
-   "a": "",
-   "cat": "lao",
-   "file": "files/books/mxn7fffwvi5m-mxn7fffw.pdf",
-   "type": "pdf",
-   "cover": "files/covers/mxn7fffwvi5m-mxoqtchr.jpg"
-  },
-  {
    "id": "mxn93km7up0o",
    "added": 1797251432479,
    "t": "ອະຣິຍະສັຈພາກຕົ້ນ ໒໐໑໘ 1",
@@ -194,6 +164,36 @@
    "cover": "files/covers/mxn71x8z5ovc-mxnyxlu1.jpg",
    "autoCover": true,
    "cr": 0.7727
+  },
+  {
+   "id": "mxn73ws3w5io",
+   "added": 1797248089011,
+   "t": "ທານ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn73ws3w5io-mxn73ws3.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxn73ws3w5io-mxos4u8e.jpg"
+  },
+  {
+   "id": "mxn7be2mdmm9",
+   "added": 1797248438014,
+   "t": "ສາລະນະຊາວພຸທ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn7be2mdmm9-mxn7be2m.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxn7be2mdmm9-mxorm8iw.jpg"
+  },
+  {
+   "id": "mxn7fffwvi5m",
+   "added": 1797248626412,
+   "t": "ອຸໂບສົດສີລ",
+   "a": "",
+   "cat": "lao",
+   "file": "files/books/mxn7fffwvi5m-mxn7fffw.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxn7fffwvi5m-mxoqtchr.jpg"
   },
   {
    "id": "mxn9ludlhinl",
@@ -301,7 +301,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:09:55.778Z",
+ "updated": "2026-12-15T15:10:19.052Z",
  "cal": {
   "info": {},
   "dates": {},
