@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-16';
+const VER = '2026.12.15-17';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -530,7 +530,15 @@ function openHash() {
 /* donation: the owner's own QR picture and text; the app itself takes no payments */
 const DON_T = 'ร่วมบุญเผยแพร่ธรรมะ';
 const DON_B = 'แอปธรรมะวงศ์เปิดให้ฟังและอ่านธรรมะฟรีสำหรับทุกคน เงินบริจาคจะนำไปใช้เผยแพร่ธรรมะ เช่น ค่าดูแลแอป ค่าบันทึกเสียงและจัดทำหนังสือ และช่วยให้ผู้จัดทำทำงานนี้ต่อไปได้ ร่วมบุญได้ตามกำลังศรัทธา อนุโมทนาบุญ';
-const donT = () => C.donate.t != null ? C.donate.t : DON_T, donB = () => C.donate.b != null ? C.donate.b : DON_B;
+// default donation text for each language; Thai is the approved text, Lao and English say the same
+const DON = {
+ th: { t: DON_T, b: DON_B },
+ lo: { t: 'ຮ່ວມບຸນເຜີຍແຜ່ທັມມະ', b: 'ແອັບທັມມະວົງສ໌ ເປີດໃຫ້ຟັງ ແລະ ອ່ານທັມມະຟຣີ ສຳລັບທຸກຄົນ. ເງິນບໍລິຈາກຈະນຳໄປໃຊ້ເຜີຍແຜ່ທັມມະ ເຊັ່ນ ຄ່າດູແລແອັບ, ຄ່າບັນທຶກສຽງ ແລະ ຈັດທຳປຶ້ມ, ແລະ ຊ່ວຍໃຫ້ຜູ້ຈັດທຳເຮັດວຽກນີ້ຕໍ່ໄປໄດ້. ຮ່ວມບຸນໄດ້ຕາມກຳລັງສັດທາ. ອະນຸໂມທະນາບຸນ.' },
+ en: { t: 'Support the spreading of the Dhamma', b: 'The Dhammawong app lets everyone listen to and read the Dhamma for free. Donations are used to spread the Dhamma, such as looking after the app, recording talks and making books, and they help the makers keep doing this work. Give as your faith allows. Anumodana.' }
+};
+const DON_L = ['lo', 'th', 'en'];
+const donTx = (k, lg) => { lg = DON[lg] ? lg : 'lo'; const v = C.donate[k]; if (typeof v === 'string') return lg === 'th' ? v : DON[lg][k]; if (v && typeof v === 'object' && typeof v[lg] === 'string') return v[lg]; return DON[lg][k]; };
+const donT = lg => donTx('t', lg || lang), donB = lg => donTx('b', lg || lang);
 // donation accounts: the owner types each one in the app (currency, bank, account name, number, QR); nothing is filled in for them
 const donAccs = () => { const d = C.donate || {}; if (Array.isArray(d.acc)) return d.acc; return d.qr ? [{ id: 'q0', cur: '', qr: d.qr }] : []; };
 const DON_CUR = ['ກີບ (LAK)', 'ບາດ (THB)', 'ໂດລາ (USD)', 'ຢວນ (CNY)', 'ດົ່ງ (VND)', 'ຢູໂຣ (EUR)'];
@@ -575,15 +583,17 @@ function donateForm() {
   <div class="fld"><label>${esc(t('donQr'))} · ${esc(t('optional'))}</label>${fileBox('q' + k, t('pickImg'), 'image/*')}<div class="eQp" style="margin-top:8px">${e.qr ? `<img data-p="${esc(e.qr)}" style="width:110px;border-radius:8px;background:#fff">` : ''}</div>${e.qr ? `<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" class="eQx" style="width:auto"> ${esc(t('donQrRm'))}</label>` : ''}</div>
  </div>`; };
  const s = sheet(`<h2>${esc(t('donEdit'))}</h2>
-  <div class="fld"><label>${esc(t('donTitle'))}</label><input id="fT" value="${esc(donT())}"></div>
-  <div class="fld"><label>${esc(t('donBody'))}</label><textarea id="fB" rows="6">${esc(donB())}</textarea><button class="btn" id="fR" style="margin-top:6px">${esc(t('donReset'))}</button></div>
+  ${DON_L.map(lg => `<div class="secT">${esc((LANGS.find(x => x[0] === lg) || [lg, lg])[1])}</div>
+  <div class="fld"><label>${esc(t('donTitle'))}</label><input id="fT_${lg}" value="${esc(donT(lg))}"></div>
+  <div class="fld"><label>${esc(t('donBody'))}</label><textarea id="fB_${lg}" rows="5">${esc(donB(lg))}</textarea></div>`).join('')}
+  <button class="btn" id="fR">${esc(t('donReset'))}</button>
   <div class="secT">${esc(t('donAccs'))}</div><datalist id="curL">${DON_CUR.map(c => `<option value="${esc(c)}">`).join('')}</datalist>
   <div id="fA">${old.map(ent).join('')}</div>
   <button class="btn" id="fAdd">＋ ${esc(t('donAdd'))}</button>
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
  hydrate(s);
  const box = s.q('#fA');
- s.q('#fR').onclick = () => { s.q('#fT').value = DON_T; s.q('#fB').value = DON_B; };
+ s.q('#fR').onclick = () => DON_L.forEach(lg => { s.q('#fT_' + lg).value = DON[lg].t; s.q('#fB_' + lg).value = DON[lg].b; });
  s.q('#fAdd').onclick = () => { box.insertAdjacentHTML('beforeend', ent({})); const l = box.lastElementChild; const i = l && l.querySelector('.eCur'); if (i) i.focus(); };
  box.addEventListener('click', e => { const r = e.target.closest('[data-rm]'); if (r) { const el = box.querySelector(`[data-k="${r.dataset.rm}"]`); if (el) el.remove(); } });
  box.addEventListener('change', e => {
@@ -593,7 +603,7 @@ function donateForm() {
  });
  s.q('#cx').onclick = () => done(s);
  s.q('#ok').onclick = async () => {
-  const nt = s.q('#fT').value.trim(), nb = s.q('#fB').value.trim(), rows = [];
+  const nt = {}, nb = {}, rows = []; DON_L.forEach(lg => { const a = s.q('#fT_' + lg).value.trim(), b = s.q('#fB_' + lg).value.trim(); if (a !== DON[lg].t) nt[lg] = a; if (b !== DON[lg].b) nb[lg] = b; });
   for (const el of box.querySelectorAll('.dacc')) {
    const v = c => (el.querySelector(c).value || '').trim();
    const f = el.querySelector('input[type=file]').files[0], rm = el.querySelector('.eQx') && el.querySelector('.eQx').checked;
@@ -605,8 +615,8 @@ function donateForm() {
   done(s);
   const ok = await save(c => {
    const files = [], dn = c.donate || (c.donate = {});
-   if (nt === DON_T) delete dn.t; else dn.t = nt;
-   if (nb === DON_B) delete dn.b; else dn.b = nb;
+   if (Object.keys(nt).length) dn.t = nt; else delete dn.t;
+   if (Object.keys(nb).length) dn.b = nb; else delete dn.b;
    const before = new Set((Array.isArray(dn.acc) ? dn.acc : []).map(e => e.qr).concat(dn.qr ? [dn.qr] : []).filter(Boolean)), keep = new Set();
    dn.acc = rows.map(r => {
     const e = { id: r.id }; ['cur', 'bank', 'name', 'no'].forEach(k => { if (r[k]) e[k] = r[k]; });
@@ -1616,7 +1626,7 @@ $('#hq').oninput = rHome;
 const hGo = () => { const i = $('#hq'); if (!i.value.trim()) { i.focus(); return; } rHome(); i.blur(); window.scrollTo(0, 0); };
 $('#hGo').onclick = hGo; $('#hq').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); hGo(); } };
 $('#setBtn').onclick = settingsSheet;
-$('#donBtn').innerHTML = IC.donbox; $('#donBtn').onclick = () => donateSheet();
+$('#donBtn').innerHTML = IC.donbox + '<span lang="lo">ຈາຄະ</span>'; $('#donBtn').onclick = () => donateSheet();
 $('#menuBtn').onclick = menuDrawer;
 function langSheet() {
  const s = sheet(`<h2>${esc(t('chooseLang'))}</h2><div class="langs">${LANGS.map(([k, n]) => `<button class="lrow ${k === lang ? 'on' : ''}" data-l="${k}"><span>${n}</span><span class="tick">${k === lang ? '✓' : ''}</span></button>`).join('')}</div>`);
