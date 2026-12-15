@@ -443,7 +443,18 @@ main{position:relative;z-index:1}
 .don-ic{width:56px;height:56px;margin:4px auto 0;border-radius:50%;display:grid;place-items:center;background:rgba(231,194,74,.12);color:var(--gold)}.don-ic svg{width:30px;height:30px;fill:currentColor}
 .don-b{font-size:17px;line-height:1.75;color:var(--tx);text-align:left;white-space:pre-line;margin:4px 0 12px}
 .don-b.don-iv{text-align:center;font-family:var(--serif);font-size:18px;line-height:1.95;padding:14px 12px;margin:6px 0 16px;border:1px solid rgba(212,166,60,.35);border-radius:14px;background:rgba(212,166,60,.06)}
-#iGo{width:100%;margin-bottom:8px}.don-nt{text-align:center;margin:6px 0 14px}.don-ih{font-size:14px;color:var(--gold2);margin:2px 0 6px;font-weight:600}
+#iGo{width:100%;margin-bottom:8px}
+.reo-tip{text-align:center;margin:18px 0 4px;opacity:.75}body.reord .reo-tip{display:none}
+#bBody .grid .bk{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body.reord #bBody .grid .bk{touch-action:none;animation:reoJig .26s ease-in-out infinite alternate}
+body.reord #bBody .grid .bk:nth-child(2n){animation-delay:-.13s}
+@keyframes reoJig{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+@media(prefers-reduced-motion:reduce){body.reord #bBody .grid .bk{animation:none;outline:1px dashed rgba(231,194,74,.5);border-radius:10px}}
+#bBody .grid .bk.reo-src{opacity:.25;animation:none}
+.reo-fly{position:fixed;z-index:70;pointer-events:none;margin:0;transform:scale(1.08);filter:drop-shadow(0 10px 18px rgba(0,0,0,.55));transition:none}
+#reoBar{position:fixed;left:10px;right:10px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 10px);z-index:65;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;background:rgba(20,16,10,.96);border:1px solid rgba(231,194,74,.45);box-shadow:0 8px 24px rgba(0,0,0,.5)}
+#reoBar.hide{display:none}#reoBar span{flex:1;font-size:15px;color:var(--tx)}#reoBar .btn{flex:none;padding:8px 14px}
+body.reord #fab{display:none}.don-nt{text-align:center;margin:6px 0 14px}.don-ih{font-size:14px;color:var(--gold2);margin:2px 0 6px;font-weight:600}
 .dacc{position:relative;margin:12px 0 0;padding:14px;border-radius:18px;border:1px solid rgba(231,194,74,.35);background:linear-gradient(180deg,rgba(231,194,74,.08),rgba(231,194,74,.02));text-align:left}
 .dah{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}.dah b{font-size:17px;color:var(--tx)}
 .dcur{padding:3px 12px;border-radius:999px;background:rgba(231,194,74,.18);color:var(--gold2);font-weight:700;font-size:15px}

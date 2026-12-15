@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-20';
+const VER = '2026.12.15-21';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -24,7 +24,7 @@ const L = {
   favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
   noFound:'ບໍ່ພົບ', ownerAdd:'ກົດປຸ່ມ ＋ ເພື່ອເພີ່ມ', noTracks:'ຍັງບໍ່ມີຄລິບສຽງ', read:'ອ່ານ', open:'ເປີດ',
   download:'ດາວໂຫຼດເກັບໄວ້ໃນເຄື່ອງ', downloaded:'ຢູ່ໃນເຄື່ອງແລ້ວ', removeDl:'ລຶບອອກຈາກເຄື່ອງ', edit:'ແກ້ໄຂ', del:'ລຶບ',
-  save:'ບັນທຶກ', cancel:'ຍົກເລີກ', close:'ປິດ', addBook:'ເພີ່ມປຶ້ມ', editBook:'ແກ້ໄຂປຶ້ມ', addAlbum:'ເພີ່ມໂຟນເດີສຽງ', editAlbum:'ແກ້ໄຂໂຟນເດີ',
+  save:'ບັນທຶກ', reoH:'ລາກປຶ້ມໄປວາງບ່ອນທີ່ຕ້ອງການ', reoDone:'ສຳເລັດ', reoHint:'ກົດຄ້າງທີ່ປຶ້ມ ແລ້ວລາກເພື່ອຈັດລຳດັບ', cancel:'ຍົກເລີກ', close:'ປິດ', addBook:'ເພີ່ມປຶ້ມ', editBook:'ແກ້ໄຂປຶ້ມ', addAlbum:'ເພີ່ມໂຟນເດີສຽງ', editAlbum:'ແກ້ໄຂໂຟນເດີ',
   addTracks:'ເພີ່ມຄລິບສຽງ', editTrack:'ແກ້ໄຂຄລິບສຽງ', addYt:'ເພີ່ມລິ້ງຢູທູບ', editYt:'ແກ້ໄຂລິ້ງຢູທູບ', addCat:'ເພີ່ມໝວດ', manageCats:'ຈັດການໝວດ',
   title:'ຊື່', author:'ຜູ້ແຕ່ງ / ຜູ້ຮຽບຮຽງ', teacher:'ຜູ້ສະແດງທຳ', category:'ໝວດ', kind:'ແບບ', kPdf:'ໄຟລ໌ PDF', kText:'ພິມ / ວາງຂໍ້ຄວາມ', kLink:'ລິ້ງ',
   pickPdf:'ແຕະເພື່ອເລືອກໄຟລ໌ PDF', keepFile:'ບໍ່ເລືອກ = ໃຊ້ໄຟລ໌ເດີມ', cover:'ຮູບໜ້າປົກ (ບໍ່ໃສ່ກໍໄດ້)', pickImg:'ແຕະເພື່ອເລືອກຮູບ', noCover:'ບໍ່ໃຊ້ຮູບປົກ',
@@ -63,7 +63,7 @@ const L = {
   favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
   noFound:'ไม่พบ', ownerAdd:'กดปุ่ม ＋ เพื่อเพิ่ม', noTracks:'ยังไม่มีคลิปเสียง', read:'อ่าน', open:'เปิด',
   download:'ดาวน์โหลดเก็บไว้ในเครื่อง', downloaded:'อยู่ในเครื่องแล้ว', removeDl:'ลบออกจากเครื่อง', edit:'แก้ไข', del:'ลบ',
-  save:'บันทึก', cancel:'ยกเลิก', close:'ปิด', addBook:'เพิ่มหนังสือ', editBook:'แก้ไขหนังสือ', addAlbum:'เพิ่มโฟลเดอร์เสียง', editAlbum:'แก้ไขโฟลเดอร์',
+  save:'บันทึก', reoH:'ลากหนังสือไปวางตรงที่ต้องการ', reoDone:'เสร็จ', reoHint:'กดค้างที่หนังสือ แล้วลากเพื่อจัดลำดับ', cancel:'ยกเลิก', close:'ปิด', addBook:'เพิ่มหนังสือ', editBook:'แก้ไขหนังสือ', addAlbum:'เพิ่มโฟลเดอร์เสียง', editAlbum:'แก้ไขโฟลเดอร์',
   addTracks:'เพิ่มคลิปเสียง', editTrack:'แก้ไขคลิปเสียง', addYt:'เพิ่มลิงก์ยูทูบ', editYt:'แก้ไขลิงก์ยูทูบ', addCat:'เพิ่มหมวด', manageCats:'จัดการหมวด',
   title:'ชื่อ', author:'ผู้แต่ง / ผู้เรียบเรียง', teacher:'ผู้แสดงธรรม', category:'หมวด', kind:'แบบ', kPdf:'ไฟล์ PDF', kText:'พิมพ์ / วางข้อความ', kLink:'ลิงก์',
   pickPdf:'แตะเพื่อเลือกไฟล์ PDF', keepFile:'ไม่เลือก = ใช้ไฟล์เดิม', cover:'รูปหน้าปก (ไม่ใส่ก็ได้)', pickImg:'แตะเพื่อเลือกรูป', noCover:'ไม่ใช้รูปปก',
@@ -102,7 +102,7 @@ const L = {
   favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
   noFound:'Nothing found', ownerAdd:'Tap ＋ to add', noTracks:'No audio clips yet', read:'Read', open:'Open',
   download:'Download to this phone', downloaded:'On this phone', removeDl:'Remove from phone', edit:'Edit', del:'Delete',
-  save:'Save', cancel:'Cancel', close:'Close', addBook:'Add book', editBook:'Edit book', addAlbum:'Add audio folder', editAlbum:'Edit folder',
+  save:'Save', reoH:'Drag books to where you want them', reoDone:'Done', reoHint:'Press and hold a book, then drag to reorder', cancel:'Cancel', close:'Close', addBook:'Add book', editBook:'Edit book', addAlbum:'Add audio folder', editAlbum:'Edit folder',
   addTracks:'Add audio clips', editTrack:'Edit audio clip', addYt:'Add YouTube link', editYt:'Edit YouTube link', addCat:'Add category', manageCats:'Manage categories',
   title:'Title', author:'Author / compiler', teacher:'Teacher', category:'Category', kind:'Type', kPdf:'PDF file', kText:'Type / paste text', kLink:'Link',
   pickPdf:'Tap to choose a PDF file', keepFile:'Nothing chosen = keep the current file', cover:'Cover picture (optional)', pickImg:'Tap to choose a picture', noCover:'No cover picture',
@@ -418,6 +418,7 @@ function render() {
  qa('nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
  ['home', 'audio', 'books', 'yt'].forEach(v => $('#v-' + v).classList.toggle('hide', v !== tab));
  $('#fab').classList.toggle('hide', !owner || tab === 'home');
+ if (reo && tab !== 'books') reoEnd(false);
  $('#donBtn').classList.toggle('hide', tab !== 'home'); $('#donBtn').setAttribute('aria-label', t('mDon')); $('#donBtn').title = t('mDon');
  if (tab === 'home') rHome(); else if (tab === 'books') rBooks(); else if (tab === 'audio') rAudio(); else rYt();
  rTeacher();
@@ -667,7 +668,9 @@ function labelsForm() {
  };
 }
 function emptyHTML(k) { return `<div class="empty"><div class="eart"><img src="icons/logo.png" alt=""></div><div>${esc(t(k))}</div>${owner ? `<div class="note">${esc(t('ownerAdd'))}</div>` : ''}</div>`; }
+let reo = false; // owner is rearranging books
 function rBooks() {
+ if (reo) return; // keep the order the owner is dragging until they tap Done
  const cats = $('#cats');
  if (catSel !== 'all' && !catOf(catSel)) catSel = 'all';
  cats.innerHTML = `<button class="chip ${catSel === 'all' ? 'on' : ''}" data-c="all">${esc(t('all'))}</button>` +
@@ -688,6 +691,7 @@ function rBooks() {
   }).join('');
   body.innerHTML = shelf + body.innerHTML;
  } else body.innerHTML = shelf + `<div class="grid">${list.map(card).join('')}</div>`;
+ if (owner && list.length > 1) body.insertAdjacentHTML('beforeend', `<div class="note reo-tip">${esc(t('reoHint'))}</div>`);
  hydrate(body);
 }
 function rAudio() {
@@ -2160,7 +2164,61 @@ function calNotice() {
 
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
 $('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } catSel = b.dataset.c; LS.set('catSel', catSel); rBooks(); };
-$('#bBody').onclick = e => { const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
+$('#bBody').onclick = e => { if (reo || reoJust) { e.preventDefault(); return; } const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
+/* owner: press and hold a book, then drag it to a new place, like icons on a phone's home screen */
+let reoJust = false, reoDrag = null, reoTimer = 0, reoStart = null;
+function reoBar() {
+ let b = $('#reoBar');
+ if (!b) { b = document.createElement('div'); b.id = 'reoBar'; document.body.appendChild(b); }
+ b.innerHTML = `<span>${esc(t('reoH'))}</span><button class="btn" id="reoX">${esc(t('cancel'))}</button><button class="btn pri" id="reoOk">${esc(t('reoDone'))}</button>`;
+ b.querySelector('#reoX').onclick = () => reoEnd(false);
+ b.querySelector('#reoOk').onclick = () => reoEnd(true);
+ return b;
+}
+function reoBegin() { if (reo) return; reo = true; document.body.classList.add('reord'); reoBar().classList.remove('hide'); try { navigator.vibrate && navigator.vibrate(25); } catch (e) {} }
+async function reoEnd(keep) {
+ if (!reo) return;
+ const groups = [...$('#bBody').querySelectorAll('.grid')].map(g => [...g.querySelectorAll('.bk[data-b]')].map(x => x.dataset.b));
+ reo = false; document.body.classList.remove('reord'); const b = $('#reoBar'); if (b) b.classList.add('hide');
+ const apply = arr => { const out = arr.slice(); for (const ids of groups) { const pos = ids.map(id => out.findIndex(x => x.id === id)).filter(i => i >= 0).sort((x, y) => x - y); const items = ids.map(id => out.find(x => x.id === id)).filter(Boolean); if (items.length !== pos.length) continue; pos.forEach((p, k) => { out[p] = items[k]; }); } return out; };
+ const next = apply(C.books);
+ if (!keep || next.every((x, i) => x === C.books[i])) { rBooks(); return; }
+ const ok = await save(c => { c.books = apply(c.books); }, 'reorder books');
+ if (!ok) rBooks();
+}
+function reoPick(card, x, y) {
+ const r = card.getBoundingClientRect(), fly = card.cloneNode(true);
+ fly.classList.add('reo-fly'); fly.removeAttribute('data-b'); fly.style.width = r.width + 'px'; fly.style.left = r.left + 'px'; fly.style.top = r.top + 'px';
+ document.body.appendChild(fly); card.classList.add('reo-src');
+ reoDrag = { card, fly, dx: x - r.left, dy: y - r.top, grid: card.parentNode };
+}
+function reoMove(x, y) {
+ const d = reoDrag; if (!d) return;
+ d.fly.style.left = (x - d.dx) + 'px'; d.fly.style.top = (y - d.dy) + 'px';
+ const el = document.elementFromPoint(x, y), over = el && el.closest && el.closest('.bk[data-b]');
+ if (over && over !== d.card && over.parentNode === d.grid) {
+  const ks = [...d.grid.children], a = ks.indexOf(d.card), b = ks.indexOf(over);
+  d.grid.insertBefore(d.card, a < b ? over.nextSibling : over);
+ }
+ const vh = window.innerHeight; if (y < 70) window.scrollBy(0, -12); else if (y > vh - 140) window.scrollBy(0, 12);
+}
+function reoDrop() { const d = reoDrag; if (!d) return; d.fly.remove(); d.card.classList.remove('reo-src'); reoDrag = null; reoJust = true; setTimeout(() => { reoJust = false; }, 350); }
+$('#bBody').addEventListener('pointerdown', e => {
+ if (!owner || (e.button && e.button !== 0)) return;
+ const card = e.target.closest('.grid .bk[data-b]'); if (!card) return;
+ reoStart = { x: e.clientX, y: e.clientY, card };
+ if (reo) { e.preventDefault(); reoPick(card, e.clientX, e.clientY); return; }
+ clearTimeout(reoTimer);
+ reoTimer = setTimeout(() => { if (!reoStart) return; reoBegin(); reoPick(reoStart.card, reoStart.x, reoStart.y); }, 450);
+});
+window.addEventListener('pointermove', e => {
+ if (reoDrag) { e.preventDefault(); reoMove(e.clientX, e.clientY); return; }
+ if (reoStart && Math.hypot(e.clientX - reoStart.x, e.clientY - reoStart.y) > 10) { clearTimeout(reoTimer); reoStart = null; }
+}, { passive: false });
+const reoUp = () => { clearTimeout(reoTimer); reoStart = null; reoDrop(); };
+window.addEventListener('pointerup', reoUp); window.addEventListener('pointercancel', reoUp);
+document.addEventListener('touchmove', e => { if (reoDrag) e.preventDefault(); }, { passive: false });
+$('#bBody').addEventListener('contextmenu', e => { if (owner && e.target.closest('.bk')) e.preventDefault(); });
 $('#aBody').onclick = e => { if (e.target.closest('[data-up]')) return audioUpload(); const tc = e.target.closest('[data-tc]'); if (tc) return openTeacher(tc.dataset.tc); const a = e.target.closest('[data-al]'); if (a) return openAlbum(a.dataset.al, 'album'); const o = e.target.closest('[data-open]'); if (o) openAlbum('', o.dataset.open); };
 $('#yBody').onclick = e => { const m = e.target.closest('[data-ym]'); if (m) return ytMenu(m.dataset.ym); const y = e.target.closest('[data-y]'); if (y) ytOpen(y.dataset.y); };
 $('#fab').onclick = () => { if (tab === 'books') bookForm(); else if (tab === 'audio') { const pg = $('#albumPage'); if (pg && pg.dataset.kind === 'album' && pg.dataset.id) tracksForm(pg.dataset.id); else audioUpload($('#tchPage') ? $('#tchPage').dataset.n : ''); } else ytForm(); };
