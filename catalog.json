@@ -52,7 +52,10 @@
    "a": "ລັດຖະດຳລັດຂອງປະທານປະເທດ 02 ສິງກາ 2029",
    "cat": "lao",
    "file": "files/books/mxm4qgioobjh-mxm4qgio.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxm4qgioobjh-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7277
   },
   {
    "id": "mxn71fekjfrk",
@@ -61,7 +64,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn71fekjfrk-mxn71fek.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn71fekjfrk-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7727
   },
   {
    "id": "mxn71x8z5ovc",
@@ -70,7 +76,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn71x8z5ovc-mxn71x90.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn71x8z5ovc-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7727
   },
   {
    "id": "mxn73id8cf5l",
@@ -79,7 +88,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn73id8cf5l-mxn73id8.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn73id8cf5l-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7048
   },
   {
    "id": "mxn73ws3w5io",
@@ -88,7 +100,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn73ws3w5io-mxn73ws3.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn73ws3w5io-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7048
   },
   {
    "id": "mxn78woruxce",
@@ -97,7 +112,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn78woruxce-mxn78wor.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn78woruxce-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.705
   },
   {
    "id": "mxn7be2mdmm9",
@@ -106,7 +124,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn7be2mdmm9-mxn7be2m.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn7be2mdmm9-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7047
   },
   {
    "id": "mxn7d6er1hpn",
@@ -115,7 +136,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn7d6er1hpn-mxn7d6er.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn7d6er1hpn-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7047
   },
   {
    "id": "mxn7dnmn1dkk",
@@ -124,7 +148,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn7dnmn1dkk-mxn7dnmn.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn7dnmn1dkk-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7047
   },
   {
    "id": "mxn7fffwvi5m",
@@ -133,7 +160,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn7fffwvi5m-mxn7fffw.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn7fffwvi5m-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7047
   },
   {
    "id": "mxn7p40e3ryy",
@@ -142,7 +172,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn7p40e3ryy-mxn7p40e.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn7p40e3ryy-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.707
   },
   {
    "id": "mxn93km7up0o",
@@ -151,7 +184,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn93km7up0o-mxn93km7.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn93km7up0o-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7071
   },
   {
    "id": "mxn97opqdon6",
@@ -160,7 +196,10 @@
    "a": "ພຣະອາຈາຣຍ໌ ບຸນເລີຍ ປັນຍາດັນດະ",
    "cat": "lao",
    "file": "files/books/mxn97opqdon6-mxn97opq.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn97opqdon6-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7071
   },
   {
    "id": "mxn9jtf3p0c7",
@@ -169,7 +208,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn9jtf3p0c7-mxn9jtf4.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn9jtf3p0c7-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7047
   },
   {
    "id": "mxn9ludlhinl",
@@ -178,7 +220,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn9ludlhinl-mxn9ludl.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn9ludlhinl-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7047
   },
   {
    "id": "mxn9ma5gf7p4",
@@ -187,7 +232,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn9ma5gf7p4-mxn9ma5g.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn9ma5gf7p4-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7047
   },
   {
    "id": "mxn9ntex4nbv",
@@ -196,7 +244,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn9ntex4nbv-mxn9ntex.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn9ntex4nbv-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7727
   },
   {
    "id": "mxn9vhzyyyfg",
@@ -205,7 +256,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn9vhzyyyfg-mxn9vhzy.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn9vhzyyyfg-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 1.3774
   },
   {
    "id": "mxn9x6m54pat",
@@ -214,7 +268,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn9x6m54pat-mxn9x6m5.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxn9x6m54pat-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7048
   },
   {
    "id": "mxnd777r7t1k",
@@ -223,7 +280,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxnd777r7t1k-mxnd777r.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxnd777r7t1k-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7286
   },
   {
    "id": "mxnd8yy1uvqi",
@@ -232,7 +292,10 @@
    "a": "",
    "cat": "lao",
    "file": "files/books/mxnd8yy1uvqi-mxnd8yy1.pdf",
-   "type": "pdf"
+   "type": "pdf",
+   "cover": "files/covers/mxnd8yy1uvqi-mxnyxlu1.jpg",
+   "autoCover": true,
+   "cr": 0.7048
   }
  ],
  "albums": [],

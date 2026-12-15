@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.13-9';
+const VER = '2026.12.15-10';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -10,11 +10,13 @@ const MAXMB = 50;
 /* ---------- text ---------- */
 const L = {
  lo: {
+  teachers:"ພຣະອາຈານ", folders:"ໂຟນເດີ", folder:"ໂຟນເດີ", newFolder:"＋ ໂຟນເດີໃໝ່", otherFolders:"ໂຟນເດີອື່ນໆ", teacherN:"ຊື່ພຣະອາຈານ", editTeacher:"ແກ້ໄຂຊື່ ແລະ ປົກພຣະອາຈານ", cvTeacher:"ຮູບພຣະອາຈານ (ບໍ່ໃສ່ = ໃຊ້ປົກສີທອງ)", folderN:"ຊື່ໂຟນເດີ (ຫົວຂໍ້)", addFolder:"ເພີ່ມໂຟນເດີ", editFolder:"ແກ້ໄຂໂຟນເດີ",
+  cvAuto:"ຖ້າບໍ່ໃສ່ຮູບປົກ ແອັບຈະໃຊ້ໜ້າທຳອິດຂອງ PDF ເປັນປົກ ຕາມຂະໜາດເດີມ", mkCover:"ກຳລັງສ້າງປົກຈາກ PDF", upAudio:"ອັບໂຫຼດສຽງ", upAudioS:"ເລືອກໄຟລ໌ສຽງຈາກໂທລະສັບ, ເລືອກພຣະອາຈານ ແລະ ໂຟນເດີ", albumN2:"ໃສ່ໃນໂຟນເດີ", newAlbum:"＋ ໂຟນເດີໃໝ່", newAlbumN:"ຊື່ໂຟນເດີໃໝ່", cvAlbum:"ຮູບປົກໂຟນເດີ (ບໍ່ໃສ່ = ແອັບສ້າງປົກສີທອງຈາກຊື່ໃຫ້)", cvKeep:"ບໍ່ເລືອກ = ໃຊ້ປົກເດີມ", changeCover:"ປ່ຽນປົກ",
   audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ',
   favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
   noFound:'ບໍ່ພົບ', ownerAdd:'ກົດປຸ່ມ ＋ ເພື່ອເພີ່ມ', noTracks:'ຍັງບໍ່ມີຄລິບສຽງ', read:'ອ່ານ', open:'ເປີດ',
   download:'ດາວໂຫຼດເກັບໄວ້ໃນເຄື່ອງ', downloaded:'ຢູ່ໃນເຄື່ອງແລ້ວ', removeDl:'ລຶບອອກຈາກເຄື່ອງ', edit:'ແກ້ໄຂ', del:'ລຶບ',
-  save:'ບັນທຶກ', cancel:'ຍົກເລີກ', close:'ປິດ', addBook:'ເພີ່ມປຶ້ມ', editBook:'ແກ້ໄຂປຶ້ມ', addAlbum:'ເພີ່ມອັລບັ້ມສຽງ', editAlbum:'ແກ້ໄຂອັລບັ້ມ',
+  save:'ບັນທຶກ', cancel:'ຍົກເລີກ', close:'ປິດ', addBook:'ເພີ່ມປຶ້ມ', editBook:'ແກ້ໄຂປຶ້ມ', addAlbum:'ເພີ່ມໂຟນເດີສຽງ', editAlbum:'ແກ້ໄຂໂຟນເດີ',
   addTracks:'ເພີ່ມຄລິບສຽງ', editTrack:'ແກ້ໄຂຄລິບສຽງ', addYt:'ເພີ່ມລິ້ງຢູທູບ', editYt:'ແກ້ໄຂລິ້ງຢູທູບ', addCat:'ເພີ່ມໝວດ', manageCats:'ຈັດການໝວດ',
   title:'ຊື່', author:'ຜູ້ແຕ່ງ / ຜູ້ຮຽບຮຽງ', teacher:'ຜູ້ສະແດງທຳ', category:'ໝວດ', kind:'ແບບ', kPdf:'ໄຟລ໌ PDF', kText:'ພິມ / ວາງຂໍ້ຄວາມ', kLink:'ລິ້ງ',
   pickPdf:'ແຕະເພື່ອເລືອກໄຟລ໌ PDF', keepFile:'ບໍ່ເລືອກ = ໃຊ້ໄຟລ໌ເດີມ', cover:'ຮູບໜ້າປົກ (ບໍ່ໃສ່ກໍໄດ້)', pickImg:'ແຕະເພື່ອເລືອກຮູບ', noCover:'ບໍ່ໃຊ້ຮູບປົກ',
@@ -39,11 +41,13 @@ const L = {
   cal:"ປະຕິທິນ", calTitle:"ປະຕິທິນພຸດ", calOf:"ປະຕິທິນ", otherMonths:"ເບິ່ງເດືອນອື່ນໆ", vMonth:"ເດືອນ", vYear:"ປີ", be:"ພ.ສ.", today:"ມື້ນີ້", tomorrow:"ມື້ອື່ນ", yesterday:"ມື້ວານ", inDays:"ອີກ {n} ມື້", daysAgo:"{n} ມື້ກ່ອນ", sutta:"ພຣະສູດ", source:"ທີ່ມາ", readSutta:"ອ່ານພຣະສູດ", suttaSoon:"ຄຳແປພາສາລາວຂອງພຣະສູດນີ້ ກຳລັງກວດທານ ແລະ ຈະເພີ່ມໃນໄວໆນີ້", suttaOwner:"ວາງຄຳແປພຣະສູດຈາກພຣະໄຕປິດົກພາສາລາວທີ່ເຊື່ອຖືໄດ້ ໂດຍກົດ ⋮ › ແກ້ໄຂ", importantDays:"ວັນສຳຄັນ", inMonth:"ວັນພຣະ ແລະ ວັນສຳຄັນໃນເດືອນນີ້", noEvent:"ມື້ນີ້ບໍ່ແມ່ນວັນພຣະ ຫຼື ວັນສຳຄັນ", addCal:"ເພີ່ມໃສ່ປະຕິທິນໂທລະສັບ", gcalNote:"ເປີດ Google Calendar ແລ້ວກົດບັນທຶກ. ຕັ້ງການແຈ້ງເຕືອນໄດ້ໃນນັ້ນ.", icsBtn:"ດາວໂຫຼດໄຟລ໌ປະຕິທິນ (.ics)", icsNote:"ເປີດໄຟລ໌ແລ້ວກົດເພີ່ມ. ໂທລະສັບຈະແຈ້ງເຕືອນ 6 ໂມງແລງມື້ກ່ອນ ແລະ 6 ໂມງເຊົ້າມື້ນັ້ນ ເຖິງວ່າຈະບໍ່ໄດ້ເປີດແອັບ.", icsDone:"ດາວໂຫຼດແລ້ວ ເປີດໄຟລ໌ເພື່ອເພີ່ມໃສ່ປະຕິທິນ", icsYear:"ເພີ່ມວັນສຳຄັນປີ {y} ໃສ່ໂທລະສັບ", icsYearPhra:"ເພີ່ມວັນສຳຄັນ ແລະ ວັນພຣະທັງປີ {y}", fromCal:"ຈາກປະຕິທິນ", openCal:"ເປີດປະຕິທິນ", addDay:"ເພີ່ມວັນສຳຄັນ", editDay:"ແກ້ໄຂວັນສຳຄັນ", date:"ວັນທີ", meaning:"ຄວາມໝາຍ ແລະ ປະຫວັດ", timeL:"ເວລາ", suttaName:"ຊື່ພຣະສູດ", suttaRef:"ທີ່ມາໃນພຣະໄຕປິດົກ", suttaText:"ຄຳແປພຣະສູດ (ວາງຈາກພຣະໄຕປິດົກພາສາລາວ)", allYears:"ຊື່ ຄວາມໝາຍ ແລະ ພຣະສູດ ໃຊ້ທຸກປີ. ວັນທີແມ່ນສະເພາະປີນີ້.", allPhra:"ໃຊ້ກັບວັນພຣະທຸກມື້.", hiddenDay:"ເຊື່ອງໄວ້", restore:"ກົດເພື່ອສະແດງຄືນ", calRange:"ປະຕິທິນມີຂໍ້ມູນປີ 2025–2031", calSrc:"ວັນພຣະ ແລະ ວັນສຳຄັນ ຄຳນວນຕາມຈັນທະຄະຕິລາວ ແລະ ກວດກັບວັນບຸນທາງການຂອງລາວ.", dateOutYear:"ວັນທີຕ້ອງຢູ່ໃນປີ", phraShort:"ວັນພຣະ",
  },
  th: {
+  teachers:"พระอาจารย์", folders:"โฟลเดอร์", folder:"โฟลเดอร์", newFolder:"＋ โฟลเดอร์ใหม่", otherFolders:"โฟลเดอร์อื่นๆ", teacherN:"ชื่อพระอาจารย์", editTeacher:"แก้ไขชื่อและปกพระอาจารย์", cvTeacher:"รูปพระอาจารย์ (ไม่ใส่ = ใช้ปกสีทอง)", folderN:"ชื่อโฟลเดอร์ (หัวข้อ)", addFolder:"เพิ่มโฟลเดอร์", editFolder:"แก้ไขโฟลเดอร์",
+  cvAuto:"ถ้าไม่ใส่รูปปก แอปจะใช้หน้าแรกของ PDF เป็นปก ตามขนาดเดิม", mkCover:"กำลังสร้างปกจาก PDF", upAudio:"อัปโหลดเสียง", upAudioS:"เลือกไฟล์เสียงจากโทรศัพท์ เลือกพระอาจารย์และโฟลเดอร์", albumN2:"ใส่ในโฟลเดอร์", newAlbum:"＋ โฟลเดอร์ใหม่", newAlbumN:"ชื่อโฟลเดอร์ใหม่", cvAlbum:"รูปปกโฟลเดอร์ (ไม่ใส่ = แอปสร้างปกสีทองจากชื่อให้)", cvKeep:"ไม่เลือก = ใช้ปกเดิม", changeCover:"เปลี่ยนปก",
   audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด',
   favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
   noFound:'ไม่พบ', ownerAdd:'กดปุ่ม ＋ เพื่อเพิ่ม', noTracks:'ยังไม่มีคลิปเสียง', read:'อ่าน', open:'เปิด',
   download:'ดาวน์โหลดเก็บไว้ในเครื่อง', downloaded:'อยู่ในเครื่องแล้ว', removeDl:'ลบออกจากเครื่อง', edit:'แก้ไข', del:'ลบ',
-  save:'บันทึก', cancel:'ยกเลิก', close:'ปิด', addBook:'เพิ่มหนังสือ', editBook:'แก้ไขหนังสือ', addAlbum:'เพิ่มอัลบั้มเสียง', editAlbum:'แก้ไขอัลบั้ม',
+  save:'บันทึก', cancel:'ยกเลิก', close:'ปิด', addBook:'เพิ่มหนังสือ', editBook:'แก้ไขหนังสือ', addAlbum:'เพิ่มโฟลเดอร์เสียง', editAlbum:'แก้ไขโฟลเดอร์',
   addTracks:'เพิ่มคลิปเสียง', editTrack:'แก้ไขคลิปเสียง', addYt:'เพิ่มลิงก์ยูทูบ', editYt:'แก้ไขลิงก์ยูทูบ', addCat:'เพิ่มหมวด', manageCats:'จัดการหมวด',
   title:'ชื่อ', author:'ผู้แต่ง / ผู้เรียบเรียง', teacher:'ผู้แสดงธรรม', category:'หมวด', kind:'แบบ', kPdf:'ไฟล์ PDF', kText:'พิมพ์ / วางข้อความ', kLink:'ลิงก์',
   pickPdf:'แตะเพื่อเลือกไฟล์ PDF', keepFile:'ไม่เลือก = ใช้ไฟล์เดิม', cover:'รูปหน้าปก (ไม่ใส่ก็ได้)', pickImg:'แตะเพื่อเลือกรูป', noCover:'ไม่ใช้รูปปก',
@@ -68,11 +72,13 @@ const L = {
   cal:"ปฏิทิน", calTitle:"ปฏิทินพุทธ", calOf:"ปฏิทิน", otherMonths:"ดูเดือนอื่นๆ", vMonth:"เดือน", vYear:"ปี", be:"พ.ศ.", today:"วันนี้", tomorrow:"พรุ่งนี้", yesterday:"เมื่อวาน", inDays:"อีก {n} วัน", daysAgo:"{n} วันก่อน", sutta:"พระสูตร", source:"ที่มา", readSutta:"อ่านพระสูตร", suttaSoon:"คำแปลของพระสูตรนี้กำลังตรวจทาน และจะเพิ่มเร็วๆ นี้", suttaOwner:"วางคำแปลพระสูตรจากพระไตรปิฎกฉบับที่เชื่อถือได้ โดยกด ⋮ › แก้ไข", importantDays:"วันสำคัญ", inMonth:"วันพระและวันสำคัญในเดือนนี้", noEvent:"วันนี้ไม่ใช่วันพระหรือวันสำคัญ", addCal:"เพิ่มลงปฏิทินโทรศัพท์", gcalNote:"เปิด Google Calendar แล้วกดบันทึก ตั้งการแจ้งเตือนได้ในนั้น", icsBtn:"ดาวน์โหลดไฟล์ปฏิทิน (.ics)", icsNote:"เปิดไฟล์แล้วกดเพิ่ม โทรศัพท์จะแจ้งเตือน 6 โมงเย็นวันก่อน และ 6 โมงเช้าวันนั้น แม้ไม่ได้เปิดแอป", icsDone:"ดาวน์โหลดแล้ว เปิดไฟล์เพื่อเพิ่มลงปฏิทิน", icsYear:"เพิ่มวันสำคัญปี {y} ลงโทรศัพท์", icsYearPhra:"เพิ่มวันสำคัญและวันพระทั้งปี {y}", fromCal:"จากปฏิทิน", openCal:"เปิดปฏิทิน", addDay:"เพิ่มวันสำคัญ", editDay:"แก้ไขวันสำคัญ", date:"วันที่", meaning:"ความหมายและประวัติ", timeL:"เวลา", suttaName:"ชื่อพระสูตร", suttaRef:"ที่มาในพระไตรปิฎก", suttaText:"คำแปลพระสูตร (วางจากพระไตรปิฎก)", allYears:"ชื่อ ความหมาย และพระสูตร ใช้ทุกปี ส่วนวันที่ใช้เฉพาะปีนี้", allPhra:"ใช้กับวันพระทุกวัน", hiddenDay:"ซ่อนไว้", restore:"กดเพื่อแสดงอีกครั้ง", calRange:"ปฏิทินมีข้อมูลปี 2025–2031", calSrc:"วันพระและวันสำคัญคำนวณตามจันทรคติลาว และตรวจกับวันบุญทางการของลาว", dateOutYear:"วันที่ต้องอยู่ในปี", phraShort:"วันพระ",
  },
  en: {
+  teachers:"Teachers", folders:"folders", folder:"Folder", newFolder:"＋ New folder", otherFolders:"Other folders", teacherN:"Teacher name", editTeacher:"Edit teacher name and picture", cvTeacher:"Teacher picture (none = gold cover)", folderN:"Folder name (topic)", addFolder:"Add folder", editFolder:"Edit folder",
+  cvAuto:"No cover picture? The app uses the first page of the PDF, at its own size", mkCover:"Making the cover from the PDF", upAudio:"Upload audio", upAudioS:"Choose audio files from your phone, a teacher and a folder", albumN2:"Put in folder", newAlbum:"＋ New folder", newAlbumN:"New folder name", cvAlbum:"Folder cover picture (none = the app makes a gold title cover)", cvKeep:"Nothing chosen = keep the current cover", changeCover:"Change cover",
   audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All',
   favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
   noFound:'Nothing found', ownerAdd:'Tap ＋ to add', noTracks:'No audio clips yet', read:'Read', open:'Open',
   download:'Download to this phone', downloaded:'On this phone', removeDl:'Remove from phone', edit:'Edit', del:'Delete',
-  save:'Save', cancel:'Cancel', close:'Close', addBook:'Add book', editBook:'Edit book', addAlbum:'Add audio album', editAlbum:'Edit album',
+  save:'Save', cancel:'Cancel', close:'Close', addBook:'Add book', editBook:'Edit book', addAlbum:'Add audio folder', editAlbum:'Edit folder',
   addTracks:'Add audio clips', editTrack:'Edit audio clip', addYt:'Add YouTube link', editYt:'Edit YouTube link', addCat:'Add category', manageCats:'Manage categories',
   title:'Title', author:'Author / compiler', teacher:'Teacher', category:'Category', kind:'Type', kPdf:'PDF file', kText:'Type / paste text', kLink:'Link',
   pickPdf:'Tap to choose a PDF file', keepFile:'Nothing chosen = keep the current file', cover:'Cover picture (optional)', pickImg:'Tap to choose a picture', noCover:'No cover picture',
@@ -167,7 +173,7 @@ function defCat() {
   cats: [{ id: 'lao', name: { lo: 'ປຶ້ມລາວ', th: 'หนังสือลาว', en: 'Lao books' } }, { id: 'thai', name: { lo: 'ປຶ້ມໄທ', th: 'หนังสือไทย', en: 'Thai books' } }],
   books: [], albums: [], tracks: [], yt: [], menu: { news: [], groups: [], contact: '' } };
 }
-function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; calNorm(c); for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
+function normalize(c) { const d = defCat(); for (const k of ['app', 'cats', 'books', 'albums', 'tracks', 'yt', 'menu']) if (!c[k]) c[k] = d[k]; calNorm(c); if (!c.teachers || typeof c.teachers !== 'object' || Array.isArray(c.teachers)) c.teachers = {}; for (const k of ['news', 'groups']) if (!Array.isArray(c.menu[k])) c.menu[k] = []; if (typeof c.menu.contact !== 'string') c.menu.contact = ''; if (!c.app.name) c.app.name = d.app.name; for (const x of c.cats) { const dc = d.cats.find(y => y.id === x.id); if (dc && x.name && typeof x.name === 'object' && !x.name.en) x.name.en = dc.name.en; } return c; }
 const catOf = id => C.cats.find(c => c.id === id);
 const albumOf = id => C.albums.find(a => a.id === id);
 const tracksOf = id => C.tracks.filter(x => x.al === id);
@@ -177,6 +183,8 @@ let toastT;
 function toast(msg, ms = 2600) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.add('hide'), ms); }
 function busy(msg) { const e = $('#busy'); if (msg === false) { e.classList.add('hide'); return; } $('#busyT').textContent = msg; e.classList.remove('hide'); }
 const IC = {
+ upl: '<svg viewBox="0 0 24 24"><path d="M11 16V7.8l-3.3 3.3-1.4-1.4L12 4l5.7 5.7-1.4 1.4L13 7.8V16zM5 18h14v2H5z"/></svg>',
+ folder: '<svg class="fo" viewBox="0 0 24 24"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h5l2 2h8A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>',
  play: '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
  pause: '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>',
  heart: '<svg viewBox="0 0 24 24"><path d="M12 21l-1.4-1.3C5.4 15 2 12 2 8.3 2 5.3 4.4 3 7.4 3c1.7 0 3.4.8 4.6 2.1A6.2 6.2 0 0 1 16.6 3C19.6 3 22 5.3 22 8.3c0 3.7-3.4 6.7-8.6 11.4z"/></svg>',
@@ -261,7 +269,7 @@ function hydrate(root = document) {
 }
 const COVH = [8, 28, 350, 165, 215, 285, 40];
 function coverHTML(it, cls = '') {
- if (it.cover) return `<div class="cv pic ${cls}"><img class="cvi" data-p="${esc(it.cover)}" alt="" loading="lazy"></div>`;
+ if (it.cover) return `<div class="cv pic ${cls}"${+it.cr > .2 && +it.cr < 5 ? ` style="aspect-ratio:${+it.cr}"` : ''}><img class="cvi" data-p="${esc(it.cover)}" alt="" loading="lazy"></div>`;
  return `<div class="cv auto ${cls}" style="--h:${COVH[hue(it.id) % COVH.length]}"><span class="ct">${esc(it.t)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
 }
 function readFileB64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(b); }); }
@@ -365,6 +373,7 @@ function render() {
  ['audio', 'books', 'yt'].forEach(v => $('#v-' + v).classList.toggle('hide', v !== tab));
  $('#fab').classList.toggle('hide', !owner);
  if (tab === 'books') rBooks(); else if (tab === 'audio') rAudio(); else rYt();
+ rTeacher();
  const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
  calCache = {}; rCal();
  $('#offbar').classList.toggle('hide', navigator.onLine);
@@ -397,12 +406,74 @@ function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
  const favN = C.tracks.filter(x => favs.has(x.id)).length, dlN = C.tracks.filter(x => x.file && DL.has(x.file)).length;
  let h = `<button class="row" data-open="favs"><span class="ic">${IC.heart}</span><span class="tt"><b>${esc(t('favs'))}</b><small>${favN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>
+  ${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
   <button class="row" data-open="dls"><span class="ic">${IC.dl}</span><span class="tt"><b>${esc(t('downloads'))}</b><small>${dlN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
  const list = C.albums.filter(a => !q || (a.t + ' ' + (a.a || '') + ' ' + tracksOf(a.id).map(x => x.t).join(' ')).toLowerCase().includes(q));
  if (!C.albums.length) h += emptyHTML('noAlbums');
  else if (!list.length) h += `<div class="empty">${esc(t('noFound'))}</div>`;
+ else if (!q) h += audioGroups();
  else h += '<div style="margin-top:8px">' + list.map(a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${esc(a.t)}</b><small>${esc(a.a || '')}${a.a ? ' · ' : ''}${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('') + '</div>';
  $('#aBody').innerHTML = h; hydrate($('#aBody'));
+}
+/* audio as folders: teacher -> folders (albums) -> clips */
+const tName = a => (a.a || '').trim();
+function teacherList() { const m = new Map(); for (const a of C.albums) { const k = tName(a); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(a); } return [...m.entries()]; }
+const tchIt = n => ({ id: 't:' + n, t: n, cover: (C.teachers[n] || {}).cover });
+const albRow = a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${IC.folder}${esc(a.t)}</b><small>${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
+function audioGroups() {
+ const tl = teacherList(), loose = C.albums.filter(a => !tName(a));
+ let h = '';
+ if (tl.length) h += `<div class="secT">${esc(t('teachers'))}</div>` + tl.map(([n, als]) => `<button class="alb tch" data-tc="${esc(n)}">${coverHTML(tchIt(n), 'sm')}<span class="tt"><b>${esc(n)}</b><small>${als.length} ${esc(t('folders'))} · ${als.reduce((s, a) => s + tracksOf(a.id).length, 0)} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('');
+ if (loose.length) h += (tl.length ? `<div class="secT">${esc(t('otherFolders'))}</div>` : '<div style="margin-top:8px"></div>') + loose.map(albRow).join('');
+ return h;
+}
+function openTeacher(n) {
+ let pg = $('#tchPage');
+ if (!pg) { pg = document.createElement('div'); pg.className = 'page'; pg.id = 'tchPage'; document.body.appendChild(pg); pushH({ pg: 1 }); stack.push({ close: () => pg.remove() }); }
+ pg.dataset.n = n; rTeacher(); pg.scrollTop = 0;
+}
+function rTeacher() {
+ const pg = $('#tchPage'); if (!pg) return;
+ const n = pg.dataset.n, als = C.albums.filter(a => tName(a) === n);
+ if (!als.length && !owner) { closeTop(); dropEntry(); return; }
+ const nc = als.reduce((s, a) => s + tracksOf(a.id).length, 0);
+ pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
+  <div class="ahead">${coverHTML(tchIt(n))}<div><h2>${esc(n)}</h2><p class="note">${als.length} ${esc(t('folders'))} · ${nc} ${esc(t('clips'))}</p></div></div>
+  ${owner ? `<div class="tools"><button class="btn pri" id="tU">${IC.upl} ${esc(t('upAudio'))}</button><button class="btn" id="tF">${esc(t('newFolder'))}</button><button class="btn" id="tE">${IC.edit} ${esc(t('editTeacher'))}</button></div>` : ''}
+  <div style="padding:0 16px">${als.map(albRow).join('') || `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
+ hydrate(pg);
+ pg.querySelector('#pgX').onclick = () => history.back();
+ pg.querySelectorAll('[data-al]').forEach(x => x.onclick = () => openAlbum(x.dataset.al, 'album'));
+ if (owner) {
+  pg.querySelector('#tU').onclick = () => audioUpload(n);
+  pg.querySelector('#tF').onclick = () => albumForm(null, n);
+  pg.querySelector('#tE').onclick = () => teacherForm(n);
+ }
+}
+function teacherForm(n) {
+ const cur = C.teachers[n] || {};
+ const s = sheet(`<h2>${esc(t('editTeacher'))}</h2>
+  <div class="fld"><label>${esc(t('teacherN'))} *</label><input id="fT" value="${esc(n)}"></div>
+  <div class="fld"><label>${esc(t('cvTeacher'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div>${cur.cover ? `<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fVx" style="width:auto"> ${esc(t('noCover'))}</label>` : ''}</div>
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
+ s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
+ s.q('#cx').onclick = () => done(s);
+ s.q('#ok').onclick = async () => {
+  const nn = s.q('#fT').value.trim(); if (!nn) { alert(t('need') + ' ' + t('teacherN')); return; }
+  const vf = s.q('#fV').files[0]; let cv = null; if (vf) { try { cv = await resizeImg(vf); } catch (e) {} }
+  const noCv = s.q('#fVx') && s.q('#fVx').checked;
+  done(s);
+  const ok = await save(c => {
+   const files = []; const tm = c.teachers || (c.teachers = {});
+   const m = Object.assign({}, tm[nn] || {}, tm[n] || {}); delete tm[n];
+   c.albums.forEach(a => { if (tName(a) === n) a.a = nn; });
+   if (cv) { if (m.cover) files.push({ path: m.cover, del: true }); m.cover = 'files/covers/t' + uid() + '-' + Date.now().toString(36) + '.jpg'; files.push({ path: m.cover, blob: cv, name: 'cover' }); }
+   else if (noCv && m.cover) { files.push({ path: m.cover, del: true }); delete m.cover; }
+   if (m.cover) tm[nn] = m; else delete tm[nn];
+   return files;
+  }, 'edit teacher: ' + nn);
+  const pg = $('#tchPage'); if (ok && pg) { pg.dataset.n = nn; rTeacher(); }
+ };
 }
 function ytParse(u) {
  let x; try { x = new URL(u.trim()); } catch (e) { return { kind: 'link' }; }
@@ -473,9 +544,9 @@ async function bookForm(id) {
   <div class="fld" id="ktext"><label>${esc(t('text'))}</label><textarea id="fX"></textarea><div class="note" id="fXn"></div></div>
   <div class="bighelp hide" id="bigH"></div>
   <div class="fld" id="klink"><label>${esc(t('url'))}</label><input id="fU" type="url" inputmode="url" value="${esc(b && b.type === 'link' ? b.url : '')}"></div>
-  <div class="fld"><label>${esc(t('cover'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div>${b && b.cover ? `<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fVx" style="width:auto"> ${esc(t('noCover'))}</label>` : ''}</div>
+  <div class="fld"><label>${esc(t('cover'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div>${b && b.cover ? `<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fVx" style="width:auto"> ${esc(t('noCover'))}</label>` : ''}<div class="note" id="cvA">${esc(t('cvAuto'))}</div></div>
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
- const setK = k => { type = k; s.querySelectorAll('#fK button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); ['pdf', 'text', 'link'].forEach(x => s.q('#k' + x).classList.toggle('hide', x !== k)); if (k !== 'link') s.q('#bigH').classList.add('hide'); };
+ const setK = k => { type = k; s.querySelectorAll('#fK button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); ['pdf', 'text', 'link'].forEach(x => s.q('#k' + x).classList.toggle('hide', x !== k)); s.q('#cvA').classList.toggle('hide', k !== 'pdf'); if (k !== 'link') s.q('#bigH').classList.add('hide'); };
  s.querySelectorAll('#fK button').forEach(x => x.onclick = () => setK(x.dataset.k)); setK(type);
  s.q('#fP').onchange = e => { const f = e.target.files[0]; s.q('#fPL').innerHTML = f ? `<b>${esc(f.name)}</b> · ${fmtMB(f.size)}` : esc(t('pickPdf')); if (f && !s.q('#fT').value.trim()) s.q('#fT').value = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ');
   const big = !!(f && f.size > MAXMB * 1048576), h = s.q('#bigH');
@@ -496,6 +567,13 @@ async function bookForm(id) {
   if (type === 'pdf' && tooBig(pf)) return;
   let cvBlob = null; if (vf) { try { cvBlob = await resizeImg(vf); } catch (e) { cvBlob = null; } }
   const noCv = s.q('#fVx') && s.q('#fVx').checked;
+  let auto = null;
+  const hadOwn = !!(b && b.cover && !b.autoCover);
+  if (type === 'pdf' && !cvBlob && (pf ? (noCv || !hadOwn) : (b && b.type === 'pdf' && b.file && (noCv || !b.cover)))) {
+   busy(t('mkCover'));
+   try { auto = await pdfCover(pf || await blobOf(b.file)); } catch (e) { auto = null; }
+   busy(false);
+  }
   const fields = { t: title, a: s.q('#fA').value.trim(), cat: s.q('#fC').value };
   done(s);
   await save(c => {
@@ -512,8 +590,10 @@ async function bookForm(id) {
    } else { x.url = url; delete x.file; }
    x.type = type;
    if (oldFile && oldFile !== x.file) files.push({ path: oldFile, del: true });
-   if (cvBlob) { if (x.cover) files.push({ path: x.cover, del: true }); x.cover = 'files/covers/' + x.id + '-' + Date.now().toString(36) + '.jpg'; files.push({ path: x.cover, blob: cvBlob, name: 'cover' }); }
-   else if (noCv && x.cover) { files.push({ path: x.cover, del: true }); delete x.cover; }
+   const cvb = cvBlob || (auto && auto.blob);
+   if (cvb) { if (x.cover) files.push({ path: x.cover, del: true }); x.cover = 'files/covers/' + x.id + '-' + Date.now().toString(36) + '.jpg'; files.push({ path: x.cover, blob: cvb, name: 'cover' });
+    if (cvBlob) { delete x.autoCover; delete x.cr; } else { x.autoCover = true; x.cr = auto.r; } }
+   else if ((noCv || (x.autoCover && type !== 'pdf')) && x.cover) { files.push({ path: x.cover, del: true }); delete x.cover; delete x.autoCover; delete x.cr; }
    return files;
   }, (id ? 'edit book: ' : 'add book: ') + title);
  };
@@ -521,6 +601,20 @@ async function bookForm(id) {
 
 /* reader */
 let pdfjs = null;
+/* first page of a PDF as a JPEG cover, keeping the page's own shape */
+async function pdfCover(blob, max = 800) {
+ const lib = await getPdfjs();
+ const doc = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), standardFontDataUrl: new URL('vendor/standard_fonts/', location.href).href }).promise;
+ try {
+  const pg = await doc.getPage(1), v1 = pg.getViewport({ scale: 1 });
+  const vp = pg.getViewport({ scale: max / Math.max(v1.width, v1.height) });
+  const c = document.createElement('canvas'); c.width = Math.round(vp.width); c.height = Math.round(vp.height);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+  await pg.render({ canvasContext: x, viewport: vp }).promise;
+  const b = await new Promise((res, rej) => c.toBlob(z => z ? res(z) : rej(new Error('img')), 'image/jpeg', .84));
+  return { blob: b, r: Math.round(v1.width / v1.height * 10000) / 10000 };
+ } finally { try { doc.destroy(); } catch (e) {} }
+}
 async function getPdfjs() { if (!pdfjs) { pdfjs = await import('./vendor/pdf.min.mjs'); pdfjs.GlobalWorkerOptions.workerSrc = new URL('vendor/pdf.worker.min.mjs', location.href).href; } return pdfjs; }
 let prog = LS.get('prog', {});
 function setProg(id, p, n) { prog[id] = { p, n, ts: Date.now() }; clearTimeout(setProg._t); setProg._t = setTimeout(() => LS.set('prog', prog), 600); }
@@ -706,7 +800,7 @@ function rAlbumPage(id, kind) {
   head = `<div class="ahead">${coverHTML(a)}<div><h2>${esc(a.t)}</h2><p>${esc(a.a || '')}</p><p class="note">${list.length} ${esc(t('clips'))}</p></div></div>
    <div class="tools">${list.length ? `<button class="btn pri" id="pA">${IC.play} ${esc(t('playAll'))}</button>` : ''}
    ${list.some(x => x.file) ? `<button class="btn" id="dA">${IC.dl} ${esc(t('downloads'))}</button>` : ''}
-   ${owner ? `<button class="btn" id="tA">＋ ${esc(t('addTracks'))}</button><button class="btn" id="eA">${IC.edit} ${esc(t('edit'))}</button><button class="btn red" id="xA">${IC.del} ${esc(t('del'))}</button>` : ''}</div>`;
+   ${owner ? `<button class="btn" id="tA">＋ ${esc(t('addTracks'))}</button><button class="btn" id="eA">${IC.edit} ${esc(t('edit'))} / ${esc(t('changeCover'))}</button><button class="btn red" id="xA">${IC.del} ${esc(t('del'))}</button>` : ''}</div>`;
  }
  const cur = Q[qi];
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header>${head}<div style="padding:0 16px">` +
@@ -740,12 +834,13 @@ function rAlbumPage(id, kind) {
   };
  }
 }
-function albumForm(id) {
+function albumForm(id, tch) {
  const a = id ? albumOf(id) : null;
+ const tdl = `<datalist id="tchL">${teacherList().map(([n]) => `<option value="${esc(n)}">`).join('')}</datalist>`;
  const s = sheet(`<h2>${esc(t(a ? 'editAlbum' : 'addAlbum'))}</h2>
-  <div class="fld"><label>${esc(t('title'))} *</label><input id="fT" value="${esc(a ? a.t : '')}"></div>
-  <div class="fld"><label>${esc(t('teacher'))}</label><input id="fA" value="${esc(a ? a.a || '' : '')}"></div>
-  <div class="fld"><label>${esc(t('cover'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div></div>
+  <div class="fld"><label>${esc(t('folderN'))} *</label><input id="fT" value="${esc(a ? a.t : '')}"></div>
+  <div class="fld"><label>${esc(t('teacherN'))}</label><input id="fA" list="tchL" value="${esc(a ? a.a || '' : tch || '')}">${tdl}</div>
+  <div class="fld"><label>${esc(t('cvAlbum'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div>${a && a.cover ? `<div class="note">${esc(t('cvKeep'))}</div>` : ''}</div>
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
  s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; };
  s.q('#cx').onclick = () => done(s);
@@ -761,6 +856,53 @@ function albumForm(id) {
    return files;
   }, (id ? 'edit album: ' : 'add album: ') + title);
   if (ok && !id) openAlbum(nid, 'album');
+ };
+}
+/* one form: audio files + album (existing or new) + optional cover, one save */
+function audioUpload(tch) {
+ const al = C.albums, tl = teacherList(), loose = al.filter(a => !tName(a));
+ const opts = tl.map(([n, as]) => `<optgroup label="${esc(n)}">${as.map(a => `<option value="${esc(a.id)}">${esc(a.t)}</option>`).join('')}</optgroup>`).join('') + (loose.length ? `<optgroup label="${esc(t('otherFolders'))}">${loose.map(a => `<option value="${esc(a.id)}">${esc(a.t)}</option>`).join('')}</optgroup>` : '');
+ const s = sheet(`<h2>${esc(t('upAudio'))}</h2>
+  ${fileBox('fF', t('pickAudio'), 'audio/*,.mp3,.m4a,.aac,.ogg,.oga,.opus,.wav,.flac,.webm', true)}
+  <div class="flist" id="fl"></div>
+  <div class="note">${MAXMB} MB / ${esc(t('clips'))}</div>
+  <div class="fld"><label>${esc(t('albumN2'))}</label><select id="fAl"><option value="">${esc(t('newAlbum'))}</option>${opts}</select></div>
+  <div id="nA"><div class="fld"><label>${esc(t('teacherN'))}</label><input id="fA" list="tchL" value="${esc(tch || '')}"><datalist id="tchL">${tl.map(([n]) => `<option value="${esc(n)}">`).join('')}</datalist></div>
+  <div class="fld"><label>${esc(t('newAlbumN'))} *</label><input id="fT"></div></div>
+  <div class="fld"><label>${esc(t('cvAlbum'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div><div class="note" id="cvK">${esc(t('cvKeep'))}</div></div>
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
+ let files = [];
+ const sel = s.q('#fAl');
+ const pg = $('#albumPage');
+ if (pg && pg.dataset.kind === 'album' && pg.dataset.id) sel.value = pg.dataset.id;
+ else { const f = tch ? al.find(a => tName(a) === tch) : al[al.length - 1]; sel.value = f ? f.id : ''; }
+ const syncA = () => { const nw = !sel.value; s.q('#nA').classList.toggle('hide', !nw); s.q('#cvK').classList.toggle('hide', nw || !(albumOf(sel.value) || {}).cover); };
+ sel.onchange = syncA; syncA();
+ s.q('#fF').onchange = e => {
+  files = [...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
+  s.q('#fFL').textContent = files.length ? files.length + ' ' + t('clips') : t('pickAudio');
+  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(f.name.replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' '))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('');
+ };
+ s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
+ s.q('#cx').onclick = () => done(s);
+ s.q('#ok').onclick = async () => {
+  const isNew = !sel.value, title = isNew ? s.q('#fT').value.trim() : '';
+  if (!files.length && !isNew) { alert(t('need') + ' ' + t('pickAudio')); return; }
+  if (isNew && !title) { alert(t('need') + ' ' + t('newAlbumN')); s.q('#fT').focus(); return; }
+  for (const f of files) if (tooBig(f)) return;
+  const names = [...s.querySelectorAll('#fl input')].map(x => x.value.trim());
+  const vf = s.q('#fV').files[0]; let cv = null; if (vf) { try { cv = await resizeImg(vf); } catch (e) {} }
+  const alId = sel.value || uid(), teacher = isNew ? s.q('#fA').value.trim() : '';
+  done(s);
+  const ok = await save(c => {
+   const out = []; let a = c.albums.find(y => y.id === alId);
+   if (!a) { a = { id: alId, t: title || t('upAudio'), a: teacher, added: Date.now() }; c.albums.push(a); }
+   if (cv) { if (a.cover) out.push({ path: a.cover, del: true }); a.cover = 'files/covers/' + alId + '-' + Date.now().toString(36) + '.jpg'; out.push({ path: a.cover, blob: cv, name: 'cover' }); }
+   let n = c.tracks.filter(y => y.al === alId).length;
+   files.forEach((f, i) => { const tid = uid() + i; const ext = extOf(f.name) || 'mp3'; const p = 'files/audio/' + alId + '/' + tid + '.' + ext; c.tracks.push({ id: tid, al: alId, t: names[i] || f.name, file: p, n: n++, added: Date.now() }); out.push({ path: p, blob: f, name: f.name }); });
+   return out;
+  }, 'add audio: ' + (title || (albumOf(alId) || {}).t || ''));
+  if (ok && !($('#albumPage') && $('#albumPage').dataset.id === alId)) openAlbum(alId, 'album');
  };
 }
 function tracksForm(alId) {
@@ -1448,9 +1590,9 @@ function calNotice() {
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
 $('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } catSel = b.dataset.c; LS.set('catSel', catSel); rBooks(); };
 $('#bBody').onclick = e => { const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
-$('#aBody').onclick = e => { const a = e.target.closest('[data-al]'); if (a) return openAlbum(a.dataset.al, 'album'); const o = e.target.closest('[data-open]'); if (o) openAlbum('', o.dataset.open); };
+$('#aBody').onclick = e => { if (e.target.closest('[data-up]')) return audioUpload(); const tc = e.target.closest('[data-tc]'); if (tc) return openTeacher(tc.dataset.tc); const a = e.target.closest('[data-al]'); if (a) return openAlbum(a.dataset.al, 'album'); const o = e.target.closest('[data-open]'); if (o) openAlbum('', o.dataset.open); };
 $('#yBody').onclick = e => { const m = e.target.closest('[data-ym]'); if (m) return ytMenu(m.dataset.ym); const y = e.target.closest('[data-y]'); if (y) ytOpen(y.dataset.y); };
-$('#fab').onclick = () => { if (tab === 'books') bookForm(); else if (tab === 'audio') { const pg = $('#albumPage'); if (pg && pg.dataset.kind === 'album' && pg.dataset.id) tracksForm(pg.dataset.id); else albumForm(); } else ytForm(); };
+$('#fab').onclick = () => { if (tab === 'books') bookForm(); else if (tab === 'audio') { const pg = $('#albumPage'); if (pg && pg.dataset.kind === 'album' && pg.dataset.id) tracksForm(pg.dataset.id); else audioUpload($('#tchPage') ? $('#tchPage').dataset.n : ''); } else ytForm(); };
 $('#miniOpen').onclick = openPlayer;
 $('#miniPlay').onclick = () => au.paused ? au.play() : au.pause();
 window.addEventListener('online', async () => { await loadCatalog(); render(); });
