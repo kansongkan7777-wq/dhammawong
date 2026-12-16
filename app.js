@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.16-28';
+const VER = '2026.12.16-29';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -23,7 +23,7 @@ const L = {
   teachers:"ພຣະອາຈານ", folders:"ໂຟນເດີ", folder:"ໂຟນເດີ", newFolder:"＋ ໂຟນເດີໃໝ່", otherFolders:"ໂຟນເດີອື່ນໆ", teacherN:"ຊື່ພຣະອາຈານ", editTeacher:"ແກ້ໄຂຊື່ ແລະ ປົກພຣະອາຈານ", cvTeacher:"ຮູບພຣະອາຈານ (ບໍ່ໃສ່ = ໃຊ້ປົກສີທອງ)", folderN:"ຊື່ໂຟນເດີ (ຫົວຂໍ້)", addFolder:"ເພີ່ມໂຟນເດີ", editFolder:"ແກ້ໄຂໂຟນເດີ",
   cvAuto:"ຖ້າບໍ່ໃສ່ຮູບປົກ ແອັບຈະໃຊ້ໜ້າທຳອິດຂອງ PDF ເປັນປົກ ຕາມຂະໜາດເດີມ", mkCover:"ກຳລັງສ້າງປົກຈາກ PDF", upAudio:"ອັບໂຫຼດສຽງ", upAudioS:"ເລືອກໄຟລ໌ສຽງຈາກໂທລະສັບ, ເລືອກພຣະອາຈານ ແລະ ໂຟນເດີ", albumN2:"ໃສ່ໃນໂຟນເດີ", newAlbum:"＋ ໂຟນເດີໃໝ່", newAlbumN:"ຊື່ໂຟນເດີໃໝ່", cvAlbum:"ຮູບປົກໂຟນເດີ (ບໍ່ໃສ່ = ແອັບສ້າງປົກສີທອງຈາກຊື່ໃຫ້)", cvKeep:"ບໍ່ເລືອກ = ໃຊ້ປົກເດີມ", changeCover:"ປ່ຽນປົກ",
   audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ', bkLo:'ປຶ້ມລາວ', bkTh:'ປຶ້ມໄທ', bkEn:'ປຶ້ມອັງກິດ', bkLang:'ພາສາຂອງປຶ້ມ', langAuto:'ແອັບເລືອກໃຫ້ເອງຕາມຊື່ປຶ້ມ ປ່ຽນໄດ້', noLangBk:'ຍັງບໍ່ມີປຶ້ມພາສານີ້',
-  favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
+  items:'ລາຍການ', favAdd:'ເພີ່ມໃນລາຍການທີ່ມັກ', favRm:'ເອົາອອກຈາກລາຍການທີ່ມັກ', kBooks:'ປຶ້ມ', kMp3:'ສຽງ MP3', favEmpty:'ກົດຮູບຫົວໃຈຢູ່ປຶ້ມ ຫຼື ສຽງ ເພື່ອເກັບໄວ້ທີ່ນີ້', favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
   noFound:'ບໍ່ພົບ', ownerAdd:'ກົດປຸ່ມ ＋ ເພື່ອເພີ່ມ', noTracks:'ຍັງບໍ່ມີຄລິບສຽງ', read:'ອ່ານ', open:'ເປີດ',
   download:'ດາວໂຫຼດເກັບໄວ້ໃນເຄື່ອງ', downloaded:'ຢູ່ໃນເຄື່ອງແລ້ວ', removeDl:'ລຶບອອກຈາກເຄື່ອງ', edit:'ແກ້ໄຂ', del:'ລຶບ',
   save:'ບັນທຶກ', reoH:'ລາກປຶ້ມໄປວາງບ່ອນທີ່ຕ້ອງການ', reoDone:'ສຳເລັດ', reoHint:'ກົດຄ້າງທີ່ປຶ້ມ ແລ້ວລາກເພື່ອຈັດລຳດັບ', cancel:'ຍົກເລີກ', close:'ປິດ', addBook:'ເພີ່ມປຶ້ມ', editBook:'ແກ້ໄຂປຶ້ມ', addAlbum:'ເພີ່ມໂຟນເດີສຽງ', editAlbum:'ແກ້ໄຂໂຟນເດີ',
@@ -64,7 +64,7 @@ const L = {
   teachers:"พระอาจารย์", folders:"โฟลเดอร์", folder:"โฟลเดอร์", newFolder:"＋ โฟลเดอร์ใหม่", otherFolders:"โฟลเดอร์อื่นๆ", teacherN:"ชื่อพระอาจารย์", editTeacher:"แก้ไขชื่อและปกพระอาจารย์", cvTeacher:"รูปพระอาจารย์ (ไม่ใส่ = ใช้ปกสีทอง)", folderN:"ชื่อโฟลเดอร์ (หัวข้อ)", addFolder:"เพิ่มโฟลเดอร์", editFolder:"แก้ไขโฟลเดอร์",
   cvAuto:"ถ้าไม่ใส่รูปปก แอปจะใช้หน้าแรกของ PDF เป็นปก ตามขนาดเดิม", mkCover:"กำลังสร้างปกจาก PDF", upAudio:"อัปโหลดเสียง", upAudioS:"เลือกไฟล์เสียงจากโทรศัพท์ เลือกพระอาจารย์และโฟลเดอร์", albumN2:"ใส่ในโฟลเดอร์", newAlbum:"＋ โฟลเดอร์ใหม่", newAlbumN:"ชื่อโฟลเดอร์ใหม่", cvAlbum:"รูปปกโฟลเดอร์ (ไม่ใส่ = แอปสร้างปกสีทองจากชื่อให้)", cvKeep:"ไม่เลือก = ใช้ปกเดิม", changeCover:"เปลี่ยนปก",
   audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด', bkLo:'หนังสือลาว', bkTh:'หนังสือไทย', bkEn:'หนังสืออังกฤษ', bkLang:'ภาษาของหนังสือ', langAuto:'แอปเลือกให้เองตามชื่อหนังสือ เปลี่ยนได้', noLangBk:'ยังไม่มีหนังสือภาษานี้',
-  favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
+  items:'รายการ', favAdd:'เพิ่มในรายการโปรด', favRm:'เอาออกจากรายการโปรด', kBooks:'หนังสือ', kMp3:'เสียง MP3', favEmpty:'แตะรูปหัวใจที่หนังสือหรือเสียง เพื่อเก็บไว้ที่นี่', favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
   noFound:'ไม่พบ', ownerAdd:'กดปุ่ม ＋ เพื่อเพิ่ม', noTracks:'ยังไม่มีคลิปเสียง', read:'อ่าน', open:'เปิด',
   download:'ดาวน์โหลดเก็บไว้ในเครื่อง', downloaded:'อยู่ในเครื่องแล้ว', removeDl:'ลบออกจากเครื่อง', edit:'แก้ไข', del:'ลบ',
   save:'บันทึก', reoH:'ลากหนังสือไปวางตรงที่ต้องการ', reoDone:'เสร็จ', reoHint:'กดค้างที่หนังสือ แล้วลากเพื่อจัดลำดับ', cancel:'ยกเลิก', close:'ปิด', addBook:'เพิ่มหนังสือ', editBook:'แก้ไขหนังสือ', addAlbum:'เพิ่มโฟลเดอร์เสียง', editAlbum:'แก้ไขโฟลเดอร์',
@@ -105,7 +105,7 @@ const L = {
   teachers:"Teachers", folders:"folders", folder:"Folder", newFolder:"＋ New folder", otherFolders:"Other folders", teacherN:"Teacher name", editTeacher:"Edit teacher name and picture", cvTeacher:"Teacher picture (none = gold cover)", folderN:"Folder name (topic)", addFolder:"Add folder", editFolder:"Edit folder",
   cvAuto:"No cover picture? The app uses the first page of the PDF, at its own size", mkCover:"Making the cover from the PDF", upAudio:"Upload audio", upAudioS:"Choose audio files from your phone, a teacher and a folder", albumN2:"Put in folder", newAlbum:"＋ New folder", newAlbumN:"New folder name", cvAlbum:"Folder cover picture (none = the app makes a gold title cover)", cvKeep:"Nothing chosen = keep the current cover", changeCover:"Change cover",
   audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All', bkLo:'Lao books', bkTh:'Thai books', bkEn:'English books', bkLang:'Book language', langAuto:'Picked from the title. You can change it.', noLangBk:'No books in this language yet',
-  favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
+  items:'items', favAdd:'Add to favorites', favRm:'Remove from favorites', kBooks:'Books', kMp3:'MP3 audio', favEmpty:'Tap the heart on a book or a talk to keep it here', favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
   noFound:'Nothing found', ownerAdd:'Tap ＋ to add', noTracks:'No audio clips yet', read:'Read', open:'Open',
   download:'Download to this phone', downloaded:'On this phone', removeDl:'Remove from phone', edit:'Edit', del:'Delete',
   save:'Save', reoH:'Drag books to where you want them', reoDone:'Done', reoHint:'Press and hold a book, then drag to reorder', cancel:'Cancel', close:'Close', addBook:'Add book', editBook:'Edit book', addAlbum:'Add audio folder', editAlbum:'Edit folder',
@@ -242,7 +242,8 @@ function busy(msg) {
  if (!wake && navigator.wakeLock) wake = navigator.wakeLock.request('screen').catch(() => null);
 }
 const IC = {
- hp: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-1a7 7 0 0 1 14 0v1h-1a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>',
+ bkb: '<svg viewBox="0 0 44 32" aria-label="book"><path d="M22 7.5c-3.6-2.6-8.6-3.4-15-2.5v20c6.4-.9 11.4-.1 15 2.5 3.6-2.6 8.6-3.4 15-2.5V5c-6.4-.9-11.4-.1-15 2.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 8v19" stroke="currentColor" stroke-width="2.2"/><path d="M11 11.2c2.6-.2 5 .2 7 1M11 15.6c2.6-.2 5 .2 7 1M26 12.2c2-.8 4.4-1.2 7-1M26 16.6c2-.8 4.4-1.2 7-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>',
+ hp: '<svg viewBox="0 0 44 32" aria-label="MP3"><path d="M7 19v-3a15 15 0 0 1 30 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="2.5" y="16.5" width="7" height="13" rx="3.2"/><rect x="34.5" y="16.5" width="7" height="13" rx="3.2"/><text x="22" y="27.6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.6" font-weight="800">MP3</text></svg>',
  radio: '<svg viewBox="0 0 24 24"><path d="M3.2 6.3 16.6 1l.7 1.9L8.9 6H20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8c0-.8.5-1.5 1.2-1.7zM7 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm6 0v2h7v-2zm0 4v2h5v-2z"/></svg>',
  copy: '<svg viewBox="0 0 24 24"><path d="M16 1H5a2 2 0 0 0-2 2v13h2V3h11zm3 4H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H9V7h10z"/></svg>',
  donbox: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.6a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zm0 1.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM3.6 7.6h16.8c.6 0 1.1.5 1.1 1.1v1.3c0 .6-.5 1.1-1.1 1.1H3.6c-.6 0-1.1-.5-1.1-1.1V8.7c0-.6.5-1.1 1.1-1.1zm5.4 1.05h6v.95H9zM4 11.8h16v8.1c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6zM12 19.9c-2.5-1.6-3.6-2.8-3.6-4.1 0-1 .8-1.7 1.7-1.7.8 0 1.4.4 1.9 1 .5-.6 1.1-1 1.9-1 .9 0 1.7.7 1.7 1.7 0 1.3-1.1 2.5-3.6 4.1z"/></svg>',
@@ -531,7 +532,7 @@ function rHome() {
   (lt ? `<button class="row hc" data-ct="${esc(lt.id)}"><span class="ic">${IC.play}</span><span class="tt"><b>${esc(t('contListen'))}: ${esc(lt.t)}</b><small>${esc((albumOf(lt.al) || {}).t || '')} · ${fmtT(pos[lt.id])}</small></span><span class="chev">${IC.chev}</span></button>` : '') +
   (cb.length ? `<div class="cr-h"><b>${esc(t('cont'))}</b>${allCb.length > 3 ? `<button class="lnk" data-h="contAll">${esc(t('seeAll'))} (${allCb.length}) ${IC.chev}</button>` : ''}</div><div class="grid hcont">${cb.map(contCard).join('')}</div>` : '') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
-  <div class="tiles">${tile('audio', IC.play, 'hListen', C.tracks.length ? C.tracks.length + ' ' + t('clips') : '')}${tile('books', IC.book, 'hRead', C.books.length ? C.books.length + ' ' + t('bookN') : '')}
+  <div class="tiles">${tile('favs', IC.heart, 'favs', favCount() ? favCount() + ' ' + t('items') : '')}${tile('dls', IC.dl, 'downloads', dlCount() ? dlCount() + ' ' + t('items') : '')}
   ${tile('holy', IC.buddha, 'hNext', nh ? evName(nh) + ' · ' + relTxt(nh.date) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
  hydrate(b); updRadio();
 }
@@ -559,6 +560,7 @@ function homeClick(e) {
   const k = x.dataset.h;
   if (k === 'radio') return radioToggle();
   if (k === 'audio' || k === 'books') return goTab(k);
+  if (k === 'favs' || k === 'dls') return openAlbum('', k);
   if (k === 'holy') { const nh = nextHoly(); return nh ? daySheet(nh.date) : openCal('month'); }
   if (k === 'msg') return (owner || chatUrl()) ? openChat() : linksSheet(C.menu.contact.trim() || !C.menu.groups.length ? 'contact' : 'groups');
   if (k === 'donate') return donIntent();
@@ -820,8 +822,8 @@ function rSet() {
 }
 function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
- const favN = C.tracks.filter(x => favs.has(x.id)).length, dlN = C.tracks.filter(x => DL.has(tsrc(x))).length;
- const spT = (k, ic, n, l) => `<button class="bk au" data-open="${k}"><div class="cw"><div class="cv sp ${k}">${ic}<b>${esc(l)}</b></div><span class="mp3">${IC.hp}MP3</span></div><div class="t">${esc(l)}</div><span class="pg">${n} ${esc(t('clips'))}</span></button>`;
+ const favN = favCount(), dlN = dlCount();
+ const spT = (k, ic, n, l) => `<button class="bk au" data-open="${k}"><div class="cw"><div class="cv sp ${k}">${ic}<b>${esc(l)}</b></div><span class="mp3">${IC.hp}</span></div><div class="t">${esc(l)}</div><span class="pg">${n} ${esc(t('items'))}</span></button>`;
  let h = `<div class="grid au mine">${spT('favs', IC.heart, favN, t('favs'))}${spT('dls', IC.dl, dlN, t('downloads'))}</div>
   ${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
   ${owner ? `<button class="row" data-imp="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impIA'))}</b><small>${esc(t('impIAs'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}`;
@@ -846,16 +848,22 @@ function auChips() {
 const tName = a => (a.a || '').trim();
 function teacherList() { const m = new Map(); for (const a of C.albums) { const k = tName(a); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(a); } return [...m.entries()]; }
 const tchIt = n => ({ id: 't:' + n, t: n, cover: (C.teachers[n] || {}).cover });
+/* favourites and downloads hold both talks and books; a book's favourite is kept as b:<id> */
+const favBooks = () => C.books.filter(b => favs.has('b:' + b.id)), dlBooks = () => C.books.filter(b => b.file && DL.has(b.file));
+const favCount = () => C.tracks.filter(x => favs.has(x.id)).length + favBooks().length, dlCount = () => C.tracks.filter(x => DL.has(tsrc(x))).length + dlBooks().length;
+/* a teacher's set cover: their own picture, else the first album cover they have */
+const tchCv = (n, als) => { const it = tchIt(n); return it.cover ? it : (als.find(a => a.cover) || it); };
+/* one cover on the shelf for each teacher; tapping it opens the grid of their albums */
+const tcCard = (n, als) => `<button class="bk au st" data-tc="${esc(n)}"><div class="cw">${coverHTML(tchCv(n, als), 'book')}<span class="mp3">${IC.hp}</span></div><div class="t">${esc(n)}</div><span class="pg">${als.length} ${esc(t('folders'))} · ${als.reduce((s, a) => s + tracksOf(a.id).length, 0)} ${esc(t('clips'))}</span></button>`;
 /* an audio album as a cover in the catalog grid, marked MP3 so it is not taken for a book */
-const alCard = a => `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a, 'book')}<span class="mp3">${IC.hp}MP3</span></div><div class="t">${esc(a.t)}</div><span class="pg">${tracksOf(a.id).length} ${esc(t('clips'))}</span></button>`;
+const alCard = a => `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a, 'book')}<span class="mp3">${IC.hp}</span></div><div class="t">${esc(a.t)}</div><span class="pg">${tracksOf(a.id).length} ${esc(t('clips'))}</span></button>`;
 const alGrid = als => `<div class="grid au">${als.map(alCard).join('')}</div>`;
 const albRow = a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${IC.folder}${esc(a.t)}</b><small>${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
 function audioGroups() {
  const tl = teacherList().map(([n, as]) => [n, as.filter(a => albLang(a) === auSel)]).filter(([, as]) => as.length), loose = C.albums.filter(a => !tName(a) && albLang(a) === auSel);
  let h = '';
  if (!tl.length && !loose.length) return `<div class="empty">${esc(t('noLangAu'))}</div>`;
- for (const [n, als] of tl) h += `<button class="secT tl" data-tc="${esc(n)}"><span>${esc(n)}</span><small>${als.length} ${esc(t('folders'))}</small>${IC.chev}</button>` + alGrid(als);
- if (loose.length) h += (tl.length ? `<div class="secT">${esc(t('otherFolders'))}</div>` : '<div style="margin-top:8px"></div>') + alGrid(loose);
+ h += `<div class="grid au" style="margin-top:12px">${tl.map(([n, als]) => tcCard(n, als)).join('')}${loose.map(alCard).join('')}</div>`;
  return h;
 }
 function openTeacher(n) {
@@ -869,7 +877,7 @@ function rTeacher() {
  if (!als.length && !owner) { closeTop(); dropEntry(); return; }
  const nc = als.reduce((s, a) => s + tracksOf(a.id).length, 0);
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
-  <div class="ahead">${coverHTML(tchIt(n))}<div><h2>${esc(n)}</h2><p class="note">${als.length} ${esc(t('folders'))} · ${nc} ${esc(t('clips'))}</p></div></div>
+  <div class="ahead">${coverHTML(tchCv(n, als))}<div><h2>${esc(n)}</h2><p class="note">${als.length} ${esc(t('folders'))} · ${nc} ${esc(t('clips'))}</p></div></div>
   ${nc ? `<div class="tools"><button class="btn pri" id="tP">${IC.play} ${esc(t('playAll'))}</button></div>` : ''}
   ${owner ? `<div class="tools"><button class="btn pri" id="tU">${IC.upl} ${esc(t('upAudio'))}</button><button class="btn" id="tF">${esc(t('newFolder'))}</button><button class="btn" id="tE">${IC.edit} ${esc(t('editTeacher'))}</button></div>` : ''}
   <div style="padding:4px 16px 0">${als.length ? alGrid(als) : `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
@@ -940,11 +948,12 @@ function bookSheet(id) {
  const s = sheet(`<div class="det">${coverHTML(b, 'book')}<div><h3>${esc(b.t)}</h3><p>${esc(b.a || '')}</p>${b.set ? `<p>${esc(b.set)}${b.vol ? ' · ' + esc(t('vol')) + ' ' + esc(String(b.vol)) : ''}</p>` : ''}<p>${esc(t(LANGK[bookLang(b)]))} · ${esc(kind)}${b.sz ? ' · ' + fmtMB(b.sz) : ''}</p></div></div>
   <button class="btn pri" id="rd">${IC.book} ${esc(b.type === 'link' ? t('open') : (prog[b.id] && progPct(b.id) > 0 && progPct(b.id) < 100) ? t('cont') + (b.type === 'pdf' ? ' · ' + t('page') + ' ' + prog[b.id].p : ' · ' + progPct(b.id) + '%') : t('read'))}</button>
   ${b.file ? `<button class="btn" id="dlb">${isDl ? IC.done + ' ' + esc(t('downloaded')) + ' · ' + esc(t('removeDl')) : IC.dl + ' ' + esc(t('download'))}</button>` : ''}
-  ${b.type === 'pdf' ? `<button class="btn" id="sv">${IC.dl} ${esc(t('savePhone'))}</button>` : ''}<button class="btn" id="shb">${IC.share} ${esc(t('shareIt'))}</button>
+  ${b.type === 'pdf' ? `<button class="btn" id="sv">${IC.dl} ${esc(t('savePhone'))}</button>` : ''}<button class="btn" id="shb">${IC.share} ${esc(t('shareIt'))}</button><button class="btn ${favs.has('b:' + b.id) ? 'fav' : ''}" id="fvb">${favs.has('b:' + b.id) ? IC.heart + ' ' + esc(t('favRm')) : IC.heartO + ' ' + esc(t('favAdd'))}</button>
   ${owner ? `<div class="btns"><button class="btn" id="ed">${IC.edit} ${esc(t('edit'))}</button><button class="btn red" id="dx">${IC.del} ${esc(t('del'))}</button></div>` : ''}`);
  hydrate(s);
  s.q('#rd').onclick = () => { done(s); openBook(b); };
  s.q('#shb').onclick = () => shareItem('b', b.id, b.t);
+ s.q('#fvb').onclick = () => { const k = 'b:' + b.id; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]); toast(t(favs.has(k) ? 'favAdd' : 'favRm')); done(s); render(); const ap = $('#albumPage'); if (ap && ap.dataset.kind !== 'album') rAlbumPage(ap.dataset.id, ap.dataset.kind); };
  const dlb = s.q('#dlb');
  if (dlb) dlb.onclick = async () => {
   const had = DL.has(b.file); await dlToggle(b.file, b.t);
@@ -1397,8 +1406,9 @@ async function dlToggle(path, name) {
 function rAlbumPage(id, kind) {
  const pg = $('#albumPage'); if (!pg) return;
  let list, head = '', title;
- if (kind === 'favs') { title = t('favs'); list = C.tracks.filter(x => favs.has(x.id)); }
- else if (kind === 'dls') { title = t('downloads'); list = C.tracks.filter(x => DL.has(tsrc(x))); }
+ let bks = [];
+ if (kind === 'favs') { title = t('favs'); list = C.tracks.filter(x => favs.has(x.id)); bks = favBooks(); }
+ else if (kind === 'dls') { title = t('downloads'); list = C.tracks.filter(x => DL.has(tsrc(x))); bks = dlBooks(); }
  else {
   const a = albumOf(id); if (!a) { closeTop(); dropEntry(); return; }
   title = a.t; list = tracksOf(id);
@@ -1408,15 +1418,18 @@ function rAlbumPage(id, kind) {
    ${owner ? `<button class="btn" id="tA">＋ ${esc(t('addTracks'))}</button><button class="btn" id="eA">${IC.edit} ${esc(t('edit'))} / ${esc(t('changeCover'))}</button><button class="btn red" id="xA">${IC.del} ${esc(t('del'))}</button>` : ''}</div>`;
  }
  const cur = Q[qi];
+ const mixed = kind === 'favs' || kind === 'dls';
+ if (mixed) head = bks.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kBooks'))} · ${bks.length}</div><div class="grid au">${bks.map(b => `<button class="bk" data-b="${esc(b.id)}"><div class="cw">${pdfCov(b)}<span class="mp3">${IC.bkb}</span></div><div class="t">${esc(b.t)}</div></button>`).join('')}</div></div>` + (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '') : (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '');
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header>${head}<div style="padding:0 16px">` +
-  (list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
+  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
    <button class="ib ${favs.has(x.id) ? 'fav' : ''}" data-fv="${esc(x.id)}">${favs.has(x.id) ? IC.heart : IC.heartO}</button>
    ${tsrc(x) ? dlBtnHTML(x) : ''}
    ${owner && kind === 'album' ? `<button class="ib" data-tm="${esc(x.id)}">${IC.more}</button>` : ''}</div>`).join('')
-   : `<div class="empty">${esc(t('noTracks'))}${owner && kind === 'album' ? `<div class="note">${esc(t('addTracks'))}</div>` : ''}</div>`) + '</div>';
+   : `<div class="empty">${esc(t(kind === 'favs' ? 'favEmpty' : 'noTracks'))}${owner && kind === 'album' ? `<div class="note">${esc(t('addTracks'))}</div>` : ''}</div>`) + '</div>';
  hydrate(pg);
  pg.querySelector('#pgX').onclick = () => history.back();
  pg.querySelectorAll('[data-pl]').forEach(x => x.onclick = () => playQueue(list, +x.dataset.pl));
+ pg.querySelectorAll('[data-b]').forEach(x => x.onclick = () => bookSheet(x.dataset.b));
  const sA = pg.querySelector('#sA'); if (sA) sA.onclick = () => { const al = albumOf(id); if (al) shareItem('al', al.id, al.t); };
  pg.querySelectorAll('[data-fv]').forEach(x => x.onclick = () => { const k = x.dataset.fv; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]); rAlbumPage(id, kind); });
  pg.querySelectorAll('[data-dl]').forEach(x => x.onclick = async () => {
