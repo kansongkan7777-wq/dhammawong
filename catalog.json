@@ -240,13 +240,16 @@
   {
    "id": "mxpgfs6gfo2d",
    "added": 1797384691816,
-   "t": "วิสุทธิมรรคฉบับสมบรูณ์",
-   "a": "",
+   "t": "วิสุทธิมรรค ฉบับสมบูรณ์",
+   "a": "พระพุทธโฆสเถระ รจนา",
    "file": "files/books/mxpgfs6gfo2d-mxpgfs6g.pdf",
    "type": "pdf",
    "cover": "files/covers/mxpgfs6gfo2d-mxpgfs6g.jpg",
    "autoCover": true,
-   "cr": 0.75
+   "cr": 0.75,
+   "set": "คัมภีร์ปกรณ์",
+   "vol": 1,
+   "lang": "th"
   },
   {
    "id": "mxqbyyitrtlz0",
