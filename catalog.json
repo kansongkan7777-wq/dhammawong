@@ -238,6 +238,17 @@
    "cover": "files/covers/mxnd777r7t1k-mxnyxlu1.jpg",
    "autoCover": true,
    "cr": 0.7286
+  },
+  {
+   "id": "mxpgfs6gfo2d",
+   "added": 1797384691816,
+   "t": "วิสุทธิมรรคฉบับสมบรูณ์",
+   "a": "",
+   "file": "files/books/mxpgfs6gfo2d-mxpgfs6g.pdf",
+   "type": "pdf",
+   "cover": "files/covers/mxpgfs6gfo2d-mxpgfs6g.jpg",
+   "autoCover": true,
+   "cr": 0.75
   }
  ],
  "albums": [
@@ -255,7 +266,7 @@
   "groups": [],
   "contact": ""
  },
- "updated": "2026-12-15T15:54:30.637Z",
+ "updated": "2026-12-16T01:31:31.816Z",
  "cal": {
   "info": {},
   "dates": {},
