@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.15-23';
+const VER = '2026.12.16-24';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -12,8 +12,8 @@ const L = {
  lo: {
   donName:'ຊື່ບັນຊີ', donNo:'ເລກບັນຊີ', donCur:'ສະກຸນເງິນ', donBank:'ທະນາຄານ', donAccs:'ບັນຊີ ແລະ QR ຮັບບໍລິຈາກ', donAdd:'ເພີ່ມບັນຊີ / ສະກຸນເງິນ', donRm:'ລົບບັນຊີນີ້', copyNo:'ສຳເນົາເລກບັນຊີ', donNoAcc:'ຍັງບໍ່ມີບັນຊີ ຫຼື QR. ກົດ “ແກ້ໄຂ” ເພື່ອເພີ່ມ', optional:'ບໍ່ບັງຄັບ', lblEdit:'ແກ້ໄຂຊື່ປຸ່ມ ແລະ ເມນູ', lblNote:'ຊື່ໃໝ່ຈະເຫັນທຸກຄົນ. ປ່ອຍວ່າງ = ໃຊ້ຊື່ເດີມ. ພາສາ:', lblDef:'ຊື່ເດີມ', lblReset:'ກັບຄືນຊື່ເດີມທັງໝົດ', home:'ໜ້າຫຼັກ', hListen:'ຟັງສຽງທັມ', hRead:'ອ່ານປຶ້ມ', hNext:'ວັນພະຖັດໄປ', hMsg:'ສົ່ງຂໍ້ຄວາມ', hContact:'ຕິດຕໍ່ພວກເຮົາ',
   radio:'ວິທະຍຸທັມ', radioSub:'ກົດເທື່ອດຽວ ຟັງທັມຕໍ່ເນື່ອງ', radioOn:'ກຳລັງຫຼິ້ນ', radioPause:'ຢຸດໄວ້', noRadio:'ຍັງບໍ່ມີສຽງທັມ', noRadioOff:'ບໍ່ມີອິນເຕີເນັດ ແລະ ຍັງບໍ່ໄດ້ເກັບສຽງໄວ້ໃນເຄື່ອງ',
-  contHead:'ເຮັດຕໍ່ຈາກເທື່ອກ່ອນ', contListen:'ຟັງຕໍ່', searchAll:'ຄົ້ນຫາ ປຶ້ມ ສຽງທັມ ອາຈານ…', sTeachers:'ອາຈານ', sFolders:'ໂຟນເດີ', sClips:'ສຽງທັມ',
-  tz0:'ປົກກະຕິ', tz1:'ໃຫຍ່', tz2:'ໃຫຍ່ຫຼາຍ', tzA:'ກ', srch:'ຄົ້ນຫາ', shrinkN:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB · ແອັບຈະຫຍໍ້ໃຫ້ເອງຕອນກົດບັນທຶກ (ໜ້າປຶ້ມຈະເປັນຮູບ ອ່ານໄດ້ຄືເກົ່າ)', shrinkA:'ໄຟລ໌ທີ່ເກີນ '+MAXMB+' MB ແອັບຈະຫຍໍ້ເປັນ MP3 ສຽງເວົ້າໃຫ້ເອງຕອນກົດບັນທຶກ', shrinkP:'ກຳລັງຫຍໍ້ໄຟລ໌', shrinkOk:'ຫຍໍ້ໄຟລ໌ແລ້ວ', shrinkNo:'ຫຍໍ້ແລ້ວກໍຍັງໃຫຍ່ເກີນ '+MAXMB+' MB', shareIt:'ແບ່ງປັນ', shareVia:'ແບ່ງປັນຜ່ານ', copyLink:'ກັອບປີ້ລິ້ງ', linkCopied:'ກັອບປີ້ລິ້ງແລ້ວ',
+  contHead:'ເຮັດຕໍ່ຈາກເທື່ອກ່ອນ', seeAll:'ເບິ່ງທັງໝົດ', contListen:'ຟັງຕໍ່', searchAll:'ຄົ້ນຫາ ປຶ້ມ ສຽງທັມ ອາຈານ…', sTeachers:'ອາຈານ', sFolders:'ໂຟນເດີ', sClips:'ສຽງທັມ',
+  tz0:'ປົກກະຕິ', tz1:'ໃຫຍ່', tz2:'ໃຫຍ່ຫຼາຍ', tzA:'ກ', srch:'ຄົ້ນຫາ', shrinkN:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB · ແອັບຈະຫຍໍ້ໃຫ້ເອງຕອນກົດບັນທຶກ (ໜ້າປຶ້ມຈະເປັນຮູບ ອ່ານໄດ້ຄືເກົ່າ)', shrinkA:'ໄຟລ໌ທີ່ເກີນ '+MAXMB+' MB ແອັບຈະຫຍໍ້ເປັນ MP3 ສຽງເວົ້າໃຫ້ເອງຕອນກົດບັນທຶກ', shrinkP:'ກຳລັງຫຍໍ້ໄຟລ໌', shrinkW:'ໄຟລ໌ສຽງຍາວອາດໃຊ້ເວລາຫຼາຍນາທີ · ກະລຸນາເປີດແອັບໄວ້ ຢ່າປິດໜ້າຈໍ', shrinkOk:'ຫຍໍ້ໄຟລ໌ແລ້ວ', shrinkNo:'ຫຍໍ້ແລ້ວກໍຍັງໃຫຍ່ເກີນ '+MAXMB+' MB', shareIt:'ແບ່ງປັນ', shareVia:'ແບ່ງປັນຜ່ານ', copyLink:'ກັອບປີ້ລິ້ງ', linkCopied:'ກັອບປີ້ລິ້ງແລ້ວ',
   mLinks:'ຕິດຕໍ່ ແລະ ກຸ່ມ', mGroupsH:'ກຸ່ມສົນທະນາ', mDon:'ຮ່ວມບໍລິຈາກ', donNoQr:'ຍັງບໍ່ມີຮູບ QR', donEdit:'ແກ້ໄຂຂໍ້ຄວາມ ແລະ QR', donTitle:'ຫົວຂໍ້', donBody:'ຂໍ້ຄວາມ', donInt:'ສິ່ງທີ່ຄວນຮູ້ກ່ອນຖວາຍຈາຄະ', donNoteL:'ສິ່ງທີ່ຄວນຮູ້ (ຂຶ້ນກ່ອນເມື່ອກົດຈາຄະ)', donIntH:'ຕົວຢ່າງຄຳຕັ້ງເຈດຕະນາ', donIntL:'ຕົວຢ່າງຄຳຕັ້ງເຈດຕະນາ', donGo:'ຕັ້ງເຈດຕະນາແລ້ວ · ໄປຕໍ່',
   donQr:'ຮູບ QR ຮັບບໍລິຈາກ', donQrRm:'ເອົາຮູບ QR ອອກ', donSaveQr:'ບັນທຶກຮູບ QR ລົງເຄື່ອງ', donHint:'ບັນທຶກຮູບນີ້ ແລ້ວເປີດໃນແອັບທະນາຄານເພື່ອສະແກນ', donReset:'ໃຊ້ຂໍ້ຄວາມເດີມ',
   icsAll:"ເຕືອນທຸກວັນພຣະ (ກົດເທື່ອດຽວ)", icsAllSub:"ວັນພຣະ ແລະ ວັນສຳຄັນ ທັງໝົດຮອດປີ {y} ລົງປະຕິທິນໃນໂທລະສັບ", icsAllNote:"ໂທລະສັບຈະເຕືອນ 18:00 ມື້ກ່ອນ ແລະ 06:00 ຂອງມື້ນັ້ນ, ເຖິງບໍ່ໄດ້ເປີດແອັບ. iPhone: ກົດ “ເພີ່ມທັງໝົດ”. Android: ເປີດໄຟລ໌ດ້ວຍແອັບປະຕິທິນຂອງເຄື່ອງ", icsAllDone:"ດາວໂຫຼດແລ້ວ {n} ມື້. ເປີດໄຟລ໌ ແລ້ວກົດເພີ່ມທັງໝົດ", myNote:"ບັນທຶກຂອງຂ້ອຍ", notePh:"ຂຽນບັນທຶກສຳລັບມື້ນີ້...", noteSaved:"ບັນທຶກແລ້ວ", noteDel:"ລຶບບັນທຶກ", notePriv:"ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ, ບໍ່ມີໃຜເຫັນ", noteMark:"ມີບັນທຶກ",
@@ -51,8 +51,8 @@ const L = {
  th: {
   donName:'ชื่อบัญชี', donNo:'เลขบัญชี', donCur:'สกุลเงิน', donBank:'ธนาคาร', donAccs:'บัญชีและ QR รับบริจาค', donAdd:'เพิ่มบัญชี / สกุลเงิน', donRm:'ลบบัญชีนี้', copyNo:'คัดลอกเลขบัญชี', donNoAcc:'ยังไม่มีบัญชีหรือ QR กด “แก้ไข” เพื่อเพิ่ม', optional:'ไม่บังคับ', lblEdit:'แก้ไขชื่อปุ่มและเมนู', lblNote:'ชื่อใหม่ทุกคนจะเห็น เว้นว่าง = ใช้ชื่อเดิม ภาษา:', lblDef:'ชื่อเดิม', lblReset:'กลับเป็นชื่อเดิมทั้งหมด', home:'หน้าแรก', hListen:'ฟังเสียงธรรม', hRead:'อ่านหนังสือ', hNext:'วันพระถัดไป', hMsg:'ส่งข้อความ', hContact:'ติดต่อเรา',
   radio:'วิทยุธรรมะ', radioSub:'กดครั้งเดียว ฟังธรรมต่อเนื่อง', radioOn:'กำลังเล่น', radioPause:'หยุดไว้', noRadio:'ยังไม่มีเสียงธรรม', noRadioOff:'ไม่มีอินเทอร์เน็ต และยังไม่ได้เก็บเสียงไว้ในเครื่อง',
-  contHead:'ทำต่อจากครั้งก่อน', contListen:'ฟังต่อ', searchAll:'ค้นหา หนังสือ เสียงธรรม อาจารย์…', sTeachers:'อาจารย์', sFolders:'โฟลเดอร์', sClips:'เสียงธรรม',
-  tz0:'ปกติ', tz1:'ใหญ่', tz2:'ใหญ่มาก', tzA:'ก', srch:'ค้นหา', shrinkN:'ไฟล์ใหญ่เกิน '+MAXMB+' MB · แอปจะย่อให้เองตอนกดบันทึก (หน้าหนังสือจะเป็นรูป อ่านได้เหมือนเดิม)', shrinkA:'ไฟล์ที่เกิน '+MAXMB+' MB แอปจะย่อเป็น MP3 เสียงพูดให้เองตอนกดบันทึก', shrinkP:'กำลังย่อไฟล์', shrinkOk:'ย่อไฟล์แล้ว', shrinkNo:'ย่อแล้วยังใหญ่เกิน '+MAXMB+' MB', shareIt:'แชร์', shareVia:'แชร์ผ่าน', copyLink:'คัดลอกลิงก์', linkCopied:'คัดลอกลิงก์แล้ว',
+  contHead:'ทำต่อจากครั้งก่อน', seeAll:'ดูทั้งหมด', contListen:'ฟังต่อ', searchAll:'ค้นหา หนังสือ เสียงธรรม อาจารย์…', sTeachers:'อาจารย์', sFolders:'โฟลเดอร์', sClips:'เสียงธรรม',
+  tz0:'ปกติ', tz1:'ใหญ่', tz2:'ใหญ่มาก', tzA:'ก', srch:'ค้นหา', shrinkN:'ไฟล์ใหญ่เกิน '+MAXMB+' MB · แอปจะย่อให้เองตอนกดบันทึก (หน้าหนังสือจะเป็นรูป อ่านได้เหมือนเดิม)', shrinkA:'ไฟล์ที่เกิน '+MAXMB+' MB แอปจะย่อเป็น MP3 เสียงพูดให้เองตอนกดบันทึก', shrinkP:'กำลังย่อไฟล์', shrinkW:'ไฟล์เสียงยาวอาจใช้เวลาหลายนาที · กรุณาเปิดแอปค้างไว้ อย่าปิดหน้าจอ', shrinkOk:'ย่อไฟล์แล้ว', shrinkNo:'ย่อแล้วยังใหญ่เกิน '+MAXMB+' MB', shareIt:'แชร์', shareVia:'แชร์ผ่าน', copyLink:'คัดลอกลิงก์', linkCopied:'คัดลอกลิงก์แล้ว',
   mLinks:'ติดต่อและกลุ่ม', mGroupsH:'กลุ่มสนทนา', mDon:'ร่วมบริจาค', donNoQr:'ยังไม่มีรูป QR', donEdit:'แก้ไขข้อความและ QR', donTitle:'หัวข้อ', donBody:'ข้อความ', donInt:'สิ่งที่ควรทราบก่อนถวายจาคะ', donNoteL:'สิ่งที่ควรทราบ (ขึ้นก่อนเมื่อกดจาคะ)', donIntH:'ตัวอย่างคำตั้งเจตนา', donIntL:'ตัวอย่างคำตั้งเจตนา', donGo:'ตั้งเจตนาแล้ว · ไปต่อ',
   donQr:'รูป QR รับบริจาค', donQrRm:'เอารูป QR ออก', donSaveQr:'บันทึกรูป QR ลงเครื่อง', donHint:'บันทึกรูปนี้ แล้วเปิดในแอปธนาคารเพื่อสแกน', donReset:'ใช้ข้อความเดิม',
   icsAll:"เตือนทุกวันพระ (กดครั้งเดียว)", icsAllSub:"วันพระและวันสำคัญทั้งหมดถึงปี {y} ลงปฏิทินในโทรศัพท์", icsAllNote:"โทรศัพท์จะเตือน 18:00 วันก่อน และ 06:00 ของวันนั้น แม้ไม่ได้เปิดแอป iPhone: กด “เพิ่มทั้งหมด” Android: เปิดไฟล์ด้วยแอปปฏิทินของเครื่อง", icsAllDone:"ดาวน์โหลดแล้ว {n} วัน เปิดไฟล์แล้วกดเพิ่มทั้งหมด", myNote:"บันทึกของฉัน", notePh:"เขียนบันทึกสำหรับวันนี้...", noteSaved:"บันทึกแล้ว", noteDel:"ลบบันทึก", notePriv:"เก็บไว้ในเครื่องนี้เท่านั้น ไม่มีใครเห็น", noteMark:"มีบันทึก",
@@ -90,8 +90,8 @@ const L = {
  en: {
   donName:'Account name', donNo:'Account number', donCur:'Currency', donBank:'Bank', donAccs:'Donation accounts and QR', donAdd:'Add an account / currency', donRm:'Remove this account', copyNo:'Copy number', donNoAcc:'No account or QR yet. Tap Edit to add one', optional:'optional', lblEdit:'Rename buttons and menu', lblNote:'Everyone sees the new names. Leave empty to keep the original. Language:', lblDef:'Original', lblReset:'Back to the original names', home:'Home', hListen:'Listen', hRead:'Read books', hNext:'Next holy day', hMsg:'Send a message', hContact:'Contact us',
   radio:'Dhamma radio', radioSub:'One tap plays talks one after another', radioOn:'Playing', radioPause:'Paused', noRadio:'No talks yet', noRadioOff:'No internet, and no talks kept on this phone',
-  contHead:'Pick up where you left off', contListen:'Keep listening', searchAll:'Search books, talks, teachers…', sTeachers:'Teachers', sFolders:'Folders', sClips:'Talks',
-  tz0:'Normal', tz1:'Large', tz2:'Extra large', tzA:'A', srch:'Search', shrinkN:'Over '+MAXMB+' MB · the app will shrink it when you save (pages become pictures and read the same)', shrinkA:'Files over '+MAXMB+' MB will be shrunk to speech-quality MP3 when you save', shrinkP:'Shrinking the file', shrinkOk:'File shrunk', shrinkNo:'Still over '+MAXMB+' MB after shrinking', shareIt:'Share', shareVia:'Share via', copyLink:'Copy link', linkCopied:'Link copied',
+  contHead:'Pick up where you left off', seeAll:'See all', contListen:'Keep listening', searchAll:'Search books, talks, teachers…', sTeachers:'Teachers', sFolders:'Folders', sClips:'Talks',
+  tz0:'Normal', tz1:'Large', tz2:'Extra large', tzA:'A', srch:'Search', shrinkN:'Over '+MAXMB+' MB · the app will shrink it when you save (pages become pictures and read the same)', shrinkA:'Files over '+MAXMB+' MB will be shrunk to speech-quality MP3 when you save', shrinkP:'Shrinking the file', shrinkW:'Long audio can take several minutes · keep the app open and the screen on', shrinkOk:'File shrunk', shrinkNo:'Still over '+MAXMB+' MB after shrinking', shareIt:'Share', shareVia:'Share via', copyLink:'Copy link', linkCopied:'Link copied',
   mLinks:'Contact & groups', mGroupsH:'Discussion groups', mDon:'Donate', donNoQr:'No QR picture yet', donEdit:'Edit text and QR', donTitle:'Title', donBody:'Text', donInt:'Good to know before you give', donNoteL:'Good to know (shown first when Dana is tapped)', donIntH:'An example intention', donIntL:'Example intention', donGo:'I have set my intention · Continue',
   donQr:'Donation QR picture', donQrRm:'Remove the QR picture', donSaveQr:'Save the QR picture', donHint:'Save this picture, then open it in your bank app to scan', donReset:'Use the original text',
   icsAll:"Remind me of every holy day (one tap)", icsAllSub:"All holy days and important days up to {y}, into your phone calendar", icsAllNote:"Your phone reminds you at 18:00 the day before and 06:00 on the day, even with this app closed. iPhone: tap “Add All”. Android: open the file with your phone's calendar app", icsAllDone:"Downloaded {n} days. Open the file and add them all", myNote:"My note", notePh:"Write a note for this day...", noteSaved:"Saved", noteDel:"Delete note", notePriv:"Kept on this phone only. Nobody else sees it", noteMark:"Note",
@@ -219,7 +219,13 @@ const tracksOf = id => C.tracks.filter(x => x.al === id);
 /* ---------- ui helpers ---------- */
 let toastT;
 function toast(msg, ms = 2600) { const e = $('#toast'); e.textContent = msg; e.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.add('hide'), ms); }
-function busy(msg) { const e = $('#busy'); if (msg === false) { e.classList.add('hide'); return; } $('#busyT').textContent = msg; e.classList.remove('hide'); }
+let wake = null;
+function busy(msg) {
+ const e = $('#busy');
+ if (msg === false) { e.classList.add('hide'); if (wake) { wake.then(w => w && w.release()).catch(() => {}); wake = null; } return; }
+ $('#busyT').textContent = msg; e.classList.remove('hide');
+ if (!wake && navigator.wakeLock) wake = navigator.wakeLock.request('screen').catch(() => null);
+}
 const IC = {
  radio: '<svg viewBox="0 0 24 24"><path d="M3.2 6.3 16.6 1l.7 1.9L8.9 6H20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8c0-.8.5-1.5 1.2-1.7zM7 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm6 0v2h7v-2zm0 4v2h5v-2z"/></svg>',
  copy: '<svg viewBox="0 0 24 24"><path d="M16 1H5a2 2 0 0 0-2 2v13h2V3h11zm3 4H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H9V7h10z"/></svg>',
@@ -314,6 +320,25 @@ function hydrate(root = document) {
  root.querySelectorAll('img[data-p]').forEach(async im => { const p = im.dataset.p; im.removeAttribute('data-p'); im.src = await srcOf(p); });
 }
 const COVH = [8, 28, 350, 165, 215, 285, 40];
+/* A Thai file name that was unzipped with the wrong code page shows as symbols like "ÃÈ╩ÏÀ".
+   Read the symbols back as bytes and decode them as Thai (Windows-874) or UTF-8. */
+const CP1252 = "\u20ac\u0081\u201a\u0192\u201e\u2026\u2020\u2021\u02c6\u2030\u0160\u2039\u0152\u008d\u017d\u008f\u0090\u2018\u2019\u201c\u201d\u2022\u2013\u2014\u02dc\u2122\u0161\u203a\u0153\u009d\u017e\u0178\u00a0\u00a1\u00a2\u00a3\u00a4\u00a5\u00a6\u00a7\u00a8\u00a9\u00aa\u00ab\u00ac\u00ad\u00ae\u00af\u00b0\u00b1\u00b2\u00b3\u00b4\u00b5\u00b6\u00b7\u00b8\u00b9\u00ba\u00bb\u00bc\u00bd\u00be\u00bf\u00c0\u00c1\u00c2\u00c3\u00c4\u00c5\u00c6\u00c7\u00c8\u00c9\u00ca\u00cb\u00cc\u00cd\u00ce\u00cf\u00d0\u00d1\u00d2\u00d3\u00d4\u00d5\u00d6\u00d7\u00d8\u00d9\u00da\u00db\u00dc\u00dd\u00de\u00df\u00e0\u00e1\u00e2\u00e3\u00e4\u00e5\u00e6\u00e7\u00e8\u00e9\u00ea\u00eb\u00ec\u00ed\u00ee\u00ef\u00f0\u00f1\u00f2\u00f3\u00f4\u00f5\u00f6\u00f7\u00f8\u00f9\u00fa\u00fb\u00fc\u00fd\u00fe\u00ff", CP850 = "\u00c7\u00fc\u00e9\u00e2\u00e4\u00e0\u00e5\u00e7\u00ea\u00eb\u00e8\u00ef\u00ee\u00ec\u00c4\u00c5\u00c9\u00e6\u00c6\u00f4\u00f6\u00f2\u00fb\u00f9\u00ff\u00d6\u00dc\u00f8\u00a3\u00d8\u00d7\u0192\u00e1\u00ed\u00f3\u00fa\u00f1\u00d1\u00aa\u00ba\u00bf\u00ae\u00ac\u00bd\u00bc\u00a1\u00ab\u00bb\u2591\u2592\u2593\u2502\u2524\u00c1\u00c2\u00c0\u00a9\u2563\u2551\u2557\u255d\u00a2\u00a5\u2510\u2514\u2534\u252c\u251c\u2500\u253c\u00e3\u00c3\u255a\u2554\u2569\u2566\u2560\u2550\u256c\u00a4\u00f0\u00d0\u00ca\u00cb\u00c8\u0131\u00cd\u00ce\u00cf\u2518\u250c\u2588\u2584\u00a6\u00cc\u2580\u00d3\u00df\u00d4\u00d2\u00f5\u00d5\u00b5\u00fe\u00de\u00da\u00db\u00d9\u00fd\u00dd\u00af\u00b4\u00ad\u00b1\u2017\u00be\u00b6\u00a7\u00f7\u00b8\u00b0\u00a8\u00b7\u00b9\u00b3\u00b2\u25a0\u00a0", CP437 = "\u00c7\u00fc\u00e9\u00e2\u00e4\u00e0\u00e5\u00e7\u00ea\u00eb\u00e8\u00ef\u00ee\u00ec\u00c4\u00c5\u00c9\u00e6\u00c6\u00f4\u00f6\u00f2\u00fb\u00f9\u00ff\u00d6\u00dc\u00a2\u00a3\u00a5\u20a7\u0192\u00e1\u00ed\u00f3\u00fa\u00f1\u00d1\u00aa\u00ba\u00bf\u2310\u00ac\u00bd\u00bc\u00a1\u00ab\u00bb\u2591\u2592\u2593\u2502\u2524\u2561\u2562\u2556\u2555\u2563\u2551\u2557\u255d\u255c\u255b\u2510\u2514\u2534\u252c\u251c\u2500\u253c\u255e\u255f\u255a\u2554\u2569\u2566\u2560\u2550\u256c\u2567\u2568\u2564\u2565\u2559\u2558\u2552\u2553\u256b\u256a\u2518\u250c\u2588\u2584\u258c\u2590\u2580\u03b1\u00df\u0393\u03c0\u03a3\u03c3\u00b5\u03c4\u03a6\u0398\u03a9\u03b4\u221e\u03c6\u03b5\u2229\u2261\u00b1\u2265\u2264\u2320\u2321\u00f7\u2248\u00b0\u2219\u00b7\u221a\u207f\u00b2\u25a0\u00a0", CP874 = "\u20ac\ufffd\ufffd\ufffd\ufffd\u2026\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u2018\u2019\u201c\u201d\u2022\u2013\u2014\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\ufffd\u00a0\u0e01\u0e02\u0e03\u0e04\u0e05\u0e06\u0e07\u0e08\u0e09\u0e0a\u0e0b\u0e0c\u0e0d\u0e0e\u0e0f\u0e10\u0e11\u0e12\u0e13\u0e14\u0e15\u0e16\u0e17\u0e18\u0e19\u0e1a\u0e1b\u0e1c\u0e1d\u0e1e\u0e1f\u0e20\u0e21\u0e22\u0e23\u0e24\u0e25\u0e26\u0e27\u0e28\u0e29\u0e2a\u0e2b\u0e2c\u0e2d\u0e2e\u0e2f\u0e30\u0e31\u0e32\u0e33\u0e34\u0e35\u0e36\u0e37\u0e38\u0e39\u0e3a\ufffd\ufffd\ufffd\ufffd\u0e3f\u0e40\u0e41\u0e42\u0e43\u0e44\u0e45\u0e46\u0e47\u0e48\u0e49\u0e4a\u0e4b\u0e4c\u0e4d\u0e4e\u0e4f\u0e50\u0e51\u0e52\u0e53\u0e54\u0e55\u0e56\u0e57\u0e58\u0e59\u0e5a\u0e5b\ufffd\ufffd\ufffd\ufffd";
+function fixName(n) {
+ n = String(n || '');
+ if (/[\u0E00-\u0EFF]/.test(n) || !/[\u0080-\u00FF\u2500-\u25A0\u0192\u0131\u2017]/.test(n)) return n;
+ const ok = r => { if (!r || r.includes('\uFFFD')) return false; const th = (r.match(/[\u0E00-\u0E7F]/g) || []).length, la = (r.replace(/\.[a-z0-9]{1,5}$/i, '').match(/[A-Za-z]/g) || []).length; return th >= 2 && th > la * 2 && !/[^\u0000-\u007F\u0E00-\u0E7F\u2018-\u201D\u2026\u2013\u2014\u00A0]/.test(r); };
+ for (const tab of [CP850, CP437, CP1252]) {
+  const by = []; let bad = false;
+  for (const ch of n) { const c = ch.codePointAt(0); if (c < 128) { by.push(c); continue; } const k = tab.indexOf(ch); if (k < 0) { bad = true; break; } by.push(128 + k); }
+  if (bad) continue;
+  let r = null; try { r = new TextDecoder('utf-8', { fatal: true }).decode(new Uint8Array(by)); } catch (e) { r = null; }
+  if (ok(r)) return r;
+  r = by.map(b => b < 128 ? String.fromCharCode(b) : CP874[b - 128]).join('');
+  if (ok(r)) return r;
+ }
+ return n;
+}
+const fileTitle = f => fixName(f.name).replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' ');
 function coverHTML(it, cls = '') {
  if (it.cover) return `<div class="cv pic ${cls}"${+it.cr > .2 && +it.cr < 5 ? ` style="aspect-ratio:${+it.cr}"` : ''}><img class="cvi" data-p="${esc(it.cover)}" alt="" loading="lazy"></div>`;
  return `<div class="cv auto ${cls}" style="--h:${COVH[hue(it.id) % COVH.length]}"><span class="ct">${esc(it.t)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
@@ -346,6 +371,19 @@ async function ghCatalog() {
  try { const j = await gh('/contents/catalog.json?ref=' + LS.get('br', 'main')); return normalize(JSON.parse(b64utf8(j.content))); }
  catch (e) { if (e.status === 404) return defCat(); throw e; }
 }
+/* Send one file to GitHub, reporting how much has gone up (big files take a while on a phone). */
+async function ghBlob(blob, onPc) {
+ const b64 = await readFileB64(blob);
+ if (typeof XMLHttpRequest === 'undefined' || window.__noXhr || blob.size < 1048576) return gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: b64, encoding: 'base64' }) });
+ const body = new Blob(['{"encoding":"base64","content":"', b64, '"}'], { type: 'application/json' });
+ return new Promise((res, rej) => {
+  const x = new XMLHttpRequest(); x.open('POST', API + '/git/blobs');
+  x.setRequestHeader('Accept', 'application/vnd.github+json'); x.setRequestHeader('Authorization', 'Bearer ' + tok); x.setRequestHeader('Content-Type', 'application/json');
+  x.upload.onprogress = e => { if (e.lengthComputable && onPc) onPc(Math.min(99, Math.floor(e.loaded * 100 / e.total))); };
+  x.onload = () => { let j = null; try { j = JSON.parse(x.responseText); } catch (e) {} if (x.status >= 200 && x.status < 300 && j) res(j); else { const er = new Error('GitHub ' + x.status + (j && j.message ? ': ' + j.message : '')); er.status = x.status; rej(er); } };
+  x.onerror = () => rej(new Error('network')); x.send(body);
+ });
+}
 async function ghCommit(files, msg, prog) {
  const br = LS.get('br', 'main');
  const ref = await gh('/git/ref/heads/' + br);
@@ -360,7 +398,7 @@ async function ghCommit(files, msg, prog) {
  let i = 0;
  for (const f of ups) {
   prog && prog(++i, ups.length, f.name || '');
-  const bl = await gh('/git/blobs', { method: 'POST', body: JSON.stringify({ content: await readFileB64(f.blob), encoding: 'base64' }) });
+  const bl = await ghBlob(f.blob, pc => prog && prog(i, ups.length, f.name || '', pc));
   tree.push({ path: f.path, mode: '100644', type: 'blob', sha: bl.sha });
  }
  for (const f of files) if (f.text != null) tree.push({ path: f.path, mode: '100644', type: 'blob', content: f.text });
@@ -382,7 +420,7 @@ async function save(op, msg) {
    files = (await op(c)) || [];
    c.updated = new Date().toISOString();
    const all = files.concat([{ path: 'catalog.json', text: JSON.stringify(c, null, 1) }]);
-   try { await ghCommit(all, msg || 'update', (i, n, name) => busy(t('uploading') + ' ' + i + '/' + n + (name ? '\n' + name : ''))); C = c; LS.set('cat', c); break; }
+   try { await ghCommit(all, msg || 'update', (i, n, name, pc) => busy(t('uploading') + ' ' + i + '/' + n + (pc != null ? ' · ' + pc + '%' : '') + (name ? '\n' + name : ''))); C = c; LS.set('cat', c); break; }
    catch (e) { if (e.status === 422 && a === 0) continue; throw e; }
   }
   for (const f of files) {
@@ -447,6 +485,15 @@ function updRadio() {
  r.querySelector('.rp').innerHTML = playing ? IC.pause : IC.play;
  r.querySelector('small').textContent = on ? t(playing ? 'radioOn' : 'radioPause') + ': ' + Q[qi].t : t('radioSub');
 }
+/* a book being read: cover, how far, title and the page to go back to; a tap opens it at that page */
+const contCard = x => { const pc = progPct(x.id); return `<button class="bk" data-cb="${esc(x.id)}">${coverHTML(x, 'book')}<div class="pb"><i style="width:${pc}%"></i></div><div class="t">${esc(x.t)}</div><small class="pg">${x.type === 'pdf' ? esc(t('page')) + ' ' + prog[x.id].p : pc + '%'}</small></button>`; };
+function contAll() {
+ const all = contBooks();
+ const s = sheet(`<h2>${esc(t('cont'))} · ${all.length}</h2><div class="grid hcont">${all.map(contCard).join('')}</div><button class="btn" id="cx">${esc(t('close'))}</button>`);
+ hydrate(s);
+ s.addEventListener('click', e => { const x = e.target.closest('[data-cb]'); if (x) { const bk = C.books.find(y => y.id === x.dataset.cb); done(s); if (bk) openBook(bk); } });
+ s.q('#cx').onclick = () => done(s);
+}
 const contBooks = () => C.books.filter(b => prog[b.id] && progPct(b.id) < 100 && prog[b.id].p > 1).sort((x, y) => prog[y.id].ts - prog[x.id].ts);
 function lastTrack() { const l = LS.get('lastT', null), tr = l && C.tracks.find(x => x.id === l.id); return tr && pos[tr.id] > 5 ? tr : null; }
 function rHome() {
@@ -454,10 +501,10 @@ function rHome() {
  if (q) { b.innerHTML = searchAllHTML(q); hydrate(b); return; }
  const nh = nextHoly();
  const tile = (k, ic, lab, sub, cls = '') => `<button class="tile ${cls}" data-h="${k}"><span class="ti">${ic}</span><b>${esc(t(lab))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
- const lt = lastTrack(), cb = contBooks().slice(0, 3);
+ const lt = lastTrack(), allCb = contBooks(), cb = allCb.slice(0, 3);
  const cont = (lt || cb.length) ? `<div class="secT">${esc(t('contHead'))}</div>` +
   (lt ? `<button class="row hc" data-ct="${esc(lt.id)}"><span class="ic">${IC.play}</span><span class="tt"><b>${esc(t('contListen'))}: ${esc(lt.t)}</b><small>${esc((albumOf(lt.al) || {}).t || '')} · ${fmtT(pos[lt.id])}</small></span><span class="chev">${IC.chev}</span></button>` : '') +
-  cb.map(x => `<button class="row hc" data-cb="${esc(x.id)}"><span class="ic">${IC.book}</span><span class="tt"><b>${esc(t('cont'))}: ${esc(x.t)}</b><small>${x.type === 'pdf' ? esc(t('page')) + ' ' + prog[x.id].p : progPct(x.id) + '%'}</small></span><span class="chev">${IC.chev}</span></button>`).join('') : '';
+  (cb.length ? `<div class="cr-h"><b>${esc(t('cont'))}</b>${allCb.length > 3 ? `<button class="lnk" data-h="contAll">${esc(t('seeAll'))} (${allCb.length}) ${IC.chev}</button>` : ''}</div><div class="grid hcont">${cb.map(contCard).join('')}</div>` : '') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
   <div class="tiles">${tile('audio', IC.play, 'hListen', C.tracks.length ? C.tracks.length + ' ' + t('clips') : '')}${tile('books', IC.book, 'hRead', C.books.length ? C.books.length + ' ' + t('bookN') : '')}
   ${tile('holy', IC.buddha, 'hNext', nh ? evName(nh) + ' · ' + relTxt(nh.date) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
@@ -491,6 +538,7 @@ function homeClick(e) {
   if (k === 'msg') return (owner || chatUrl()) ? openChat() : linksSheet('groups');
   if (k === 'donate') return donIntent();
   if (k === 'lbl') return labelsForm();
+  if (k === 'contAll') return contAll();
  }
  if ((x = g('[data-ct]'))) return playTrackIn(x.dataset.ct);
  if ((x = g('[data-cb]'))) { const bk = C.books.find(y => y.id === x.dataset.cb); if (bk) openBook(bk); return; }
@@ -681,16 +729,13 @@ function rBooks() {
  const body = $('#bBody');
  if (!C.books.length) { body.innerHTML = emptyHTML('noBooks'); return; }
  if (!list.length) { body.innerHTML = `<div class="empty">${esc(t('noFound'))}</div>`; return; }
- const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : ''}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}" title="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`; };
- const cont = C.books.filter(b => prog[b.id] && progPct(b.id) < 100 && prog[b.id].p > (prog[b.id].n === 100 ? 1 : 1)).sort((x, y) => prog[y.id].ts - prog[x.id].ts).slice(0, 12);
- const shelf = (!q && catSel === 'all' && cont.length) ? `<div class="secT">${esc(t('cont'))}</div><div class="shelf">${cont.map(card).join('')}</div>` : '';
+ const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}" title="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`; };
  if (catSel === 'all' && !q && C.cats.length > 1) {
   body.innerHTML = C.cats.concat([{ id: '__none', name: '' }]).map(c => {
    const bs = list.filter(b => c.id === '__none' ? !catOf(b.cat) : b.cat === c.id); if (!bs.length) return '';
    return (c.name ? `<div class="secT">${esc(nm(c.name))} · ${bs.length}</div>` : '<div class="secT">—</div>') + `<div class="grid">${bs.map(card).join('')}</div>`;
   }).join('');
-  body.innerHTML = shelf + body.innerHTML;
- } else body.innerHTML = shelf + `<div class="grid">${list.map(card).join('')}</div>`;
+ } else body.innerHTML = `<div class="grid">${list.map(card).join('')}</div>`;
  if (owner && list.length > 1) body.insertAdjacentHTML('beforeend', `<div class="note reo-tip">${esc(t('reoHint'))}</div>`);
  hydrate(body);
 }
@@ -843,7 +888,7 @@ async function bookForm(id) {
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
  const setK = k => { type = k; s.querySelectorAll('#fK button').forEach(x => x.classList.toggle('on', x.dataset.k === k)); ['pdf', 'text', 'link'].forEach(x => s.q('#k' + x).classList.toggle('hide', x !== k)); s.q('#cvA').classList.toggle('hide', k !== 'pdf'); if (k !== 'link') s.q('#bigH').classList.add('hide'); };
  s.querySelectorAll('#fK button').forEach(x => x.onclick = () => setK(x.dataset.k)); setK(type);
- s.q('#fP').onchange = e => { const f = e.target.files[0]; s.q('#fPL').innerHTML = f ? `<b>${esc(f.name)}</b> · ${fmtMB(f.size)}` : esc(t('pickPdf')); if (f && !s.q('#fT').value.trim()) s.q('#fT').value = f.name.replace(/\.pdf$/i, '').replace(/[_]+/g, ' ');
+ s.q('#fP').onchange = e => { const f = e.target.files[0]; s.q('#fPL').innerHTML = f ? `<b>${esc(fixName(f.name))}</b> · ${fmtMB(f.size)}` : esc(t('pickPdf')); if (f && !s.q('#fT').value.trim()) s.q('#fT').value = fileTitle(f);
   const big = !!(f && f.size > MAXMB * 1048576), h = s.q('#bigH');
   h.innerHTML = big ? `<b>${esc(f.name)} · ${fmtMB(f.size)}</b><p>${esc(t('shrinkN'))}</p>` : '';
   h.classList.toggle('hide', !big); };
@@ -1006,29 +1051,46 @@ async function shrinkAudio(f, lim, prog) {
   if (f.size > 200 * 1048576) return null;
   parts = [{ n: f.size, get: async () => dec(await f.arrayBuffer()) }];
  }
- let enc = null, tot = 0, done = 0; const out = [];
+ let enc = null, tot = 0, done = 0, last = -1; const out = [];
+ const tell = fr => { const pc = Math.min(99, Math.floor(fr * 100)); if (prog && pc !== last) { last = pc; prog(pc); } };
  for (const pt of parts) {
   const buf = await pt.get();
   if (!enc) {
    if (!dur) dur = parts.length > 1 ? buf.duration * f.size / pt.n * 1.03 : buf.duration;
-   const kb = [64, 48, 40, 32, 24, 16].find(k => k * 125 * dur <= lim * 0.92); if (!kb) return null;
-   enc = new L.Mp3Encoder(1, SR, kb);
+   /* speech: 48 kbps mono is clear and keeps the upload small */
+   const kb = [48, 40, 32, 24, 16].find(k => k * 125 * dur <= lim * 0.92); if (!kb) return null;
+   enc = await mp3Enc(L, SR, kb);
   }
   const ch = buf.numberOfChannels, len = buf.length, cs = []; for (let c = 0; c < ch; c++) cs.push(buf.getChannelData(c));
-  const B = 11520, pcm = new Int16Array(B);
+  const B = enc.w ? SR * 10 : 11520;
   for (let i = 0; i < len; i += B) {
-   const m = Math.min(B, len - i);
+   const m = Math.min(B, len - i), pcm = new Int16Array(m);
    for (let j = 0; j < m; j++) { let x = 0; for (let c = 0; c < ch; c++) x += cs[c][i + j]; x /= ch; pcm[j] = x >= 1 ? 32767 : x <= -1 ? -32768 : Math.round(x * 32767); }
-   const r = enc.encodeBuffer(m === B ? pcm : pcm.subarray(0, m)); if (r.length) { out.push(new Uint8Array(r)); tot += r.length; }
-   if (tot > lim) return null;
-   if ((i / B) % 40 === 39) await new Promise(z => setTimeout(z));
+   const r = await enc.enc(pcm); if (r.length) { out.push(r); tot += r.length; }
+   if (tot > lim) { enc.end(); return null; }
+   tell((done + pt.n * (i + m) / len) / f.size);
+   if (!enc.w && (i / B) % 20 === 19) await new Promise(z => setTimeout(z));
   }
-  done += pt.n; if (prog) prog(Math.min(99, Math.round(done * 100 / f.size)));
+  done += pt.n; tell(done / f.size);
   await new Promise(z => setTimeout(z));
  }
  if (!enc) return null;
- const r = enc.flush(); if (r.length) { out.push(new Uint8Array(r)); tot += r.length; }
+ const r = await enc.flush(); enc.end(); if (r.length) { out.push(r); tot += r.length; }
  return tot <= lim ? new Blob(out, { type: 'audio/mpeg' }) : null;
+}
+/* MP3 encoder in a background worker when the phone allows it, else on the page itself. */
+async function mp3Enc(L, sr, kb) {
+ const main = () => { const e = new L.Mp3Encoder(1, sr, kb); return { w: false, enc: async p => new Uint8Array(e.encodeBuffer(p)), flush: async () => new Uint8Array(e.flush()), end() {} }; };
+ if (typeof Worker === 'undefined' || window.__noWorker) return main();
+ let w; try { w = new Worker('vendor/lame-worker.js'); } catch (e) { return main(); }
+ let wait = null; const q = [];
+ w.onmessage = e => { const d = e.data; if (d.t === 'ready') return; const r = q.shift(); if (!r) return; d.t === 'err' ? r[1](new Error(d.m)) : r[0](d.t === 'out' ? new Uint8Array(d.buf) : true); };
+ w.onerror = e => { e.preventDefault && e.preventDefault(); while (q.length) q.shift()[1](new Error('worker')); };
+ const ask = (msg, tr) => new Promise((res, rej) => { q.push([res, rej]); w.postMessage(msg, tr || []); });
+ try {
+  await Promise.race([ask({ t: 'init', sr, kb }), new Promise((_, rej) => setTimeout(() => rej(new Error('slow')), 8000))]);
+ } catch (e) { w.terminate(); return main(); }
+ return { w: true, enc: p => ask({ t: 'pcm', buf: p.buffer }, [p.buffer]), flush: () => ask({ t: 'flush' }), end: () => w.terminate() };
 }
 /* Shrink every audio file over the limit; null if one cannot fit (the caller keeps the form open). */
 async function shrinkAudios(files) {
@@ -1037,7 +1099,7 @@ async function shrinkAudios(files) {
  for (const f of files) {
   if (f.size <= lim) { res.push(f); continue; }
   k++; let r = null;
-  try { r = await (window.__SA || shrinkAudio)(f, lim, p => busy(t('shrinkP') + (big.length > 1 ? ' ' + k + '/' + big.length : '') + ' · ' + p + '%')); } catch (e) { r = null; }
+  try { r = await (window.__SA || shrinkAudio)(f, lim, p => busy(t('shrinkP') + (big.length > 1 ? ' ' + k + '/' + big.length : '') + ' · ' + p + '%\n' + fixName(f.name) + '\n' + t('shrinkW'))); } catch (e) { r = null; }
   busy(false);
   if (!r) { alert(t('shrinkNo') + '\n' + f.name + ' (' + fmtMB(f.size) + ')\n' + t('tooBig')); return null; }
   const nf = new File([r], f.name.replace(/\.[a-z0-9]{1,5}$/i, '') + '.mp3', { type: 'audio/mpeg' });
@@ -1312,7 +1374,7 @@ function audioUpload(tch) {
  s.q('#fF').onchange = e => {
   files = [...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
   s.q('#fFL').textContent = files.length ? files.length + ' ' + t('clips') : t('pickAudio');
-  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(f.name.replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' '))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('') + (files.some(f => f.size > MAXMB * 1048576) ? `<div class="note">${esc(t('shrinkA'))}</div>` : '');
+  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(fileTitle(f))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('') + (files.some(f => f.size > MAXMB * 1048576) ? `<div class="note">${esc(t('shrinkA'))}</div>` : '');
  };
  s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
  s.q('#cx').onclick = () => done(s);
@@ -1330,7 +1392,7 @@ function audioUpload(tch) {
    if (!a) { a = { id: alId, t: title || t('upAudio'), a: teacher, added: Date.now() }; c.albums.push(a); }
    if (cv) { if (a.cover) out.push({ path: a.cover, del: true }); a.cover = 'files/covers/' + alId + '-' + Date.now().toString(36) + '.jpg'; out.push({ path: a.cover, blob: cv, name: 'cover' }); }
    let n = c.tracks.filter(y => y.al === alId).length;
-   files.forEach((f, i) => { const tid = uid() + i; const ext = extOf(f.name) || 'mp3'; const p = 'files/audio/' + alId + '/' + tid + '.' + ext; c.tracks.push({ id: tid, al: alId, t: names[i] || f.name, file: p, n: n++, added: Date.now() }); out.push({ path: p, blob: f, name: f.name }); });
+   files.forEach((f, i) => { const tid = uid() + i; const ext = extOf(f.name) || 'mp3'; const p = 'files/audio/' + alId + '/' + tid + '.' + ext; c.tracks.push({ id: tid, al: alId, t: names[i] || fileTitle(f), file: p, n: n++, added: Date.now() }); out.push({ path: p, blob: f, name: f.name }); });
    return out;
   }, 'add audio: ' + (title || (albumOf(alId) || {}).t || ''));
   if (ok && !($('#albumPage') && $('#albumPage').dataset.id === alId)) openAlbum(alId, 'album');
@@ -1349,7 +1411,7 @@ function tracksForm(alId) {
  s.q('#fF').onchange = e => {
   files = [...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
   s.q('#fFL').textContent = files.length ? files.length + ' ' + t('clips') : t('pickAudio');
-  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(f.name.replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' '))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('') + (files.some(f => f.size > MAXMB * 1048576) ? `<div class="note">${esc(t('shrinkA'))}</div>` : '');
+  s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(fileTitle(f))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('') + (files.some(f => f.size > MAXMB * 1048576) ? `<div class="note">${esc(t('shrinkA'))}</div>` : '');
  };
  s.q('#cx').onclick = () => done(s);
  s.q('#ok').onclick = async () => {
@@ -1361,7 +1423,7 @@ function tracksForm(alId) {
   done(s);
   await save(c => {
    const out = []; let n = c.tracks.filter(y => y.al === alId).length;
-   files.forEach((f, i) => { const tid = uid() + i; const ext = extOf(f.name) || 'mp3'; const p = 'files/audio/' + alId + '/' + tid + '.' + ext; c.tracks.push({ id: tid, al: alId, t: names[i] || f.name, file: p, n: n++, added: Date.now() }); out.push({ path: p, blob: f, name: f.name }); });
+   files.forEach((f, i) => { const tid = uid() + i; const ext = extOf(f.name) || 'mp3'; const p = 'files/audio/' + alId + '/' + tid + '.' + ext; c.tracks.push({ id: tid, al: alId, t: names[i] || fileTitle(f), file: p, n: n++, added: Date.now() }); out.push({ path: p, blob: f, name: f.name }); });
    if (lu) c.tracks.push({ id: uid(), al: alId, t: lt || lu.split('/').pop() || lu, url: lu, n: n++, added: Date.now() });
    return out;
   }, 'add audio');
