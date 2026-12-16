@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.16-26';
+const VER = '2026.12.16-27';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -11,7 +11,7 @@ const MAXMB = 50;
 const L = {
  lo: {
   auLo:'ສຽງລາວ', auTh:'ສຽງໄທ', auEn:'ສຽງອັງກິດ', auLang:'ພາສາຂອງສຽງ', noLangAu:'ຍັງບໍ່ມີສຽງພາສານີ້',
-  impIA:'ນຳເຂົ້າສຽງຈາກ archive.org', impIAs:'ໃສ່ລິ້ງ ຫຼື ລະຫັດ, ແອັບຈະສ້າງອັລບັ້ມໃຫ້', impId:'ລິ້ງ ຫຼື ລະຫັດ archive.org', impLoad:'ໂຫຼດລາຍຊື່', impNone:'ບໍ່ພົບໄຟລ໌ MP3 ໃນລາຍການນີ້', impErr:'ໂຫຼດຈາກ archive.org ບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່', impSum:'ພົບ {n} ເລື່ອງ ໃນ {a} ອັລບັ້ມ', impSkip:'ມີຢູ່ແລ້ວ {n} ເລື່ອງ ຈະຂ້າມ', impSave:'ໃສ່ເຂົ້າແອັບ', impNote:'ສຽງຫຼິ້ນຈາກ archive.org ໂດຍກົງ, ບໍ່ອັບໂຫຼດຂຶ້ນ GitHub', impMore:'ອື່ນໆ', dlAllQ:'ດາວໂຫຼດ {n} ເລື່ອງ ({mb}) ເກັບໄວ້ໃນເຄື່ອງບໍ?', rmDlQ:'ລຶບອອກຈາກເຄື່ອງບໍ? ຍັງຟັງອອນລາຍໄດ້ຢູ່', dlCors:'ແຫຼ່ງນີ້ບໍ່ອະນຸຍາດໃຫ້ແອັບເກັບໄຟລ໌. ຍັງຟັງອອນລາຍໄດ້', dlStop:'ຢຸດ', mContactOnly:'ຂໍ້ມູນຕິດຕໍ່', mGroupOnly:'ກຸ່ມສົນທະນາທັມ', dailyT:'ແຈ້ງເຕືອນທຸກມື້', dailyS:'ວັນພະ, ວັນສຳຄັນ ແລະ ຂ່າວໃໝ່', dailyOn:'ເປີດແລ້ວ', dailyOff:'ປິດຢູ່', dailyNo:'ໂທລະສັບນີ້ຍັງບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ໃນ iPhone ໃຫ້ເພີ່ມແອັບໃສ່ໜ້າຈໍຫຼັກກ່ອນ', dailyDen:'ທ່ານບໍ່ໄດ້ອະນຸຍາດແຈ້ງເຕືອນ. ເປີດໄດ້ໃນການຕັ້ງຄ່າຂອງໂທລະສັບ', dailyBg:'ເຄື່ອງນີ້ຈະເຕືອນແຕ່ລະມື້ ເຖິງວ່າບໍ່ໄດ້ເປີດແອັບ', dailyFg:'ເຄື່ອງນີ້ຈະເຕືອນເມື່ອເປີດແອັບແຕ່ລະມື້', dailyTest:'ຈະແຈ້ງເຕືອນແບບນີ້ທຸກມື້', newsNew:'ຂ່າວໃໝ່', nothingToday:'ມື້ນີ້ບໍ່ມີວັນສຳຄັນ',
+  impBk:'ນຳເຂົ້າປຶ້ມຈາກ archive.org', impBkS:'ສ້າງເປັນຊຸດປຶ້ມ ເຊັ່ນ ພຣະໄຕຣປິດົກ', setN:'ຊື່ຊຸດປຶ້ມ', vols:'ເຫຼັ້ມ', vol:'ເຫຼັ້ມ', parts:'ໝວດ', impBkNone:'ບໍ່ພົບໄຟລ໌ PDF ໃນລາຍການນີ້', impBkSum:'ພົບ {n} ເຫຼັ້ມ ໃນ {a} ໝວດ', impBkSkip:'ມີຢູ່ແລ້ວ {n} ເຫຼັ້ມ ຈະຂ້າມ', impBkNote:'ປຶ້ມເປີດຈາກ archive.org ໂດຍກົງ, ບໍ່ອັບໂຫຼດຂຶ້ນ GitHub', impIA:'ນຳເຂົ້າສຽງຈາກ archive.org', impIAs:'ໃສ່ລິ້ງ ຫຼື ລະຫັດ, ແອັບຈະສ້າງອັລບັ້ມໃຫ້', impId:'ລິ້ງ ຫຼື ລະຫັດ archive.org', impLoad:'ໂຫຼດລາຍຊື່', impNone:'ບໍ່ພົບໄຟລ໌ MP3 ໃນລາຍການນີ້', impErr:'ໂຫຼດຈາກ archive.org ບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່', impSum:'ພົບ {n} ເລື່ອງ ໃນ {a} ອັລບັ້ມ', impSkip:'ມີຢູ່ແລ້ວ {n} ເລື່ອງ ຈະຂ້າມ', impSave:'ໃສ່ເຂົ້າແອັບ', impNote:'ສຽງຫຼິ້ນຈາກ archive.org ໂດຍກົງ, ບໍ່ອັບໂຫຼດຂຶ້ນ GitHub', impMore:'ອື່ນໆ', dlAllQ:'ດາວໂຫຼດ {n} ເລື່ອງ ({mb}) ເກັບໄວ້ໃນເຄື່ອງບໍ?', rmDlQ:'ລຶບອອກຈາກເຄື່ອງບໍ? ຍັງຟັງອອນລາຍໄດ້ຢູ່', dlCors:'ແຫຼ່ງນີ້ບໍ່ອະນຸຍາດໃຫ້ແອັບເກັບໄຟລ໌. ຍັງຟັງອອນລາຍໄດ້', dlStop:'ຢຸດ', mContactOnly:'ຂໍ້ມູນຕິດຕໍ່', mGroupOnly:'ກຸ່ມສົນທະນາທັມ', dailyT:'ແຈ້ງເຕືອນທຸກມື້', dailyS:'ວັນພະ, ວັນສຳຄັນ ແລະ ຂ່າວໃໝ່', dailyOn:'ເປີດແລ້ວ', dailyOff:'ປິດຢູ່', dailyNo:'ໂທລະສັບນີ້ຍັງບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ໃນ iPhone ໃຫ້ເພີ່ມແອັບໃສ່ໜ້າຈໍຫຼັກກ່ອນ', dailyDen:'ທ່ານບໍ່ໄດ້ອະນຸຍາດແຈ້ງເຕືອນ. ເປີດໄດ້ໃນການຕັ້ງຄ່າຂອງໂທລະສັບ', dailyBg:'ເຄື່ອງນີ້ຈະເຕືອນແຕ່ລະມື້ ເຖິງວ່າບໍ່ໄດ້ເປີດແອັບ', dailyFg:'ເຄື່ອງນີ້ຈະເຕືອນເມື່ອເປີດແອັບແຕ່ລະມື້', dailyTest:'ຈະແຈ້ງເຕືອນແບບນີ້ທຸກມື້', newsNew:'ຂ່າວໃໝ່', nothingToday:'ມື້ນີ້ບໍ່ມີວັນສຳຄັນ',
   donName:'ຊື່ບັນຊີ', donNo:'ເລກບັນຊີ', donCur:'ສະກຸນເງິນ', donBank:'ທະນາຄານ', donAccs:'ບັນຊີ ແລະ QR ຮັບບໍລິຈາກ', donAdd:'ເພີ່ມບັນຊີ / ສະກຸນເງິນ', donRm:'ລົບບັນຊີນີ້', copyNo:'ສຳເນົາເລກບັນຊີ', donNoAcc:'ຍັງບໍ່ມີບັນຊີ ຫຼື QR. ກົດ “ແກ້ໄຂ” ເພື່ອເພີ່ມ', optional:'ບໍ່ບັງຄັບ', lblEdit:'ແກ້ໄຂຊື່ປຸ່ມ ແລະ ເມນູ', lblNote:'ຊື່ໃໝ່ຈະເຫັນທຸກຄົນ. ປ່ອຍວ່າງ = ໃຊ້ຊື່ເດີມ. ພາສາ:', lblDef:'ຊື່ເດີມ', lblReset:'ກັບຄືນຊື່ເດີມທັງໝົດ', home:'ໜ້າຫຼັກ', hListen:'ຟັງສຽງທັມ', hRead:'ອ່ານປຶ້ມ', hNext:'ວັນພະຖັດໄປ', hMsg:'ສົ່ງຂໍ້ຄວາມ', hContact:'ຕິດຕໍ່ພວກເຮົາ',
   radio:'ວິທະຍຸທັມ', radioSub:'ກົດເທື່ອດຽວ ຟັງທັມຕໍ່ເນື່ອງ', radioOn:'ກຳລັງຫຼິ້ນ', radioPause:'ຢຸດໄວ້', noRadio:'ຍັງບໍ່ມີສຽງທັມ', noRadioOff:'ບໍ່ມີອິນເຕີເນັດ ແລະ ຍັງບໍ່ໄດ້ເກັບສຽງໄວ້ໃນເຄື່ອງ',
   contHead:'ເຮັດຕໍ່ຈາກເທື່ອກ່ອນ', seeAll:'ເບິ່ງທັງໝົດ', contListen:'ຟັງຕໍ່', searchAll:'ຄົ້ນຫາ ປຶ້ມ ສຽງທັມ ອາຈານ…', sTeachers:'ອາຈານ', sFolders:'ໂຟນເດີ', sClips:'ສຽງທັມ',
@@ -52,7 +52,7 @@ const L = {
  },
  th: {
   auLo:'เสียงลาว', auTh:'เสียงไทย', auEn:'เสียงอังกฤษ', auLang:'ภาษาของเสียง', noLangAu:'ยังไม่มีเสียงภาษานี้',
-  impIA:'นำเข้าเสียงจาก archive.org', impIAs:'ใส่ลิงก์หรือรหัส แอปจะสร้างอัลบั้มให้', impId:'ลิงก์หรือรหัส archive.org', impLoad:'โหลดรายชื่อ', impNone:'ไม่พบไฟล์ MP3 ในรายการนี้', impErr:'โหลดจาก archive.org ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่', impSum:'พบ {n} เรื่อง ใน {a} อัลบั้ม', impSkip:'มีอยู่แล้ว {n} เรื่อง จะข้าม', impSave:'ใส่เข้าแอป', impNote:'เสียงเล่นจาก archive.org โดยตรง ไม่อัปโหลดขึ้น GitHub', impMore:'อื่น ๆ', dlAllQ:'ดาวน์โหลด {n} เรื่อง ({mb}) เก็บไว้ในเครื่องไหม', rmDlQ:'ลบออกจากเครื่องไหม ยังฟังออนไลน์ได้อยู่', dlCors:'แหล่งนี้ไม่อนุญาตให้แอปเก็บไฟล์ ยังฟังออนไลน์ได้', dlStop:'หยุด', mContactOnly:'ข้อมูลติดต่อ', mGroupOnly:'กลุ่มสนทนาธรรม', dailyT:'แจ้งเตือนทุกวัน', dailyS:'วันพระ วันสำคัญ และข่าวใหม่', dailyOn:'เปิดอยู่', dailyOff:'ปิดอยู่', dailyNo:'โทรศัพท์นี้ยังไม่รองรับการแจ้งเตือน ใน iPhone ให้เพิ่มแอปไว้ที่หน้าจอโฮมก่อน', dailyDen:'คุณไม่ได้อนุญาตการแจ้งเตือน เปิดได้ในการตั้งค่าของโทรศัพท์', dailyBg:'เครื่องนี้จะเตือนทุกวัน แม้ไม่ได้เปิดแอป', dailyFg:'เครื่องนี้จะเตือนเมื่อเปิดแอปแต่ละวัน', dailyTest:'จะแจ้งเตือนแบบนี้ทุกวัน', newsNew:'ข่าวใหม่', nothingToday:'วันนี้ไม่มีวันสำคัญ',
+  impBk:'นำเข้าหนังสือจาก archive.org', impBkS:'ทำเป็นชุดหนังสือ เช่น พระไตรปิฎก', setN:'ชื่อชุดหนังสือ', vols:'เล่ม', vol:'เล่ม', parts:'หมวด', impBkNone:'ไม่พบไฟล์ PDF ในรายการนี้', impBkSum:'พบ {n} เล่ม ใน {a} หมวด', impBkSkip:'มีอยู่แล้ว {n} เล่ม จะข้าม', impBkNote:'หนังสือเปิดจาก archive.org โดยตรง ไม่อัปโหลดขึ้น GitHub', impIA:'นำเข้าเสียงจาก archive.org', impIAs:'ใส่ลิงก์หรือรหัส แอปจะสร้างอัลบั้มให้', impId:'ลิงก์หรือรหัส archive.org', impLoad:'โหลดรายชื่อ', impNone:'ไม่พบไฟล์ MP3 ในรายการนี้', impErr:'โหลดจาก archive.org ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่', impSum:'พบ {n} เรื่อง ใน {a} อัลบั้ม', impSkip:'มีอยู่แล้ว {n} เรื่อง จะข้าม', impSave:'ใส่เข้าแอป', impNote:'เสียงเล่นจาก archive.org โดยตรง ไม่อัปโหลดขึ้น GitHub', impMore:'อื่น ๆ', dlAllQ:'ดาวน์โหลด {n} เรื่อง ({mb}) เก็บไว้ในเครื่องไหม', rmDlQ:'ลบออกจากเครื่องไหม ยังฟังออนไลน์ได้อยู่', dlCors:'แหล่งนี้ไม่อนุญาตให้แอปเก็บไฟล์ ยังฟังออนไลน์ได้', dlStop:'หยุด', mContactOnly:'ข้อมูลติดต่อ', mGroupOnly:'กลุ่มสนทนาธรรม', dailyT:'แจ้งเตือนทุกวัน', dailyS:'วันพระ วันสำคัญ และข่าวใหม่', dailyOn:'เปิดอยู่', dailyOff:'ปิดอยู่', dailyNo:'โทรศัพท์นี้ยังไม่รองรับการแจ้งเตือน ใน iPhone ให้เพิ่มแอปไว้ที่หน้าจอโฮมก่อน', dailyDen:'คุณไม่ได้อนุญาตการแจ้งเตือน เปิดได้ในการตั้งค่าของโทรศัพท์', dailyBg:'เครื่องนี้จะเตือนทุกวัน แม้ไม่ได้เปิดแอป', dailyFg:'เครื่องนี้จะเตือนเมื่อเปิดแอปแต่ละวัน', dailyTest:'จะแจ้งเตือนแบบนี้ทุกวัน', newsNew:'ข่าวใหม่', nothingToday:'วันนี้ไม่มีวันสำคัญ',
   donName:'ชื่อบัญชี', donNo:'เลขบัญชี', donCur:'สกุลเงิน', donBank:'ธนาคาร', donAccs:'บัญชีและ QR รับบริจาค', donAdd:'เพิ่มบัญชี / สกุลเงิน', donRm:'ลบบัญชีนี้', copyNo:'คัดลอกเลขบัญชี', donNoAcc:'ยังไม่มีบัญชีหรือ QR กด “แก้ไข” เพื่อเพิ่ม', optional:'ไม่บังคับ', lblEdit:'แก้ไขชื่อปุ่มและเมนู', lblNote:'ชื่อใหม่ทุกคนจะเห็น เว้นว่าง = ใช้ชื่อเดิม ภาษา:', lblDef:'ชื่อเดิม', lblReset:'กลับเป็นชื่อเดิมทั้งหมด', home:'หน้าแรก', hListen:'ฟังเสียงธรรม', hRead:'อ่านหนังสือ', hNext:'วันพระถัดไป', hMsg:'ส่งข้อความ', hContact:'ติดต่อเรา',
   radio:'วิทยุธรรมะ', radioSub:'กดครั้งเดียว ฟังธรรมต่อเนื่อง', radioOn:'กำลังเล่น', radioPause:'หยุดไว้', noRadio:'ยังไม่มีเสียงธรรม', noRadioOff:'ไม่มีอินเทอร์เน็ต และยังไม่ได้เก็บเสียงไว้ในเครื่อง',
   contHead:'ทำต่อจากครั้งก่อน', seeAll:'ดูทั้งหมด', contListen:'ฟังต่อ', searchAll:'ค้นหา หนังสือ เสียงธรรม อาจารย์…', sTeachers:'อาจารย์', sFolders:'โฟลเดอร์', sClips:'เสียงธรรม',
@@ -93,7 +93,7 @@ const L = {
  },
  en: {
   auLo:'Lao audio', auTh:'Thai audio', auEn:'English audio', auLang:'Audio language', noLangAu:'No audio in this language yet',
-  impIA:'Import audio from archive.org', impIAs:'Paste a link or ID and the app makes the albums', impId:'archive.org link or ID', impLoad:'Load the list', impNone:'No MP3 files in this item', impErr:'Could not load from archive.org. Check the internet and try again', impSum:'Found {n} talks in {a} albums', impSkip:'{n} already in the app will be skipped', impSave:'Add to the app', impNote:'Audio plays straight from archive.org and is not uploaded to GitHub', impMore:'Other', dlAllQ:'Download {n} talks ({mb}) to this phone?', rmDlQ:'Remove from this phone? You can still listen online', dlCors:'This source does not let the app keep the file. You can still listen online', dlStop:'Stop', mContactOnly:'Contact', mGroupOnly:'Dharma discussion groups', dailyT:'Daily reminder', dailyS:'Holy days, special days and new news', dailyOn:'On', dailyOff:'Off', dailyNo:'This phone does not support notifications yet. On iPhone, add the app to the Home Screen first', dailyDen:'Notifications are not allowed. You can allow them in the phone settings', dailyBg:'This phone will remind you each day, even when the app is closed', dailyFg:'This phone will remind you when you open the app each day', dailyTest:'You will get a reminder like this each day', newsNew:'New', nothingToday:'No special day today',
+  impBk:'Import books from archive.org', impBkS:'Makes a book set, such as the Tipitaka', setN:'Book set name', vols:'volumes', vol:'Vol.', parts:'sections', impBkNone:'No PDF files in this item', impBkSum:'Found {n} volumes in {a} sections', impBkSkip:'{n} already in the app will be skipped', impBkNote:'Books open straight from archive.org and are not uploaded to GitHub', impIA:'Import audio from archive.org', impIAs:'Paste a link or ID and the app makes the albums', impId:'archive.org link or ID', impLoad:'Load the list', impNone:'No MP3 files in this item', impErr:'Could not load from archive.org. Check the internet and try again', impSum:'Found {n} talks in {a} albums', impSkip:'{n} already in the app will be skipped', impSave:'Add to the app', impNote:'Audio plays straight from archive.org and is not uploaded to GitHub', impMore:'Other', dlAllQ:'Download {n} talks ({mb}) to this phone?', rmDlQ:'Remove from this phone? You can still listen online', dlCors:'This source does not let the app keep the file. You can still listen online', dlStop:'Stop', mContactOnly:'Contact', mGroupOnly:'Dharma discussion groups', dailyT:'Daily reminder', dailyS:'Holy days, special days and new news', dailyOn:'On', dailyOff:'Off', dailyNo:'This phone does not support notifications yet. On iPhone, add the app to the Home Screen first', dailyDen:'Notifications are not allowed. You can allow them in the phone settings', dailyBg:'This phone will remind you each day, even when the app is closed', dailyFg:'This phone will remind you when you open the app each day', dailyTest:'You will get a reminder like this each day', newsNew:'New', nothingToday:'No special day today',
   donName:'Account name', donNo:'Account number', donCur:'Currency', donBank:'Bank', donAccs:'Donation accounts and QR', donAdd:'Add an account / currency', donRm:'Remove this account', copyNo:'Copy number', donNoAcc:'No account or QR yet. Tap Edit to add one', optional:'optional', lblEdit:'Rename buttons and menu', lblNote:'Everyone sees the new names. Leave empty to keep the original. Language:', lblDef:'Original', lblReset:'Back to the original names', home:'Home', hListen:'Listen', hRead:'Read books', hNext:'Next holy day', hMsg:'Send a message', hContact:'Contact us',
   radio:'Dhamma radio', radioSub:'One tap plays talks one after another', radioOn:'Playing', radioPause:'Paused', noRadio:'No talks yet', noRadioOff:'No internet, and no talks kept on this phone',
   contHead:'Pick up where you left off', seeAll:'See all', contListen:'Keep listening', searchAll:'Search books, talks, teachers…', sTeachers:'Teachers', sFolders:'Folders', sClips:'Talks',
@@ -364,7 +364,7 @@ function fixName(n) {
 const fileTitle = f => fixName(f.name).replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' ');
 function coverHTML(it, cls = '') {
  if (it.cover) return `<div class="cv pic ${cls}"${+it.cr > .2 && +it.cr < 5 ? ` style="aspect-ratio:${+it.cr}"` : ''}><img class="cvi" data-p="${esc(it.cover)}" alt="" loading="lazy"></div>`;
- return `<div class="cv auto ${cls}" style="--h:${COVH[hue(it.id) % COVH.length]}"><span class="ct">${esc(it.t)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
+ return `<div class="cv auto ${cls}" style="--h:${it.h != null ? it.h : COVH[hue(it.id) % COVH.length]}"><span class="ct">${esc(it.t)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
 }
 function readFileB64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(b); }); }
 function resizeImg(file, max = 600) {
@@ -482,7 +482,7 @@ function render() {
  if (reo && tab !== 'books') reoEnd(false);
  $('#donBtn').classList.toggle('hide', tab !== 'home'); $('#donBtn').setAttribute('aria-label', t('mDon')); $('#donBtn').title = t('mDon');
  if (tab === 'home') rHome(); else if (tab === 'books') rBooks(); else if (tab === 'audio') rAudio(); else rYt();
- rTeacher();
+ rTeacher(); rSet();
  const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
  calCache = {}; rCal();
  $('#offbar').classList.toggle('hide', navigator.onLine);
@@ -749,12 +749,44 @@ function rBooks() {
  const q = ($('#bq').value || '').trim().toLowerCase();
  const list = C.books.filter(b => q ? (b.t + ' ' + (b.a || '')).toLowerCase().includes(q) : bookLang(b) === catSel);
  const body = $('#bBody');
- if (!C.books.length) { body.innerHTML = emptyHTML('noBooks'); return; }
- if (!list.length) { body.innerHTML = `<div class="empty">${esc(t(q ? 'noFound' : 'noLangBk'))}</div>`; return; }
+ const own = owner ? `<button class="row" data-impb="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impBk'))}</b><small>${esc(t('impBkS'))}</small></span><span class="chev">${IC.chev}</span></button>` : '';
+ if (!C.books.length) { body.innerHTML = own + emptyHTML('noBooks'); return; }
+ if (!list.length) { body.innerHTML = own + `<div class="empty">${esc(t(q ? 'noFound' : 'noLangBk'))}</div>`; return; }
  const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}" title="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`; };
- body.innerHTML = `<div class="grid">${list.map(card).join('')}</div>`;
+ const items = [], seenSet = new Set();
+ for (const b of list) { if (!q && b.set) { if (!seenSet.has(b.set)) { seenSet.add(b.set); items.push(setCard(b.set)); } } else items.push(card(b)); }
+ body.innerHTML = own + `<div class="grid">${items.join('')}</div>`;
  if (owner && list.length > 1) body.insertAdjacentHTML('beforeend', `<div class="note reo-tip">${esc(t('reoHint'))}</div>`);
  hydrate(body);
+}
+/* book sets (such as the 45 volumes of the Tipitaka): one card on the shelf, a page with its sections and volumes */
+const setBooks = n => C.books.filter(b => b.set === n).sort((a, b) => (a.vol || 0) - (b.vol || 0));
+const setIt = n => ({ id: 'set:' + n, t: n, h: 350 });
+function setCard(n) {
+ const bs = setBooks(n), all = bs.length && bs.every(b => b.file && DL.has(b.file));
+ return `<button class="bk set" data-set="${esc(n)}">${coverHTML(setIt(n), 'book')}<div class="pb e"></div><div class="t">${esc(n)}</div><span class="pg">${bs.length} ${esc(t('vols'))}</span>${all ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`;
+}
+function openSet(n) {
+ let pg = $('#setPage');
+ if (!pg) { pg = document.createElement('div'); pg.className = 'page'; pg.id = 'setPage'; document.body.appendChild(pg); pushH({ pg: 1 }); stack.push({ close: () => pg.remove() }); }
+ pg.dataset.n = n; rSet(); pg.scrollTop = 0;
+}
+function rSet() {
+ const pg = $('#setPage'); if (!pg) return;
+ const n = pg.dataset.n, bs = setBooks(n);
+ if (!bs.length) { closeTop(); dropEntry(); return; }
+ const parts = []; for (const b of bs) { const k = b.part || ''; let g = parts.find(x => x[0] === k); if (!g) parts.push(g = [k, []]); g[1].push(b); }
+ const dn = bs.filter(b => b.file && DL.has(b.file)).length;
+ const row = b => { const pc = progPct(b.id); return `<div class="vrow"><button class="vb" data-b="${esc(b.id)}"><span class="vn">${esc(String(b.vol || ''))}</span><span class="tt"><b>${esc(b.t)}</b><small>${b.sz ? fmtMB(b.sz) : ''}${pc ? (b.sz ? ' · ' : '') + pc + '%' : ''}</small></span></button>${b.file ? dlBtnHTML({ id: b.id, file: b.file }) : ''}</div>`; };
+ const sc = pg.scrollTop;
+ pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
+  <div class="ahead">${coverHTML(setIt(n))}<div><h2>${esc(n)}</h2><p class="note">${bs.length} ${esc(t('vols'))}${parts.length > 1 ? ' · ' + parts.length + ' ' + esc(t('parts')) : ''}${dn ? ' · ' + dn + ' ' + esc(t('downloaded')) : ''}</p></div></div>
+  <div style="padding:0 16px">${parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${xs.length} ${esc(t('vols'))}</small></div>` : '') + xs.map(row).join('')).join('')}</div>`;
+ pg.scrollTop = sc;
+ hydrate(pg);
+ pg.querySelector('#pgX').onclick = () => history.back();
+ pg.querySelectorAll('.vb[data-b]').forEach(x => x.onclick = () => bookSheet(x.dataset.b));
+ pg.querySelectorAll('[data-dl]').forEach(x => x.onclick = async () => { const b = C.books.find(y => y.id === x.dataset.dl); if (!b) return; await dlToggle(b.file, b.t); rSet(); if (tab === 'books') rBooks(); });
 }
 function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
@@ -872,7 +904,7 @@ function bookSheet(id) {
  const b = C.books.find(x => x.id === id); if (!b) return;
  const isDl = b.file && DL.has(b.file);
  const kind = b.type === 'pdf' ? t('kPdf') : b.type === 'text' ? t('kText') : t('kLink');
- const s = sheet(`<div class="det">${coverHTML(b, 'book')}<div><h3>${esc(b.t)}</h3><p>${esc(b.a || '')}</p><p>${esc(t(LANGK[bookLang(b)]))} · ${esc(kind)}</p></div></div>
+ const s = sheet(`<div class="det">${coverHTML(b, 'book')}<div><h3>${esc(b.t)}</h3><p>${esc(b.a || '')}</p>${b.set ? `<p>${esc(b.set)}${b.vol ? ' · ' + esc(t('vol')) + ' ' + esc(String(b.vol)) : ''}</p>` : ''}<p>${esc(t(LANGK[bookLang(b)]))} · ${esc(kind)}${b.sz ? ' · ' + fmtMB(b.sz) : ''}</p></div></div>
   <button class="btn pri" id="rd">${IC.book} ${esc(b.type === 'link' ? t('open') : (prog[b.id] && progPct(b.id) > 0 && progPct(b.id) < 100) ? t('cont') + (b.type === 'pdf' ? ' · ' + t('page') + ' ' + prog[b.id].p : ' · ' + progPct(b.id) + '%') : t('read'))}</button>
   ${b.file ? `<button class="btn" id="dlb">${isDl ? IC.done + ' ' + esc(t('downloaded')) + ' · ' + esc(t('removeDl')) : IC.dl + ' ' + esc(t('download'))}</button>` : ''}
   ${b.type === 'pdf' ? `<button class="btn" id="sv">${IC.dl} ${esc(t('savePhone'))}</button>` : ''}<button class="btn" id="shb">${IC.share} ${esc(t('shareIt'))}</button>
@@ -897,7 +929,8 @@ function bookSheet(id) {
   s.q('#ed').onclick = () => { done(s); bookForm(b.id); };
   s.q('#dx').onclick = async () => {
    if (!confirmDel(b.t)) return; done(s);
-   await save(c => { const x = c.books.find(y => y.id === b.id); c.books = c.books.filter(y => y.id !== b.id); return x ? [x.file, x.cover].filter(Boolean).map(p => ({ path: p, del: true })) : []; }, 'delete book');
+   await save(c => { const x = c.books.find(y => y.id === b.id); c.books = c.books.filter(y => y.id !== b.id); return x ? [x.file, x.cover].filter(p => p && !/^https?:/i.test(p)).map(p => ({ path: p, del: true })) : []; }, 'delete book');
+   if (b.file && /^https?:/i.test(b.file) && DL.has(b.file)) await undownload(b.file).catch(() => {});
   };
  }
 }
@@ -949,7 +982,7 @@ async function bookForm(id) {
   const noCv = s.q('#fVx') && s.q('#fVx').checked;
   let auto = null;
   const hadOwn = !!(b && b.cover && !b.autoCover);
-  if (type === 'pdf' && !cvBlob && (pf ? (noCv || !hadOwn) : (b && b.type === 'pdf' && b.file && (noCv || !b.cover)))) {
+  if (type === 'pdf' && !cvBlob && (pf ? (noCv || !hadOwn) : (b && b.type === 'pdf' && b.file && !/^https?:/i.test(b.file) && (noCv || !b.cover)))) {
    busy(t('mkCover'));
    try { auto = await pdfCover(pf || await blobOf(b.file)); } catch (e) { auto = null; }
    busy(false);
@@ -971,7 +1004,7 @@ async function bookForm(id) {
     x.file = 'files/books/' + x.id + '-' + Date.now().toString(36) + '.txt'; files.push({ path: x.file, blob: new Blob([txt], { type: 'text/plain;charset=utf-8' }), name: title }); delete x.url;
    } else { x.url = url; delete x.file; }
    x.type = type;
-   if (oldFile && oldFile !== x.file) files.push({ path: oldFile, del: true });
+   if (oldFile && oldFile !== x.file && !/^https?:/i.test(oldFile)) files.push({ path: oldFile, del: true });
    const cvb = cvBlob || (auto && auto.blob);
    if (cvb) { if (x.cover) files.push({ path: x.cover, del: true }); x.cover = 'files/covers/' + x.id + '-' + Date.now().toString(36) + '.jpg'; files.push({ path: x.cover, blob: cvb, name: 'cover' });
     if (cvBlob) { delete x.autoCover; delete x.cr; } else { x.autoCover = true; x.cr = auto.r; } }
@@ -1173,9 +1206,9 @@ async function openBook(b) {
  pushH({ rd: 1 }); stack.push({ close: shut });
  r.querySelector('#rX').onclick = () => history.back();
  const body = r.querySelector('#rbody'), key = 'b:' + b.id;
- let blob;
- try { blob = await blobOf(b.file); } catch (e) { body.innerHTML = `<div id="rload">${esc(t('openErr'))}</div>`; return; }
- if (!alive) return;
+ const remote = isPdf && /^https?:/i.test(b.file || '') && !DL.has(b.file);
+ let blob = null;
+ if (!remote) { try { blob = await blobOf(b.file); } catch (e) { body.innerHTML = `<div id="rload">${esc(t('openErr'))}</div>`; return; } if (!alive) return; }
  if (!isPdf) {
   let fs = LS.get('fs', 22);
   body.innerHTML = `<div class="txt"></div>`;
@@ -1194,7 +1227,10 @@ async function openBook(b) {
  }
  try {
   const lib = await getPdfjs();
-  doc = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), standardFontDataUrl: new URL('vendor/standard_fonts/', location.href).href }).promise;
+  const sfu = new URL('vendor/standard_fonts/', location.href).href;
+  const task = lib.getDocument(remote ? { url: b.file, disableAutoFetch: true, standardFontDataUrl: sfu } : { data: new Uint8Array(await blob.arrayBuffer()), standardFontDataUrl: sfu });
+  if (remote) task.onProgress = p => { const el = body.querySelector('#rload'); if (el && p && p.total) el.textContent = t('loading') + ' ' + Math.min(100, Math.round(p.loaded / p.total * 100)) + '%'; };
+  doc = await task.promise;
  } catch (e) { console.error(e); body.innerHTML = `<div id="rload">${esc(t('openErr'))}<br><small>${esc(e.message || '')}</small></div>`; return; }
  if (!alive) return;
  const n = doc.numPages, p1 = await doc.getPage(1), vp1 = p1.getViewport({ scale: 1 }), ratio = vp1.height / vp1.width;
@@ -1468,6 +1504,65 @@ function iaImport() {
    return [];
   }, 'import archive.org: ' + id);
   if (ok) { auSel = al; LS.set('auLang', al); if (tab === 'audio') rAudio(); openTeacher(teacher); }
+ };
+}
+/* owner: add the PDFs of an archive.org item as one book set; the books open straight from archive.org */
+const TIPI = [[8, 'พระวินัยปิฎก'], [33, 'พระสุตตันตปิฎก'], [45, 'พระอภิธรรมปิฎก']];
+async function iaBookRead(id) {
+ const j = await (await iaGet('https://archive.org/metadata/' + encodeURIComponent(id))).json();
+ const all = (j.files || []).filter(f => /\.pdf$/i.test(f.name || '') && !/_text\.pdf$/i.test(f.name || ''));
+ let fs = all.filter(f => f.source === 'original'); if (!fs.length) fs = all;
+ const seenN = new Set(); fs = fs.filter(f => !seenN.has(f.name) && seenN.add(f.name));
+ fs.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+ const base = 'https://archive.org/download/' + encodeURIComponent(id) + '/';
+ let vols = fs.map((f, i) => {
+  const leaf = f.name.split('/').pop(), m = /^[A-Za-z]*\d*_(\d+)/.exec(leaf) || /^(\d+)/.exec(leaf);
+  const tt = fixName(leaf).replace(/\.pdf$/i, '').replace(/^[A-Za-z]*\d*_\d+\s*/, '').replace(/^\d+[.\s_-]+/, '').replace(/_/g, ' ').replace(/\s+/g, ' ').trim();
+  return { name: f.name, vol: m ? +m[1] : i + 1, t: tt || leaf, url: base + f.name.split('/').map(encodeURIComponent).join('/'), sz: +f.size || 0, dir: f.name.includes('/') ? f.name.split('/').slice(0, -1).join('/') : '' };
+ });
+ vols.sort((a, b) => a.vol - b.vol || a.name.localeCompare(b.name));
+ const vs = new Set(vols.map(x => x.vol)), tipi = vs.size === 45 && Math.max(...vs) === 45 && Math.min(...vs) === 1;
+ if (tipi) { const seenV = new Set(); vols = vols.filter(x => !seenV.has(x.vol) && seenV.add(x.vol)); }
+ const groups = new Map(), put = (k, x) => { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); };
+ const dirs = new Set(vols.map(x => x.dir));
+ for (const x of vols) put(tipi ? TIPI.find(([hi]) => x.vol <= hi)[1] : dirs.size > 1 ? x.dir : '', x);
+ return { title: (j.metadata && [].concat(j.metadata.title)[0]) || id, groups, n: vols.length };
+}
+function iaBooks() {
+ if (!owner) return;
+ const s = sheet(`<h2>${esc(t('impBk'))}</h2>
+  <div class="fld"><label>${esc(t('impId'))} *</label><input id="iI" inputmode="url" value="Tri4501"></div>
+  <div class="fld"><label>${esc(t('setN'))} *</label><input id="iT" value="พระไตรปิฎก ฉบับหลวง"></div>
+  <div class="fld"><label>${esc(t('bkLang'))}</label><select id="iL">${BLANG.map(l => `<option value="${l}" ${l === 'th' ? 'selected' : ''}>${esc(t(LANGK[l]))}</option>`).join('')}</select></div>
+  <div class="note">${esc(t('impBkNote'))}</div><div id="iP"></div>
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('impLoad'))}</button></div>`, { sticky: true });
+ let got = null;
+ s.q('#cx').onclick = () => done(s);
+ s.q('#iI').oninput = () => { got = null; s.q('#ok').textContent = t('impLoad'); s.q('#iP').innerHTML = ''; };
+ s.q('#ok').onclick = async () => {
+  const id = iaId(s.q('#iI').value), name = s.q('#iT').value.trim(), bl = s.q('#iL').value;
+  if (!id || !name) { alert(t('need') + ' ' + (id ? t('setN') : t('impId'))); return; }
+  if (!got) {
+   busy(t('loading')); try { got = await iaBookRead(id); } catch (e) { busy(false); alert(t('impErr') + '\n' + e.message); return; } busy(false);
+   const have = new Set(C.books.map(x => x.file).filter(Boolean)); let n = 0, skip = 0;
+   for (const [, xs] of got.groups) for (const x of xs) { if (have.has(x.url)) skip++; else n++; }
+   if (!n && !skip) { got = null; s.q('#iP').innerHTML = `<div class="note">${esc(t('impBkNone'))}</div>`; return; }
+   s.q('#iP').innerHTML = `<div class="secT">${esc(got.title)}</div><div class="note">${esc(t('impBkSum').replace('{n}', n).replace('{a}', got.groups.size))}${skip ? ' · ' + esc(t('impBkSkip').replace('{n}', skip)) : ''}</div>` +
+    [...got.groups].map(([k, xs]) => `<div class="fi"><span>${esc(k || name)}</span><small>${xs.length} ${esc(t('vols'))}</small></div>`).join('');
+   s.q('#ok').textContent = t('impSave'); return;
+  }
+  const g = got; done(s);
+  const ok = await save(c => {
+   const have = new Set(c.books.map(x => x.file).filter(Boolean)); let k = 0;
+   for (const [part, xs] of g.groups) for (const x of xs) {
+    if (have.has(x.url)) continue;
+    const b = { id: uid() + (k++), t: x.t, type: 'pdf', file: x.url, lang: bl, set: name, vol: x.vol, added: Date.now(), src: 'archive.org/' + id };
+    if (part) b.part = part; if (x.sz) b.sz = x.sz;
+    c.books.push(b); have.add(x.url);
+   }
+   return [];
+  }, 'import books archive.org: ' + id);
+  if (ok) { catSel = bl; LS.set('bkLang', bl); $('#bq').value = ''; if (tab === 'books') rBooks(); openSet(name); }
  };
 }
 /* one form: audio files + album (existing or new) + optional cover, one save */
@@ -2388,7 +2483,7 @@ function calNotice() {
 
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
 $('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } if (!BLANG.includes(b.dataset.c)) return; catSel = b.dataset.c; LS.set('bkLang', catSel); rBooks(); };
-$('#bBody').onclick = e => { if (reo || reoJust) { e.preventDefault(); return; } const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
+$('#bBody').onclick = e => { if (reo || reoJust) { e.preventDefault(); return; } const st = e.target.closest('[data-set]'); if (st) { openSet(st.dataset.set); return; } if (e.target.closest('[data-impb]')) { iaBooks(); return; } const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
 /* owner: press and hold a book, then drag it to a new place, like icons on a phone's home screen */
 let reoJust = false, reoDrag = null, reoTimer = 0, reoStart = null;
 function reoBar() {
