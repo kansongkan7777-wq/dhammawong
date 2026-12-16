@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.16-29';
+const VER = '2026.12.16-30';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -23,7 +23,7 @@ const L = {
   teachers:"ພຣະອາຈານ", folders:"ໂຟນເດີ", folder:"ໂຟນເດີ", newFolder:"＋ ໂຟນເດີໃໝ່", otherFolders:"ໂຟນເດີອື່ນໆ", teacherN:"ຊື່ພຣະອາຈານ", editTeacher:"ແກ້ໄຂຊື່ ແລະ ປົກພຣະອາຈານ", cvTeacher:"ຮູບພຣະອາຈານ (ບໍ່ໃສ່ = ໃຊ້ປົກສີທອງ)", folderN:"ຊື່ໂຟນເດີ (ຫົວຂໍ້)", addFolder:"ເພີ່ມໂຟນເດີ", editFolder:"ແກ້ໄຂໂຟນເດີ",
   cvAuto:"ຖ້າບໍ່ໃສ່ຮູບປົກ ແອັບຈະໃຊ້ໜ້າທຳອິດຂອງ PDF ເປັນປົກ ຕາມຂະໜາດເດີມ", mkCover:"ກຳລັງສ້າງປົກຈາກ PDF", upAudio:"ອັບໂຫຼດສຽງ", upAudioS:"ເລືອກໄຟລ໌ສຽງຈາກໂທລະສັບ, ເລືອກພຣະອາຈານ ແລະ ໂຟນເດີ", albumN2:"ໃສ່ໃນໂຟນເດີ", newAlbum:"＋ ໂຟນເດີໃໝ່", newAlbumN:"ຊື່ໂຟນເດີໃໝ່", cvAlbum:"ຮູບປົກໂຟນເດີ (ບໍ່ໃສ່ = ແອັບສ້າງປົກສີທອງຈາກຊື່ໃຫ້)", cvKeep:"ບໍ່ເລືອກ = ໃຊ້ປົກເດີມ", changeCover:"ປ່ຽນປົກ",
   audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ', bkLo:'ປຶ້ມລາວ', bkTh:'ປຶ້ມໄທ', bkEn:'ປຶ້ມອັງກິດ', bkLang:'ພາສາຂອງປຶ້ມ', langAuto:'ແອັບເລືອກໃຫ້ເອງຕາມຊື່ປຶ້ມ ປ່ຽນໄດ້', noLangBk:'ຍັງບໍ່ມີປຶ້ມພາສານີ້',
-  items:'ລາຍການ', favAdd:'ເພີ່ມໃນລາຍການທີ່ມັກ', favRm:'ເອົາອອກຈາກລາຍການທີ່ມັກ', kBooks:'ປຶ້ມ', kMp3:'ສຽງ MP3', favEmpty:'ກົດຮູບຫົວໃຈຢູ່ປຶ້ມ ຫຼື ສຽງ ເພື່ອເກັບໄວ້ທີ່ນີ້', favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
+  qList:'ລາຍການທີ່ຈະຫຼິ້ນ', items:'ລາຍການ', favAdd:'ເພີ່ມໃນລາຍການທີ່ມັກ', favRm:'ເອົາອອກຈາກລາຍການທີ່ມັກ', kBooks:'ປຶ້ມ', kMp3:'ສຽງ MP3', favEmpty:'ກົດຮູບຫົວໃຈຢູ່ປຶ້ມ ຫຼື ສຽງ ເພື່ອເກັບໄວ້ທີ່ນີ້', favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
   noFound:'ບໍ່ພົບ', ownerAdd:'ກົດປຸ່ມ ＋ ເພື່ອເພີ່ມ', noTracks:'ຍັງບໍ່ມີຄລິບສຽງ', read:'ອ່ານ', open:'ເປີດ',
   download:'ດາວໂຫຼດເກັບໄວ້ໃນເຄື່ອງ', downloaded:'ຢູ່ໃນເຄື່ອງແລ້ວ', removeDl:'ລຶບອອກຈາກເຄື່ອງ', edit:'ແກ້ໄຂ', del:'ລຶບ',
   save:'ບັນທຶກ', reoH:'ລາກປຶ້ມໄປວາງບ່ອນທີ່ຕ້ອງການ', reoDone:'ສຳເລັດ', reoHint:'ກົດຄ້າງທີ່ປຶ້ມ ແລ້ວລາກເພື່ອຈັດລຳດັບ', cancel:'ຍົກເລີກ', close:'ປິດ', addBook:'ເພີ່ມປຶ້ມ', editBook:'ແກ້ໄຂປຶ້ມ', addAlbum:'ເພີ່ມໂຟນເດີສຽງ', editAlbum:'ແກ້ໄຂໂຟນເດີ',
@@ -64,7 +64,7 @@ const L = {
   teachers:"พระอาจารย์", folders:"โฟลเดอร์", folder:"โฟลเดอร์", newFolder:"＋ โฟลเดอร์ใหม่", otherFolders:"โฟลเดอร์อื่นๆ", teacherN:"ชื่อพระอาจารย์", editTeacher:"แก้ไขชื่อและปกพระอาจารย์", cvTeacher:"รูปพระอาจารย์ (ไม่ใส่ = ใช้ปกสีทอง)", folderN:"ชื่อโฟลเดอร์ (หัวข้อ)", addFolder:"เพิ่มโฟลเดอร์", editFolder:"แก้ไขโฟลเดอร์",
   cvAuto:"ถ้าไม่ใส่รูปปก แอปจะใช้หน้าแรกของ PDF เป็นปก ตามขนาดเดิม", mkCover:"กำลังสร้างปกจาก PDF", upAudio:"อัปโหลดเสียง", upAudioS:"เลือกไฟล์เสียงจากโทรศัพท์ เลือกพระอาจารย์และโฟลเดอร์", albumN2:"ใส่ในโฟลเดอร์", newAlbum:"＋ โฟลเดอร์ใหม่", newAlbumN:"ชื่อโฟลเดอร์ใหม่", cvAlbum:"รูปปกโฟลเดอร์ (ไม่ใส่ = แอปสร้างปกสีทองจากชื่อให้)", cvKeep:"ไม่เลือก = ใช้ปกเดิม", changeCover:"เปลี่ยนปก",
   audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด', bkLo:'หนังสือลาว', bkTh:'หนังสือไทย', bkEn:'หนังสืออังกฤษ', bkLang:'ภาษาของหนังสือ', langAuto:'แอปเลือกให้เองตามชื่อหนังสือ เปลี่ยนได้', noLangBk:'ยังไม่มีหนังสือภาษานี้',
-  items:'รายการ', favAdd:'เพิ่มในรายการโปรด', favRm:'เอาออกจากรายการโปรด', kBooks:'หนังสือ', kMp3:'เสียง MP3', favEmpty:'แตะรูปหัวใจที่หนังสือหรือเสียง เพื่อเก็บไว้ที่นี่', favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
+  qList:'รายการที่จะเล่น', items:'รายการ', favAdd:'เพิ่มในรายการโปรด', favRm:'เอาออกจากรายการโปรด', kBooks:'หนังสือ', kMp3:'เสียง MP3', favEmpty:'แตะรูปหัวใจที่หนังสือหรือเสียง เพื่อเก็บไว้ที่นี่', favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
   noFound:'ไม่พบ', ownerAdd:'กดปุ่ม ＋ เพื่อเพิ่ม', noTracks:'ยังไม่มีคลิปเสียง', read:'อ่าน', open:'เปิด',
   download:'ดาวน์โหลดเก็บไว้ในเครื่อง', downloaded:'อยู่ในเครื่องแล้ว', removeDl:'ลบออกจากเครื่อง', edit:'แก้ไข', del:'ลบ',
   save:'บันทึก', reoH:'ลากหนังสือไปวางตรงที่ต้องการ', reoDone:'เสร็จ', reoHint:'กดค้างที่หนังสือ แล้วลากเพื่อจัดลำดับ', cancel:'ยกเลิก', close:'ปิด', addBook:'เพิ่มหนังสือ', editBook:'แก้ไขหนังสือ', addAlbum:'เพิ่มโฟลเดอร์เสียง', editAlbum:'แก้ไขโฟลเดอร์',
@@ -105,7 +105,7 @@ const L = {
   teachers:"Teachers", folders:"folders", folder:"Folder", newFolder:"＋ New folder", otherFolders:"Other folders", teacherN:"Teacher name", editTeacher:"Edit teacher name and picture", cvTeacher:"Teacher picture (none = gold cover)", folderN:"Folder name (topic)", addFolder:"Add folder", editFolder:"Edit folder",
   cvAuto:"No cover picture? The app uses the first page of the PDF, at its own size", mkCover:"Making the cover from the PDF", upAudio:"Upload audio", upAudioS:"Choose audio files from your phone, a teacher and a folder", albumN2:"Put in folder", newAlbum:"＋ New folder", newAlbumN:"New folder name", cvAlbum:"Folder cover picture (none = the app makes a gold title cover)", cvKeep:"Nothing chosen = keep the current cover", changeCover:"Change cover",
   audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All', bkLo:'Lao books', bkTh:'Thai books', bkEn:'English books', bkLang:'Book language', langAuto:'Picked from the title. You can change it.', noLangBk:'No books in this language yet',
-  items:'items', favAdd:'Add to favorites', favRm:'Remove from favorites', kBooks:'Books', kMp3:'MP3 audio', favEmpty:'Tap the heart on a book or a talk to keep it here', favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
+  qList:'Play queue', items:'items', favAdd:'Add to favorites', favRm:'Remove from favorites', kBooks:'Books', kMp3:'MP3 audio', favEmpty:'Tap the heart on a book or a talk to keep it here', favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
   noFound:'Nothing found', ownerAdd:'Tap ＋ to add', noTracks:'No audio clips yet', read:'Read', open:'Open',
   download:'Download to this phone', downloaded:'On this phone', removeDl:'Remove from phone', edit:'Edit', del:'Delete',
   save:'Save', reoH:'Drag books to where you want them', reoDone:'Done', reoHint:'Press and hold a book, then drag to reorder', cancel:'Cancel', close:'Close', addBook:'Add book', editBook:'Edit book', addAlbum:'Add audio folder', editAlbum:'Edit folder',
@@ -243,6 +243,7 @@ function busy(msg) {
 }
 const IC = {
  bkb: '<svg viewBox="0 0 44 32" aria-label="book"><path d="M22 7.5c-3.6-2.6-8.6-3.4-15-2.5v20c6.4-.9 11.4-.1 15 2.5 3.6-2.6 8.6-3.4 15-2.5V5c-6.4-.9-11.4-.1-15 2.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 8v19" stroke="currentColor" stroke-width="2.2"/><path d="M11 11.2c2.6-.2 5 .2 7 1M11 15.6c2.6-.2 5 .2 7 1M26 12.2c2-.8 4.4-1.2 7-1M26 16.6c2-.8 4.4-1.2 7-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>',
+ queue: '<svg viewBox="0 0 24 24"><path d="M3 6h13v2H3zm0 5h13v2H3zm0 5h8v2H3zm15-6v6.3a2.6 2.6 0 1 0 2 2.5V12h2.5v-2z"/></svg>',
  hp: '<svg viewBox="0 0 44 32" aria-label="MP3"><path d="M7 19v-3a15 15 0 0 1 30 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="2.5" y="16.5" width="7" height="13" rx="3.2"/><rect x="34.5" y="16.5" width="7" height="13" rx="3.2"/><text x="22" y="27.6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.6" font-weight="800">MP3</text></svg>',
  radio: '<svg viewBox="0 0 24 24"><path d="M3.2 6.3 16.6 1l.7 1.9L8.9 6H20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8c0-.8.5-1.5 1.2-1.7zM7 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm6 0v2h7v-2zm0 4v2h5v-2z"/></svg>',
  copy: '<svg viewBox="0 0 24 24"><path d="M16 1H5a2 2 0 0 0-2 2v13h2V3h11zm3 4H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H9V7h10z"/></svg>',
@@ -527,9 +528,8 @@ function rHome() {
  if (q) { b.innerHTML = searchAllHTML(q); hydrate(b); return; }
  const nh = nextHoly();
  const tile = (k, ic, lab, sub, cls = '') => `<button class="tile ${cls}" data-h="${k}"><span class="ti">${ic}</span><b>${esc(t(lab))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
- const lt = lastTrack(), allCb = contBooks(), cb = allCb.slice(0, 3);
- const cont = (lt || cb.length) ? `<div class="secT">${esc(t('contHead'))}</div>` +
-  (lt ? `<button class="row hc" data-ct="${esc(lt.id)}"><span class="ic">${IC.play}</span><span class="tt"><b>${esc(t('contListen'))}: ${esc(lt.t)}</b><small>${esc((albumOf(lt.al) || {}).t || '')} · ${fmtT(pos[lt.id])}</small></span><span class="chev">${IC.chev}</span></button>` : '') +
+ const allCb = contBooks(), cb = allCb.slice(0, 3);
+ const cont = cb.length ? `<div class="secT">${esc(t('contHead'))}</div>` +
   (cb.length ? `<div class="cr-h"><b>${esc(t('cont'))}</b>${allCb.length > 3 ? `<button class="lnk" data-h="contAll">${esc(t('seeAll'))} (${allCb.length}) ${IC.chev}</button>` : ''}</div><div class="grid hcont">${cb.map(contCard).join('')}</div>` : '') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
   <div class="tiles">${tile('favs', IC.heart, 'favs', favCount() ? favCount() + ' ' + t('items') : '')}${tile('dls', IC.dl, 'downloads', dlCount() ? dlCount() + ' ' + t('items') : '')}
@@ -1758,10 +1758,18 @@ function updTime() {
 function updPlayer() {
  const tr = Q[qi], m = $('#mini');
  if (!tr) { m.classList.add('hide'); document.documentElement.style.setProperty('--mini', '0px'); updRadio(); return; }
- m.classList.remove('hide'); document.documentElement.style.setProperty('--mini', '64px');
- const a = albumOf(tr.al);
- $('#miniT').textContent = tr.t; $('#miniA').textContent = a ? a.t : '';
+ m.classList.remove('hide'); document.documentElement.style.setProperty('--mini', '76px');
+ const a = albumOf(tr.al), mt = $('#miniT');
+ if (m.dataset.id !== tr.id) {
+  m.dataset.id = tr.id;
+  $('#miniCv').innerHTML = coverHTML(a || { id: tr.al, t: tr.t }, 'sm'); hydrate($('#miniCv'));
+  mt.classList.remove('mq'); mt.innerHTML = `<span>${esc(tr.t)}</span>`;
+  $('#miniA').textContent = a ? (a.a || a.t) : '';
+  /* a title too long for the bar scrolls slowly, like a music app */
+  requestAnimationFrame(() => { const sp = mt.firstChild; if (sp && sp.scrollWidth > mt.clientWidth + 4) { mt.innerHTML = `<span>${esc(tr.t)}\u2003\u2003${esc(tr.t)}\u2003\u2003</span>`; mt.style.setProperty('--mqd', Math.max(8, tr.t.length / 3) + 's'); mt.classList.add('mq'); } });
+ }
  $('#miniPlay').innerHTML = au.paused ? IC.play : IC.pause;
+ $('#miniPrev').disabled = qi <= 0 && !(au.currentTime > 5); $('#miniNext').disabled = qi >= Q.length - 1;
  updRadio();
  if (plSheet) drawPlayer();
  updTime();
@@ -1790,6 +1798,20 @@ function drawPlayer() {
  s.querySelectorAll('[data-s]').forEach(x => x.onclick = () => { const v = x.dataset.s; sleepEnd = v === 'end'; sleepAt = (v === 'end' || v === '0') ? 0 : Date.now() + v * 60000; drawPlayer(); });
  s.q('#cC').onclick = () => done(s);
  updTime();
+}
+/* the queue: what plays next; tap a talk to play it */
+function queueSheet() {
+ if (!Q.length) return;
+ const s = sheet(`<h3>${esc(t('qList'))}</h3><div class="qlist">${Q.map((x, i) => `<button class="trk ${i === qi ? 'on' : ''}" data-q="${i}"><span class="n">${i + 1}</span><span class="tt"><b>${esc(x.t)}</b><small>${esc((albumOf(x.al) || {}).t || '')}${pos[x.id] > 5 ? ' · ' + fmtT(pos[x.id]) : ''}</small></span>${i === qi ? `<span class="ic">${IC.play}</span>` : ''}</button>`).join('')}</div>`);
+ s.querySelectorAll('[data-q]').forEach(x => x.onclick = () => { const i = +x.dataset.q; done(s); if (i === qi) { if (au.paused) au.play(); } else { qi = i; loadTrack(true); } });
+ const on = s.querySelector('.trk.on'); if (on) setTimeout(() => on.scrollIntoView && on.scrollIntoView({ block: 'center' }), 60);
+}
+/* on opening the app, the last talk waits in the bar, paused, where it stopped */
+function restoreLast() {
+ if (Q.length) return;
+ const l = LS.get('lastT', null), tr = l && C.tracks.find(x => x.id === l.id); if (!tr) return;
+ const list = tracksOf(tr.al); Q = list.length ? list : [tr]; qi = Math.max(0, Q.findIndex(x => x.id === tr.id));
+ loadTrack(false);
 }
 function openPlayer() { if (!Q[qi]) return; plSheet = sheet('<div class="pl"></div>', { onClose: () => plSheet = null }); drawPlayer(); }
 
@@ -2589,6 +2611,13 @@ $('#yBody').onclick = e => { const m = e.target.closest('[data-ym]'); if (m) ret
 $('#fab').onclick = () => { if (tab === 'books') bookForm(); else if (tab === 'audio') { const pg = $('#albumPage'); if (pg && pg.dataset.kind === 'album' && pg.dataset.id) tracksForm(pg.dataset.id); else audioUpload($('#tchPage') ? $('#tchPage').dataset.n : ''); } else ytForm(); };
 $('#miniOpen').onclick = openPlayer;
 $('#miniPlay').onclick = () => au.paused ? au.play() : au.pause();
+$('#miniCv').onclick = openPlayer;
+$('#miniPrev').onclick = () => au.currentTime > 5 ? (au.currentTime = 0) : nextT(-1);
+$('#miniNext').onclick = () => nextT(1);
+$('#miniQ').onclick = queueSheet;
+$('#miniPrev').innerHTML = IC.prev; $('#miniNext').innerHTML = IC.next; $('#miniQ').innerHTML = IC.queue;
+/* the bar stays on every page: above a page it sits where the tab bar would be */
+new MutationObserver(() => document.body.classList.toggle('pgOn', !!document.querySelector('body > .page'))).observe(document.body, { childList: true });
 window.addEventListener('online', async () => { await loadCatalog(); render(); });
 window.addEventListener('offline', render);
 
@@ -2599,6 +2628,7 @@ window.addEventListener('offline', render);
  C = normalize(LS.get('cat', null) || defCat());
  render();
  await loadCatalog(); render();
+ try { restoreLast(); } catch (e) {}
  openHash();
  window.addEventListener('hashchange', openHash);
  setTimeout(calNotice, 3300);
