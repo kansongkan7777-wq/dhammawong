@@ -17,6 +17,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/app-favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/app-apple-180.png">
 <style>
+@font-face{font-family:"DW Tag";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/tag-lao-400.woff2) format("woff2");unicode-range:U+0E81-0EDF,U+200C-200D,U+25CC}
 @font-face{font-family:"DW Serif";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/serif-lao-700.woff2) format("woff2");unicode-range:U+0E81-0EDF,U+200C-200D,U+25CC}
 @font-face{font-family:"DW Serif";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/serif-thai-700.woff2) format("woff2");unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 @font-face{font-family:"DW Serif";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/serif-latin-700.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
@@ -44,7 +45,7 @@ header h1{margin:0;min-width:0;font-family:var(--serif);font-size:clamp(21px,6.6
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#d8c39a;flex:none}
 .ib:active{background:var(--s2)}
 .ib svg{width:26px;height:26px;fill:currentColor}
-.badge{font-size:12px;color:#1c1a18;background:var(--gold);border-radius:20px;padding:2px 10px;font-weight:600}
+.badge{font-size:12px;color:#1c1a18;background:var(--gold);border-radius:20px;padding:2px 10px;font-weight:600}.badge.off{background:transparent;color:var(--tx3);border:1px solid var(--line)}.ib.dlb{color:var(--tx3)}.ib.dlb.on{color:var(--gold)}
 main{padding:10px 16px 24px}
 .search{margin:6px 0 14px;border-radius:999px;padding:11px 16px 11px 44px;background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%3E%3Cpath%20fill='%23b89a5a'%20d='M10%203a7%207%200%201%200%204.2%2012.6l5%205%201.4-1.4-5-5A7%207%200%200%200%2010%203zm0%202a5%205%200%201%201%200%2010%205%205%200%200%201%200-10z'/%3E%3C/svg%3E") 15px 50%/20px no-repeat;border:1px solid rgba(231,194,74,.22)}
 .search::placeholder{color:#8f8372}
@@ -263,7 +264,7 @@ a{color:var(--gold2)}
 #splash .sp-name{position:relative;z-index:1;margin-top:14px;font-family:var(--serif);line-height:1.5;font-size:clamp(28px,8.4vw,42px);font-weight:700;letter-spacing:.5px;background:linear-gradient(180deg,#f8e08a,#d6a93a);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:0;transform:translateY(10px);animation:spUp .9s ease 2.1s forwards;text-align:center}
 #splash .sp-line{width:56px;height:1px;margin:12px 0 0;background:linear-gradient(90deg,transparent,#e7c24a,transparent);opacity:0;animation:spUp .8s ease 2.4s forwards}
 #splash .sp-q{position:relative;z-index:1;margin-top:10px;text-align:center;opacity:0;transform:translateY(8px);animation:spUp .9s ease 2.6s forwards}
-#splash .sp-q p{margin:0 auto;max-width:440px;font-size:15px;line-height:1.7;color:#d9b65a;letter-spacing:.3px}
+#splash .sp-q p{margin:0 auto;max-width:440px;padding:0 18px;font-family:"DW Tag",var(--serif);font-size:clamp(18px,5.2vw,23px);line-height:1.85;letter-spacing:.8px;word-spacing:3px;background:linear-gradient(180deg,#fff0b8 5%,#e9c25a 50%,#b98a2e 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 6px rgba(0,0,0,.6))}
 #splash .sp-logo img{position:absolute;inset:0;width:100%;height:100%}
 #splash .sp-wheel{transform-origin:49.94% 55.17%;animation:spSpin 2.7s cubic-bezier(.25,.6,.3,1) 1.55s both}
 @keyframes spSpin{from{transform:rotate(-360deg)}to{transform:rotate(0deg)}}
@@ -282,7 +283,7 @@ a{color:var(--gold2)}
 .orn i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(231,194,74,.75))}
 .orn i:last-child{background:linear-gradient(90deg,rgba(231,194,74,.75),transparent)}
 .orn svg{width:24px;height:14px;flex:none}
-.dr-hd small{color:#d6b86e;font-size:13px;line-height:1.6;max-width:260px}
+.dr-hd small{font-family:"DW Tag",var(--serif);font-size:16px;line-height:1.75;letter-spacing:.5px;max-width:270px;background:linear-gradient(180deg,#fbe9a6,#d0a240);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dr-hd .badge{margin-top:8px;background:transparent;color:var(--gold2);border:1px solid rgba(231,194,74,.55)}
 .dcal{margin:16px 14px 4px;padding:14px 12px 12px;border-radius:18px;background:linear-gradient(180deg,#2b251d,#201c17);border:1px solid #3e3529;box-shadow:inset 0 1px 0 rgba(255,230,160,.07),0 6px 18px rgba(0,0,0,.3)}
 .ch{display:flex;align-items:center;gap:12px;padding:2px 4px 12px;border-bottom:1px solid #3a3227;margin-bottom:8px;cursor:pointer}

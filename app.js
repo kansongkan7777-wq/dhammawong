@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.16-25';
+const VER = '2026.12.16-26';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -10,6 +10,8 @@ const MAXMB = 50;
 /* ---------- text ---------- */
 const L = {
  lo: {
+  auLo:'ສຽງລາວ', auTh:'ສຽງໄທ', auEn:'ສຽງອັງກິດ', auLang:'ພາສາຂອງສຽງ', noLangAu:'ຍັງບໍ່ມີສຽງພາສານີ້',
+  impIA:'ນຳເຂົ້າສຽງຈາກ archive.org', impIAs:'ໃສ່ລິ້ງ ຫຼື ລະຫັດ, ແອັບຈະສ້າງອັລບັ້ມໃຫ້', impId:'ລິ້ງ ຫຼື ລະຫັດ archive.org', impLoad:'ໂຫຼດລາຍຊື່', impNone:'ບໍ່ພົບໄຟລ໌ MP3 ໃນລາຍການນີ້', impErr:'ໂຫຼດຈາກ archive.org ບໍ່ໄດ້. ກວດອິນເຕີເນັດ ແລ້ວລອງໃໝ່', impSum:'ພົບ {n} ເລື່ອງ ໃນ {a} ອັລບັ້ມ', impSkip:'ມີຢູ່ແລ້ວ {n} ເລື່ອງ ຈະຂ້າມ', impSave:'ໃສ່ເຂົ້າແອັບ', impNote:'ສຽງຫຼິ້ນຈາກ archive.org ໂດຍກົງ, ບໍ່ອັບໂຫຼດຂຶ້ນ GitHub', impMore:'ອື່ນໆ', dlAllQ:'ດາວໂຫຼດ {n} ເລື່ອງ ({mb}) ເກັບໄວ້ໃນເຄື່ອງບໍ?', rmDlQ:'ລຶບອອກຈາກເຄື່ອງບໍ? ຍັງຟັງອອນລາຍໄດ້ຢູ່', dlCors:'ແຫຼ່ງນີ້ບໍ່ອະນຸຍາດໃຫ້ແອັບເກັບໄຟລ໌. ຍັງຟັງອອນລາຍໄດ້', dlStop:'ຢຸດ', mContactOnly:'ຂໍ້ມູນຕິດຕໍ່', mGroupOnly:'ກຸ່ມສົນທະນາທັມ', dailyT:'ແຈ້ງເຕືອນທຸກມື້', dailyS:'ວັນພະ, ວັນສຳຄັນ ແລະ ຂ່າວໃໝ່', dailyOn:'ເປີດແລ້ວ', dailyOff:'ປິດຢູ່', dailyNo:'ໂທລະສັບນີ້ຍັງບໍ່ຮອງຮັບການແຈ້ງເຕືອນ. ໃນ iPhone ໃຫ້ເພີ່ມແອັບໃສ່ໜ້າຈໍຫຼັກກ່ອນ', dailyDen:'ທ່ານບໍ່ໄດ້ອະນຸຍາດແຈ້ງເຕືອນ. ເປີດໄດ້ໃນການຕັ້ງຄ່າຂອງໂທລະສັບ', dailyBg:'ເຄື່ອງນີ້ຈະເຕືອນແຕ່ລະມື້ ເຖິງວ່າບໍ່ໄດ້ເປີດແອັບ', dailyFg:'ເຄື່ອງນີ້ຈະເຕືອນເມື່ອເປີດແອັບແຕ່ລະມື້', dailyTest:'ຈະແຈ້ງເຕືອນແບບນີ້ທຸກມື້', newsNew:'ຂ່າວໃໝ່', nothingToday:'ມື້ນີ້ບໍ່ມີວັນສຳຄັນ',
   donName:'ຊື່ບັນຊີ', donNo:'ເລກບັນຊີ', donCur:'ສະກຸນເງິນ', donBank:'ທະນາຄານ', donAccs:'ບັນຊີ ແລະ QR ຮັບບໍລິຈາກ', donAdd:'ເພີ່ມບັນຊີ / ສະກຸນເງິນ', donRm:'ລົບບັນຊີນີ້', copyNo:'ສຳເນົາເລກບັນຊີ', donNoAcc:'ຍັງບໍ່ມີບັນຊີ ຫຼື QR. ກົດ “ແກ້ໄຂ” ເພື່ອເພີ່ມ', optional:'ບໍ່ບັງຄັບ', lblEdit:'ແກ້ໄຂຊື່ປຸ່ມ ແລະ ເມນູ', lblNote:'ຊື່ໃໝ່ຈະເຫັນທຸກຄົນ. ປ່ອຍວ່າງ = ໃຊ້ຊື່ເດີມ. ພາສາ:', lblDef:'ຊື່ເດີມ', lblReset:'ກັບຄືນຊື່ເດີມທັງໝົດ', home:'ໜ້າຫຼັກ', hListen:'ຟັງສຽງທັມ', hRead:'ອ່ານປຶ້ມ', hNext:'ວັນພະຖັດໄປ', hMsg:'ສົ່ງຂໍ້ຄວາມ', hContact:'ຕິດຕໍ່ພວກເຮົາ',
   radio:'ວິທະຍຸທັມ', radioSub:'ກົດເທື່ອດຽວ ຟັງທັມຕໍ່ເນື່ອງ', radioOn:'ກຳລັງຫຼິ້ນ', radioPause:'ຢຸດໄວ້', noRadio:'ຍັງບໍ່ມີສຽງທັມ', noRadioOff:'ບໍ່ມີອິນເຕີເນັດ ແລະ ຍັງບໍ່ໄດ້ເກັບສຽງໄວ້ໃນເຄື່ອງ',
   contHead:'ເຮັດຕໍ່ຈາກເທື່ອກ່ອນ', seeAll:'ເບິ່ງທັງໝົດ', contListen:'ຟັງຕໍ່', searchAll:'ຄົ້ນຫາ ປຶ້ມ ສຽງທັມ ອາຈານ…', sTeachers:'ອາຈານ', sFolders:'ໂຟນເດີ', sClips:'ສຽງທັມ',
@@ -49,6 +51,8 @@ const L = {
   cal:"ປະຕິທິນ", calTitle:"ປະຕິທິນພຸດ", calOf:"ປະຕິທິນ", otherMonths:"ເບິ່ງເດືອນອື່ນໆ", vMonth:"ເດືອນ", vYear:"ປີ", be:"ພ.ສ.", today:"ມື້ນີ້", tomorrow:"ມື້ອື່ນ", yesterday:"ມື້ວານ", inDays:"ອີກ {n} ມື້", daysAgo:"{n} ມື້ກ່ອນ", sutta:"ພຣະສູດ", source:"ທີ່ມາ", readSutta:"ອ່ານພຣະສູດ", suttaSoon:"ຄຳແປພາສາລາວຂອງພຣະສູດນີ້ ກຳລັງກວດທານ ແລະ ຈະເພີ່ມໃນໄວໆນີ້", suttaOwner:"ວາງຄຳແປພຣະສູດຈາກພຣະໄຕປິດົກພາສາລາວທີ່ເຊື່ອຖືໄດ້ ໂດຍກົດ ⋮ › ແກ້ໄຂ", importantDays:"ວັນສຳຄັນ", inMonth:"ວັນພຣະ ແລະ ວັນສຳຄັນໃນເດືອນນີ້", noEvent:"ມື້ນີ້ບໍ່ແມ່ນວັນພຣະ ຫຼື ວັນສຳຄັນ", addCal:"ເພີ່ມໃສ່ປະຕິທິນໂທລະສັບ", gcalNote:"ເປີດ Google Calendar ແລ້ວກົດບັນທຶກ. ຕັ້ງການແຈ້ງເຕືອນໄດ້ໃນນັ້ນ.", icsBtn:"ດາວໂຫຼດໄຟລ໌ປະຕິທິນ (.ics)", icsNote:"ເປີດໄຟລ໌ແລ້ວກົດເພີ່ມ. ໂທລະສັບຈະແຈ້ງເຕືອນ 6 ໂມງແລງມື້ກ່ອນ ແລະ 6 ໂມງເຊົ້າມື້ນັ້ນ ເຖິງວ່າຈະບໍ່ໄດ້ເປີດແອັບ.", icsDone:"ດາວໂຫຼດແລ້ວ ເປີດໄຟລ໌ເພື່ອເພີ່ມໃສ່ປະຕິທິນ", icsYear:"ເພີ່ມວັນສຳຄັນປີ {y} ໃສ່ໂທລະສັບ", icsYearPhra:"ເພີ່ມວັນສຳຄັນ ແລະ ວັນພຣະທັງປີ {y}", fromCal:"ຈາກປະຕິທິນ", openCal:"ເປີດປະຕິທິນ", addDay:"ເພີ່ມວັນສຳຄັນ", editDay:"ແກ້ໄຂວັນສຳຄັນ", date:"ວັນທີ", meaning:"ຄວາມໝາຍ ແລະ ປະຫວັດ", timeL:"ເວລາ", suttaName:"ຊື່ພຣະສູດ", suttaRef:"ທີ່ມາໃນພຣະໄຕປິດົກ", suttaText:"ຄຳແປພຣະສູດ (ວາງຈາກພຣະໄຕປິດົກພາສາລາວ)", allYears:"ຊື່ ຄວາມໝາຍ ແລະ ພຣະສູດ ໃຊ້ທຸກປີ. ວັນທີແມ່ນສະເພາະປີນີ້.", allPhra:"ໃຊ້ກັບວັນພຣະທຸກມື້.", hiddenDay:"ເຊື່ອງໄວ້", restore:"ກົດເພື່ອສະແດງຄືນ", calRange:"ປະຕິທິນມີຂໍ້ມູນປີ 2025–2031", calSrc:"ວັນພຣະ ແລະ ວັນສຳຄັນ ຄຳນວນຕາມຈັນທະຄະຕິລາວ ແລະ ກວດກັບວັນບຸນທາງການຂອງລາວ.", dateOutYear:"ວັນທີຕ້ອງຢູ່ໃນປີ", phraShort:"ວັນພຣະ",
  },
  th: {
+  auLo:'เสียงลาว', auTh:'เสียงไทย', auEn:'เสียงอังกฤษ', auLang:'ภาษาของเสียง', noLangAu:'ยังไม่มีเสียงภาษานี้',
+  impIA:'นำเข้าเสียงจาก archive.org', impIAs:'ใส่ลิงก์หรือรหัส แอปจะสร้างอัลบั้มให้', impId:'ลิงก์หรือรหัส archive.org', impLoad:'โหลดรายชื่อ', impNone:'ไม่พบไฟล์ MP3 ในรายการนี้', impErr:'โหลดจาก archive.org ไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่', impSum:'พบ {n} เรื่อง ใน {a} อัลบั้ม', impSkip:'มีอยู่แล้ว {n} เรื่อง จะข้าม', impSave:'ใส่เข้าแอป', impNote:'เสียงเล่นจาก archive.org โดยตรง ไม่อัปโหลดขึ้น GitHub', impMore:'อื่น ๆ', dlAllQ:'ดาวน์โหลด {n} เรื่อง ({mb}) เก็บไว้ในเครื่องไหม', rmDlQ:'ลบออกจากเครื่องไหม ยังฟังออนไลน์ได้อยู่', dlCors:'แหล่งนี้ไม่อนุญาตให้แอปเก็บไฟล์ ยังฟังออนไลน์ได้', dlStop:'หยุด', mContactOnly:'ข้อมูลติดต่อ', mGroupOnly:'กลุ่มสนทนาธรรม', dailyT:'แจ้งเตือนทุกวัน', dailyS:'วันพระ วันสำคัญ และข่าวใหม่', dailyOn:'เปิดอยู่', dailyOff:'ปิดอยู่', dailyNo:'โทรศัพท์นี้ยังไม่รองรับการแจ้งเตือน ใน iPhone ให้เพิ่มแอปไว้ที่หน้าจอโฮมก่อน', dailyDen:'คุณไม่ได้อนุญาตการแจ้งเตือน เปิดได้ในการตั้งค่าของโทรศัพท์', dailyBg:'เครื่องนี้จะเตือนทุกวัน แม้ไม่ได้เปิดแอป', dailyFg:'เครื่องนี้จะเตือนเมื่อเปิดแอปแต่ละวัน', dailyTest:'จะแจ้งเตือนแบบนี้ทุกวัน', newsNew:'ข่าวใหม่', nothingToday:'วันนี้ไม่มีวันสำคัญ',
   donName:'ชื่อบัญชี', donNo:'เลขบัญชี', donCur:'สกุลเงิน', donBank:'ธนาคาร', donAccs:'บัญชีและ QR รับบริจาค', donAdd:'เพิ่มบัญชี / สกุลเงิน', donRm:'ลบบัญชีนี้', copyNo:'คัดลอกเลขบัญชี', donNoAcc:'ยังไม่มีบัญชีหรือ QR กด “แก้ไข” เพื่อเพิ่ม', optional:'ไม่บังคับ', lblEdit:'แก้ไขชื่อปุ่มและเมนู', lblNote:'ชื่อใหม่ทุกคนจะเห็น เว้นว่าง = ใช้ชื่อเดิม ภาษา:', lblDef:'ชื่อเดิม', lblReset:'กลับเป็นชื่อเดิมทั้งหมด', home:'หน้าแรก', hListen:'ฟังเสียงธรรม', hRead:'อ่านหนังสือ', hNext:'วันพระถัดไป', hMsg:'ส่งข้อความ', hContact:'ติดต่อเรา',
   radio:'วิทยุธรรมะ', radioSub:'กดครั้งเดียว ฟังธรรมต่อเนื่อง', radioOn:'กำลังเล่น', radioPause:'หยุดไว้', noRadio:'ยังไม่มีเสียงธรรม', noRadioOff:'ไม่มีอินเทอร์เน็ต และยังไม่ได้เก็บเสียงไว้ในเครื่อง',
   contHead:'ทำต่อจากครั้งก่อน', seeAll:'ดูทั้งหมด', contListen:'ฟังต่อ', searchAll:'ค้นหา หนังสือ เสียงธรรม อาจารย์…', sTeachers:'อาจารย์', sFolders:'โฟลเดอร์', sClips:'เสียงธรรม',
@@ -88,6 +92,8 @@ const L = {
   cal:"ปฏิทิน", calTitle:"ปฏิทินพุทธ", calOf:"ปฏิทิน", otherMonths:"ดูเดือนอื่นๆ", vMonth:"เดือน", vYear:"ปี", be:"พ.ศ.", today:"วันนี้", tomorrow:"พรุ่งนี้", yesterday:"เมื่อวาน", inDays:"อีก {n} วัน", daysAgo:"{n} วันก่อน", sutta:"พระสูตร", source:"ที่มา", readSutta:"อ่านพระสูตร", suttaSoon:"คำแปลของพระสูตรนี้กำลังตรวจทาน และจะเพิ่มเร็วๆ นี้", suttaOwner:"วางคำแปลพระสูตรจากพระไตรปิฎกฉบับที่เชื่อถือได้ โดยกด ⋮ › แก้ไข", importantDays:"วันสำคัญ", inMonth:"วันพระและวันสำคัญในเดือนนี้", noEvent:"วันนี้ไม่ใช่วันพระหรือวันสำคัญ", addCal:"เพิ่มลงปฏิทินโทรศัพท์", gcalNote:"เปิด Google Calendar แล้วกดบันทึก ตั้งการแจ้งเตือนได้ในนั้น", icsBtn:"ดาวน์โหลดไฟล์ปฏิทิน (.ics)", icsNote:"เปิดไฟล์แล้วกดเพิ่ม โทรศัพท์จะแจ้งเตือน 6 โมงเย็นวันก่อน และ 6 โมงเช้าวันนั้น แม้ไม่ได้เปิดแอป", icsDone:"ดาวน์โหลดแล้ว เปิดไฟล์เพื่อเพิ่มลงปฏิทิน", icsYear:"เพิ่มวันสำคัญปี {y} ลงโทรศัพท์", icsYearPhra:"เพิ่มวันสำคัญและวันพระทั้งปี {y}", fromCal:"จากปฏิทิน", openCal:"เปิดปฏิทิน", addDay:"เพิ่มวันสำคัญ", editDay:"แก้ไขวันสำคัญ", date:"วันที่", meaning:"ความหมายและประวัติ", timeL:"เวลา", suttaName:"ชื่อพระสูตร", suttaRef:"ที่มาในพระไตรปิฎก", suttaText:"คำแปลพระสูตร (วางจากพระไตรปิฎก)", allYears:"ชื่อ ความหมาย และพระสูตร ใช้ทุกปี ส่วนวันที่ใช้เฉพาะปีนี้", allPhra:"ใช้กับวันพระทุกวัน", hiddenDay:"ซ่อนไว้", restore:"กดเพื่อแสดงอีกครั้ง", calRange:"ปฏิทินมีข้อมูลปี 2025–2031", calSrc:"วันพระและวันสำคัญคำนวณตามจันทรคติลาว และตรวจกับวันบุญทางการของลาว", dateOutYear:"วันที่ต้องอยู่ในปี", phraShort:"วันพระ",
  },
  en: {
+  auLo:'Lao audio', auTh:'Thai audio', auEn:'English audio', auLang:'Audio language', noLangAu:'No audio in this language yet',
+  impIA:'Import audio from archive.org', impIAs:'Paste a link or ID and the app makes the albums', impId:'archive.org link or ID', impLoad:'Load the list', impNone:'No MP3 files in this item', impErr:'Could not load from archive.org. Check the internet and try again', impSum:'Found {n} talks in {a} albums', impSkip:'{n} already in the app will be skipped', impSave:'Add to the app', impNote:'Audio plays straight from archive.org and is not uploaded to GitHub', impMore:'Other', dlAllQ:'Download {n} talks ({mb}) to this phone?', rmDlQ:'Remove from this phone? You can still listen online', dlCors:'This source does not let the app keep the file. You can still listen online', dlStop:'Stop', mContactOnly:'Contact', mGroupOnly:'Dharma discussion groups', dailyT:'Daily reminder', dailyS:'Holy days, special days and new news', dailyOn:'On', dailyOff:'Off', dailyNo:'This phone does not support notifications yet. On iPhone, add the app to the Home Screen first', dailyDen:'Notifications are not allowed. You can allow them in the phone settings', dailyBg:'This phone will remind you each day, even when the app is closed', dailyFg:'This phone will remind you when you open the app each day', dailyTest:'You will get a reminder like this each day', newsNew:'New', nothingToday:'No special day today',
   donName:'Account name', donNo:'Account number', donCur:'Currency', donBank:'Bank', donAccs:'Donation accounts and QR', donAdd:'Add an account / currency', donRm:'Remove this account', copyNo:'Copy number', donNoAcc:'No account or QR yet. Tap Edit to add one', optional:'optional', lblEdit:'Rename buttons and menu', lblNote:'Everyone sees the new names. Leave empty to keep the original. Language:', lblDef:'Original', lblReset:'Back to the original names', home:'Home', hListen:'Listen', hRead:'Read books', hNext:'Next holy day', hMsg:'Send a message', hContact:'Contact us',
   radio:'Dhamma radio', radioSub:'One tap plays talks one after another', radioOn:'Playing', radioPause:'Paused', noRadio:'No talks yet', noRadioOff:'No internet, and no talks kept on this phone',
   contHead:'Pick up where you left off', seeAll:'See all', contListen:'Keep listening', searchAll:'Search books, talks, teachers…', sTeachers:'Teachers', sFolders:'Folders', sClips:'Talks',
@@ -307,7 +313,6 @@ function fmtT(s) { s = Math.max(0, Math.floor(s || 0)); const h = Math.floor(s /
 const urlCache = new Map();
 async function srcOf(path) {
  if (!path) return '';
- if (/^(https?:|blob:|data:)/.test(path)) return path;
  if (DL.has(path)) {
   if (urlCache.has(path)) return urlCache.get(path);
   const b = await fget(path).catch(() => null);
@@ -319,9 +324,18 @@ async function blobOf(path) {
  if (DL.has(path)) { const b = await fget(path).catch(() => null); if (b) return b; }
  const r = await fetch(path); if (!r.ok) throw new Error(r.status); return r.blob();
 }
-async function download(path) {
- const r = await fetch(path, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status);
- const b = await r.blob(); await fput(path, b); DL.add(path);
+// one download for books and talks (own files or links such as archive.org); onp gets 0..1
+const tsrc = x => (x && (x.file || x.url)) || '';
+async function download(path, onp) {
+ let r; try { r = await fetch(path, { cache: 'no-store' }); } catch (e) { if (/^https?:/.test(path)) throw new Error(t('dlCors')); throw e; }
+ if (!r.ok) throw new Error('HTTP ' + r.status);
+ let b; const tot = onp && r.headers && r.headers.get ? +r.headers.get('content-length') || 0 : 0;
+ if (onp && tot && r.body && r.body.getReader) {
+  const rd = r.body.getReader(), parts = []; let got = 0;
+  for (;;) { const { done: d, value } = await rd.read(); if (d) break; parts.push(value); got += value.length; onp(Math.min(1, got / tot)); }
+  b = new Blob(parts, { type: r.headers.get('content-type') || '' });
+ } else b = await r.blob();
+ await fput(path, b); DL.add(path);
  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 }
 async function undownload(path) { await fdel(path); DL.delete(path); const u = urlCache.get(path); if (u) { URL.revokeObjectURL(u); urlCache.delete(path); } }
@@ -479,7 +493,7 @@ function nextHoly() {
  const ph = np ? { key: 'phra-' + np, type: 'phra', date: np } : null;
  if (up && (!ph || up.date <= ph.date)) return up; return ph;
 }
-const playable = () => C.tracks.filter(x => (x.file || x.url) && (navigator.onLine || (x.file && DL.has(x.file))));
+const playable = () => C.tracks.filter(x => (x.file || x.url) && (navigator.onLine || DL.has(tsrc(x))));
 function shuffled(l) { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }
 async function radioToggle() {
  if (radio && Q[qi]) { au.paused ? au.play() : au.pause(); return; }
@@ -544,7 +558,7 @@ function homeClick(e) {
   if (k === 'radio') return radioToggle();
   if (k === 'audio' || k === 'books') return goTab(k);
   if (k === 'holy') { const nh = nextHoly(); return nh ? daySheet(nh.date) : openCal('month'); }
-  if (k === 'msg') return (owner || chatUrl()) ? openChat() : linksSheet('groups');
+  if (k === 'msg') return (owner || chatUrl()) ? openChat() : linksSheet(C.menu.contact.trim() || !C.menu.groups.length ? 'contact' : 'groups');
   if (k === 'donate') return donIntent();
   if (k === 'lbl') return labelsForm();
   if (k === 'contAll') return contAll();
@@ -575,6 +589,7 @@ async function shareItem(kind, id, title) {
  s.q('#sCp').onclick = async () => { try { await navigator.clipboard.writeText(url); } catch (e) { prompt('', url); } toast(t('linkCopied')); done(s); };
 }
 function openHash() {
+ if (location.hash === '#news') { try { history.replaceState(history.state, '', baseUrl()); } catch (e) {} newsSheet(); return; }
  const m = /^#(b|al|tr)=(.+)$/.exec(location.hash || ''); if (!m) return;
  const id = decodeURIComponent(m[2]);
  try { history.replaceState(history.state, '', baseUrl()); } catch (e) {}
@@ -706,7 +721,7 @@ function donateForm() {
  };
 }
 // owner renames the home buttons, the donation icon and the side-menu items; saved in the catalog so every viewer sees them (per language)
-const LBL_KEYS = [['home', ['radio', 'hListen', 'hRead', 'hNext', 'mDon']], ['menu', ['mNews', 'mChat', 'mLinks', 'settings']]];
+const LBL_KEYS = [['home', ['radio', 'hListen', 'hRead', 'hNext', 'mDon']], ['menu', ['mNews', 'mChat', 'mContactOnly', 'mGroupOnly', 'settings']]];
 const defLbl = k => (L[lang] && L[lang][k]) || L.lo[k] || k;
 function labelsForm() {
  if (!owner) return;
@@ -743,25 +758,37 @@ function rBooks() {
 }
 function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
- const favN = C.tracks.filter(x => favs.has(x.id)).length, dlN = C.tracks.filter(x => x.file && DL.has(x.file)).length;
+ const favN = C.tracks.filter(x => favs.has(x.id)).length, dlN = C.tracks.filter(x => DL.has(tsrc(x))).length;
  let h = `<button class="row" data-open="favs"><span class="ic">${IC.heart}</span><span class="tt"><b>${esc(t('favs'))}</b><small>${favN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>
   ${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
-  <button class="row" data-open="dls"><span class="ic">${IC.dl}</span><span class="tt"><b>${esc(t('downloads'))}</b><small>${dlN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
+  <button class="row" data-open="dls"><span class="ic">${IC.dl}</span><span class="tt"><b>${esc(t('downloads'))}</b><small>${dlN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>
+  ${owner ? `<button class="row" data-imp="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impIA'))}</b><small>${esc(t('impIAs'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}`;
+ if (C.albums.length && !q) h += auChips();
  const list = C.albums.filter(a => !q || (a.t + ' ' + (a.a || '') + ' ' + tracksOf(a.id).map(x => x.t).join(' ')).toLowerCase().includes(q));
  if (!C.albums.length) h += emptyHTML('noAlbums');
  else if (!list.length) h += `<div class="empty">${esc(t('noFound'))}</div>`;
  else if (!q) h += audioGroups();
  else h += '<div style="margin-top:8px">' + list.map(a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${esc(a.t)}</b><small>${esc(a.a || '')}${a.a ? ' · ' : ''}${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('') + '</div>';
  $('#aBody').innerHTML = h; hydrate($('#aBody'));
+ $('#aBody').querySelectorAll('[data-al-l]').forEach(b => b.onclick = () => { auSel = b.dataset.alL; LS.set('auLang', auSel); rAudio(); });
+ const im = $('#aBody').querySelector('[data-imp]'); if (im) im.onclick = () => iaImport();
 }
-/* audio as folders: teacher -> folders (albums) -> clips */
+/* audio as folders: teacher -> folders (albums) -> clips; each folder is Lao, Thai or English audio */
+const AUK = { lo: 'auLo', th: 'auTh', en: 'auEn' };
+const albLang = a => BLANG.includes(a.lang) ? a.lang : (langOf(a.a) || langOf(a.t) || 'lo');
+let auSel = LS.get('auLang', 'lo'); if (!BLANG.includes(auSel)) auSel = 'lo';
+function auChips() {
+ const n = l => C.albums.filter(a => albLang(a) === l).length;
+ return `<div class="chips" id="auC">${BLANG.filter(l => l !== 'en' || n('en')).map(l => `<button class="chip ${auSel === l ? 'on' : ''}" data-al-l="${l}">${esc(t(AUK[l]))} <span class="cn">${n(l)}</span></button>`).join('')}</div>`;
+}
 const tName = a => (a.a || '').trim();
 function teacherList() { const m = new Map(); for (const a of C.albums) { const k = tName(a); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(a); } return [...m.entries()]; }
 const tchIt = n => ({ id: 't:' + n, t: n, cover: (C.teachers[n] || {}).cover });
 const albRow = a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${IC.folder}${esc(a.t)}</b><small>${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
 function audioGroups() {
- const tl = teacherList(), loose = C.albums.filter(a => !tName(a));
+ const tl = teacherList().map(([n, as]) => [n, as.filter(a => albLang(a) === auSel)]).filter(([, as]) => as.length), loose = C.albums.filter(a => !tName(a) && albLang(a) === auSel);
  let h = '';
+ if (!tl.length && !loose.length) return `<div class="empty">${esc(t('noLangAu'))}</div>`;
  if (tl.length) h += `<div class="secT">${esc(t('teachers'))}</div>` + tl.map(([n, als]) => `<button class="alb tch" data-tc="${esc(n)}">${coverHTML(tchIt(n), 'sm')}<span class="tt"><b>${esc(n)}</b><small>${als.length} ${esc(t('folders'))} · ${als.reduce((s, a) => s + tracksOf(a.id).length, 0)} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('');
  if (loose.length) h += (tl.length ? `<div class="secT">${esc(t('otherFolders'))}</div>` : '<div style="margin-top:8px"></div>') + loose.map(albRow).join('');
  return h;
@@ -855,8 +882,9 @@ function bookSheet(id) {
  s.q('#shb').onclick = () => shareItem('b', b.id, b.t);
  const dlb = s.q('#dlb');
  if (dlb) dlb.onclick = async () => {
-  if (DL.has(b.file)) { await undownload(b.file); done(s); render(); return; }
-  busy(t('loading')); try { await download(b.file); if (b.cover && !DL.has(b.cover)) await download(b.cover).catch(() => {}); toast(t('dlOk')); } catch (e) { alert(t('dlFail') + ' ' + e.message); } busy(false); done(s); render();
+  const had = DL.has(b.file); await dlToggle(b.file, b.t);
+  if (!had && DL.has(b.file) && b.cover && !DL.has(b.cover)) await download(b.cover).catch(() => {});
+  done(s); render();
  };
  const sv = s.q('#sv');
  if (sv) sv.onclick = async () => {
@@ -1288,24 +1316,33 @@ function openAlbum(id, kind) {
  pg.dataset.id = id || ''; pg.dataset.kind = kind || 'album';
  rAlbumPage(id, kind); pg.scrollTop = 0;
 }
+// the same download mark for talks and books: arrow = not on this phone, gold check = kept on this phone
+function dlBtnHTML(x) { const on = DL.has(tsrc(x)); return `<button class="ib dlb ${on ? 'on' : ''}" data-dl="${esc(x.id)}" aria-label="${esc(t(on ? 'removeDl' : 'download'))}" title="${esc(t(on ? 'downloaded' : 'download'))}">${on ? IC.done : IC.dl}</button>`; }
+async function dlToggle(path, name) {
+ if (!path) return;
+ if (DL.has(path)) { if (!confirm(t('rmDlQ') + (name ? '\n' + name : ''))) return; await undownload(path); toast(t('removeDl')); return; }
+ busy(t('loading'));
+ try { await download(path, p => busy(t('loading') + ' ' + Math.round(p * 100) + '%')); toast(t('dlOk')); } catch (e) { alert(t('dlFail') + '\n' + e.message); }
+ busy(false);
+}
 function rAlbumPage(id, kind) {
  const pg = $('#albumPage'); if (!pg) return;
  let list, head = '', title;
  if (kind === 'favs') { title = t('favs'); list = C.tracks.filter(x => favs.has(x.id)); }
- else if (kind === 'dls') { title = t('downloads'); list = C.tracks.filter(x => x.file && DL.has(x.file)); }
+ else if (kind === 'dls') { title = t('downloads'); list = C.tracks.filter(x => DL.has(tsrc(x))); }
  else {
   const a = albumOf(id); if (!a) { closeTop(); dropEntry(); return; }
   title = a.t; list = tracksOf(id);
   head = `<div class="ahead">${coverHTML(a)}<div><h2>${esc(a.t)}</h2><p>${esc(a.a || '')}</p><p class="note">${list.length} ${esc(t('clips'))}</p></div></div>
    <div class="tools">${list.length ? `<button class="btn pri" id="pA">${IC.play} ${esc(t('playAll'))}</button>` : ''}
-   ${list.some(x => x.file) ? `<button class="btn" id="dA">${IC.dl} ${esc(t('downloads'))}</button>` : ''}<button class="btn" id="sA">${IC.share} ${esc(t('shareIt'))}</button>
+   ${list.some(x => tsrc(x) && !DL.has(tsrc(x))) ? `<button class="btn" id="dA">${IC.dl} ${esc(t('download'))}</button>` : ''}<button class="btn" id="sA">${IC.share} ${esc(t('shareIt'))}</button>
    ${owner ? `<button class="btn" id="tA">＋ ${esc(t('addTracks'))}</button><button class="btn" id="eA">${IC.edit} ${esc(t('edit'))} / ${esc(t('changeCover'))}</button><button class="btn red" id="xA">${IC.del} ${esc(t('del'))}</button>` : ''}</div>`;
  }
  const cur = Q[qi];
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header>${head}<div style="padding:0 16px">` +
-  (list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url ? ' · ' + esc(t('kLink')) : ''}</small></button>
+  (list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
    <button class="ib ${favs.has(x.id) ? 'fav' : ''}" data-fv="${esc(x.id)}">${favs.has(x.id) ? IC.heart : IC.heartO}</button>
-   ${x.file ? `<button class="ib" data-dl="${esc(x.id)}" style="color:${DL.has(x.file) ? 'var(--gold)' : 'var(--tx3)'}">${DL.has(x.file) ? IC.done : IC.dl}</button>` : ''}
+   ${tsrc(x) ? dlBtnHTML(x) : ''}
    ${owner && kind === 'album' ? `<button class="ib" data-tm="${esc(x.id)}">${IC.more}</button>` : ''}</div>`).join('')
    : `<div class="empty">${esc(t('noTracks'))}${owner && kind === 'album' ? `<div class="note">${esc(t('addTracks'))}</div>` : ''}</div>`) + '</div>';
  hydrate(pg);
@@ -1315,15 +1352,18 @@ function rAlbumPage(id, kind) {
  pg.querySelectorAll('[data-fv]').forEach(x => x.onclick = () => { const k = x.dataset.fv; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]); rAlbumPage(id, kind); });
  pg.querySelectorAll('[data-dl]').forEach(x => x.onclick = async () => {
   const tr = C.tracks.find(y => y.id === x.dataset.dl); if (!tr) return;
-  if (DL.has(tr.file)) { await undownload(tr.file); } else { busy(t('loading')); try { await download(tr.file); } catch (e) { alert(t('dlFail') + ' ' + e.message); } busy(false); }
-  rAlbumPage(id, kind);
+  await dlToggle(tsrc(tr), tr.t); rAlbumPage(id, kind);
  });
  pg.querySelectorAll('[data-tm]').forEach(x => x.onclick = () => trackMenu(x.dataset.tm));
  const pA = pg.querySelector('#pA'); if (pA) pA.onclick = () => playQueue(list, 0);
  const dA = pg.querySelector('#dA'); if (dA) dA.onclick = async () => {
-  const need = list.filter(x => x.file && !DL.has(x.file)); let i = 0;
-  for (const x of need) { busy(t('loading') + ' ' + (++i) + '/' + need.length); try { await download(x.file); } catch (e) { toast(t('dlFail') + ': ' + x.t); } }
-  busy(false); toast(t('dlOk')); rAlbumPage(id, kind);
+  const need = list.filter(x => tsrc(x) && !DL.has(tsrc(x))); if (!need.length) return;
+  const mb = need.reduce((a, x) => a + (x.sz || 0), 0);
+  if (need.length > 1 && !confirm(t('dlAllQ').replace('{n}', need.length).replace('{mb}', mb ? fmtMB(mb) : '?'))) return;
+  let i = 0, bad = 0, msg = '';
+  for (const x of need) { i++; const head = t('loading') + ' ' + i + '/' + need.length; busy(head);
+   try { await download(tsrc(x), p => busy(head + ' · ' + Math.round(p * 100) + '%')); } catch (e) { bad++; msg = e.message; if (msg === t('dlCors')) break; } }
+  busy(false); if (bad) alert(t('dlFail') + ' (' + bad + ')\n' + msg); else toast(t('dlOk')); rAlbumPage(id, kind);
  };
  if (owner && kind === 'album') {
   pg.querySelector('#tA').onclick = () => tracksForm(id);
@@ -1340,6 +1380,7 @@ function albumForm(id, tch) {
  const s = sheet(`<h2>${esc(t(a ? 'editAlbum' : 'addAlbum'))}</h2>
   <div class="fld"><label>${esc(t('folderN'))} *</label><input id="fT" value="${esc(a ? a.t : '')}"></div>
   <div class="fld"><label>${esc(t('teacherN'))}</label><input id="fA" list="tchL" value="${esc(a ? a.a || '' : tch || '')}">${tdl}</div>
+  <div class="fld"><label>${esc(t('auLang'))}</label><select id="fL">${BLANG.map(l => `<option value="${l}" ${(a ? albLang(a) : (langOf(tch) || auSel)) === l ? 'selected' : ''}>${esc(t(AUK[l]))}</option>`).join('')}</select></div>
   <div class="fld"><label>${esc(t('cvAlbum'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div>${a && a.cover ? `<div class="note">${esc(t('cvKeep'))}</div>` : ''}</div>
   <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
  s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; };
@@ -1347,15 +1388,86 @@ function albumForm(id, tch) {
  s.q('#ok').onclick = async () => {
   const title = s.q('#fT').value.trim(); if (!title) { alert(t('need') + ' ' + t('title')); return; }
   const vf = s.q('#fV').files[0]; let cv = null; if (vf) { try { cv = await resizeImg(vf); } catch (e) {} }
-  const teacher = s.q('#fA').value.trim(); const nid = id || uid(); done(s);
+  const teacher = s.q('#fA').value.trim(), alang = s.q('#fL').value, aguess = langOf(teacher) || langOf(title) || 'lo'; const nid = id || uid(); done(s);
   const ok = await save(c => {
    const files = []; let x = c.albums.find(y => y.id === nid);
    if (!x) { x = { id: nid, added: Date.now() }; c.albums.push(x); }
-   x.t = title; x.a = teacher;
+   x.t = title; x.a = teacher; if (BLANG.includes(alang) && alang !== aguess) x.lang = alang; else delete x.lang;
    if (cv) { if (x.cover) files.push({ path: x.cover, del: true }); x.cover = 'files/covers/' + nid + '-' + Date.now().toString(36) + '.jpg'; files.push({ path: x.cover, blob: cv, name: 'cover' }); }
    return files;
   }, (id ? 'edit album: ' : 'add album: ') + title);
+  if (ok) { auSel = BLANG.includes(alang) ? alang : aguess; LS.set('auLang', auSel); if (tab === 'audio') rAudio(); }
   if (ok && !id) openAlbum(nid, 'album');
+ };
+}
+/* owner: add a whole archive.org item as albums; the talks play straight from archive.org (nothing is uploaded to GitHub) */
+const iaId = v => { v = String(v || '').trim(); const m = /archive\.org\/(?:details|download|metadata)\/([^/?#\s]+)/.exec(v); return (m ? decodeURIComponent(m[1]) : v).replace(/[^A-Za-z0-9._-]/g, ''); };
+const iaNum = n => { const m = /^(\d+)/.exec(n); return m ? +m[1] : NaN; };
+async function iaGet(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r; }
+// read an archive.org item: its MP3s, and which zip (category) each one sits in when the item has zips
+async function iaRead(id) {
+ const j = await (await iaGet('https://archive.org/metadata/' + encodeURIComponent(id))).json();
+ const fs = (j.files || []).filter(f => /\.mp3$/i.test(f.name || ''));
+ let mp3 = fs.filter(f => f.source === 'original'); if (!mp3.length) mp3 = fs;
+ mp3.sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+ const base = 'https://archive.org/download/' + encodeURIComponent(id) + '/';
+ const tracks = mp3.map(f => ({ name: f.name, t: fixName((f.title || f.name.split('/').pop()).replace(/\.+mp3$/i, '').replace(/^\d+[.\s_-]+/, '').trim()) || f.name, url: base + f.name.split('/').map(encodeURIComponent).join('/'), sz: +f.size || 0, d: Math.round(+f.length || 0), alb: (f.album || '').trim(), dir: f.name.includes('/') ? f.name.split('/').slice(0, -1).join('/') : '' }));
+ const groups = new Map(), put = (k, x) => { if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); };
+ const dirs = new Set(tracks.map(x => x.dir)), albs = new Set(tracks.map(x => x.alb));
+ const zips = (j.files || []).filter(f => /\.zip$/i.test(f.name || '')).sort((a, b) => a.name.localeCompare(b.name, undefined, { numeric: true }));
+ let byZip = null;
+ if (zips.length > 1 && dirs.size <= 1) {
+  byZip = new Map();
+  for (const z of zips) {
+   try { const h = await (await iaGet(base + z.name.split('/').map(encodeURIComponent).join('/') + '/')).text();
+    const nm = z.name.replace(/\.zip$/i, '').trim();
+    for (const m of h.matchAll(/>([^<>]+?\.mp3)</gi)) { const leaf = m[1].split('/').pop().trim(); if (!byZip.has(leaf)) byZip.set(leaf, nm); }
+   } catch (e) { byZip = null; break; }
+  }
+  if (byZip && !byZip.size) byZip = null;
+ }
+ if (dirs.size > 1) tracks.forEach(x => put(x.dir || t('impMore'), x));
+ else if (byZip) tracks.forEach(x => put(byZip.get(x.name.split('/').pop()) || t('impMore'), x));
+ else if (albs.size > 1) tracks.forEach(x => put(x.alb || t('impMore'), x));
+ else { const per = 50; tracks.forEach((x, i) => { const a = tracks[Math.floor(i / per) * per], b = tracks[Math.min(tracks.length, Math.floor(i / per) * per + per) - 1]; const na = iaNum(a.name), nb = iaNum(b.name); put(isNaN(na) ? String(Math.floor(i / per) + 1) : String(na).padStart(3, '0') + '–' + String(nb).padStart(3, '0'), x); }); }
+ return { title: (j.metadata && [].concat(j.metadata.title)[0]) || id, groups };
+}
+function iaImport() {
+ if (!owner) return;
+ const s = sheet(`<h2>${esc(t('impIA'))}</h2>
+  <div class="fld"><label>${esc(t('impId'))} *</label><input id="iI" inputmode="url" value="PraSB2564"></div>
+  <div class="fld"><label>${esc(t('teacherN'))} *</label><input id="iT" value="พระอาจารย์สมบัติ นันทิโก"></div>
+  <div class="fld"><label>${esc(t('auLang'))}</label><select id="iL">${BLANG.map(l => `<option value="${l}" ${l === 'th' ? 'selected' : ''}>${esc(t(AUK[l]))}</option>`).join('')}</select></div>
+  <div class="note">${esc(t('impNote'))}</div><div id="iP"></div>
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('impLoad'))}</button></div>`, { sticky: true });
+ let got = null;
+ s.q('#cx').onclick = () => done(s);
+ s.q('#iI').oninput = () => { got = null; s.q('#ok').textContent = t('impLoad'); s.q('#iP').innerHTML = ''; };
+ s.q('#ok').onclick = async () => {
+  const id = iaId(s.q('#iI').value), teacher = s.q('#iT').value.trim(), al = s.q('#iL').value;
+  if (!id || !teacher) { alert(t('need') + ' ' + (id ? t('teacherN') : t('impId'))); return; }
+  if (!got) {
+   busy(t('loading')); try { got = await iaRead(id); } catch (e) { busy(false); alert(t('impErr') + '\n' + e.message); return; } busy(false);
+   const have = new Set(C.tracks.map(x => x.url).filter(Boolean)); let n = 0, skip = 0;
+   for (const [, xs] of got.groups) for (const x of xs) { if (have.has(x.url)) skip++; else n++; }
+   if (!n && !skip) { got = null; s.q('#iP').innerHTML = `<div class="note">${esc(t('impNone'))}</div>`; return; }
+   s.q('#iP').innerHTML = `<div class="secT">${esc(got.title)}</div><div class="note">${esc(t('impSum').replace('{n}', n).replace('{a}', got.groups.size))}${skip ? ' · ' + esc(t('impSkip').replace('{n}', skip)) : ''}</div>` +
+    [...got.groups].map(([k, xs]) => `<div class="fi"><span>${esc(k)}</span><small>${xs.length} ${esc(t('clips'))}</small></div>`).join('');
+   s.q('#ok').textContent = t('impSave'); return;
+  }
+  const groups = got; done(s);
+  const ok = await save(c => {
+   const have = new Set(c.tracks.map(x => x.url).filter(Boolean)); let k = 0;
+   for (const [name, xs] of groups.groups) {
+    const fresh = xs.filter(x => !have.has(x.url)); if (!fresh.length) continue;
+    let a = c.albums.find(y => (y.a || '').trim() === teacher && y.t === name);
+    if (!a) { a = { id: uid() + (k++), t: name, a: teacher, added: Date.now(), src: 'archive.org/' + id }; if (al !== (langOf(teacher) || langOf(name) || 'lo')) a.lang = al; c.albums.push(a); }
+    let n = c.tracks.filter(y => y.al === a.id).length;
+    for (const x of fresh) { const tr = { id: uid() + (k++), al: a.id, t: x.t, url: x.url, n: n++, added: Date.now() }; if (x.sz) tr.sz = x.sz; if (x.d) tr.d = x.d; c.tracks.push(tr); have.add(x.url); }
+   }
+   return [];
+  }, 'import archive.org: ' + id);
+  if (ok) { auSel = al; LS.set('auLang', al); if (tab === 'audio') rAudio(); openTeacher(teacher); }
  };
 }
 /* one form: audio files + album (existing or new) + optional cover, one save */
@@ -1464,12 +1576,12 @@ let Q = [], qi = -1, rate = LS.get('rate', 1), sleepAt = 0, sleepEnd = false, pl
 async function playQueue(list, i, isRadio) { radio = !!isRadio; Q = list.slice(); qi = i; await loadTrack(true); }
 async function loadTrack(play) {
  const tr = Q[qi]; if (!tr) return;
- const src = await srcOf(tr.file || tr.url);
+ const src = await srcOf(tsrc(tr));
  au.src = src; au.playbackRate = rate;
  LS.set('lastT', { id: tr.id, ts: Date.now() });
  const p = pos[tr.id];
  au.addEventListener('loadedmetadata', () => { au.playbackRate = rate; if (p && p < au.duration - 5) au.currentTime = p; }, { once: true });
- if (play) au.play().catch(e => { if (!navigator.onLine && !DL.has(tr.file)) toast(t('openErr'), 4000); });
+ if (play) au.play().catch(e => { if (!navigator.onLine && !DL.has(tsrc(tr))) toast(t('openErr'), 4000); });
  if ('mediaSession' in navigator) {
   const a = albumOf(tr.al);
   const art = [{ src: new URL('icons/app-512.png', location.href).href, sizes: '512x512', type: 'image/png' }];
@@ -1592,7 +1704,7 @@ function menuDrawer() {
  const show = k => owner || k === 'news' || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
  const it = (id, ic, k, sub) => `<button class="dr-it" data-m="${id}">${ic}<span><b>${esc(t(k))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
  const nsub = up && (!nw || (nw.at || 0) < Date.now() - 3 * DAYMS) ? evName(up) + ' · ' + relTxt(up.date) : nw ? nw.t : '';
- const items = [show('news') && it('news', IC.news, 'mNews', nsub), (owner || chatUrl()) && it('chat', IC.msg, 'mChat', t(owner ? 'inbox' : 'chatSub')), (show('groups') || show('contact')) && it('groups', IC.phone, 'mLinks'), it('set', IC.globe, 'settings', t('language') + ' · ' + t('fontSize') + ' · ' + t('mUpd'))].filter(Boolean);
+ const items = [show('news') && it('news', IC.news, 'mNews', nsub), (owner || chatUrl()) && it('chat', IC.msg, 'mChat', t(owner ? 'inbox' : 'chatSub')), show('contact') && it('contact', IC.phone, 'mContactOnly'), show('groups') && it('groups', IC.chat, 'mGroupOnly'), it('set', IC.globe, 'settings', t('language') + ' · ' + t('fontSize') + ' · ' + t('mUpd'))].filter(Boolean);
  const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1], td = dOf(todayISO());
  const s = sheet(`<div class="dr-hd"><div class="dr-logo"><img src="icons/logo.png" alt=""></div><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><div class="orn"><i></i>${IC.lotus}<i></i></div><small lang="lo">${esc(TAGLINE)}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
   ${items.join('')}<div class="dr-sep"></div>
@@ -1607,7 +1719,7 @@ function menuDrawer() {
    if (d.cmo) { const [y, mm] = d.cmo.split('-').map(Number); done(s); return openCal('month', y, mm); }
   }
   const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; done(s);
-  if (k === 'news') newsSheet(); else if (k === 'chat') openChat(); else if (k === 'groups' || k === 'contact') linksSheet('groups'); else if (k === 'set') settingsSheet(); else if (k === 'lang') langSheet(); else checkUpd();
+  if (k === 'news') newsSheet(); else if (k === 'chat') openChat(); else if (k === 'groups' || k === 'contact') linksSheet(k); else if (k === 'set') settingsSheet(); else if (k === 'lang') langSheet(); else checkUpd();
  };
 }
 
@@ -1730,10 +1842,44 @@ function wireList(s, kind) {
  const a = s.q('#mAdd'); if (a) a.onclick = () => { done(s); itemForm(kind); };
  s.addEventListener('click', e => { const b = e.target.closest('[data-mm]'); if (!b) return; e.preventDefault(); const [k, id] = b.dataset.mm.split(':'); done(s); itemMenu(k, id); });
 }
+/* daily reminder (holy days, special days, new news). Android with the app on the home screen: the phone wakes the app about once a day.
+   Elsewhere: the reminder shows when the app is opened that day. A true push to every phone at a set hour needs a push server. */
+const DAILY = 'dw-daily';
+const dailyOn = () => LS.get('daily', 0) === 1 && 'Notification' in window && Notification.permission === 'granted';
+function dayLine(iso) {
+ const a = dayItems(iso), b = dayItems(isoN(dnum(iso) + 1)), p = [];
+ if (a.length) p.push(t('today') + ': ' + a.map(evName).join(' · '));
+ if (b.length) p.push(t('tomorrow') + ': ' + b.map(evName).join(' · '));
+ return p.join('\n');
+}
+async function dailySync(off) {
+ if (!('caches' in window)) return;
+ const c = await caches.open(DAILY); let old = {}; try { const r = await c.match('daily.json'); if (r) old = await r.json(); } catch (e) {}
+ const days = {}, s0 = dnum(todayISO()); for (let i = 0; i < 40; i++) { const iso = isoN(s0 + i), l = dayLine(iso); if (l) days[iso] = l; }
+ const seen = Math.max(old.seen || 0, ...C.menu.news.map(n => n.at || 0));
+ await c.put('daily.json', new Response(JSON.stringify({ off: !!off, title: nm(C.app.name) || APPNAME[lang], newsW: t('newsNew'), days, seen, last: old.last || '' }), { headers: { 'content-type': 'application/json' } }));
+}
+async function dailyToggle() {
+ if (dailyOn()) {
+  LS.set('daily', 0); try { await dailySync(true); const reg = await navigator.serviceWorker.ready; if (reg.periodicSync) await reg.periodicSync.unregister(DAILY); } catch (e) {}
+  return;
+ }
+ if (!('Notification' in window) || !('serviceWorker' in navigator)) { alert(t('dailyNo')); return; }
+ let p = Notification.permission; if (p === 'default') { try { p = await Notification.requestPermission(); } catch (e) {} }
+ if (p !== 'granted') { alert(t('dailyDen')); return; }
+ LS.set('daily', 1); let bg = false;
+ try {
+  await dailySync(false); const reg = await navigator.serviceWorker.ready;
+  if (reg.periodicSync) { let ok = true; try { const st = await navigator.permissions.query({ name: 'periodic-background-sync' }); ok = st.state === 'granted'; } catch (e) {} if (ok) { await reg.periodicSync.register(DAILY, { minInterval: 12 * 3600 * 1000 }); bg = true; } }
+  await reg.showNotification(nm(C.app.name) || APPNAME[lang], { body: dayLine(todayISO()) || t('dailyTest'), tag: DAILY, icon: 'icons/app-192.png', badge: 'icons/app-favicon-64.png', data: { u: './#news' } });
+ } catch (e) { console.warn(e); }
+ toast(t(bg ? 'dailyBg' : 'dailyFg'), 5000);
+}
 function newsSheet() {
  const ns = [...C.menu.news].sort((a, b) => (b.at || 0) - (a.at || 0)), np = nextPhra();
  const ce = [...calUpcoming(4), ...(np ? [{ key: 'phra-' + np, type: 'phra', date: np }] : [])].sort((a, b) => a.date.localeCompare(b.date));
  const s = sheet(`<h2>${esc(t('mNews'))}</h2>
+  <button class="row" id="nD"><span class="ic">${IC.bell}</span><span class="tt"><b>${esc(t('dailyT'))}</b><small>${esc(t('dailyS'))}</small></span><span class="badge ${dailyOn() ? '' : 'off'}">${esc(t(dailyOn() ? 'dailyOn' : 'dailyOff'))}</span></button>
   ${ce.length ? `<div class="secT">${esc(t('fromCal'))}</div><div class="cevs">${ce.map(evRow).join('')}</div><button class="btn" id="nOC">${IC.cal} ${esc(t('openCal'))}</button>` : ''}
   ${ns.length || owner ? `<div class="secT">${esc(t('mNews'))}</div>` : ''}${!ns.length && !ce.length ? `<div class="note">${esc(t('noNews'))}</div>` : ''}
   ${ns.map(n => `<div class="nw"><div class="nwh"><div class="tt"><b>${esc(n.t)}</b><small>${esc(fmtD(new Date(n.at || Date.now()).toISOString().slice(0, 10)))}</small></div>${moreBtn('news', n.id)}</div>${n.b ? `<p>${linkify(n.b)}</p>` : ''}</div>`).join('')}
@@ -1741,25 +1887,34 @@ function newsSheet() {
  wireList(s, 'news');
  s.addEventListener('click', e => { const d = e.target.closest('[data-day]'); if (d) daySheet(d.dataset.day); });
  const oc = s.q('#nOC'); if (oc) oc.onclick = () => { done(s); openCal('month'); };
+ s.q('#nD').onclick = async () => { await dailyToggle(); const b = s.q('#nD .badge'); b.textContent = t(dailyOn() ? 'dailyOn' : 'dailyOff'); b.classList.toggle('off', !dailyOn()); };
 }
+// contact and groups are two separate pages
 function linksSheet(kind) {
- const ls = C.menu[kind].filter(x => okUrl(x.u)), ic = IC.chat, c = C.menu.contact.trim();
- const s = sheet(`<h2>${esc(t('mLinks'))}</h2>
-  ${c || owner ? `<div class="secT">${esc(t('mContact'))}</div>${c ? `<div class="ctc">${linkify(c)}</div>` : `<div class="note">${esc(t('noContact'))}</div>`}${owner ? `<button class="btn" id="cE">${IC.edit} ${esc(t('editContact'))}</button>` : ''}` : ''}
-  ${ls.length || owner ? `<div class="secT">${esc(t('mGroupsH'))}</div>` : ''}${!ls.length && owner ? `<div class="note">${esc(t('noLinks'))}</div>` : ''}${!ls.length && !c && !owner ? `<div class="note">${esc(t('noContact'))}</div>` : ''}
+ if (kind === 'contact') {
+  const c = C.menu.contact.trim();
+  const s = sheet(`<h2>${esc(t('mContactOnly'))}</h2>${c ? `<div class="ctc">${linkify(c)}</div>` : `<div class="note">${esc(t('noContact'))}</div>`}
+   ${owner ? `<button class="btn" id="cE">${IC.edit} ${esc(t('editContact'))}</button>` : ''}<button class="btn" id="cC">${esc(t('close'))}</button>`);
+  s.q('#cC').onclick = () => done(s);
+  const e = s.q('#cE'); if (e) e.onclick = () => { done(s); contactEdit(); };
+  return;
+ }
+ kind = 'groups';
+ const ls = C.menu[kind].filter(x => okUrl(x.u)), ic = IC.chat;
+ const s = sheet(`<h2>${esc(t('mGroupOnly'))}</h2>
+  ${!ls.length ? `<div class="note">${esc(t('noLinks'))}</div>` : ''}
   ${ls.map(x => `<div class="lkr"><a class="row" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><span class="ic">${ic}</span><span class="tt"><b>${esc(x.t)}</b><small>${esc(hostOf(x.u))}</small></span><span class="chev">${IC.chev}</span></a>${moreBtn(kind, x.id)}</div>`).join('')}
   ${addBtn('addLink')}<button class="btn" id="cC">${esc(t('close'))}</button>`);
  wireList(s, kind);
- const e = s.q('#cE'); if (e) e.onclick = () => { done(s); contactEdit(); };
 }
-function contactSheet() { linksSheet('groups'); }
+function contactSheet() { linksSheet('contact'); }
 function contactEdit() {
  if (!owner) return;
  {
   const f = sheet(`<h2>${esc(t('editContact'))}</h2><div class="fld"><textarea id="cT" placeholder="${esc(t('contactHint'))}">${esc(C.menu.contact)}</textarea></div>
    <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
   f.q('#cx').onclick = () => done(f);
-  f.q('#ok').onclick = async () => { const v = f.q('#cT').value.trim(); done(f); const ok = await save(c => { c.menu.contact = v; }, 'contact info'); if (ok) linksSheet('groups'); };
+  f.q('#ok').onclick = async () => { const v = f.q('#cT').value.trim(); done(f); const ok = await save(c => { c.menu.contact = v; }, 'contact info'); if (ok) linksSheet('contact'); };
  }
 }
 function itemForm(kind, id) {
@@ -2306,6 +2461,8 @@ window.addEventListener('offline', render);
  openHash();
  window.addEventListener('hashchange', openHash);
  setTimeout(calNotice, 3300);
+ if (dailyOn()) dailySync(false).catch(() => {});
+ if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.open === 'news') newsSheet(); });
  if (owner && navigator.onLine) verifyKey(tok).then(ok => { if (!ok) toast(t('keyBad'), 6000); }).catch(() => {});
  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(() => {});
 })();
