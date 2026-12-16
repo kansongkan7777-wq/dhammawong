@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.16-24';
+const VER = '2026.12.16-25';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -20,7 +20,7 @@ const L = {
   mChat:"ຂໍ້ຄວາມ ແລະ ຄຳຄິດເຫັນ", chatSub:"ພິມຫາເຈົ້າຂອງແອັບ ແລະ ອ່ານຄຳຕອບ", chatPriv:"ຂໍ້ຄວາມຂອງທ່ານ ມີແຕ່ເຈົ້າຂອງແອັບທີ່ອ່ານໄດ້", chatPh:"ພິມຂໍ້ຄວາມ...", yourName:"ຊື່ຂອງທ່ານ (ບໍ່ໃສ່ກໍ່ໄດ້)", send:"ສົ່ງ", chatEmpty:"ຍັງບໍ່ມີຂໍ້ຄວາມ. ຖາມ ຫຼື ສະແດງຄຳຄິດເຫັນໄດ້ເລີຍ", chatOff:"ຫ້ອງສົນທະນາຍັງບໍ່ເປີດ", chatErr:"ສົ່ງບໍ່ໄດ້. ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່", chatSlow:"ລໍຖ້າບຶດໜຶ່ງ ແລ້ວສົ່ງໃໝ່", chatLoadErr:"ໂຫຼດຂໍ້ຄວາມບໍ່ໄດ້. ກວດອິນເຕີເນັດ", inbox:"ກ່ອງຂໍ້ຄວາມ", noThreads:"ຍັງບໍ່ມີໃຜສົ່ງຂໍ້ຄວາມມາ", guest:"ຜູ້ຊົມ", ownerName:"ເຈົ້າຂອງແອັບ", delThread:"ລຶບການສົນທະນານີ້", chatSet:"ຕັ້ງຄ່າຫ້ອງສົນທະນາ", chatUrl:"ລິ້ງ Web app (https://script.google.com/...)", chatKey:"ລະຫັດເຈົ້າຂອງ", chatKeyNote:"ລະຫັດນີ້ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ. ໃຊ້ມັນເມື່ອຕັ້ງຫ້ອງສົນທະນາໃນໂທລະສັບເຄື່ອງອື່ນ. ຢ່າສົ່ງໃຫ້ຄົນອື່ນ.", chatHow:"ວິທີເປີດຫ້ອງສົນທະນາ (ເຮັດຄັ້ງດຽວ, ໃນຄອມງ່າຍກວ່າ)", chatS1:"ເປີດ script.google.com ດ້ວຍບັນຊີ Google ຂອງທ່ານ, ກົດ New project", chatS2:"ລຶບໂຄດທີ່ມີຢູ່ ແລ້ວວາງໂຄດທີ່ກ໊ອບຈາກປຸ່ມລຸ່ມນີ້, ກົດບັນທຶກ", chatS3:"ກົດ Deploy › New deployment › ເລືອກ Web app. Execute as: Me, Who has access: Anyone. ກົດ Deploy ແລ້ວກົດ Authorize ເພື່ອອະນຸຍາດ", chatS4:"ກ໊ອບລິ້ງ Web app ມາວາງໃນຊ່ອງນີ້ ແລ້ວກົດບັນທຶກ", copyCode:"ກ໊ອບໂຄດ", copied:"ກ໊ອບແລ້ວ", chatBadUrl:"ລິ້ງບໍ່ຖືກ. ຕ້ອງເປັນລິ້ງ Web app ທີ່ລົງທ້າຍດ້ວຍ /exec", chatNoReach:"ເຊື່ອມຕໍ່ລິ້ງນີ້ບໍ່ໄດ້. ກວດວ່າເລືອກ Who has access: Anyone", chatTaken:"ຫ້ອງນີ້ຕັ້ງໄວ້ໃນເຄື່ອງອື່ນແລ້ວ. ໃສ່ລະຫັດເຈົ້າຂອງຈາກເຄື່ອງນັ້ນ", chatOn:"ເປີດຫ້ອງສົນທະນາແລ້ວ", chatNoKey:"ເຄື່ອງນີ້ຍັງບໍ່ມີລະຫັດເຈົ້າຂອງ. ເປີດ ຕັ້ງຄ່າຫ້ອງສົນທະນາ",
   teachers:"ພຣະອາຈານ", folders:"ໂຟນເດີ", folder:"ໂຟນເດີ", newFolder:"＋ ໂຟນເດີໃໝ່", otherFolders:"ໂຟນເດີອື່ນໆ", teacherN:"ຊື່ພຣະອາຈານ", editTeacher:"ແກ້ໄຂຊື່ ແລະ ປົກພຣະອາຈານ", cvTeacher:"ຮູບພຣະອາຈານ (ບໍ່ໃສ່ = ໃຊ້ປົກສີທອງ)", folderN:"ຊື່ໂຟນເດີ (ຫົວຂໍ້)", addFolder:"ເພີ່ມໂຟນເດີ", editFolder:"ແກ້ໄຂໂຟນເດີ",
   cvAuto:"ຖ້າບໍ່ໃສ່ຮູບປົກ ແອັບຈະໃຊ້ໜ້າທຳອິດຂອງ PDF ເປັນປົກ ຕາມຂະໜາດເດີມ", mkCover:"ກຳລັງສ້າງປົກຈາກ PDF", upAudio:"ອັບໂຫຼດສຽງ", upAudioS:"ເລືອກໄຟລ໌ສຽງຈາກໂທລະສັບ, ເລືອກພຣະອາຈານ ແລະ ໂຟນເດີ", albumN2:"ໃສ່ໃນໂຟນເດີ", newAlbum:"＋ ໂຟນເດີໃໝ່", newAlbumN:"ຊື່ໂຟນເດີໃໝ່", cvAlbum:"ຮູບປົກໂຟນເດີ (ບໍ່ໃສ່ = ແອັບສ້າງປົກສີທອງຈາກຊື່ໃຫ້)", cvKeep:"ບໍ່ເລືອກ = ໃຊ້ປົກເດີມ", changeCover:"ປ່ຽນປົກ",
-  audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ',
+  audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ', bkLo:'ປຶ້ມລາວ', bkTh:'ປຶ້ມໄທ', bkEn:'ປຶ້ມອັງກິດ', bkLang:'ພາສາຂອງປຶ້ມ', langAuto:'ແອັບເລືອກໃຫ້ເອງຕາມຊື່ປຶ້ມ ປ່ຽນໄດ້', noLangBk:'ຍັງບໍ່ມີປຶ້ມພາສານີ້',
   favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
   noFound:'ບໍ່ພົບ', ownerAdd:'ກົດປຸ່ມ ＋ ເພື່ອເພີ່ມ', noTracks:'ຍັງບໍ່ມີຄລິບສຽງ', read:'ອ່ານ', open:'ເປີດ',
   download:'ດາວໂຫຼດເກັບໄວ້ໃນເຄື່ອງ', downloaded:'ຢູ່ໃນເຄື່ອງແລ້ວ', removeDl:'ລຶບອອກຈາກເຄື່ອງ', edit:'ແກ້ໄຂ', del:'ລຶບ',
@@ -59,7 +59,7 @@ const L = {
   mChat:"ข้อความและความคิดเห็น", chatSub:"พิมพ์หาเจ้าของแอป และอ่านคำตอบ", chatPriv:"ข้อความของคุณ มีแต่เจ้าของแอปที่อ่านได้", chatPh:"พิมพ์ข้อความ...", yourName:"ชื่อของคุณ (ไม่ใส่ก็ได้)", send:"ส่ง", chatEmpty:"ยังไม่มีข้อความ ถามหรือแสดงความคิดเห็นได้เลย", chatOff:"ห้องสนทนายังไม่เปิด", chatErr:"ส่งไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่", chatSlow:"รอสักครู่ แล้วส่งใหม่", chatLoadErr:"โหลดข้อความไม่ได้ ตรวจอินเทอร์เน็ต", inbox:"กล่องข้อความ", noThreads:"ยังไม่มีใครส่งข้อความมา", guest:"ผู้ชม", ownerName:"เจ้าของแอป", delThread:"ลบการสนทนานี้", chatSet:"ตั้งค่าห้องสนทนา", chatUrl:"ลิงก์ Web app (https://script.google.com/...)", chatKey:"รหัสเจ้าของ", chatKeyNote:"รหัสนี้เก็บไว้ในเครื่องนี้เท่านั้น ใช้เมื่อตั้งห้องสนทนาในโทรศัพท์เครื่องอื่น อย่าส่งให้คนอื่น", chatHow:"วิธีเปิดห้องสนทนา (ทำครั้งเดียว ทำในคอมง่ายกว่า)", chatS1:"เปิด script.google.com ด้วยบัญชี Google ของคุณ กด New project", chatS2:"ลบโค้ดที่มีอยู่ แล้ววางโค้ดที่ก๊อปจากปุ่มด้านล่าง กดบันทึก", chatS3:"กด Deploy › New deployment › เลือก Web app ตั้ง Execute as: Me และ Who has access: Anyone กด Deploy แล้วกด Authorize เพื่ออนุญาต", chatS4:"ก๊อปลิงก์ Web app มาวางในช่องนี้ แล้วกดบันทึก", copyCode:"ก๊อปโค้ด", copied:"ก๊อปแล้ว", chatBadUrl:"ลิงก์ไม่ถูก ต้องเป็นลิงก์ Web app ที่ลงท้ายด้วย /exec", chatNoReach:"เชื่อมต่อลิงก์นี้ไม่ได้ ตรวจว่าเลือก Who has access: Anyone", chatTaken:"ห้องนี้ตั้งไว้ในเครื่องอื่นแล้ว ใส่รหัสเจ้าของจากเครื่องนั้น", chatOn:"เปิดห้องสนทนาแล้ว", chatNoKey:"เครื่องนี้ยังไม่มีรหัสเจ้าของ เปิด ตั้งค่าห้องสนทนา",
   teachers:"พระอาจารย์", folders:"โฟลเดอร์", folder:"โฟลเดอร์", newFolder:"＋ โฟลเดอร์ใหม่", otherFolders:"โฟลเดอร์อื่นๆ", teacherN:"ชื่อพระอาจารย์", editTeacher:"แก้ไขชื่อและปกพระอาจารย์", cvTeacher:"รูปพระอาจารย์ (ไม่ใส่ = ใช้ปกสีทอง)", folderN:"ชื่อโฟลเดอร์ (หัวข้อ)", addFolder:"เพิ่มโฟลเดอร์", editFolder:"แก้ไขโฟลเดอร์",
   cvAuto:"ถ้าไม่ใส่รูปปก แอปจะใช้หน้าแรกของ PDF เป็นปก ตามขนาดเดิม", mkCover:"กำลังสร้างปกจาก PDF", upAudio:"อัปโหลดเสียง", upAudioS:"เลือกไฟล์เสียงจากโทรศัพท์ เลือกพระอาจารย์และโฟลเดอร์", albumN2:"ใส่ในโฟลเดอร์", newAlbum:"＋ โฟลเดอร์ใหม่", newAlbumN:"ชื่อโฟลเดอร์ใหม่", cvAlbum:"รูปปกโฟลเดอร์ (ไม่ใส่ = แอปสร้างปกสีทองจากชื่อให้)", cvKeep:"ไม่เลือก = ใช้ปกเดิม", changeCover:"เปลี่ยนปก",
-  audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด',
+  audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด', bkLo:'หนังสือลาว', bkTh:'หนังสือไทย', bkEn:'หนังสืออังกฤษ', bkLang:'ภาษาของหนังสือ', langAuto:'แอปเลือกให้เองตามชื่อหนังสือ เปลี่ยนได้', noLangBk:'ยังไม่มีหนังสือภาษานี้',
   favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
   noFound:'ไม่พบ', ownerAdd:'กดปุ่ม ＋ เพื่อเพิ่ม', noTracks:'ยังไม่มีคลิปเสียง', read:'อ่าน', open:'เปิด',
   download:'ดาวน์โหลดเก็บไว้ในเครื่อง', downloaded:'อยู่ในเครื่องแล้ว', removeDl:'ลบออกจากเครื่อง', edit:'แก้ไข', del:'ลบ',
@@ -98,7 +98,7 @@ const L = {
   mChat:"Messages & comments", chatSub:"Write to the app owner and read replies", chatPriv:"Only the app owner can read your messages", chatPh:"Type a message...", yourName:"Your name (optional)", send:"Send", chatEmpty:"No messages yet. Ask a question or leave a comment", chatOff:"The chat room is not open yet", chatErr:"Could not send. Check the internet and try again", chatSlow:"Wait a moment, then send again", chatLoadErr:"Could not load messages. Check the internet", inbox:"Inbox", noThreads:"Nobody has written yet", guest:"Viewer", ownerName:"App owner", delThread:"Delete this conversation", chatSet:"Chat room settings", chatUrl:"Web app link (https://script.google.com/...)", chatKey:"Owner key", chatKeyNote:"This key stays on this phone. Use it to set up the chat room on another phone. Do not share it.", chatHow:"How to open the chat room (once; easier on a computer)", chatS1:"Open script.google.com with your Google account and tap New project", chatS2:"Delete the code there, paste the code from the button below, and save", chatS3:"Deploy › New deployment › Web app. Execute as: Me, Who has access: Anyone. Tap Deploy, then Authorize", chatS4:"Copy the Web app link, paste it here and save", copyCode:"Copy code", copied:"Copied", chatBadUrl:"Wrong link. It must be a Web app link ending in /exec", chatNoReach:"Cannot reach this link. Check Who has access: Anyone", chatTaken:"This chat room was set up on another phone. Enter the owner key from that phone", chatOn:"Chat room is open", chatNoKey:"This phone has no owner key yet. Open chat room settings",
   teachers:"Teachers", folders:"folders", folder:"Folder", newFolder:"＋ New folder", otherFolders:"Other folders", teacherN:"Teacher name", editTeacher:"Edit teacher name and picture", cvTeacher:"Teacher picture (none = gold cover)", folderN:"Folder name (topic)", addFolder:"Add folder", editFolder:"Edit folder",
   cvAuto:"No cover picture? The app uses the first page of the PDF, at its own size", mkCover:"Making the cover from the PDF", upAudio:"Upload audio", upAudioS:"Choose audio files from your phone, a teacher and a folder", albumN2:"Put in folder", newAlbum:"＋ New folder", newAlbumN:"New folder name", cvAlbum:"Folder cover picture (none = the app makes a gold title cover)", cvKeep:"Nothing chosen = keep the current cover", changeCover:"Change cover",
-  audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All',
+  audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All', bkLo:'Lao books', bkTh:'Thai books', bkEn:'English books', bkLang:'Book language', langAuto:'Picked from the title. You can change it.', noLangBk:'No books in this language yet',
   favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
   noFound:'Nothing found', ownerAdd:'Tap ＋ to add', noTracks:'No audio clips yet', read:'Read', open:'Open',
   download:'Download to this phone', downloaded:'On this phone', removeDl:'Remove from phone', edit:'Edit', del:'Delete',
@@ -196,7 +196,16 @@ let tok = LS.get('tok', '');
 let owner = !!tok;
 let tab = 'home';
 let radio = false;
-let catSel = LS.get('catSel', 'all');
+const BLANG = ['lo', 'th', 'en'], LANGK = { lo: 'bkLo', th: 'bkTh', en: 'bkEn' };
+// book language from the script of its title: Lao, Thai or Latin letters; the most letters wins
+function langOf(str) {
+ let lo = 0, th = 0, en = 0;
+ for (const ch of String(str || '')) { const c = ch.codePointAt(0); if (c >= 0x0E80 && c <= 0x0EFF) lo++; else if (c >= 0x0E00 && c <= 0x0E7F) th++; else if (/[A-Za-z]/.test(ch)) en++; }
+ if (!lo && !th && !en) return '';
+ return lo >= th && lo >= en ? 'lo' : th >= en ? 'th' : 'en';
+}
+const bookLang = b => BLANG.includes(b.lang) ? b.lang : (langOf(b.t) || langOf(b.a) || 'lo');
+let catSel = LS.get('bkLang', 'lo'); if (!BLANG.includes(catSel)) catSel = 'lo';
 let favs = new Set(LS.get('favs', []));
 let pos = LS.get('pos', {});
 let DL = new Set();
@@ -720,22 +729,15 @@ let reo = false; // owner is rearranging books
 function rBooks() {
  if (reo) return; // keep the order the owner is dragging until they tap Done
  const cats = $('#cats');
- if (catSel !== 'all' && !catOf(catSel)) catSel = 'all';
- cats.innerHTML = `<button class="chip ${catSel === 'all' ? 'on' : ''}" data-c="all">${esc(t('all'))}</button>` +
-  C.cats.map(c => `<button class="chip ${catSel === c.id ? 'on' : ''}" data-c="${esc(c.id)}">${esc(nm(c.name))}</button>`).join('') +
-  (owner ? `<button class="chip add" data-c="+">✎ ${esc(t('manageCats'))}</button>` : '');
+ if (!BLANG.includes(catSel)) catSel = 'lo';
+ cats.innerHTML = BLANG.map(l => `<button class="chip ${catSel === l ? 'on' : ''}" data-c="${l}">${esc(t(LANGK[l]))} <span class="cn">${C.books.filter(b => bookLang(b) === l).length}</span></button>`).join('');
  const q = ($('#bq').value || '').trim().toLowerCase();
- const list = C.books.filter(b => catSel === 'all' || b.cat === catSel).filter(b => !q || (b.t + ' ' + (b.a || '')).toLowerCase().includes(q));
+ const list = C.books.filter(b => q ? (b.t + ' ' + (b.a || '')).toLowerCase().includes(q) : bookLang(b) === catSel);
  const body = $('#bBody');
  if (!C.books.length) { body.innerHTML = emptyHTML('noBooks'); return; }
- if (!list.length) { body.innerHTML = `<div class="empty">${esc(t('noFound'))}</div>`; return; }
+ if (!list.length) { body.innerHTML = `<div class="empty">${esc(t(q ? 'noFound' : 'noLangBk'))}</div>`; return; }
  const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}" title="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`; };
- if (catSel === 'all' && !q && C.cats.length > 1) {
-  body.innerHTML = C.cats.concat([{ id: '__none', name: '' }]).map(c => {
-   const bs = list.filter(b => c.id === '__none' ? !catOf(b.cat) : b.cat === c.id); if (!bs.length) return '';
-   return (c.name ? `<div class="secT">${esc(nm(c.name))} · ${bs.length}</div>` : '<div class="secT">—</div>') + `<div class="grid">${bs.map(card).join('')}</div>`;
-  }).join('');
- } else body.innerHTML = `<div class="grid">${list.map(card).join('')}</div>`;
+ body.innerHTML = `<div class="grid">${list.map(card).join('')}</div>`;
  if (owner && list.length > 1) body.insertAdjacentHTML('beforeend', `<div class="note reo-tip">${esc(t('reoHint'))}</div>`);
  hydrate(body);
 }
@@ -841,9 +843,9 @@ function rYt() {
 /* ---------- books ---------- */
 function bookSheet(id) {
  const b = C.books.find(x => x.id === id); if (!b) return;
- const cat = catOf(b.cat), isDl = b.file && DL.has(b.file);
+ const isDl = b.file && DL.has(b.file);
  const kind = b.type === 'pdf' ? t('kPdf') : b.type === 'text' ? t('kText') : t('kLink');
- const s = sheet(`<div class="det">${coverHTML(b, 'book')}<div><h3>${esc(b.t)}</h3><p>${esc(b.a || '')}</p><p>${esc(cat ? nm(cat.name) : '')} · ${esc(kind)}</p></div></div>
+ const s = sheet(`<div class="det">${coverHTML(b, 'book')}<div><h3>${esc(b.t)}</h3><p>${esc(b.a || '')}</p><p>${esc(t(LANGK[bookLang(b)]))} · ${esc(kind)}</p></div></div>
   <button class="btn pri" id="rd">${IC.book} ${esc(b.type === 'link' ? t('open') : (prog[b.id] && progPct(b.id) > 0 && progPct(b.id) < 100) ? t('cont') + (b.type === 'pdf' ? ' · ' + t('page') + ' ' + prog[b.id].p : ' · ' + progPct(b.id) + '%') : t('read'))}</button>
   ${b.file ? `<button class="btn" id="dlb">${isDl ? IC.done + ' ' + esc(t('downloaded')) + ' · ' + esc(t('removeDl')) : IC.dl + ' ' + esc(t('download'))}</button>` : ''}
   ${b.type === 'pdf' ? `<button class="btn" id="sv">${IC.dl} ${esc(t('savePhone'))}</button>` : ''}<button class="btn" id="shb">${IC.share} ${esc(t('shareIt'))}</button>
@@ -874,11 +876,12 @@ function bookSheet(id) {
 async function bookForm(id) {
  const b = id ? C.books.find(x => x.id === id) : null;
  let type = b ? b.type : 'pdf';
- const catOpts = C.cats.map(c => `<option value="${esc(c.id)}" ${(b ? b.cat : (catSel !== 'all' ? catSel : C.cats[0] && C.cats[0].id)) === c.id ? 'selected' : ''}>${esc(nm(c.name))}</option>`).join('');
+ let langSet = !!(b && BLANG.includes(b.lang)); const bl0 = b ? bookLang(b) : catSel;
+ const langOpts = BLANG.map(l => `<option value="${l}" ${bl0 === l ? 'selected' : ''}>${esc(t(LANGK[l]))}</option>`).join('');
  const s = sheet(`<h2>${esc(t(b ? 'editBook' : 'addBook'))}</h2>
   <div class="fld"><label>${esc(t('title'))} *</label><input id="fT" value="${esc(b ? b.t : '')}"></div>
   <div class="fld"><label>${esc(t('author'))}</label><input id="fA" value="${esc(b ? b.a || '' : '')}"></div>
-  <div class="fld"><label>${esc(t('category'))}</label><select id="fC">${catOpts}</select></div>
+  <div class="fld"><label>${esc(t('bkLang'))}</label><select id="fC">${langOpts}</select><div class="note">${esc(t('langAuto'))}</div></div>
   <div class="fld"><label>${esc(t('kind'))}</label><div class="seg" id="fK"><button data-k="pdf">${esc(t('kPdf'))}</button><button data-k="text">${esc(t('kText'))}</button><button data-k="link">${esc(t('kLink'))}</button></div></div>
   <div class="fld" id="kpdf">${fileBox('fP', t('pickPdf'), 'application/pdf,.pdf')}${b && b.type === 'pdf' ? `<div class="note">${esc(t('keepFile'))}</div>` : ''}</div>
   <div class="fld" id="ktext"><label>${esc(t('text'))}</label><textarea id="fX"></textarea><div class="note" id="fXn"></div></div>
@@ -895,6 +898,8 @@ async function bookForm(id) {
  const bigHelp = f => { const h = s.q('#bigH'); h.innerHTML = `<b>${esc(f.name)} · ${fmtMB(f.size)}</b><p>${esc(t('shrinkNo'))}. ${esc(t('bigT'))}</p><ol><li>${esc(t('bigS1'))}</li><li>${esc(t('bigS2'))}</li><li>${esc(t('bigS3'))}</li></ol>`; s.q('#fP').value = ''; s.q('#fPL').textContent = t('pickPdf'); setK('link'); h.classList.remove('hide'); s.q('#fU').focus(); };
  s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
  const fx = s.q('#fX'); fx.oninput = () => s.q('#fXn').textContent = fx.value.length.toLocaleString() + ' ' + t('words');
+ const autoL = () => { if (langSet) return; const l = langOf(s.q('#fT').value) || langOf(s.q('#fA').value); if (l) s.q('#fC').value = l; };
+ s.q('#fT').addEventListener('input', autoL); s.q('#fA').addEventListener('input', autoL); s.q('#fP').addEventListener('change', autoL); s.q('#fC').onchange = () => { langSet = true; };
  if (b && b.type === 'text' && b.file) { fx.value = t('loading'); try { fx.value = await (await blobOf(b.file)).text(); } catch (e) { fx.value = ''; } fx.oninput(); }
  s.q('#cx').onclick = () => done(s);
  s.q('#ok').onclick = async () => {
@@ -921,13 +926,15 @@ async function bookForm(id) {
    try { auto = await pdfCover(pf || await blobOf(b.file)); } catch (e) { auto = null; }
    busy(false);
   }
-  const fields = { t: title, a: s.q('#fA').value.trim(), cat: s.q('#fC').value };
+  const fields = { t: title, a: s.q('#fA').value.trim() }, pick = s.q('#fC').value, guess = langOf(title) || langOf(fields.a) || 'lo';
+  const langFix = BLANG.includes(pick) && pick !== guess ? pick : null;
+  catSel = BLANG.includes(pick) ? pick : guess; LS.set('bkLang', catSel); $('#bq').value = ''; // show the shelf the book lands on
   done(s);
   await save(c => {
    const files = [];
    let x = id ? c.books.find(y => y.id === id) : null;
    if (!x) { x = { id: id || uid(), added: Date.now() }; c.books.push(x); }
-   Object.assign(x, fields);
+   Object.assign(x, fields); if (langFix) x.lang = langFix; else delete x.lang;
    const oldFile = x.file;
    if (type === 'pdf') {
     if (pf) { x.file = 'files/books/' + x.id + '-' + Date.now().toString(36) + '.pdf'; files.push({ path: x.file, blob: pf, name: pf.name }); }
@@ -2225,7 +2232,7 @@ function calNotice() {
 }
 
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
-$('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } catSel = b.dataset.c; LS.set('catSel', catSel); rBooks(); };
+$('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } if (!BLANG.includes(b.dataset.c)) return; catSel = b.dataset.c; LS.set('bkLang', catSel); rBooks(); };
 $('#bBody').onclick = e => { if (reo || reoJust) { e.preventDefault(); return; } const b = e.target.closest('[data-b]'); if (b) bookSheet(b.dataset.b); };
 /* owner: press and hold a book, then drag it to a new place, like icons on a phone's home screen */
 let reoJust = false, reoDrag = null, reoTimer = 0, reoStart = null;
