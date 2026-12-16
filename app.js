@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.16-27';
+const VER = '2026.12.16-28';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -242,6 +242,7 @@ function busy(msg) {
  if (!wake && navigator.wakeLock) wake = navigator.wakeLock.request('screen').catch(() => null);
 }
 const IC = {
+ hp: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v7a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2H5v-1a7 7 0 0 1 14 0v1h-1a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-7a9 9 0 0 0-9-9z"/></svg>',
  radio: '<svg viewBox="0 0 24 24"><path d="M3.2 6.3 16.6 1l.7 1.9L8.9 6H20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8c0-.8.5-1.5 1.2-1.7zM7 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm6 0v2h7v-2zm0 4v2h5v-2z"/></svg>',
  copy: '<svg viewBox="0 0 24 24"><path d="M16 1H5a2 2 0 0 0-2 2v13h2V3h11zm3 4H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H9V7h10z"/></svg>',
  donbox: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.6a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zm0 1.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM3.6 7.6h16.8c.6 0 1.1.5 1.1 1.1v1.3c0 .6-.5 1.1-1.1 1.1H3.6c-.6 0-1.1-.5-1.1-1.1V8.7c0-.6.5-1.1 1.1-1.1zm5.4 1.05h6v.95H9zM4 11.8h16v8.1c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6zM12 19.9c-2.5-1.6-3.6-2.8-3.6-4.1 0-1 .8-1.7 1.7-1.7.8 0 1.4.4 1.9 1 .5-.6 1.1-1 1.9-1 .9 0 1.7.7 1.7 1.7 0 1.3-1.1 2.5-3.6 4.1z"/></svg>',
@@ -340,6 +341,7 @@ async function download(path, onp) {
 }
 async function undownload(path) { await fdel(path); DL.delete(path); const u = urlCache.get(path); if (u) { URL.revokeObjectURL(u); urlCache.delete(path); } }
 function hydrate(root = document) {
+ if (typeof pdfCovers === 'function') pdfCovers(root);
  root.querySelectorAll('img[data-p]').forEach(async im => { const p = im.dataset.p; im.removeAttribute('data-p'); im.src = await srcOf(p); });
 }
 const COVH = [8, 28, 350, 165, 215, 285, 40];
@@ -759,12 +761,41 @@ function rBooks() {
  if (owner && list.length > 1) body.insertAdjacentHTML('beforeend', `<div class="note reo-tip">${esc(t('reoHint'))}</div>`);
  hydrate(body);
 }
+/* A PDF book with no cover picture shows the first page of its own file as its cover.
+   Only the first page is read (range requests), drawn small, and kept on the phone so it is read once. */
+const pdfCov = b => !b ? coverHTML(setIt(''), 'book') : !b.cover && b.type === 'pdf' && b.file ? coverHTML(b, 'book').replace('<div class="cv ', `<div data-pc="${esc(b.id)}" class="cv `) : coverHTML(b, 'book');
+let pcQ = [], pcN = 0, pcIO = null;
+const PCC = 'dw-pdfcov-1';
+async function pcShow(el, blob) { const u = URL.createObjectURL(blob); el.classList.remove('auto'); el.classList.add('pic'); el.innerHTML = `<img class="cvi" src="${u}" alt="">`; }
+async function pcLoad(el) {
+ const b = C.books.find(x => x.id === el.dataset.pc); if (!b) return;
+ const key = new URL('pdfcov/' + encodeURIComponent(b.file), location.href).href;
+ try { const ca = await caches.open(PCC), hit = await ca.match(key); if (hit) return pcShow(el, await hit.blob()); } catch (e) {}
+ if (pcN >= 2) { pcQ.push(el); return; }
+ pcN++;
+ try {
+  const lib = await getPdfjs();
+  const doc = await lib.getDocument({ url: b.file, disableAutoFetch: true, disableStream: true, rangeChunkSize: 65536, standardFontDataUrl: new URL('vendor/standard_fonts/', location.href).href }).promise;
+  const pg = await doc.getPage(1), v0 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: 300 / v0.width });
+  const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+  const x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+  await pg.render({ canvasContext: x, viewport: vp }).promise; doc.destroy();
+  const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', .8));
+  if (blob) { try { (await caches.open(PCC)).put(key, new Response(blob, { headers: { 'Content-Type': 'image/jpeg' } })); } catch (e) {} pcShow(el, blob); }
+ } catch (e) { /* keep the drawn cover */ }
+ pcN--; const nx = pcQ.shift(); if (nx && nx.isConnected) pcLoad(nx);
+}
+function pdfCovers(root) {
+ const els = root.querySelectorAll('[data-pc]'); if (!els.length) return;
+ if (!pcIO) pcIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pcIO.unobserve(e.target); pcLoad(e.target); } }), { rootMargin: '300px' }) : null;
+ els.forEach(el => pcIO ? pcIO.observe(el) : pcLoad(el));
+}
 /* book sets (such as the 45 volumes of the Tipitaka): one card on the shelf, a page with its sections and volumes */
 const setBooks = n => C.books.filter(b => b.set === n).sort((a, b) => (a.vol || 0) - (b.vol || 0));
 const setIt = n => ({ id: 'set:' + n, t: n, h: 350 });
 function setCard(n) {
  const bs = setBooks(n), all = bs.length && bs.every(b => b.file && DL.has(b.file));
- return `<button class="bk set" data-set="${esc(n)}">${coverHTML(setIt(n), 'book')}<div class="pb e"></div><div class="t">${esc(n)}</div><span class="pg">${bs.length} ${esc(t('vols'))}</span>${all ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`;
+ return `<button class="bk set" data-set="${esc(n)}">${pdfCov(bs[0] || setIt(n))}<div class="pb e"></div><div class="t">${esc(n)}</div><span class="pg">${bs.length} ${esc(t('vols'))}</span>${all ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`;
 }
 function openSet(n) {
  let pg = $('#setPage');
@@ -777,30 +808,29 @@ function rSet() {
  if (!bs.length) { closeTop(); dropEntry(); return; }
  const parts = []; for (const b of bs) { const k = b.part || ''; let g = parts.find(x => x[0] === k); if (!g) parts.push(g = [k, []]); g[1].push(b); }
  const dn = bs.filter(b => b.file && DL.has(b.file)).length;
- const row = b => { const pc = progPct(b.id); return `<div class="vrow"><button class="vb" data-b="${esc(b.id)}"><span class="vn">${esc(String(b.vol || ''))}</span><span class="tt"><b>${esc(b.t)}</b><small>${b.sz ? fmtMB(b.sz) : ''}${pc ? (b.sz ? ' · ' : '') + pc + '%' : ''}</small></span></button>${b.file ? dlBtnHTML({ id: b.id, file: b.file }) : ''}</div>`; };
+ const card = b => { const pc = progPct(b.id); return `<button class="bk vb" data-b="${esc(b.id)}">${pdfCov(b)}${b.vol ? `<span class="vn">${esc(String(b.vol))}</span>` : ''}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`; };
  const sc = pg.scrollTop;
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
-  <div class="ahead">${coverHTML(setIt(n))}<div><h2>${esc(n)}</h2><p class="note">${bs.length} ${esc(t('vols'))}${parts.length > 1 ? ' · ' + parts.length + ' ' + esc(t('parts')) : ''}${dn ? ' · ' + dn + ' ' + esc(t('downloaded')) : ''}</p></div></div>
-  <div style="padding:0 16px">${parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${xs.length} ${esc(t('vols'))}</small></div>` : '') + xs.map(row).join('')).join('')}</div>`;
+  <div class="ahead">${pdfCov(bs[0])}<div><h2>${esc(n)}</h2><p class="note">${bs.length} ${esc(t('vols'))}${parts.length > 1 ? ' · ' + parts.length + ' ' + esc(t('parts')) : ''}${dn ? ' · ' + dn + ' ' + esc(t('downloaded')) : ''}</p></div></div>
+  <div style="padding:0 16px">${parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${xs.length} ${esc(t('vols'))}</small></div>` : '') + `<div class="grid">${xs.map(card).join('')}</div>`).join('')}</div>`;
  pg.scrollTop = sc;
  hydrate(pg);
  pg.querySelector('#pgX').onclick = () => history.back();
  pg.querySelectorAll('.vb[data-b]').forEach(x => x.onclick = () => bookSheet(x.dataset.b));
- pg.querySelectorAll('[data-dl]').forEach(x => x.onclick = async () => { const b = C.books.find(y => y.id === x.dataset.dl); if (!b) return; await dlToggle(b.file, b.t); rSet(); if (tab === 'books') rBooks(); });
 }
 function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
  const favN = C.tracks.filter(x => favs.has(x.id)).length, dlN = C.tracks.filter(x => DL.has(tsrc(x))).length;
- let h = `<button class="row" data-open="favs"><span class="ic">${IC.heart}</span><span class="tt"><b>${esc(t('favs'))}</b><small>${favN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>
+ const spT = (k, ic, n, l) => `<button class="bk au" data-open="${k}"><div class="cw"><div class="cv sp ${k}">${ic}<b>${esc(l)}</b></div><span class="mp3">${IC.hp}MP3</span></div><div class="t">${esc(l)}</div><span class="pg">${n} ${esc(t('clips'))}</span></button>`;
+ let h = `<div class="grid au mine">${spT('favs', IC.heart, favN, t('favs'))}${spT('dls', IC.dl, dlN, t('downloads'))}</div>
   ${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
-  <button class="row" data-open="dls"><span class="ic">${IC.dl}</span><span class="tt"><b>${esc(t('downloads'))}</b><small>${dlN} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>
   ${owner ? `<button class="row" data-imp="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impIA'))}</b><small>${esc(t('impIAs'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}`;
  if (C.albums.length && !q) h += auChips();
  const list = C.albums.filter(a => !q || (a.t + ' ' + (a.a || '') + ' ' + tracksOf(a.id).map(x => x.t).join(' ')).toLowerCase().includes(q));
  if (!C.albums.length) h += emptyHTML('noAlbums');
  else if (!list.length) h += `<div class="empty">${esc(t('noFound'))}</div>`;
  else if (!q) h += audioGroups();
- else h += '<div style="margin-top:8px">' + list.map(a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${esc(a.t)}</b><small>${esc(a.a || '')}${a.a ? ' · ' : ''}${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('') + '</div>';
+ else h += '<div style="margin-top:12px"></div>' + alGrid(list);
  $('#aBody').innerHTML = h; hydrate($('#aBody'));
  $('#aBody').querySelectorAll('[data-al-l]').forEach(b => b.onclick = () => { auSel = b.dataset.alL; LS.set('auLang', auSel); rAudio(); });
  const im = $('#aBody').querySelector('[data-imp]'); if (im) im.onclick = () => iaImport();
@@ -816,13 +846,16 @@ function auChips() {
 const tName = a => (a.a || '').trim();
 function teacherList() { const m = new Map(); for (const a of C.albums) { const k = tName(a); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(a); } return [...m.entries()]; }
 const tchIt = n => ({ id: 't:' + n, t: n, cover: (C.teachers[n] || {}).cover });
+/* an audio album as a cover in the catalog grid, marked MP3 so it is not taken for a book */
+const alCard = a => `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a, 'book')}<span class="mp3">${IC.hp}MP3</span></div><div class="t">${esc(a.t)}</div><span class="pg">${tracksOf(a.id).length} ${esc(t('clips'))}</span></button>`;
+const alGrid = als => `<div class="grid au">${als.map(alCard).join('')}</div>`;
 const albRow = a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${IC.folder}${esc(a.t)}</b><small>${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
 function audioGroups() {
  const tl = teacherList().map(([n, as]) => [n, as.filter(a => albLang(a) === auSel)]).filter(([, as]) => as.length), loose = C.albums.filter(a => !tName(a) && albLang(a) === auSel);
  let h = '';
  if (!tl.length && !loose.length) return `<div class="empty">${esc(t('noLangAu'))}</div>`;
- if (tl.length) h += `<div class="secT">${esc(t('teachers'))}</div>` + tl.map(([n, als]) => `<button class="alb tch" data-tc="${esc(n)}">${coverHTML(tchIt(n), 'sm')}<span class="tt"><b>${esc(n)}</b><small>${als.length} ${esc(t('folders'))} · ${als.reduce((s, a) => s + tracksOf(a.id).length, 0)} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('');
- if (loose.length) h += (tl.length ? `<div class="secT">${esc(t('otherFolders'))}</div>` : '<div style="margin-top:8px"></div>') + loose.map(albRow).join('');
+ for (const [n, als] of tl) h += `<button class="secT tl" data-tc="${esc(n)}"><span>${esc(n)}</span><small>${als.length} ${esc(t('folders'))}</small>${IC.chev}</button>` + alGrid(als);
+ if (loose.length) h += (tl.length ? `<div class="secT">${esc(t('otherFolders'))}</div>` : '<div style="margin-top:8px"></div>') + alGrid(loose);
  return h;
 }
 function openTeacher(n) {
@@ -839,7 +872,7 @@ function rTeacher() {
   <div class="ahead">${coverHTML(tchIt(n))}<div><h2>${esc(n)}</h2><p class="note">${als.length} ${esc(t('folders'))} · ${nc} ${esc(t('clips'))}</p></div></div>
   ${nc ? `<div class="tools"><button class="btn pri" id="tP">${IC.play} ${esc(t('playAll'))}</button></div>` : ''}
   ${owner ? `<div class="tools"><button class="btn pri" id="tU">${IC.upl} ${esc(t('upAudio'))}</button><button class="btn" id="tF">${esc(t('newFolder'))}</button><button class="btn" id="tE">${IC.edit} ${esc(t('editTeacher'))}</button></div>` : ''}
-  <div style="padding:0 16px">${als.map(albRow).join('') || `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
+  <div style="padding:4px 16px 0">${als.length ? alGrid(als) : `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
  hydrate(pg);
  pg.querySelector('#pgX').onclick = () => history.back();
  pg.querySelectorAll('[data-al]').forEach(x => x.onclick = () => openAlbum(x.dataset.al, 'album'));
@@ -1460,7 +1493,7 @@ async function iaRead(id) {
     for (const m of h.matchAll(/>([^<>]+?\.mp3)</gi)) { const leaf = m[1].split('/').pop().trim(); if (!byZip.has(leaf)) byZip.set(leaf, nm); }
    } catch (e) { byZip = null; break; }
   }
-  if (byZip && !byZip.size) byZip = null;
+  if (byZip && tracks.filter(x => byZip.has(x.name.split('/').pop())).length < tracks.length / 2) byZip = null; // the zip listing did not match the files: group another way
  }
  if (dirs.size > 1) tracks.forEach(x => put(x.dir || t('impMore'), x));
  else if (byZip) tracks.forEach(x => put(byZip.get(x.name.split('/').pop()) || t('impMore'), x));
