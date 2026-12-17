@@ -1439,6 +1439,14 @@
    "added": 1797522069380,
    "lang": "lo",
    "cover": "files/covers/chk01-album.jpg"
+  },
+  {
+   "id": "pmk01",
+   "t": "ພິກຂຸປາຕິໂມກຂ໌ ບາລີ",
+   "a": "ພຣະມະຫາ ແສງຄຳ ສິຣິທັມໂມ",
+   "added": 1797522467365,
+   "lang": "lo",
+   "cover": "files/covers/pmk01-album.jpg"
   }
  ],
  "tracks": [
@@ -16143,7 +16151,7 @@
   "groups": [],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-17T15:41:12.000Z",
+ "updated": "2026-12-17T15:47:47.000Z",
  "cal": {
   "info": {},
   "dates": {},
