@@ -1434,10 +1434,9 @@
   },
   {
    "id": "chk01",
-   "t": "ສາທະຍາຍທັມ",
+   "t": "ສຽງອ່ານທັມມະ",
    "a": "ຊາຄະໂຣ ພິກຂຸ",
    "added": 1797522069380,
-   "lang": "lo",
    "cover": "files/covers/chk01-sat.jpg"
   },
   {
@@ -16159,7 +16158,7 @@
   "groups": [],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-17T15:56:02.000Z",
+ "updated": "2026-12-17T15:56:36.642Z",
  "cal": {
   "info": {},
   "dates": {},
