@@ -1434,11 +1434,19 @@
   },
   {
    "id": "chk01",
-   "t": "ສາທະຍາຍທັມ ແລະ ທັມມະບັນຍາຍ",
+   "t": "ສາທະຍາຍທັມ",
    "a": "ຊາຄະໂຣ ພິກຂຸ",
    "added": 1797522069380,
    "lang": "lo",
-   "cover": "files/covers/chk01-album.jpg"
+   "cover": "files/covers/chk01-sat.jpg"
+  },
+  {
+   "id": "chk02",
+   "t": "ທັມມະບັນຍາຍ",
+   "a": "ຊາຄະໂຣ ພິກຂຸ",
+   "added": 1797522962499,
+   "lang": "lo",
+   "cover": "files/covers/chk02-ban.jpg"
   },
   {
    "id": "pmk01",
@@ -16151,7 +16159,7 @@
   "groups": [],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-17T15:47:47.000Z",
+ "updated": "2026-12-17T15:56:02.000Z",
  "cal": {
   "info": {},
   "dates": {},
