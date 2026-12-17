@@ -1431,6 +1431,14 @@
    "src": "archive.org/thaitripidok-mahachula-reading-project",
    "lang": "th",
    "cr": "เสียงอ่านโดยโครงการไทยไตรปิฎก (thaitripidok · อาจิต โตเกียรตินุ่งเรือง) · สัญญาอนุญาต CC BY-NC-ND 4.0 · ไฟล์เปิดจาก archive.org"
+  },
+  {
+   "id": "chk01",
+   "t": "ສາທະຍາຍທັມ ແລະ ທັມມະບັນຍາຍ",
+   "a": "ຊາຄະໂຣ ພິກຂຸ",
+   "added": 1797522069380,
+   "lang": "lo",
+   "cover": "files/covers/chk01-album.jpg"
   }
  ],
  "tracks": [
@@ -16107,6 +16115,26 @@
    "url": "https://archive.org/download/thaitripidok-mahachula-reading-project/tripidok-vol-45/034%20tripidok-vol-45%20%2834%29.mp3",
    "n": 33,
    "added": 1797489520571
+  },
+  {
+   "id": "chk01t001",
+   "al": "chk01",
+   "t": "ຜົນຈາກຄວາມບໍ່ມີທັມມະຂອງມະນຸດ",
+   "file": "files/audio/chk01/chk01t001.mp3",
+   "n": 0,
+   "added": 1797522069380,
+   "sz": 917438,
+   "d": 153
+  },
+  {
+   "id": "chk01t002",
+   "al": "chk01",
+   "t": "ຫລັການດຳລົງຊີບເພື່ອປະໂຫຍດສຸຂໃນເວລາຖັດຕໍ່ມາ",
+   "file": "files/audio/chk01/chk01t002.mp3",
+   "n": 1,
+   "added": 1797522069380,
+   "sz": 1425259,
+   "d": 238
   }
  ],
  "yt": [],
@@ -16115,7 +16143,7 @@
   "groups": [],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-16T16:15:39.828Z",
+ "updated": "2026-12-17T15:41:12.000Z",
  "cal": {
   "info": {},
   "dates": {},
@@ -16144,7 +16172,11 @@
    }
   ]
  },
- "teachers": {},
+ "teachers": {
+  "ຊາຄະໂຣ ພິກຂຸ": {
+   "cover": "files/covers/chk-teacher.jpg"
+  }
+ },
  "labels": {
   "lo": {
    "hListen": "ທັມມະMp3",
