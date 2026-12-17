@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-40';
+const VER = '2026.12.17-41';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -849,7 +849,7 @@ const albLang = a => BLANG.includes(a.lang) ? a.lang : (langOf(a.a) || langOf(a.
 let auSel = LS.get('auLang', 'lo'); if (!BLANG.includes(auSel)) auSel = 'lo';
 function auChips() {
  const n = l => C.albums.filter(a => albLang(a) === l).length;
- return `<div class="mine2" id="auC">${BLANG.filter(l => l !== 'en' || n('en')).map(l => `<button class="lgc ${auSel === l ? 'on' : ''}" data-al-l="${l}">${IC.hpi}<b>${esc(t(AUK[l]))}</b><small>${n(l)}</small></button>`).join('')}</div>`;
+ return `<div class="chips" id="auC">${BLANG.filter(l => l !== 'en' || n('en')).map(l => `<button class="chip ${auSel === l ? 'on' : ''}" data-al-l="${l}">${esc(t(AUK[l]))} <span class="cn">${n(l)}</span></button>`).join('')}</div>`;
 }
 const tName = a => (a.a || '').trim();
 function teacherList() { const m = new Map(); for (const a of C.albums) { const k = tName(a); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(a); } return [...m.entries()]; }
