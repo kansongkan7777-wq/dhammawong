@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-36';
+const VER = '2026.12.17-37';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -822,8 +822,8 @@ function rSet() {
  const card = b => { const pc = progPct(b.id); return `<button class="bk vb" data-b="${esc(b.id)}">${pdfCov(b)}${b.vol ? `<span class="vn">${esc(String(b.vol))}</span>` : ''}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${b.file && DL.has(b.file) ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`; };
  const sc = pg.scrollTop;
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
-  <div class="ahead">${pdfCov(bs[0])}<div><h2>${esc(n)}</h2><p class="note">${bs.length} ${esc(t('vols'))}${parts.length > 1 ? ' · ' + parts.length + ' ' + esc(t('parts')) : ''}${dn ? ' · ' + dn + ' ' + esc(t('downloaded')) : ''}</p></div></div>
-  <div style="padding:0 16px">${parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${xs.length} ${esc(t('vols'))}</small></div>` : '') + `<div class="grid">${xs.map(card).join('')}</div>`).join('')}</div>`;
+  <div class="shead"><div class="sh-t"><h2>${esc(n)}</h2><p class="note">${bs.length} ${esc(t('vols'))}${parts.length > 1 ? ' · ' + parts.length + ' ' + esc(t('parts')) : ''}${dn ? ' · ' + dn + ' ' + esc(t('downloaded')) : ''}</p></div></div>
+  <div style="padding:0 16px">${parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${xs.length} ${esc(t('vols'))}</small></div>` : '') + `<div class="grid vbg">${xs.map(card).join('')}</div>`).join('')}</div>`;
  pg.scrollTop = sc;
  hydrate(pg);
  pg.querySelector('#pgX').onclick = () => history.back();
@@ -832,8 +832,8 @@ function rSet() {
 function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
  const favN = favCount(), dlN = dlCount();
- const spT = (k, ic, n, l) => `<button class="bk au" data-open="${k}"><div class="cw"><div class="cv sp ${k}">${ic}<b>${esc(l)}</b></div></div><div class="t">${esc(l)}</div>${auCnt(n + ' ' + t('items'))}</button>`;
- let h = `<div class="grid au mine">${spT('favs', IC.heart, favN, t('favs'))}${spT('dls', IC.dl, dlN, t('downloads'))}</div>
+ const spT = (k, ic, n, l) => `<button class="spc ${k}" data-open="${k}">${ic}<b>${esc(l)}</b><small>${n} ${esc(t('items'))}</small></button>`;
+ let h = `<div class="mine2">${spT('favs', IC.heart, favN, t('favs'))}${spT('dls', IC.dl, dlN, t('downloads'))}</div>
   ${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
   ${owner ? `<button class="row" data-imp="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impIA'))}</b><small>${esc(t('impIAs'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}`;
  if (C.albums.length && !q) h += auChips();
@@ -870,6 +870,9 @@ const tcCard = (n, als) => `<button class="bk au st" data-tc="${esc(n)}"><div cl
 /* an audio album as a cover in the catalog grid, marked MP3 so it is not taken for a book */
 const alCard = a => { const v = !a.cover && volOf(a.t); return `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a)}</div><div class="t">${esc(v ? v.name : a.t)}</div>${auCnt(tracksOf(a.id).length + ' ' + t('clips'))}</button>`; };
 const alGrid = als => `<div class="grid au">${als.map(alCard).join('')}</div>`;
+/* a collection page: big covers, 2 to a row, full title and clip count under each */
+const alBig = a => `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a)}</div><div class="t">${esc(a.t)}</div><div class="cn2">${tracksOf(a.id).length.toLocaleString()} ${esc(t('clips'))}</div></button>`;
+const bigGrid = als => `<div class="grid au big">${als.map(alBig).join('')}</div>`;
 const albRow = a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${IC.folder}${esc(a.t)}</b><small>${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
 function audioGroups() {
  const tl = teacherList().map(([n, as]) => [n, as.filter(a => albLang(a) === auSel)]).filter(([, as]) => as.length), loose = C.albums.filter(a => !tName(a) && albLang(a) === auSel);
@@ -889,10 +892,10 @@ function rTeacher() {
  if (!als.length && !owner) { closeTop(); dropEntry(); return; }
  const nc = als.reduce((s, a) => s + tracksOf(a.id).length, 0);
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
-  <div class="shead">${tchCv(n, als).cover ? coverHTML(tchCv(n, als)) : ''}<div class="sh-t"><h2>${esc(n)}</h2><p class="note">${esc(foldN(als))} · ${nc} ${esc(t('clips'))}</p></div>${nc ? `<button class="playbig" id="tP" aria-label="${esc(t('playAll'))}">${IC.play}</button>` : ''}</div>
+  <div class="shead"><div class="sh-t"><h2>${esc(n)}</h2><p class="note">${esc(t('kAudio'))} · ${esc(foldN(als))} · ${nc.toLocaleString()} ${esc(t('clips'))}</p></div>${nc ? `<button class="playbig" id="tP" aria-label="${esc(t('playAll'))}">${IC.play}</button>` : ''}</div>
   ${als[0] && als[0].cr && als.every(x => x.cr === als[0].cr) ? `<p class="note cr shcr">${esc(als[0].cr)}</p>` : ''}
   ${owner ? `<div class="tools"><button class="btn pri" id="tU">${IC.upl} ${esc(t('upAudio'))}</button><button class="btn" id="tF">${esc(t('newFolder'))}</button><button class="btn" id="tE">${IC.edit} ${esc(t('editTeacher'))}</button></div>` : ''}
-  <div style="padding:4px 16px 0">${als.length ? alGrid(als) : `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
+  <div style="padding:4px 16px 0">${als.length ? bigGrid(als) : `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
  hydrate(pg);
  pg.querySelector('#pgX').onclick = () => history.back();
  pg.querySelectorAll('[data-al]').forEach(x => x.onclick = () => openAlbum(x.dataset.al, 'album'));
