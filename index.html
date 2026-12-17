@@ -578,7 +578,7 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 @media(min-width:620px){.grid.vbg,.grid.au.big{grid-template-columns:repeat(3,1fr)}}
 .grid.vbg .bk,.grid.au.big .bk{display:flex;flex-direction:column;align-items:stretch;text-align:left}
 .grid.vbg .bk .cv{width:100%}
-.grid.vbg .bk.vb .vn{right:8px;top:8px;min-width:32px;height:32px;padding:0 9px;border-radius:16px;font:700 16px/32px system-ui,sans-serif}
+.grid.vbg .bk.vb .vn{left:50%;right:auto;top:20px;transform:translateX(-50%);min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:#e7c24a;font:700 22px/1 var(--serif);letter-spacing:.5px;text-shadow:0 1px 2px rgba(0,0,0,.7);opacity:.95;z-index:2}
 .grid.vbg .bk .t,.grid.au.big .bk .t{text-align:left;margin-top:10px;font-size:16.5px;font-weight:700;line-height:1.4;height:auto;min-height:2.8em;-webkit-line-clamp:2}
 .grid.vbg .bk .dl{justify-content:flex-start}
 .grid.au.big .bk .cv{border-radius:14px}
