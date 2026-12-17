@@ -579,7 +579,7 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .grid.vbg .bk,.grid.au.big .bk{display:flex;flex-direction:column;align-items:stretch;text-align:left}
 .grid.vbg .bk .cv{width:100%}
 .grid.vbg .bk.vb{container-type:inline-size}
-.grid.vbg .bk.vb .vn{left:0;right:0;top:150px;top:88cqw;min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:#f5d978;font:700 54px/1 var(--serif);font-size:32cqw;text-align:center;text-shadow:none;opacity:.4;pointer-events:none;z-index:2}
+.grid.vbg .bk.vb .vn{left:0;right:0;top:190px;top:112cqw;min-width:0;height:auto;padding:0;border-radius:0;background:none;box-shadow:none;color:#f5d978;font:700 32px/1 var(--serif);font-size:19cqw;text-align:center;text-shadow:none;opacity:.4;pointer-events:none;z-index:2}
 .grid.vbg .bk .t,.grid.au.big .bk .t{text-align:left;margin-top:10px;font-size:16.5px;font-weight:700;line-height:1.4;height:auto;min-height:2.8em;-webkit-line-clamp:2}
 .grid.vbg .bk .dl{justify-content:flex-start}
 .grid.au.big .bk .cv{border-radius:14px}
@@ -597,6 +597,32 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .lgc.on{color:#1b140b;background:linear-gradient(180deg,#f5d978,#d9ad35);border-color:#f5d978;box-shadow:0 0 0 3px rgba(245,217,120,.35),0 10px 20px -8px rgba(0,0,0,.85)}
 .grid.au.two{grid-template-columns:repeat(2,1fr);gap:24px 16px}
 .grid.au.two .bk .cnt{white-space:normal;flex-wrap:wrap;text-align:center;font-size:14px}
+/* v44: daily news card on the news page */
+.dnw{margin:4px 0 14px;padding:14px 14px 12px;border-radius:16px;border:1px solid rgba(231,194,74,.28);background:linear-gradient(180deg,rgba(231,194,74,.09),rgba(231,194,74,.02))}
+.dnw:not(.big){margin:0 0 10px;padding:10px 12px;border-color:var(--hair);background:none}
+.dnsp{margin:-2px 0 12px;padding:12px 12px 10px;border-radius:12px;background:linear-gradient(180deg,rgba(231,194,74,.22),rgba(231,194,74,.08));border:1px solid rgba(231,194,74,.5)}
+.dnw:not(.big) .dnsp{margin:0 0 8px;padding:6px 10px}
+.dnsl{font-size:13px;font-weight:700;color:var(--gold);letter-spacing:.4px;margin-bottom:4px}
+.dnsp p{margin:8px 0 2px;line-height:1.75;color:var(--tx)}
+.dnsp .dwhen{margin-top:6px}
+.dnh{display:flex;align-items:center;gap:14px}
+.dnh .ch-t{display:flex;flex-direction:column;line-height:1.45}
+.dnh .ch-t b{font-family:var(--serif);font-size:19px;color:#efd283}
+.dnh .ch-t span{color:var(--tx2);font-size:15px}
+.dnw:not(.big) .ch-n{font-size:34px;min-width:44px}
+.dnw:not(.big) .ch-t b{font-size:16px}
+.dnq{margin-top:12px;padding-top:12px;border-top:1px solid var(--hair)}
+.dnql{display:flex;align-items:center;gap:8px;color:var(--gold);font-weight:700;font-size:15px}
+.dnql svg{width:26px;height:16px;flex:none}
+.dnq p{margin:8px 0 6px;font-family:var(--serif);font-size:19px;line-height:1.8;color:#f3e2b0}
+.dnw:not(.big) .dnq{margin-top:8px;padding-top:8px}
+.dnw:not(.big) .dnq p{font-size:16px;line-height:1.7}
+.dnq small{display:block;color:var(--tx3);font-size:13.5px}
+.dnw:not(.big) .dnql{display:none}
+.dnw .btn{margin-top:12px}
+/* v44: side menu tagline, two calm lines in plain gold */
+.dr-hd small.dtag{max-width:none;margin-top:4px;padding:4px 0 2px;font-size:17px;line-height:1.9;letter-spacing:.3px;background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#ecd187;text-shadow:0 1px 1px rgba(0,0,0,.55)}
+.dr-hd small.dtag span{display:block}
 </style>
 </head>
 <body>

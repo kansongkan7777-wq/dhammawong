@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-43';
+const VER = '2026.12.17-44';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -134,6 +134,9 @@ const L = {
   cal:"Calendar", calTitle:"Buddhist calendar", calOf:"Calendar", otherMonths:"Other months", vMonth:"Month", vYear:"Year", be:"BE", today:"Today", tomorrow:"Tomorrow", yesterday:"Yesterday", inDays:"In {n} days", daysAgo:"{n} days ago", sutta:"Sutta", source:"Source", readSutta:"Read the sutta", suttaSoon:"The translation of this sutta is being checked and will be added soon", suttaOwner:"Paste the sutta from a trusted Lao Tipitaka with ⋮ › Edit", importantDays:"Important days", inMonth:"Holy days this month", noEvent:"Not an Uposatha or important day", addCal:"Add to phone calendar", gcalNote:"Opens Google Calendar. Tap Save; you can set reminders there.", icsBtn:"Download calendar file (.ics)", icsNote:"Open the file and tap Add. Your phone reminds you at 6 pm the evening before and 6 am that day, even when the app is closed.", icsDone:"Downloaded. Open the file to add it to your calendar", icsYear:"Add {y} important days to phone", icsYearPhra:"Add all {y} important and Uposatha days", fromCal:"From the calendar", openCal:"Open calendar", addDay:"Add important day", editDay:"Edit important day", date:"Date", meaning:"Meaning and history", timeL:"Time", suttaName:"Sutta name", suttaRef:"Tipitaka reference", suttaText:"Sutta translation (paste from the Tipitaka)", allYears:"Name, meaning and sutta apply every year. The date is for this year only.", allPhra:"Applies to every Uposatha day.", hiddenDay:"hidden", restore:"tap to show again", calRange:"The calendar covers 2025–2031", calSrc:"Uposatha and important days follow the Lao lunar calendar and were checked against official Lao dates.", dateOutYear:"The date must be in", phraShort:"Uposatha"
  }
 };
+Object.assign(L.lo, { dnDhamma:'ທັມມະວັນນີ້', dnSpecial:'ວັນສຳຄັນມື້ນີ້', dnMore:'ອ່ານເພີ່ມ', dnEarlier:'ຂ່າວວັນກ່ອນ' });
+Object.assign(L.th, { dnDhamma:'ธรรมะวันนี้', dnSpecial:'วันสำคัญวันนี้', dnMore:'อ่านเพิ่ม', dnEarlier:'ข่าววันก่อน' });
+Object.assign(L.en, { dnDhamma:'Today\'s Dhamma', dnSpecial:'A special day today', dnMore:'Read more', dnEarlier:'Earlier days' });
 const KEYSTEPS = {
  lo: ['ເປີດລິ້ງນີ້ ແລ້ວເຂົ້າລະບົບ GitHub: <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">ສ້າງກະແຈໃໝ່</a>',
       'Token name: ໃສ່ <code>dhammawong</code> · Expiration: ເລືອກ 1 ປີ (ຫຼື No expiration)',
@@ -1942,7 +1945,7 @@ function menuDrawer() {
  const nsub = up && (!nw || (nw.at || 0) < Date.now() - 3 * DAYMS) ? evName(up) + ' · ' + relTxt(up.date) : nw ? nw.t : '';
  const items = [show('news') && it('news', IC.news, 'mNews', nsub), (owner || chatUrl()) && it('chat', IC.msg, 'mChat', t(owner ? 'inbox' : 'chatSub')), show('contact') && it('contact', IC.phone, 'mContactOnly'), show('groups') && it('groups', IC.chat, 'mGroupOnly'), it('set', IC.globe, 'settings', t('language') + ' · ' + t('fontSize') + ' · ' + t('mUpd'))].filter(Boolean);
  const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1], td = dOf(todayISO());
- const s = sheet(`<div class="dr-hd"><div class="dr-logo"><img src="icons/logo.png" alt=""></div><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><div class="orn"><i></i>${IC.lotus}<i></i></div><small lang="lo">${esc(TAGLINE)}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
+ const s = sheet(`<div class="dr-hd"><div class="dr-logo"><img src="icons/logo.png" alt=""></div><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><div class="orn"><i></i>${IC.lotus}<i></i></div><small lang="lo" class="dtag">${TAGLINE.split(' ຊຶ່ງ').map((x, i) => `<span>${esc(i ? 'ຊຶ່ງ' + x : x)}</span>`).join('')}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
   ${items.join('')}<div class="dr-sep"></div>
   <div class="dcal" id="dCal">${calCardHTML(td.getFullYear(), td.getMonth())}</div>
   <div class="dr-ver">${esc(t('version'))} ${VER}</div>`, { drawer: true });
@@ -2115,11 +2118,14 @@ function newsSheet() {
  const ns = [...C.menu.news].sort((a, b) => (b.at || 0) - (a.at || 0)), np = nextPhra();
  const ce = [...calUpcoming(4), ...(np ? [{ key: 'phra-' + np, type: 'phra', date: np }] : [])].sort((a, b) => a.date.localeCompare(b.date));
  const s = sheet(`<h2>${esc(t('mNews'))}</h2>
+  ${dailyNewsHTML(todayISO(), true)}
   <button class="row" id="nD"><span class="ic">${IC.bell}</span><span class="tt"><b>${esc(t('dailyT'))}</b><small>${esc(t('dailyS'))}</small></span><span class="badge ${dailyOn() ? '' : 'off'}">${esc(t(dailyOn() ? 'dailyOn' : 'dailyOff'))}</span></button>
   ${ce.length ? `<div class="secT">${esc(t('fromCal'))}</div><div class="cevs">${ce.map(evRow).join('')}</div><button class="btn" id="nOC">${IC.cal} ${esc(t('openCal'))}</button>` : ''}
-  ${ns.length || owner ? `<div class="secT">${esc(t('mNews'))}</div>` : ''}${!ns.length && !ce.length ? `<div class="note">${esc(t('noNews'))}</div>` : ''}
+  ${ns.length || owner ? `<div class="secT">${esc(t('mNews'))}</div>` : ''}
   ${ns.map(n => `<div class="nw"><div class="nwh"><div class="tt"><b>${esc(n.t)}</b><small>${esc(fmtD(new Date(n.at || Date.now()).toISOString().slice(0, 10)))}</small></div>${moreBtn('news', n.id)}</div>${n.b ? `<p>${linkify(n.b)}</p>` : ''}</div>`).join('')}
-  ${addBtn('addNews')}<button class="btn" id="cC">${esc(t('close'))}</button>`);
+  ${addBtn('addNews')}
+  <div class="secT">${esc(t('dnEarlier'))}</div>${[1, 2].map(k => dailyNewsHTML(isoN(dnum(todayISO()) - k), false)).join('')}
+  <button class="btn" id="cC">${esc(t('close'))}</button>`);
  wireList(s, 'news');
  s.addEventListener('click', e => { const d = e.target.closest('[data-day]'); if (d) daySheet(d.dataset.day); });
  const oc = s.q('#nOC'); if (oc) oc.onclick = () => { done(s); openCal('month'); };
@@ -2375,6 +2381,52 @@ const CRULE = {
  okphansa: Y => lday(Y, 11, 15),
  thatluang: Y => lday(Y, 12, 15)
 };
+/* daily news: each day the news page shows the date, the lunar day, any holy day on top, and one short teaching.
+   Teachings are the app's own plain wording of well-known verses from the Pali canon (public domain), with their source. */
+const DQ_REF = { dhp: L3('ທັມມະບົດ ຂໍ້ ', 'ธรรมบท ข้อ ', 'Dhammapada, verse ') };
+const DQ = [
+ ['dhp', 183, L3('ບໍ່ເຮັດຄວາມຊົ່ວທັງປວງ ເຮັດແຕ່ຄວາມດີ ແລະ ເຮັດໃຈໃຫ້ຜ່ອງໃສ ນີ້ຄືຄຳສອນຂອງພຣະພຸດທະເຈົ້າທັງຫຼາຍ', 'ไม่ทำความชั่วทั้งปวง ทำแต่ความดี และทำใจให้ผ่องใส นี่คือคำสอนของพระพุทธเจ้าทั้งหลาย', 'Not doing any evil, doing good, and purifying the mind: this is the teaching of the Buddhas.')],
+ ['dhp', 21, L3('ຄວາມບໍ່ປະມາດ ເປັນທາງບໍ່ຕາຍ ຄວາມປະມາດ ເປັນທາງແຫ່ງຄວາມຕາຍ', 'ความไม่ประมาทเป็นทางไม่ตาย ความประมาทเป็นทางแห่งความตาย', 'Heedfulness is the path to the deathless; heedlessness is the path to death.')],
+ ['dhp', 5, L3('ເວນບໍ່ເຄີຍລະງັບດ້ວຍການຈອງເວນ ແຕ່ລະງັບໄດ້ດ້ວຍການບໍ່ຈອງເວນ ນີ້ແມ່ນທັມອັນເກົ່າແກ່', 'เวรไม่เคยระงับด้วยการจองเวร แต่ระงับได้ด้วยการไม่จองเวร นี่เป็นธรรมเก่าแก่', 'Hatred is never ended by hatred, but by non-hatred. This is an ancient law.')],
+ ['dhp', 160, L3('ຕົນແລ ເປັນທີ່ເພິ່ງແຫ່ງຕົນ', 'ตนแลเป็นที่พึ่งแห่งตน', 'One is indeed one\'s own refuge.')],
+ ['dhp', 204, L3('ຄວາມບໍ່ມີພະຍາດ ເປັນລາບອັນປະເສີດ ຄວາມພໍໃຈໃນສິ່ງທີ່ມີ ເປັນຊັບອັນປະເສີດ', 'ความไม่มีโรคเป็นลาภอันประเสริฐ ความสันโดษเป็นทรัพย์อันประเสริฐ', 'Health is the greatest gain; contentment is the greatest wealth.')],
+ ['dhp', 202, L3('ຄວາມສຸກອື່ນ ທີ່ຍິ່ງກວ່າຄວາມສະຫງົບ ບໍ່ມີ', 'สุขอื่นยิ่งกว่าความสงบไม่มี', 'There is no happiness higher than peace.')],
+ ['dhp', 35, L3('ຈິດທີ່ຝຶກດີແລ້ວ ນຳຄວາມສຸກມາໃຫ້', 'จิตที่ฝึกดีแล้ว นำความสุขมาให้', 'A well-trained mind brings happiness.')],
+ ['dhp', 277, L3('ສັງຂານທັງປວງບໍ່ທ່ຽງ ເມື່ອເຫັນດ້ວຍປັນຍາ ຍ່ອມເບື່ອໜ່າຍໃນທຸກ ນີ້ຄືທາງແຫ່ງຄວາມບໍລິສຸດ', 'สังขารทั้งปวงไม่เที่ยง เมื่อเห็นด้วยปัญญา ย่อมเบื่อหน่ายในทุกข์ นี่คือทางแห่งความบริสุทธิ์', 'All conditioned things are impermanent. Seeing this with wisdom, one turns away from suffering: this is the path to purity.')],
+ ['dhp', 223, L3('ພຶງຊະນະຄວາມໂກດ ດ້ວຍຄວາມບໍ່ໂກດ ພຶງຊະນະຄວາມບໍ່ດີ ດ້ວຍຄວາມດີ', 'พึงชนะความโกรธด้วยความไม่โกรธ พึงชนะความไม่ดีด้วยความดี', 'Conquer anger with non-anger; conquer the bad with good.')],
+ ['dhp', 354, L3('ການໃຫ້ທັມມະເປັນທານ ຊະນະການໃຫ້ທັງປວງ', 'การให้ธรรมะเป็นทาน ชนะการให้ทั้งปวง', 'The gift of the Dhamma surpasses all gifts.')],
+ ['dhp', 2, L3('ໃຈເປັນຫົວໜ້າ ໃຈເປັນໃຫຍ່ ຖ້າໃຈດີແລ້ວ ຈະເວົ້າ ຫຼື ເຮັດ ຄວາມສຸກຍ່ອມຕາມມາ ຄືເງົາທີ່ບໍ່ຫ່າງຈາກຕົວ', 'ใจเป็นหัวหน้า ใจเป็นใหญ่ ถ้าใจดีแล้ว จะพูดหรือทำ ความสุขย่อมตามมา เหมือนเงาที่ไม่ห่างจากตัว', 'The mind leads all things. Speak or act with a clear mind, and happiness follows like a shadow that never leaves.')],
+ ['dhp', 129, L3('ທຸກຊີວິດຢ້ານການລົງໂທດ ທຸກຊີວິດຢ້ານຄວາມຕາຍ ເອົາໃຈເຂົາມາໃສ່ໃຈເຮົາ ບໍ່ພຶງຂ້າ ບໍ່ພຶງໃຫ້ຜູ້ອື່ນຂ້າ', 'ทุกชีวิตกลัวอาชญา ทุกชีวิตกลัวความตาย เอาใจเขามาใส่ใจเรา ไม่พึงฆ่า ไม่พึงให้ผู้อื่นฆ่า', 'All tremble at violence; all fear death. Putting yourself in another\'s place, do not kill or cause to kill.')],
+ [L3('ເຖຣະຄາຖາ', 'เถรคาถา', 'Theragatha'), 303, L3('ທັມຍ່ອມຮັກສາຜູ້ປະພຶດທັມ', 'ธรรมย่อมรักษาผู้ประพฤติธรรม', 'The Dhamma protects the one who lives by the Dhamma.')],
+ [L3('ມະຫາປະຣິນິບພານສູດ (ປັດສິມະວາຈາ)', 'มหาปรินิพพานสูตร (ปัจฉิมวาจา)', 'The Buddha\'s last words, Digha Nikaya 16'), '', L3('ສັງຂານທັງຫຼາຍ ມີຄວາມເສື່ອມໄປເປັນທຳມະດາ ຈົ່ງຍັງຄວາມບໍ່ປະມາດໃຫ້ເຖິງພ້ອມເຖີດ', 'สังขารทั้งหลายมีความเสื่อมไปเป็นธรรมดา จงยังความไม่ประมาทให้ถึงพร้อมเถิด', 'All conditioned things are subject to decay. Strive on with heedfulness.')],
+ ['dhp', 184, L3('ຄວາມອົດທົນ ອົດກັ້ນ ເປັນຕະບະອັນຍິ່ງ', 'ความอดทน อดกลั้น เป็นตบะอย่างยิ่ง', 'Patient endurance is the highest practice.')],
+ [L3('ກະຣະນີຍະເມດຕະສູດ', 'กรณียเมตตสูตร', 'Karaniya Metta Sutta'), '', L3('ພຶງເຈລິນເມດຕາ ໄປໃນໂລກທັງປວງ ໃຫ້ບໍ່ມີປະມານ', 'พึงเจริญเมตตาไปในโลกทั้งปวง อย่างไม่มีประมาณ', 'Let one cultivate boundless loving-kindness toward the whole world.')],
+ [L3('ມົງຄົນສູດ', 'มงคลสูตร', 'Mangala Sutta'), '', L3('ການບຳລຸງພໍ່ແມ່ ເປັນມົງຄົນອັນສູງສຸດ', 'การบำรุงบิดามารดา เป็นมงคลอันสูงสุด', 'Caring for mother and father is a supreme blessing.')],
+ [L3('ມົງຄົນສູດ', 'มงคลสูตร', 'Mangala Sutta'), '', L3('ຄວາມເຄົາລົບ ຄວາມຖ່ອມຕົນ ຄວາມພໍໃຈໃນສິ່ງທີ່ມີ ແລະ ຄວາມກະຕັນຍູ ເປັນມົງຄົນອັນສູງສຸດ', 'ความเคารพ ความถ่อมตน ความสันโดษ และความกตัญญู เป็นมงคลอันสูงสุด', 'Respect, humility, contentment and gratitude are a supreme blessing.')],
+ ['dhp', 118, L3('ການສັ່ງສົມບຸນ ນຳຄວາມສຸກມາໃຫ້', 'การสั่งสมบุญนำความสุขมาให้', 'The gathering of merit brings happiness.')],
+ ['dhp', 79, L3('ຜູ້ອີ່ມໃນທັມ ມີໃຈຜ່ອງໃສ ຍ່ອມຢູ່ເປັນສຸກ', 'ผู้อิ่มในธรรม มีใจผ่องใส ย่อมอยู่เป็นสุข', 'One who drinks of the Dhamma lives happily with a clear mind.')],
+ ['dhp', 333, L3('ສີນເປັນຄວາມດີ ຈົນເຖິງເວລາເຖົ້າແກ່', 'ศีลเป็นความดีจนถึงวัยชรา', 'Virtue is good even into old age.')],
+ [L3('ສຸພາສິຕະສູດ', 'สุภาสิตสูตร', 'Subhasita Sutta'), '', L3('ຄຳສັດ ເປັນວາຈາທີ່ບໍ່ຕາຍ', 'คำสัตย์แลเป็นวาจาไม่ตาย', 'Truth indeed is the deathless word.')],
+ [L3('ອາລະວະກະສູດ', 'อาฬวกสูตร', 'Alavaka Sutta'), '', L3('ຄົນຂ້າມຫ້ວງນ້ຳໄດ້ດ້ວຍສັດທາ ຂ້າມທະເລໄດ້ດ້ວຍຄວາມບໍ່ປະມາດ ພົ້ນທຸກໄດ້ດ້ວຍຄວາມພຽນ ບໍລິສຸດໄດ້ດ້ວຍປັນຍາ', 'บุคคลข้ามโอฆะได้ด้วยศรัทธา ข้ามทะเลได้ด้วยความไม่ประมาท ล่วงทุกข์ได้ด้วยความเพียร บริสุทธิ์ได้ด้วยปัญญา', 'By faith one crosses the flood, by heedfulness the sea; by effort one passes beyond suffering, by wisdom one is purified.')],
+ ['dhp', 50, L3('ບໍ່ພຶງເບິ່ງຄວາມຜິດຂອງຄົນອື່ນ ພຶງເບິ່ງການກະທຳຂອງຕົນເອງ ວ່າເຮັດແລ້ວ ຫຼື ຍັງບໍ່ໄດ້ເຮັດ', 'ไม่พึงมองความผิดของผู้อื่น พึงดูการกระทำของตนว่า ทำแล้วหรือยังไม่ได้ทำ', 'Do not look at the faults of others; look at what you yourself have done and left undone.')],
+ ['dhp', 103, L3('ຜູ້ຊະນະຕົນເອງໄດ້ ປະເສີດກວ່າຜູ້ຊະນະຄົນເປັນລ້ານໃນສົງຄາມ', 'ผู้ชนะตนเองได้ ประเสริฐกว่าผู้ชนะคนนับล้านในสงคราม', 'Better than conquering a million in battle is to conquer oneself.')],
+ ['dhp', 122, L3('ຢ່າດູໝິ່ນບຸນວ່ານ້ອຍໆ ນ້ຳຢອດເທື່ອລະຢອດ ກໍຍັງເຕັມໝໍ້ໄດ້ ຜູ້ມີປັນຍາ ສັ່ງສົມບຸນເທື່ອລະໜ້ອຍ ກໍເຕັມດ້ວຍບຸນ', 'อย่าดูหมิ่นบุญว่าเล็กน้อย น้ำหยดทีละหยดยังเต็มหม้อได้ ผู้มีปัญญาสั่งสมบุญทีละน้อยก็เต็มด้วยบุญ', 'Do not think lightly of good. Drop by drop the water pot fills; little by little the wise fill themselves with merit.')],
+ ['dhp', 81, L3('ພູເຂົາຫີນແທ່ງດຽວ ບໍ່ຫວັ່ນໄຫວເພາະລົມ ສັນໃດ ຜູ້ມີປັນຍາ ກໍບໍ່ຫວັ່ນໄຫວເພາະຄຳຕິ ແລະ ຄຳຊົມ ສັນນັ້ນ', 'ภูเขาหินแท่งทึบไม่หวั่นไหวเพราะลม ฉันใด ผู้มีปัญญาย่อมไม่หวั่นไหวเพราะคำติและคำชม ฉันนั้น', 'As a solid rock is not shaken by the wind, the wise are not moved by blame or praise.')],
+ ['dhp', 197, L3('ເຮົາບໍ່ມີເວນ ຢູ່ເປັນສຸກແທ້ ໃນໝູ່ຄົນທີ່ມີເວນ', 'เราไม่มีเวร อยู่เป็นสุขแท้ ในหมู่คนที่มีเวร', 'Happily indeed we live, free of hatred among those who hate.')],
+ ['dhp', 25, L3('ຜູ້ມີປັນຍາ ພຶງເຮັດທີ່ເພິ່ງຂອງຕົນ ດ້ວຍຄວາມພຽນ ຄວາມບໍ່ປະມາດ ຄວາມສຳຫຼວມ ແລະ ການຝຶກຕົນ ຄືເກາະທີ່ນ້ຳຖ້ວມບໍ່ເຖິງ', 'ผู้มีปัญญาพึงทำที่พึ่งของตน ด้วยความเพียร ความไม่ประมาท ความสำรวม และการฝึกตน เหมือนเกาะที่น้ำท่วมไม่ถึง', 'By effort, heedfulness, restraint and self-control, the wise make an island no flood can overwhelm.')],
+ ['dhp', 116, L3('ພຶງຮີບເຮັດຄວາມດີ ພຶງຫ້າມໃຈຈາກຄວາມຊົ່ວ', 'พึงรีบทำความดี พึงห้ามใจจากความชั่ว', 'Hurry to do good; hold your mind back from evil.')]
+];
+const dqOf = iso => DQ[((dnum(iso) % DQ.length) + DQ.length) % DQ.length];
+const dqRef = q => (q[0] === 'dhp' ? pickL(DQ_REF.dhp) + q[1] : pickL(q[0]) + (q[1] ? ' ' + q[1] : ''));
+function dailyNewsHTML(iso, big) {
+ const d = dOf(iso), l = lunarOf(iso), [a, b] = lunarParts(l, iso), its = dayItems(iso), q = dqOf(iso);
+ const sp = its.map(e => { const info = evF(e, 'info'), when = evF(e, 'when');
+  return `<div class="dnsp">${big ? `<div class="dnsl">${esc(t('dnSpecial'))}</div>` : ''}<div class="dev-h">${IC.buddha}<b>${esc(evName(e))}</b></div>${big && info ? `<p>${esc(info)}</p>` : ''}${big && when ? `<div class="dwhen">${IC.clock}<span><b>${esc(t('timeL'))}</b> ${esc(when)}</span></div>` : ''}</div>`; }).join('');
+ return `<div class="dnw${big ? ' big' : ''}">${sp}
+  <div class="dnh"><div class="ch-n">${d.getDate()}</div><div class="ch-t"><b>${esc(WD[lang][d.getDay()])}</b><span>${esc(GM[lang][d.getMonth()])} ${d.getFullYear()} · ${esc(t('be'))} ${d.getFullYear() + 543}</span>${a ? `<span>${esc(a)} ${esc(b)}</span>` : ''}</div></div>
+  <div class="dnq"><div class="dnql">${IC.lotus}<span>${esc(t('dnDhamma'))}</span></div><p>${esc(pickL(q[2]))}</p><small>${esc(dqRef(q))}</small></div>
+  ${big && its.length ? `<button class="btn" data-day="${iso}">${IC.cal} ${esc(t('dnMore'))}</button>` : ''}</div>`;
+}
 function calNorm(c) {
  if (!c.cal || typeof c.cal !== 'object' || Array.isArray(c.cal)) c.cal = {};
  const k = c.cal;
