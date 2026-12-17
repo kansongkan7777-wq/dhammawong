@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-38';
+const VER = '2026.12.17-39';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -831,10 +831,7 @@ function rSet() {
 }
 function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
- const favN = favCount(), dlN = dlCount();
- const spT = (k, ic, n, l) => `<button class="spc ${k}" data-open="${k}">${ic}<b>${esc(l)}</b><small>${n} ${esc(t('items'))}</small></button>`;
- let h = `<div class="mine2">${spT('favs', IC.heart, favN, t('favs'))}${spT('dls', IC.dl, dlN, t('downloads'))}</div>
-  ${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
+ let h = `${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
   ${owner ? `<button class="row" data-imp="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impIA'))}</b><small>${esc(t('impIAs'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}`;
  if (C.albums.length && !q) h += auChips();
  const list = C.albums.filter(a => !q || (a.t + ' ' + (a.a || '') + ' ' + tracksOf(a.id).map(x => x.t).join(' ')).toLowerCase().includes(q));
@@ -852,7 +849,7 @@ const albLang = a => BLANG.includes(a.lang) ? a.lang : (langOf(a.a) || langOf(a.
 let auSel = LS.get('auLang', 'lo'); if (!BLANG.includes(auSel)) auSel = 'lo';
 function auChips() {
  const n = l => C.albums.filter(a => albLang(a) === l).length;
- return `<div class="chips" id="auC">${BLANG.filter(l => l !== 'en' || n('en')).map(l => `<button class="chip ${auSel === l ? 'on' : ''}" data-al-l="${l}">${esc(t(AUK[l]))} <span class="cn">${n(l)}</span></button>`).join('')}</div>`;
+ return `<div class="mine2" id="auC">${BLANG.filter(l => l !== 'en' || n('en')).map(l => `<button class="lgc ${auSel === l ? 'on' : ''}" data-al-l="${l}">${IC.hpi}<b>${esc(t(AUK[l]))}</b><small>${n(l)}</small></button>`).join('')}</div>`;
 }
 const tName = a => (a.a || '').trim();
 function teacherList() { const m = new Map(); for (const a of C.albums) { const k = tName(a); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(a); } return [...m.entries()]; }
