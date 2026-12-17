@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.16-30';
+const VER = '2026.12.17-31';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -243,6 +243,8 @@ function busy(msg) {
 }
 const IC = {
  bkb: '<svg viewBox="0 0 44 32" aria-label="book"><path d="M22 7.5c-3.6-2.6-8.6-3.4-15-2.5v20c6.4-.9 11.4-.1 15 2.5 3.6-2.6 8.6-3.4 15-2.5V5c-6.4-.9-11.4-.1-15 2.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 8v19" stroke="currentColor" stroke-width="2.2"/><path d="M11 11.2c2.6-.2 5 .2 7 1M11 15.6c2.6-.2 5 .2 7 1M26 12.2c2-.8 4.4-1.2 7-1M26 16.6c2-.8 4.4-1.2 7-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>',
+ gauge: '<svg viewBox="0 0 24 24"><path d="M12 4a10 10 0 0 0-8.7 15h17.4A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.5 11h-15A8 8 0 0 1 12 6zm4.2 2.4-4.6 4.7a1.6 1.6 0 1 0 1.4 1.3l4.6-4.6z"/></svg>',
+ moon: '<svg viewBox="0 0 24 24"><path d="M14.6 2.2A10 10 0 1 0 21.8 14a8 8 0 0 1-7.2-11.8z"/></svg>',
  queue: '<svg viewBox="0 0 24 24"><path d="M3 6h13v2H3zm0 5h13v2H3zm0 5h8v2H3zm15-6v6.3a2.6 2.6 0 1 0 2 2.5V12h2.5v-2z"/></svg>',
  hp: '<svg viewBox="0 0 44 32" aria-label="MP3"><path d="M7 19v-3a15 15 0 0 1 30 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="2.5" y="16.5" width="7" height="13" rx="3.2"/><rect x="34.5" y="16.5" width="7" height="13" rx="3.2"/><text x="22" y="27.6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.6" font-weight="800">MP3</text></svg>',
  radio: '<svg viewBox="0 0 24 24"><path d="M3.2 6.3 16.6 1l.7 1.9L8.9 6H20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8c0-.8.5-1.5 1.2-1.7zM7 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm6 0v2h7v-2zm0 4v2h5v-2z"/></svg>',
@@ -1777,15 +1779,17 @@ function updPlayer() {
 function drawPlayer() {
  const tr = Q[qi], s = plSheet; if (!tr || !s) return;
  const a = albumOf(tr.al) || { id: tr.al, t: '' };
- const rates = [0.75, 1, 1.25, 1.5, 1.75, 2], left = sleepAt ? Math.ceil((sleepAt - Date.now()) / 60000) : 0;
- s.q('.pl').innerHTML = `<div class="cvwrap">${coverHTML(a)}</div><h3>${esc(tr.t)}</h3><p class="al">${esc(a.t)}${a.a ? ' · ' + esc(a.a) : ''}</p>
+ const left = sleepAt ? Math.max(1, Math.ceil((sleepAt - Date.now()) / 60000)) : 0, slOn = !!(left || sleepEnd);
+ /* the main view keeps only cover, title, progress and the five controls; speed, timer, queue and share are small icons that open their own pop-ups */
+ s.q('.pl').innerHTML = `<button class="ib plx" id="cC" aria-label="${esc(t('close'))}">${IC.down}</button><div class="cvwrap">${coverHTML(a)}</div><h3>${esc(tr.t)}</h3><p class="al">${esc(a.t)}${a.a ? ' · ' + esc(a.a) : ''}</p>
   <input type="range" id="sk" min="0" step="1" value="0"><div class="tm"><span id="tc">0:00</span><span id="td">0:00</span></div>
   <div class="ctl"><button class="ib" id="cP">${IC.prev}</button><button class="ib" id="cR">${IC.rew}</button><button class="ib big" id="cT">${au.paused ? IC.play : IC.pause}</button><button class="ib" id="cF">${IC.fwd}</button><button class="ib" id="cN">${IC.next}</button></div>
-  <div class="secT" style="text-align:center">${esc(t('speed'))}</div><div class="opts">${rates.map(r => `<button class="chip ${r === rate ? 'on' : ''}" data-r="${r}">${r}×</button>`).join('')}</div>
-  <div class="secT" style="text-align:center">${esc(t('sleep'))}${left > 0 ? ' · ' + left + ' ' + esc(t('min')) : ''}</div><div class="opts">${[0, 15, 30, 45, 60].map(mn => `<button class="chip ${(!mn && !sleepAt && !sleepEnd) ? 'on' : ''}" data-s="${mn}">${mn ? mn + ' ' + esc(t('min')) : esc(t('off'))}</button>`).join('')}<button class="chip ${sleepEnd ? 'on' : ''}" data-s="end">${esc(t('endClip'))}</button></div>
-  <button class="btn" id="cSh">${IC.share} ${esc(t('shareIt'))}</button><button class="btn" id="cC">${esc(t('close'))}</button>`;
+  <div class="ptools"><button id="cS" class="${rate !== 1 ? 'on' : ''}">${IC.gauge}<small>${rate}×</small></button><button id="cZ" class="${slOn ? 'on' : ''}">${IC.moon}<small>${left ? left + ' ' + esc(t('min')) : sleepEnd ? esc(t('endClip')) : esc(t('sleep'))}</small></button><button id="cQ">${IC.queue}<small>${esc(t('qList'))}</small></button><button id="cSh">${IC.share}<small>${esc(t('shareIt'))}</small></button></div>`;
  hydrate(s);
  s.q('#cSh').onclick = () => shareItem('tr', tr.id, tr.t);
+ s.q('#cQ').onclick = queueSheet;
+ s.q('#cS').onclick = speedSheet;
+ s.q('#cZ').onclick = sleepSheet;
  const sk = s.q('#sk');
  sk.oninput = () => { sk._drag = true; s.q('#tc').textContent = fmtT(+sk.value); };
  sk.onchange = () => { au.currentTime = +sk.value; sk._drag = false; };
@@ -1794,10 +1798,20 @@ function drawPlayer() {
  s.q('#cN').onclick = () => nextT(1);
  s.q('#cR').onclick = () => au.currentTime = Math.max(0, au.currentTime - 15);
  s.q('#cF').onclick = () => au.currentTime = Math.min(au.duration || 0, au.currentTime + 15);
- s.querySelectorAll('[data-r]').forEach(x => x.onclick = () => { rate = +x.dataset.r; au.playbackRate = rate; LS.set('rate', rate); drawPlayer(); });
- s.querySelectorAll('[data-s]').forEach(x => x.onclick = () => { const v = x.dataset.s; sleepEnd = v === 'end'; sleepAt = (v === 'end' || v === '0') ? 0 : Date.now() + v * 60000; drawPlayer(); });
  s.q('#cC').onclick = () => done(s);
  updTime();
+}
+/* a small pop-up list with one choice ticked */
+function pickSheet(title, items, cur, onPick) {
+ const s = sheet(`<h3 class="pkH">${esc(title)}</h3><div class="pick">${items.map(([v, l]) => `<button data-v="${esc(String(v))}" class="${String(v) === String(cur) ? 'on' : ''}"><span>${esc(l)}</span>${String(v) === String(cur) ? IC.done : ''}</button>`).join('')}</div>`);
+ s.querySelectorAll('[data-v]').forEach(x => x.onclick = () => { done(s); onPick(x.dataset.v); });
+}
+function speedSheet() {
+ pickSheet(t('speed'), [0.75, 1, 1.25, 1.5, 1.75, 2].map(r => [r, r + '×']), rate, v => { rate = +v; au.playbackRate = rate; LS.set('rate', rate); drawPlayer(); });
+}
+function sleepSheet() {
+ const cur = sleepEnd ? 'end' : sleepAt ? 'set' : '0';
+ pickSheet(t('sleep'), [['0', t('off')], ...[15, 30, 45, 60].map(m => [m, m + ' ' + t('min')]), ['end', t('endClip')]], cur, v => { sleepEnd = v === 'end'; sleepAt = (v === 'end' || v === '0') ? 0 : Date.now() + v * 60000; drawPlayer(); });
 }
 /* the queue: what plays next; tap a talk to play it */
 function queueSheet() {
