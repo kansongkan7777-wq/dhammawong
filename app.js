@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-39';
+const VER = '2026.12.17-40';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -875,7 +875,7 @@ function audioGroups() {
  const tl = teacherList().map(([n, as]) => [n, as.filter(a => albLang(a) === auSel)]).filter(([, as]) => as.length), loose = C.albums.filter(a => !tName(a) && albLang(a) === auSel);
  let h = '';
  if (!tl.length && !loose.length) return `<div class="empty">${esc(t('noLangAu'))}</div>`;
- h += `<div class="grid au" style="margin-top:12px">${tl.map(([n, als]) => tcCard(n, als)).join('')}${loose.map(alCard).join('')}</div>`;
+ h += `<div class="grid au two" style="margin-top:12px">${tl.map(([n, als]) => tcCard(n, als)).join('')}${loose.map(alCard).join('')}</div>`;
  return h;
 }
 function openTeacher(n) {
