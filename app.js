@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-35';
+const VER = '2026.12.17-36';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -23,7 +23,7 @@ const L = {
   teachers:"ພຣະອາຈານ", folders:"ໂຟນເດີ", folder:"ໂຟນເດີ", newFolder:"＋ ໂຟນເດີໃໝ່", otherFolders:"ໂຟນເດີອື່ນໆ", teacherN:"ຊື່ພຣະອາຈານ", editTeacher:"ແກ້ໄຂຊື່ ແລະ ປົກພຣະອາຈານ", cvTeacher:"ຮູບພຣະອາຈານ (ບໍ່ໃສ່ = ໃຊ້ປົກສີທອງ)", folderN:"ຊື່ໂຟນເດີ (ຫົວຂໍ້)", addFolder:"ເພີ່ມໂຟນເດີ", editFolder:"ແກ້ໄຂໂຟນເດີ",
   cvAuto:"ຖ້າບໍ່ໃສ່ຮູບປົກ ແອັບຈະໃຊ້ໜ້າທຳອິດຂອງ PDF ເປັນປົກ ຕາມຂະໜາດເດີມ", mkCover:"ກຳລັງສ້າງປົກຈາກ PDF", upAudio:"ອັບໂຫຼດສຽງ", upAudioS:"ເລືອກໄຟລ໌ສຽງຈາກໂທລະສັບ, ເລືອກພຣະອາຈານ ແລະ ໂຟນເດີ", albumN2:"ໃສ່ໃນໂຟນເດີ", newAlbum:"＋ ໂຟນເດີໃໝ່", newAlbumN:"ຊື່ໂຟນເດີໃໝ່", cvAlbum:"ຮູບປົກໂຟນເດີ (ບໍ່ໃສ່ = ແອັບສ້າງປົກສີທອງຈາກຊື່ໃຫ້)", cvKeep:"ບໍ່ເລືອກ = ໃຊ້ປົກເດີມ", changeCover:"ປ່ຽນປົກ",
   audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ', bkLo:'ປຶ້ມລາວ', bkTh:'ປຶ້ມໄທ', bkEn:'ປຶ້ມອັງກິດ', bkLang:'ພາສາຂອງປຶ້ມ', langAuto:'ແອັບເລືອກໃຫ້ເອງຕາມຊື່ປຶ້ມ ປ່ຽນໄດ້', noLangBk:'ຍັງບໍ່ມີປຶ້ມພາສານີ້',
-  qList:'ລາຍການທີ່ຈະຫຼິ້ນ', items:'ລາຍການ', favAdd:'ເພີ່ມໃນລາຍການທີ່ມັກ', favRm:'ເອົາອອກຈາກລາຍການທີ່ມັກ', kBooks:'ປຶ້ມ', kMp3:'ສຽງ MP3', dlMp3:'ດາວໂຫຼດ MP3', favEmpty:'ກົດຮູບຫົວໃຈຢູ່ປຶ້ມ ຫຼື ສຽງ ເພື່ອເກັບໄວ້ທີ່ນີ້', favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
+  qList:'ລາຍການທີ່ຈະຫຼິ້ນ', items:'ລາຍການ', favAdd:'ເພີ່ມໃນລາຍການທີ່ມັກ', favRm:'ເອົາອອກຈາກລາຍການທີ່ມັກ', kBooks:'ປຶ້ມ', kMp3:'ສຽງ MP3', kAudio:'ສຽງ', dlNone:'ຍັງບໍ່ມີລາຍການທີ່ດາວໂຫຼດ', favEmpty:'ກົດຮູບຫົວໃຈຢູ່ປຶ້ມ ຫຼື ສຽງ ເພື່ອເກັບໄວ້ທີ່ນີ້', favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
   noFound:'ບໍ່ພົບ', ownerAdd:'ກົດປຸ່ມ ＋ ເພື່ອເພີ່ມ', noTracks:'ຍັງບໍ່ມີຄລິບສຽງ', read:'ອ່ານ', open:'ເປີດ',
   download:'ດາວໂຫຼດເກັບໄວ້ໃນເຄື່ອງ', downloaded:'ຢູ່ໃນເຄື່ອງແລ້ວ', removeDl:'ລຶບອອກຈາກເຄື່ອງ', edit:'ແກ້ໄຂ', del:'ລຶບ',
   save:'ບັນທຶກ', reoH:'ລາກປຶ້ມໄປວາງບ່ອນທີ່ຕ້ອງການ', reoDone:'ສຳເລັດ', reoHint:'ກົດຄ້າງທີ່ປຶ້ມ ແລ້ວລາກເພື່ອຈັດລຳດັບ', cancel:'ຍົກເລີກ', close:'ປິດ', addBook:'ເພີ່ມປຶ້ມ', editBook:'ແກ້ໄຂປຶ້ມ', addAlbum:'ເພີ່ມໂຟນເດີສຽງ', editAlbum:'ແກ້ໄຂໂຟນເດີ',
@@ -64,7 +64,7 @@ const L = {
   teachers:"พระอาจารย์", folders:"โฟลเดอร์", folder:"โฟลเดอร์", newFolder:"＋ โฟลเดอร์ใหม่", otherFolders:"โฟลเดอร์อื่นๆ", teacherN:"ชื่อพระอาจารย์", editTeacher:"แก้ไขชื่อและปกพระอาจารย์", cvTeacher:"รูปพระอาจารย์ (ไม่ใส่ = ใช้ปกสีทอง)", folderN:"ชื่อโฟลเดอร์ (หัวข้อ)", addFolder:"เพิ่มโฟลเดอร์", editFolder:"แก้ไขโฟลเดอร์",
   cvAuto:"ถ้าไม่ใส่รูปปก แอปจะใช้หน้าแรกของ PDF เป็นปก ตามขนาดเดิม", mkCover:"กำลังสร้างปกจาก PDF", upAudio:"อัปโหลดเสียง", upAudioS:"เลือกไฟล์เสียงจากโทรศัพท์ เลือกพระอาจารย์และโฟลเดอร์", albumN2:"ใส่ในโฟลเดอร์", newAlbum:"＋ โฟลเดอร์ใหม่", newAlbumN:"ชื่อโฟลเดอร์ใหม่", cvAlbum:"รูปปกโฟลเดอร์ (ไม่ใส่ = แอปสร้างปกสีทองจากชื่อให้)", cvKeep:"ไม่เลือก = ใช้ปกเดิม", changeCover:"เปลี่ยนปก",
   audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด', bkLo:'หนังสือลาว', bkTh:'หนังสือไทย', bkEn:'หนังสืออังกฤษ', bkLang:'ภาษาของหนังสือ', langAuto:'แอปเลือกให้เองตามชื่อหนังสือ เปลี่ยนได้', noLangBk:'ยังไม่มีหนังสือภาษานี้',
-  qList:'รายการที่จะเล่น', items:'รายการ', favAdd:'เพิ่มในรายการโปรด', favRm:'เอาออกจากรายการโปรด', kBooks:'หนังสือ', kMp3:'เสียง MP3', dlMp3:'ดาวน์โหลด MP3', favEmpty:'แตะรูปหัวใจที่หนังสือหรือเสียง เพื่อเก็บไว้ที่นี่', favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
+  qList:'รายการที่จะเล่น', items:'รายการ', favAdd:'เพิ่มในรายการโปรด', favRm:'เอาออกจากรายการโปรด', kBooks:'หนังสือ', kMp3:'เสียง MP3', kAudio:'เสียง', dlNone:'ยังไม่มีรายการที่ดาวน์โหลด', favEmpty:'แตะรูปหัวใจที่หนังสือหรือเสียง เพื่อเก็บไว้ที่นี่', favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
   noFound:'ไม่พบ', ownerAdd:'กดปุ่ม ＋ เพื่อเพิ่ม', noTracks:'ยังไม่มีคลิปเสียง', read:'อ่าน', open:'เปิด',
   download:'ดาวน์โหลดเก็บไว้ในเครื่อง', downloaded:'อยู่ในเครื่องแล้ว', removeDl:'ลบออกจากเครื่อง', edit:'แก้ไข', del:'ลบ',
   save:'บันทึก', reoH:'ลากหนังสือไปวางตรงที่ต้องการ', reoDone:'เสร็จ', reoHint:'กดค้างที่หนังสือ แล้วลากเพื่อจัดลำดับ', cancel:'ยกเลิก', close:'ปิด', addBook:'เพิ่มหนังสือ', editBook:'แก้ไขหนังสือ', addAlbum:'เพิ่มโฟลเดอร์เสียง', editAlbum:'แก้ไขโฟลเดอร์',
@@ -105,7 +105,7 @@ const L = {
   teachers:"Teachers", folders:"folders", folder:"Folder", newFolder:"＋ New folder", otherFolders:"Other folders", teacherN:"Teacher name", editTeacher:"Edit teacher name and picture", cvTeacher:"Teacher picture (none = gold cover)", folderN:"Folder name (topic)", addFolder:"Add folder", editFolder:"Edit folder",
   cvAuto:"No cover picture? The app uses the first page of the PDF, at its own size", mkCover:"Making the cover from the PDF", upAudio:"Upload audio", upAudioS:"Choose audio files from your phone, a teacher and a folder", albumN2:"Put in folder", newAlbum:"＋ New folder", newAlbumN:"New folder name", cvAlbum:"Folder cover picture (none = the app makes a gold title cover)", cvKeep:"Nothing chosen = keep the current cover", changeCover:"Change cover",
   audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All', bkLo:'Lao books', bkTh:'Thai books', bkEn:'English books', bkLang:'Book language', langAuto:'Picked from the title. You can change it.', noLangBk:'No books in this language yet',
-  qList:'Play queue', items:'items', favAdd:'Add to favorites', favRm:'Remove from favorites', kBooks:'Books', kMp3:'MP3 audio', dlMp3:'MP3 downloads', favEmpty:'Tap the heart on a book or a talk to keep it here', favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
+  qList:'Play queue', items:'items', favAdd:'Add to favorites', favRm:'Remove from favorites', kBooks:'Books', kMp3:'MP3 audio', kAudio:'Audio', dlNone:'Nothing downloaded yet', favEmpty:'Tap the heart on a book or a talk to keep it here', favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
   noFound:'Nothing found', ownerAdd:'Tap ＋ to add', noTracks:'No audio clips yet', read:'Read', open:'Open',
   download:'Download to this phone', downloaded:'On this phone', removeDl:'Remove from phone', edit:'Edit', del:'Delete',
   save:'Save', reoH:'Drag books to where you want them', reoDone:'Done', reoHint:'Press and hold a book, then drag to reorder', cancel:'Cancel', close:'Close', addBook:'Add book', editBook:'Edit book', addAlbum:'Add audio folder', editAlbum:'Edit folder',
@@ -541,7 +541,7 @@ function rHome() {
  const cont = cb.length ? `<div class="secT">${esc(t('contHead'))}</div>` +
   (cb.length ? `<div class="cr-h"><b>${esc(t('cont'))}</b>${allCb.length > 3 ? `<button class="lnk" data-h="contAll">${esc(t('seeAll'))} (${allCb.length}) ${IC.chev}</button>` : ''}</div><div class="grid hcont">${cb.map(contCard).join('')}</div>` : '') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
-  <div class="tiles t3">${tile('favs', IC.heart, 'favs', favCount() ? favCount() + ' ' + t('items') : '')}${tile('dls', IC.dl, 'downloads', dlCount() ? dlCount() + ' ' + t('items') : '')}${tile('dlm', IC.hp, 'dlMp3', dlMp3N() ? dlMp3N() + ' ' + t('clips') : '')}
+  <div class="tiles">${tile('favs', IC.heart, 'favs', favCount() ? favCount() + ' ' + t('items') : '')}${tile('dls', IC.dl, 'downloads', dlCount() ? dlCount() + ' ' + t('items') : '')}
   ${tile('holy', IC.buddha, 'hNext', nh ? evName(nh) + ' · ' + relTxt(nh.date) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
  hydrate(b); updRadio();
 }
@@ -569,7 +569,7 @@ function homeClick(e) {
   const k = x.dataset.h;
   if (k === 'radio') return radioToggle();
   if (k === 'audio' || k === 'books') return goTab(k);
-  if (k === 'favs' || k === 'dls' || k === 'dlm') return openAlbum('', k);
+  if (k === 'favs' || k === 'dls') return openAlbum('', k);
   if (k === 'holy') { const nh = nextHoly(); return nh ? daySheet(nh.date) : openCal('month'); }
   if (k === 'msg') return (owner || chatUrl()) ? openChat() : linksSheet(C.menu.contact.trim() || !C.menu.groups.length ? 'contact' : 'groups');
   if (k === 'donate') return donIntent();
@@ -859,7 +859,7 @@ function teacherList() { const m = new Map(); for (const a of C.albums) { const 
 const tchIt = n => ({ id: 't:' + n, t: n, cover: (C.teachers[n] || {}).cover });
 /* favourites and downloads hold both talks and books; a book's favourite is kept as b:<id> */
 const favBooks = () => C.books.filter(b => favs.has('b:' + b.id)), dlBooks = () => C.books.filter(b => b.file && DL.has(b.file));
-const favCount = () => C.tracks.filter(x => favs.has(x.id)).length + favBooks().length, dlCount = () => C.tracks.filter(x => DL.has(tsrc(x))).length + dlBooks().length, dlMp3N = () => C.tracks.filter(x => DL.has(tsrc(x))).length;
+const favCount = () => C.tracks.filter(x => favs.has(x.id)).length + favBooks().length, dlCount = () => C.tracks.filter(x => DL.has(tsrc(x))).length + dlBooks().length;
 /* a teacher's set cover: their own picture, else the first album cover they have */
 const tchCv = (n, als) => { const it = tchIt(n); return it.cover ? it : (als.find(a => a.cover) || it); };
 /* one cover on the shelf for each teacher; tapping it opens the grid of their albums */
@@ -1406,6 +1406,52 @@ function openAlbum(id, kind) {
  pg.dataset.id = id || ''; pg.dataset.kind = kind || 'album';
  rAlbumPage(id, kind); pg.scrollTop = 0;
 }
+function subPage(id, kind) {
+ const pg = $('#albumPage'); if (!pg) return openAlbum(id, kind);
+ const prev = { id: pg.dataset.id, kind: pg.dataset.kind, y: pg.scrollTop };
+ pushH({ pg: 1 }); stack.push({ close: () => { if (!pg.isConnected) return; pg.dataset.id = prev.id; pg.dataset.kind = prev.kind; rAlbumPage(prev.id, prev.kind); pg.scrollTop = prev.y; } });
+ pg.dataset.id = id || ''; pg.dataset.kind = kind; rAlbumPage(id, kind); pg.scrollTop = 0;
+}
+/* Favourites and Downloads sort themselves, like Spotify: Lao books, Thai books, Lao audio, Thai audio
+   (and English if any). Nothing to set up; each shelf holds only what this reader liked or downloaded. */
+const trLang = x => { const al = albumOf(x.al); return al ? albLang(al) : (langOf(x.t) || 'lo'); };
+const byT = (p, q) => String(p).localeCompare(String(q), 'th', { numeric: true });
+function shelfGroups(fav) {
+ const g = [], bs = (fav ? favBooks() : dlBooks()).slice().sort((p, q) => byT(p.t, q.t));
+ const ts = C.tracks.filter(x => fav ? favs.has(x.id) : DL.has(tsrc(x))).sort((p, q) => byT((albumOf(p.al) || {}).t || '', (albumOf(q.al) || {}).t || '') || ((p.n || 0) - (q.n || 0)) || byT(p.t, q.t));
+ for (const l of BLANG) { const it = bs.filter(b => bookLang(b) === l); if (it.length) g.push({ k: 'b:' + l, side: 'b', lab: t(LANGK[l]), it }); }
+ for (const l of BLANG) { const it = ts.filter(x => trLang(x) === l); if (it.length) g.push({ k: 'a:' + l, side: 'a', lab: t(AUK[l]), it }); }
+ return g;
+}
+function rShelf(pg, id, kind) {
+ const fav = kind === 'favs' || kind === 'fvf', top = kind === 'favs' || kind === 'dls';
+ const re = () => rAlbumPage(pg.dataset.id, pg.dataset.kind), gs = shelfGroups(fav);
+ let title = t(fav ? 'favs' : 'downloads'), body = '', list = [];
+ if (top) {
+  body = gs.length ? `<div class="dlhub">${gs.map(g => `<button class="dlbig" data-fg="${g.k}"><span class="ti">${g.side === 'b' ? IC.bkb : IC.hp}</span><span class="tt"><b>${esc(g.lab)}</b><small>${g.it.length} ${esc(t(g.side === 'b' ? 'items' : 'clips'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('')}</div>`
+   : `<div class="empty">${esc(t(fav ? 'favEmpty' : 'dlNone'))}</div>`;
+ } else {
+  const g = gs.find(x => x.k === id); if (!g) { closeTop(); dropEntry(); return; }
+  title = g.lab; list = g.it; const cur = Q[qi];
+  if (g.side === 'b') body = `<div class="grid au dlg">${list.map(b => `<button class="bk" data-b="${esc(b.id)}"><div class="cw">${pdfCov(b)}</div><div class="t">${esc(b.t)}</div></button>`).join('')}</div>`;
+  else {
+   let last = null;
+   body = `<div class="abar dlbar"><span class="note">${list.length} ${esc(t('clips'))}</span><span class="sp"></span>${list.length > 1 ? `<button class="ib" id="hA" aria-label="shuffle">${IC.shuf}</button>` : ''}<button class="playbig" id="pA" aria-label="${esc(t('playAll'))}">${IC.play}</button></div>` +
+    list.map((x, i) => { const al = albumOf(x.al), hd = x.al !== last ? `<div class="secT agh">${esc(al ? al.t : '')}</div>` : ''; last = x.al;
+     return hd + `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b></button>${fav ? `<button class="ib fav" data-fv="${esc(x.id)}">${IC.heart}</button>` : ''}${tsrc(x) ? dlBtnHTML(x) : ''}</div>`; }).join('');
+  }
+ }
+ pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header><div class="dlwrap">${body}</div>`;
+ hydrate(pg);
+ pg.querySelector('#pgX').onclick = () => history.back();
+ pg.querySelectorAll('[data-fg]').forEach(x => x.onclick = () => subPage(x.dataset.fg, fav ? 'fvf' : 'dlf'));
+ pg.querySelectorAll('[data-b]').forEach(x => x.onclick = () => bookSheet(x.dataset.b));
+ pg.querySelectorAll('[data-pl]').forEach(x => x.onclick = () => playQueue(list, +x.dataset.pl));
+ pg.querySelectorAll('[data-fv]').forEach(x => x.onclick = () => { favs.delete(x.dataset.fv); LS.set('favs', [...favs]); toast(t('favRm')); re(); });
+ pg.querySelectorAll('[data-dl]').forEach(x => x.onclick = async () => { const tr = C.tracks.find(y => y.id === x.dataset.dl); if (!tr) return; await dlToggle(tsrc(tr), tr.t); re(); });
+ const pA = pg.querySelector('#pA'); if (pA) pA.onclick = () => playQueue(list, 0);
+ const hA = pg.querySelector('#hA'); if (hA) hA.onclick = () => playQueue(shuffled(list), 0);
+}
 // the same download mark for talks and books: arrow = not on this phone, gold check = kept on this phone
 function dlBtnHTML(x) { const on = DL.has(tsrc(x)); return `<button class="ib dlb ${on ? 'on' : ''}" data-dl="${esc(x.id)}" aria-label="${esc(t(on ? 'removeDl' : 'download'))}" title="${esc(t(on ? 'downloaded' : 'download'))}">${on ? IC.done : IC.dl}</button>`; }
 async function dlToggle(path, name) {
@@ -1417,11 +1463,11 @@ async function dlToggle(path, name) {
 }
 function rAlbumPage(id, kind) {
  const pg = $('#albumPage'); if (!pg) return;
+ if (kind === 'favs' || kind === 'fvf' || kind === 'dls' || kind === 'dlf') return rShelf(pg, id, kind);
  let list, head = '', title;
  let bks = [];
  if (kind === 'favs') { title = t('favs'); list = C.tracks.filter(x => favs.has(x.id)); bks = favBooks(); }
  else if (kind === 'dls') { title = t('downloads'); list = C.tracks.filter(x => DL.has(tsrc(x))); bks = dlBooks(); }
- else if (kind === 'dlm') { title = t('dlMp3'); list = C.tracks.filter(x => DL.has(tsrc(x))); }
  else {
   const a = albumOf(id); if (!a) { closeTop(); dropEntry(); return; }
   title = a.t; list = tracksOf(id);
@@ -1432,7 +1478,7 @@ function rAlbumPage(id, kind) {
    <div class="tools">${owner ? `<button class="btn" id="tA">＋ ${esc(t('addTracks'))}</button><button class="btn" id="eA">${IC.edit} ${esc(t('edit'))} / ${esc(t('changeCover'))}</button><button class="btn red" id="xA">${IC.del} ${esc(t('del'))}</button>` : ''}</div>`;
  }
  const cur = Q[qi];
- const mixed = kind === 'favs' || kind === 'dls' || kind === 'dlm';
+ const mixed = kind === 'favs' || kind === 'dls';
  if (mixed) head = bks.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kBooks'))} · ${bks.length}</div><div class="grid au">${bks.map(b => `<button class="bk" data-b="${esc(b.id)}"><div class="cw">${pdfCov(b)}<span class="mp3">${IC.bkb}</span></div><div class="t">${esc(b.t)}</div></button>`).join('')}</div></div>` + (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '') : (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '');
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header>${head}<div style="padding:0 16px">` +
   (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
