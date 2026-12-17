@@ -514,6 +514,43 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .pl .ptools button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:14px;color:var(--tx2)}.pl .ptools svg{width:26px;height:26px;fill:currentColor}.pl .ptools small{font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .pl .ptools button.on{color:var(--gold)}.pl .ptools button.on small{font-weight:700}
 .pkH{text-align:center;margin:2px 0 8px}.pick{display:flex;flex-direction:column;margin:0 0 6px}.pick button{display:flex;align-items:center;justify-content:space-between;padding:14px 10px;border-bottom:1px solid var(--line);font-size:17px;color:var(--tx);text-align:left}.pick button:last-child{border-bottom:0}.pick button.on{color:var(--gold);font-weight:700}.pick svg{width:22px;height:22px;fill:var(--gold)}
+
+/* v33 audio shelf: numbered volume covers, cleaner cards, Spotify-like album page */
+.cv.auto.vol{container-type:inline-size;gap:0;padding:12px 10px}
+.cv.auto.vol .vl{position:relative;font-family:var(--serif);font-weight:700;font-size:13px;color:#d9bd6a;letter-spacing:.5px;opacity:.9}
+.cv.auto.vol .vn{position:relative;font-family:var(--serif);font-weight:700;font-size:40px;font-size:30cqw;line-height:1.05;color:#f5d978;text-shadow:0 2px 0 rgba(0,0,0,.6),0 0 18px rgba(231,194,74,.3)}
+.cv.auto.vol .ct{font-size:12.5px;margin-top:6px;-webkit-line-clamp:2}
+.cv.auto.vol .em{width:20%;margin-top:8px}
+.grid.au .cv.auto.vol .ct,.grid.au .cv.auto.vol .em,.cv.auto.vol.sm .ct,.cv.auto.vol.sm .em,.alb .cv.auto.vol .ct{display:none}
+.grid.au .cv.auto.vol .vn{order:1;font-size:46px;font-size:44cqw}
+.grid.au .cv.auto.vol .vl{order:2;margin-top:2px;font-size:14px;font-size:12cqw}
+.cv.auto.vol.sm{padding:4px}.cv.auto.vol.sm .vl{display:none}.cv.auto.vol.sm .vn{font-size:22px;font-size:50cqw}
+.bk .pg{background:none;box-shadow:none;margin:2px 0 0}
+.grid.au .bk .t{text-align:center;min-height:0;margin-top:8px;font-size:15px}
+.cnt{display:flex;align-items:center;justify-content:center;gap:4px;margin-top:3px;font-size:13px;color:#c8aa5a;line-height:1.3}
+.cnt svg{width:14px;height:14px;fill:currentColor;flex:none}
+.shead{display:flex;align-items:center;gap:14px;padding:6px 16px 10px}
+.shead .cv{width:72px;flex:none;aspect-ratio:1;border-radius:10px}
+.shead .sh-t{flex:1;min-width:0}
+.shead h2{margin:0;font-family:var(--serif);font-size:22px;line-height:1.35;word-break:break-word;color:var(--tx)}
+.shead .note{margin:4px 0 0;color:#c8aa5a;font-size:14px}
+.shcr{padding:0 16px;margin:0 0 10px;font-size:12.5px;color:var(--tx3)}
+.playbig{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#1b140b;background:linear-gradient(180deg,#f5d978,#d9ad35);box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.playbig svg{width:30px;height:30px;fill:currentColor;margin-left:3px}
+.playbig:active{transform:scale(.96)}
+.ahero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:14px 20px 6px;margin-top:-4px;background:linear-gradient(180deg,hsl(var(--h,35) 35% 22%) 0%,transparent 100%)}
+.ahero .cv{width:min(220px,58vw);aspect-ratio:1;border-radius:12px;box-shadow:0 10px 28px rgba(0,0,0,.55)}
+.ahero .cv.auto.vol .vn{font-size:64px;font-size:30cqw}
+.ahero h2{margin:16px 0 0;font-family:var(--serif);font-size:21px;line-height:1.4;word-break:break-word}
+.ahero p{margin:4px 0 0;color:var(--tx2);font-size:14.5px}
+.ahero .note{color:#c8aa5a}
+.abar{display:flex;align-items:center;gap:6px;padding:8px 16px 10px}
+.abar .sp{flex:1}
+.abar .ib{width:44px;height:44px;color:var(--tx2)}
+.abar .ib svg{width:24px;height:24px}
+.trk .n svg{width:16px;height:16px;fill:var(--gold);vertical-align:middle}
+.trk .tt b{font-size:16.5px}
+.tools:not(:has(*)){display:none}
 </style>
 </head>
 <body>

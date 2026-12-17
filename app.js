@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-32';
+const VER = '2026.12.17-33';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -242,6 +242,9 @@ function busy(msg) {
  if (!wake && navigator.wakeLock) wake = navigator.wakeLock.request('screen').catch(() => null);
 }
 const IC = {
+ hpi: '<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-9 9v6.5A2.5 2.5 0 0 0 5.5 21H7a1 1 0 0 0 1-1v-6a1 1 0 0 0-1-1H5v-1a7 7 0 0 1 14 0v1h-2a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h1.5a2.5 2.5 0 0 0 2.5-2.5V12a9 9 0 0 0-9-9z"/></svg>',
+ bars: '<svg viewBox="0 0 24 24"><rect x="4" y="10" width="4" height="10" rx="2"/><rect x="10" y="4" width="4" height="16" rx="2"/><rect x="16" y="8" width="4" height="12" rx="2"/></svg>',
+ shuf: '<svg viewBox="0 0 24 24"><path d="M10.6 9.2 5.4 4 4 5.4l5.2 5.2zM14.5 4l2 2L4 18.6 5.4 20 18 7.5l2 2V4zm.3 9.4-1.4 1.4 3.1 3.1-2 2H20v-5.5l-2 2z"/></svg>',
  bkb: '<svg viewBox="0 0 44 32" aria-label="book"><path d="M22 7.5c-3.6-2.6-8.6-3.4-15-2.5v20c6.4-.9 11.4-.1 15 2.5 3.6-2.6 8.6-3.4 15-2.5V5c-6.4-.9-11.4-.1-15 2.5z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M22 8v19" stroke="currentColor" stroke-width="2.2"/><path d="M11 11.2c2.6-.2 5 .2 7 1M11 15.6c2.6-.2 5 .2 7 1M26 12.2c2-.8 4.4-1.2 7-1M26 16.6c2-.8 4.4-1.2 7-1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>',
  gauge: '<svg viewBox="0 0 24 24"><path d="M12 4a10 10 0 0 0-8.7 15h17.4A10 10 0 0 0 12 4zm0 2a8 8 0 0 1 7.5 11h-15A8 8 0 0 1 12 6zm4.2 2.4-4.6 4.7a1.6 1.6 0 1 0 1.4 1.3l4.6-4.6z"/></svg>',
  moon: '<svg viewBox="0 0 24 24"><path d="M14.6 2.2A10 10 0 1 0 21.8 14a8 8 0 0 1-7.2-11.8z"/></svg>',
@@ -368,9 +371,13 @@ function fixName(n) {
  return n;
 }
 const fileTitle = f => fixName(f.name).replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' ');
+/* "เล่ม 1 · name" -> the volume label, number and name, so the cover can show a big number */
+function volOf(x) { const m = /^\s*(เล่ม|ເຫຼັ້ມ|ເຫລັ້ມ|Vol\.?|Volume)\s*([0-9๐-๙໐-໙]+)\s*[·•:\-–]\s*(.+)$/u.exec(String(x || '')); return m ? { lab: m[1], n: m[2], name: m[3].trim() } : null; }
 function coverHTML(it, cls = '') {
  if (it.cover) return `<div class="cv pic ${cls}"${+it.cr > .2 && +it.cr < 5 ? ` style="aspect-ratio:${+it.cr}"` : ''}><img class="cvi" data-p="${esc(it.cover)}" alt="" loading="lazy"></div>`;
- return `<div class="cv auto ${cls}" style="--h:${it.h != null ? it.h : COVH[hue(it.id) % COVH.length]}"><span class="ct">${esc(it.t)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
+ const hh = it.h != null ? it.h : COVH[hue(it.id) % COVH.length], v = volOf(it.t);
+ if (v) return `<div class="cv auto vol ${cls}" style="--h:${hh}"><span class="vl">${esc(v.lab)}</span><b class="vn">${esc(v.n)}</b><span class="ct">${esc(v.name)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
+ return `<div class="cv auto ${cls}" style="--h:${hh}"><span class="ct">${esc(it.t)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
 }
 function readFileB64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(b); }); }
 function resizeImg(file, max = 600) {
@@ -825,7 +832,7 @@ function rSet() {
 function rAudio() {
  const q = ($('#aq').value || '').trim().toLowerCase();
  const favN = favCount(), dlN = dlCount();
- const spT = (k, ic, n, l) => `<button class="bk au" data-open="${k}"><div class="cw"><div class="cv sp ${k}">${ic}<b>${esc(l)}</b></div><span class="mp3">${IC.hp}</span></div><div class="t">${esc(l)}</div><span class="pg">${n} ${esc(t('items'))}</span></button>`;
+ const spT = (k, ic, n, l) => `<button class="bk au" data-open="${k}"><div class="cw"><div class="cv sp ${k}">${ic}<b>${esc(l)}</b></div></div><div class="t">${esc(l)}</div>${auCnt(n + ' ' + t('items'))}</button>`;
  let h = `<div class="grid au mine">${spT('favs', IC.heart, favN, t('favs'))}${spT('dls', IC.dl, dlN, t('downloads'))}</div>
   ${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
   ${owner ? `<button class="row" data-imp="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impIA'))}</b><small>${esc(t('impIAs'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}`;
@@ -856,9 +863,12 @@ const favCount = () => C.tracks.filter(x => favs.has(x.id)).length + favBooks().
 /* a teacher's set cover: their own picture, else the first album cover they have */
 const tchCv = (n, als) => { const it = tchIt(n); return it.cover ? it : (als.find(a => a.cover) || it); };
 /* one cover on the shelf for each teacher; tapping it opens the grid of their albums */
-const tcCard = (n, als) => `<button class="bk au st" data-tc="${esc(n)}"><div class="cw">${coverHTML(tchCv(n, als), 'book')}<span class="mp3">${IC.hp}</span></div><div class="t">${esc(n)}</div><span class="pg">${als.length} ${esc(t('folders'))} · ${als.reduce((s, a) => s + tracksOf(a.id).length, 0)} ${esc(t('clips'))}</span></button>`;
+const auCnt = s => `<span class="cnt">${IC.hpi}${esc(s)}</span>`;
+/* "45 เล่ม" when every folder of a set is a numbered volume, else "3 folders" */
+const foldN = als => als.length + ' ' + (als.length && als.every(a => volOf(a.t)) ? volOf(als[0].t).lab : t('folders'));
+const tcCard = (n, als) => `<button class="bk au st" data-tc="${esc(n)}"><div class="cw">${coverHTML(tchCv(n, als))}</div><div class="t">${esc(n)}</div>${auCnt(foldN(als) + ' · ' + als.reduce((s, a) => s + tracksOf(a.id).length, 0) + ' ' + t('clips'))}</button>`;
 /* an audio album as a cover in the catalog grid, marked MP3 so it is not taken for a book */
-const alCard = a => `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a, 'book')}<span class="mp3">${IC.hp}</span></div><div class="t">${esc(a.t)}</div><span class="pg">${tracksOf(a.id).length} ${esc(t('clips'))}</span></button>`;
+const alCard = a => { const v = !a.cover && volOf(a.t); return `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a)}</div><div class="t">${esc(v ? v.name : a.t)}</div>${auCnt(tracksOf(a.id).length + ' ' + t('clips'))}</button>`; };
 const alGrid = als => `<div class="grid au">${als.map(alCard).join('')}</div>`;
 const albRow = a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${IC.folder}${esc(a.t)}</b><small>${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
 function audioGroups() {
@@ -879,8 +889,8 @@ function rTeacher() {
  if (!als.length && !owner) { closeTop(); dropEntry(); return; }
  const nc = als.reduce((s, a) => s + tracksOf(a.id).length, 0);
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
-  <div class="ahead">${coverHTML(tchCv(n, als))}<div><h2>${esc(n)}</h2><p class="note">${als.length} ${esc(t('folders'))} · ${nc} ${esc(t('clips'))}</p>${als[0] && als[0].cr && als.every(x => x.cr === als[0].cr) ? `<p class="note cr">${esc(als[0].cr)}</p>` : ''}</div></div>
-  ${nc ? `<div class="tools"><button class="btn pri" id="tP">${IC.play} ${esc(t('playAll'))}</button></div>` : ''}
+  <div class="shead">${tchCv(n, als).cover ? coverHTML(tchCv(n, als)) : ''}<div class="sh-t"><h2>${esc(n)}</h2><p class="note">${esc(foldN(als))} · ${nc} ${esc(t('clips'))}</p></div>${nc ? `<button class="playbig" id="tP" aria-label="${esc(t('playAll'))}">${IC.play}</button>` : ''}</div>
+  ${als[0] && als[0].cr && als.every(x => x.cr === als[0].cr) ? `<p class="note cr shcr">${esc(als[0].cr)}</p>` : ''}
   ${owner ? `<div class="tools"><button class="btn pri" id="tU">${IC.upl} ${esc(t('upAudio'))}</button><button class="btn" id="tF">${esc(t('newFolder'))}</button><button class="btn" id="tE">${IC.edit} ${esc(t('editTeacher'))}</button></div>` : ''}
   <div style="padding:4px 16px 0">${als.length ? alGrid(als) : `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
  hydrate(pg);
@@ -1414,16 +1424,17 @@ function rAlbumPage(id, kind) {
  else {
   const a = albumOf(id); if (!a) { closeTop(); dropEntry(); return; }
   title = a.t; list = tracksOf(id);
-  head = `<div class="ahead">${coverHTML(a)}<div><h2>${esc(a.t)}</h2><p>${esc(a.a || '')}</p><p class="note">${list.length} ${esc(t('clips'))}</p>${a.cr ? `<p class="note cr">${esc(a.cr)}</p>` : ''}</div></div>
-   <div class="tools">${list.length ? `<button class="btn pri" id="pA">${IC.play} ${esc(t('playAll'))}</button>` : ''}
-   ${list.some(x => tsrc(x) && !DL.has(tsrc(x))) ? `<button class="btn" id="dA">${IC.dl} ${esc(t('download'))}</button>` : ''}<button class="btn" id="sA">${IC.share} ${esc(t('shareIt'))}</button>
-   ${owner ? `<button class="btn" id="tA">＋ ${esc(t('addTracks'))}</button><button class="btn" id="eA">${IC.edit} ${esc(t('edit'))} / ${esc(t('changeCover'))}</button><button class="btn red" id="xA">${IC.del} ${esc(t('del'))}</button>` : ''}</div>`;
+  head = `<div class="ahero"${a.cover ? '' : ` style="--h:${a.h != null ? a.h : COVH[hue(a.id) % COVH.length]}"`}>${coverHTML(a)}<h2>${esc(a.t)}</h2>${a.a ? `<p>${esc(a.a)}</p>` : ''}<p class="note">${list.length} ${esc(t('clips'))}</p></div>
+   <div class="abar">${list.some(x => tsrc(x) && !DL.has(tsrc(x))) ? `<button class="ib" id="dA" aria-label="${esc(t('download'))}" title="${esc(t('download'))}">${IC.dl}</button>` : ''}<button class="ib" id="sA" aria-label="${esc(t('shareIt'))}" title="${esc(t('shareIt'))}">${IC.share}</button><span class="sp"></span>
+   ${list.length > 1 ? `<button class="ib" id="hA" aria-label="shuffle" title="shuffle">${IC.shuf}</button>` : ''}${list.length ? `<button class="playbig" id="pA" aria-label="${esc(t('playAll'))}">${IC.play}</button>` : ''}</div>
+   ${a.cr ? `<p class="note cr shcr">${esc(a.cr)}</p>` : ''}
+   <div class="tools">${owner ? `<button class="btn" id="tA">＋ ${esc(t('addTracks'))}</button><button class="btn" id="eA">${IC.edit} ${esc(t('edit'))} / ${esc(t('changeCover'))}</button><button class="btn red" id="xA">${IC.del} ${esc(t('del'))}</button>` : ''}</div>`;
  }
  const cur = Q[qi];
  const mixed = kind === 'favs' || kind === 'dls';
  if (mixed) head = bks.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kBooks'))} · ${bks.length}</div><div class="grid au">${bks.map(b => `<button class="bk" data-b="${esc(b.id)}"><div class="cw">${pdfCov(b)}<span class="mp3">${IC.bkb}</span></div><div class="t">${esc(b.t)}</div></button>`).join('')}</div></div>` + (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '') : (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '');
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header>${head}<div style="padding:0 16px">` +
-  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
+  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
    <button class="ib ${favs.has(x.id) ? 'fav' : ''}" data-fv="${esc(x.id)}">${favs.has(x.id) ? IC.heart : IC.heartO}</button>
    ${tsrc(x) ? dlBtnHTML(x) : ''}
    ${owner && kind === 'album' ? `<button class="ib" data-tm="${esc(x.id)}">${IC.more}</button>` : ''}</div>`).join('')
@@ -1440,6 +1451,7 @@ function rAlbumPage(id, kind) {
  });
  pg.querySelectorAll('[data-tm]').forEach(x => x.onclick = () => trackMenu(x.dataset.tm));
  const pA = pg.querySelector('#pA'); if (pA) pA.onclick = () => playQueue(list, 0);
+ const hA = pg.querySelector('#hA'); if (hA) hA.onclick = () => playQueue(shuffled(list), 0);
  const dA = pg.querySelector('#dA'); if (dA) dA.onclick = async () => {
   const need = list.filter(x => tsrc(x) && !DL.has(tsrc(x))); if (!need.length) return;
   const mb = need.reduce((a, x) => a + (x.sz || 0), 0);
