@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-31';
+const VER = '2026.12.17-32';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -879,7 +879,7 @@ function rTeacher() {
  if (!als.length && !owner) { closeTop(); dropEntry(); return; }
  const nc = als.reduce((s, a) => s + tracksOf(a.id).length, 0);
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
-  <div class="ahead">${coverHTML(tchCv(n, als))}<div><h2>${esc(n)}</h2><p class="note">${als.length} ${esc(t('folders'))} · ${nc} ${esc(t('clips'))}</p></div></div>
+  <div class="ahead">${coverHTML(tchCv(n, als))}<div><h2>${esc(n)}</h2><p class="note">${als.length} ${esc(t('folders'))} · ${nc} ${esc(t('clips'))}</p>${als[0] && als[0].cr && als.every(x => x.cr === als[0].cr) ? `<p class="note cr">${esc(als[0].cr)}</p>` : ''}</div></div>
   ${nc ? `<div class="tools"><button class="btn pri" id="tP">${IC.play} ${esc(t('playAll'))}</button></div>` : ''}
   ${owner ? `<div class="tools"><button class="btn pri" id="tU">${IC.upl} ${esc(t('upAudio'))}</button><button class="btn" id="tF">${esc(t('newFolder'))}</button><button class="btn" id="tE">${IC.edit} ${esc(t('editTeacher'))}</button></div>` : ''}
   <div style="padding:4px 16px 0">${als.length ? alGrid(als) : `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
@@ -1414,7 +1414,7 @@ function rAlbumPage(id, kind) {
  else {
   const a = albumOf(id); if (!a) { closeTop(); dropEntry(); return; }
   title = a.t; list = tracksOf(id);
-  head = `<div class="ahead">${coverHTML(a)}<div><h2>${esc(a.t)}</h2><p>${esc(a.a || '')}</p><p class="note">${list.length} ${esc(t('clips'))}</p></div></div>
+  head = `<div class="ahead">${coverHTML(a)}<div><h2>${esc(a.t)}</h2><p>${esc(a.a || '')}</p><p class="note">${list.length} ${esc(t('clips'))}</p>${a.cr ? `<p class="note cr">${esc(a.cr)}</p>` : ''}</div></div>
    <div class="tools">${list.length ? `<button class="btn pri" id="pA">${IC.play} ${esc(t('playAll'))}</button>` : ''}
    ${list.some(x => tsrc(x) && !DL.has(tsrc(x))) ? `<button class="btn" id="dA">${IC.dl} ${esc(t('download'))}</button>` : ''}<button class="btn" id="sA">${IC.share} ${esc(t('shareIt'))}</button>
    ${owner ? `<button class="btn" id="tA">＋ ${esc(t('addTracks'))}</button><button class="btn" id="eA">${IC.edit} ${esc(t('edit'))} / ${esc(t('changeCover'))}</button><button class="btn red" id="xA">${IC.del} ${esc(t('del'))}</button>` : ''}</div>`;
