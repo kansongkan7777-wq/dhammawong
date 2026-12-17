@@ -558,6 +558,11 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .trk .n svg{width:16px;height:16px;fill:var(--gold);vertical-align:middle}
 .trk .tt b{font-size:16.5px}
 .tools:not(:has(*)){display:none}
+.tiles.t3{grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles.t3 .tile:not(.span){min-height:122px;padding:12px 6px;border-radius:18px}
+.tiles.t3 .tile:not(.span) .ti{width:46px;height:46px}.tiles.t3 .tile:not(.span) .ti svg{width:25px;height:25px}
+.tiles.t3 .tile:not(.span) b{font-size:16.5px;line-height:1.3}
+.tiles.t3 .tile:not(.span) small{font-size:13px}
 </style>
 </head>
 <body>
