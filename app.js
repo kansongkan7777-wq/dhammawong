@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-33';
+const VER = '2026.12.17-34';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -376,7 +376,7 @@ function volOf(x) { const m = /^\s*(เล่ม|ເຫຼັ້ມ|ເຫລັ
 function coverHTML(it, cls = '') {
  if (it.cover) return `<div class="cv pic ${cls}"${+it.cr > .2 && +it.cr < 5 ? ` style="aspect-ratio:${+it.cr}"` : ''}><img class="cvi" data-p="${esc(it.cover)}" alt="" loading="lazy"></div>`;
  const hh = it.h != null ? it.h : COVH[hue(it.id) % COVH.length], v = volOf(it.t);
- if (v) return `<div class="cv auto vol ${cls}" style="--h:${hh}"><span class="vl">${esc(v.lab)}</span><b class="vn">${esc(v.n)}</b><span class="ct">${esc(v.name)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
+ if (v) return `<div class="cv auto vol ${cls}" style="--h:${hh}"><span class="vl">${esc(v.lab)}</span><b class="vnum${v.n.length > 1 ? ' d2' : ''}">${esc(v.n)}</b><span class="ct">${esc(v.name)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
  return `<div class="cv auto ${cls}" style="--h:${hh}"><span class="ct">${esc(it.t)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
 }
 function readFileB64(b) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1] || ''); r.onerror = () => rej(r.error); r.readAsDataURL(b); }); }
