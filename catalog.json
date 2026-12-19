@@ -16292,6 +16292,70 @@
    "file": "files/audio/chk02/mxu1af55wv8114.mp3",
    "n": 14,
    "added": 1797661578281
+  },
+  {
+   "id": "mxu1js1opk7c0",
+   "al": "chk01",
+   "t": "ເກີດ ແກ່ ເຈັບ ຕາຍ - ສາທະຍາຍທັມ ໂດຍ ຊາຄະໂຣ ພິກຂຸ",
+   "file": "files/audio/chk01/mxu1js1opk7c0.mp3",
+   "n": 4,
+   "added": 1797662014908
+  },
+  {
+   "id": "mxu1js1ob2yu1",
+   "al": "chk01",
+   "t": "ສັມປະສາທະນີຍະສູຕ   ຊາຄະໂຣ ພິກຂຸ",
+   "file": "files/audio/chk01/mxu1js1ob2yu1.mp3",
+   "n": 5,
+   "added": 1797662014908
+  },
+  {
+   "id": "mxu1js1o6bmh2",
+   "al": "chk01",
+   "t": "ທັມທີ່ຄວນນ້ອມໃສ່ຕົວ - ສາທະຍາຍທັມ ໂດຍ ຊາຄະໂຣ ພິກຂຸ",
+   "file": "files/audio/chk01/mxu1js1o6bmh2.mp3",
+   "n": 6,
+   "added": 1797662014908
+  },
+  {
+   "id": "mxu1js1o7un33",
+   "al": "chk01",
+   "t": "ທັມເປັນທີ່ຕັ້ງແຫ່ງຄວາມເບົາໃຈ - ສາທະຍາຍທັມ ໂດຍ ຊາຄະໂຣ ພິກຂຸ",
+   "file": "files/audio/chk01/mxu1js1o7un33.mp3",
+   "n": 7,
+   "added": 1797662014908
+  },
+  {
+   "id": "mxu1js1of1k44",
+   "al": "chk01",
+   "t": "ທານ - ສາທະຍາຍທັມ ໂດຍ ຊາຄະໂຣ ພິກຂຸ",
+   "file": "files/audio/chk01/mxu1js1of1k44.mp3",
+   "n": 8,
+   "added": 1797662014908
+  },
+  {
+   "id": "mxu1js1o5juj5",
+   "al": "chk01",
+   "t": "ປັດໄຈຕໍ່ອາຍຸໄຂຂອງມະນຸດ - ສາທະຍາຍທັມ ໂດຍ ຊາຄະໂຣ ພິກຂຸ",
+   "file": "files/audio/chk01/mxu1js1o5juj5.mp3",
+   "n": 9,
+   "added": 1797662014908
+  },
+  {
+   "id": "mxu1js1o9dbg6",
+   "al": "chk01",
+   "t": "ໂລກະວິປັຕຕິສູຕ - ສາທະຍາຍທັມ ໂດຍ ຊາຄະໂຣ ພິກຂຸ",
+   "file": "files/audio/chk01/mxu1js1o9dbg6.mp3",
+   "n": 10,
+   "added": 1797662014908
+  },
+  {
+   "id": "mxu1js1o3d2u7",
+   "al": "chk01",
+   "t": "ຫລັການດຳລົງຊີບເພື່ອປະໂຫຍດສຸຂໃນປັດຈຸບັນ - ສາທະຍາຍທັມ ໂດຍ ຊາຄະໂຣ ພິກຂຸ",
+   "file": "files/audio/chk01/mxu1js1o3d2u7.mp3",
+   "n": 11,
+   "added": 1797662014908
   }
  ],
  "yt": [],
@@ -16307,7 +16371,7 @@
   ],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-19T06:26:18.281Z",
+ "updated": "2026-12-19T06:33:34.908Z",
  "cal": {
   "info": {},
   "dates": {},
