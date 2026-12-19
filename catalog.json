@@ -16177,10 +16177,17 @@
  "yt": [],
  "menu": {
   "news": [],
-  "groups": [],
+  "groups": [
+   {
+    "id": "mxty96fp8qnk",
+    "at": 1797656481493,
+    "t": "ກຸ່ມສົນທະນາ \"ທັມມະວົງສ໌\"",
+    "u": "https://chat.whatsapp.com/HejpPAl6EvkHrjH27EnYwc?s=cl&p=a&iam=2"
+   }
+  ],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-18T05:39:28.463Z",
+ "updated": "2026-12-19T05:01:21.493Z",
  "cal": {
   "info": {},
   "dates": {},
