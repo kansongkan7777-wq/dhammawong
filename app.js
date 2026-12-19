@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-44';
+const VER = '2026.12.17-45';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -574,7 +574,7 @@ function homeClick(e) {
   if (k === 'audio' || k === 'books') return goTab(k);
   if (k === 'favs' || k === 'dls') return openAlbum('', k);
   if (k === 'holy') { const nh = nextHoly(); return nh ? daySheet(nh.date) : openCal('month'); }
-  if (k === 'msg') return (owner || chatUrl()) ? openChat() : linksSheet(C.menu.contact.trim() || !C.menu.groups.length ? 'contact' : 'groups');
+  if (k === 'msg') return linksSheet(C.menu.contact.trim() || !C.menu.groups.length ? 'contact' : 'groups');
   if (k === 'donate') return donIntent();
   if (k === 'lbl') return labelsForm();
   if (k === 'contAll') return contAll();
@@ -737,7 +737,7 @@ function donateForm() {
  };
 }
 // owner renames the home buttons, the donation icon and the side-menu items; saved in the catalog so every viewer sees them (per language)
-const LBL_KEYS = [['home', ['radio', 'hListen', 'hRead', 'hNext', 'mDon']], ['menu', ['mNews', 'mChat', 'mContactOnly', 'mGroupOnly', 'settings']]];
+const LBL_KEYS = [['home', ['radio', 'hListen', 'hRead', 'hNext', 'mDon']], ['menu', ['mNews', 'mContactOnly', 'mGroupOnly', 'settings']]];
 const defLbl = k => (L[lang] && L[lang][k]) || L.lo[k] || k;
 function labelsForm() {
  if (!owner) return;
@@ -1943,7 +1943,7 @@ function menuDrawer() {
  const show = k => owner || k === 'news' || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
  const it = (id, ic, k, sub) => `<button class="dr-it" data-m="${id}">${ic}<span><b>${esc(t(k))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
  const nsub = up && (!nw || (nw.at || 0) < Date.now() - 3 * DAYMS) ? evName(up) + ' · ' + relTxt(up.date) : nw ? nw.t : '';
- const items = [show('news') && it('news', IC.news, 'mNews', nsub), (owner || chatUrl()) && it('chat', IC.msg, 'mChat', t(owner ? 'inbox' : 'chatSub')), show('contact') && it('contact', IC.phone, 'mContactOnly'), show('groups') && it('groups', IC.chat, 'mGroupOnly'), it('set', IC.globe, 'settings', t('language') + ' · ' + t('fontSize') + ' · ' + t('mUpd'))].filter(Boolean);
+ const items = [show('news') && it('news', IC.news, 'mNews', nsub), show('contact') && it('contact', IC.phone, 'mContactOnly'), show('groups') && it('groups', IC.chat, 'mGroupOnly'), it('set', IC.globe, 'settings', t('language') + ' · ' + t('fontSize') + ' · ' + t('mUpd'))].filter(Boolean);
  const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1], td = dOf(todayISO());
  const s = sheet(`<div class="dr-hd"><div class="dr-logo"><img src="icons/logo.png" alt=""></div><b>${esc(nm(C.app.name) || APPNAME[lang])}</b><div class="orn"><i></i>${IC.lotus}<i></i></div><small lang="lo" class="dtag">${TAGLINE.split(' ຊຶ່ງ').map((x, i) => `<span>${esc(i ? 'ຊຶ່ງ' + x : x)}</span>`).join('')}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
   ${items.join('')}<div class="dr-sep"></div>
