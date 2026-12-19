@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.17-45';
+const VER = '2026.12.19-46';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -38,7 +38,7 @@ const L = {
   appName:'ຊື່ແອັບ', nameLo:'ຊື່ພາສາລາວ', nameTh:'ຊື່ພາສາໄທ', storage:'ໄຟລ໌ທີ່ເກັບໃນເຄື່ອງນີ້', clearDl:'ລຶບໄຟລ໌ທີ່ດາວໂຫຼດທັງໝົດ',
   openYt:'ເປີດໃນ YouTube', clips:'ຄລິບ', speed:'ຄວາມໄວ', sleep:'ຕັ້ງເວລາປິດ', min:'ນາທີ', off:'ປິດ', endClip:'ຈົບຄລິບນີ້',
   page:'ໜ້າ', confirmDel:'ລຶບແທ້ບໍ?', tooBig:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB ກະລຸນາບີບໄຟລ໌ ຫຼື ໃສ່ເປັນລິ້ງແທນ', dlFail:'ດາວໂຫຼດບໍ່ໄດ້',
-  loading:'ກຳລັງໂຫຼດ…', openErr:'ເປີດບໍ່ໄດ້ ລອງເຊື່ອມອິນເຕີເນັດ ຫຼື ດາວໂຫຼດເກັບໄວ້ກ່ອນ', up:'ຍ້າຍຂຶ້ນ', down:'ຍ້າຍລົງ',
+  loading:'ກຳລັງໂຫຼດ…', openErr:'ເປີດບໍ່ໄດ້ ລອງເຊື່ອມອິນເຕີເນັດ ຫຼື ດາວໂຫຼດເກັບໄວ້ກ່ອນ', reconn:'ສັນຍານອ່ອນ ກຳລັງຕໍ່ສຽງຄືນ…', up:'ຍ້າຍຂຶ້ນ', down:'ຍ້າຍລົງ',
   catNotEmpty:'ໝວດນີ້ຍັງມີປຶ້ມ ຍ້າຍປຶ້ມອອກກ່ອນ', need:'ກະລຸນາໃສ່', share:'ແບ່ງປັນແອັບ', version:'ເວີຊັນ',
   keySteps:'ວິທີສ້າງກະແຈ (ເຮັດຄັ້ງດຽວ)', keyNote:'ກະແຈເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ຢ່າສົ່ງໃຫ້ໃຜ. ຄົນອື່ນທີ່ເປີດແອັບຈະເຫັນແຕ່ໜ້າເບິ່ງ.',
   linkCantDl:'ລິ້ງນີ້ເກັບໄວ້ໃນເຄື່ອງບໍ່ໄດ້ ຟັງໄດ້ຕອນມີເນັດ', fileBadType:'ໄຟລ໌ນີ້ບໍ່ແມ່ນ', words:'ຕົວອັກສອນ', ofTotal:'ຈາກ',
@@ -79,7 +79,7 @@ const L = {
   appName:'ชื่อแอป', nameLo:'ชื่อภาษาลาว', nameTh:'ชื่อภาษาไทย', storage:'ไฟล์ที่เก็บในเครื่องนี้', clearDl:'ลบไฟล์ที่ดาวน์โหลดทั้งหมด',
   openYt:'เปิดใน YouTube', clips:'คลิป', speed:'ความเร็ว', sleep:'ตั้งเวลาปิด', min:'นาที', off:'ปิด', endClip:'จบคลิปนี้',
   page:'หน้า', confirmDel:'ลบจริงไหม', tooBig:'ไฟล์ใหญ่เกิน '+MAXMB+' MB ลองบีบไฟล์ให้เล็กลง หรือใส่เป็นลิงก์แทน', dlFail:'ดาวน์โหลดไม่ได้',
-  loading:'กำลังโหลด…', openErr:'เปิดไม่ได้ ลองต่ออินเทอร์เน็ต หรือดาวน์โหลดเก็บไว้ก่อน', up:'เลื่อนขึ้น', down:'เลื่อนลง',
+  loading:'กำลังโหลด…', openErr:'เปิดไม่ได้ ลองต่ออินเทอร์เน็ต หรือดาวน์โหลดเก็บไว้ก่อน', reconn:'สัญญาณอ่อน กำลังต่อเสียงใหม่…', up:'เลื่อนขึ้น', down:'เลื่อนลง',
   catNotEmpty:'หมวดนี้ยังมีหนังสือ ย้ายหนังสือออกก่อน', need:'กรุณาใส่', share:'แชร์แอป', version:'เวอร์ชัน',
   keySteps:'วิธีสร้างกุญแจ (ทำครั้งเดียว)', keyNote:'กุญแจเก็บไว้ในเครื่องนี้เท่านั้น อย่าส่งให้ใคร คนอื่นที่เปิดแอปจะเห็นแค่หน้าผู้ชม',
   linkCantDl:'ลิงก์นี้เก็บไว้ในเครื่องไม่ได้ ฟังได้ตอนมีเน็ต', fileBadType:'ไฟล์นี้ไม่ใช่', words:'ตัวอักษร', ofTotal:'จาก',
@@ -120,7 +120,7 @@ const L = {
   appName:'App name', nameLo:'Lao name', nameTh:'Thai name', storage:'Files kept on this phone', clearDl:'Remove all downloaded files',
   openYt:'Open in YouTube', clips:'clips', speed:'Speed', sleep:'Sleep timer', min:'min', off:'Off', endClip:'End of this clip',
   page:'Page', confirmDel:'Delete this?', tooBig:'File is larger than '+MAXMB+' MB. Make it smaller or add it as a link', dlFail:'Could not download',
-  loading:'Loading…', openErr:'Cannot open. Connect to the internet or download it first', up:'Move up', down:'Move down',
+  loading:'Loading…', openErr:'Cannot open. Connect to the internet or download it first', reconn:'Weak signal, reconnecting…', up:'Move up', down:'Move down',
   catNotEmpty:'This category still has books. Move them out first', need:'Please enter', share:'Share app', version:'Version',
   keySteps:'How to make the key (once)', keyNote:'The key stays on this phone only. Do not send it to anyone. Others who open the app only see the viewer page.',
   linkCantDl:'This link cannot be kept on the phone. It plays when online', fileBadType:'This file is not', words:'characters', ofTotal:'of',
@@ -1782,11 +1782,12 @@ async function playQueue(list, i, isRadio) { radio = !!isRadio; Q = list.slice()
 async function loadTrack(play) {
  const tr = Q[qi]; if (!tr) return;
  const src = await srcOf(tsrc(tr));
+ const tok = ++ldTok; rcN = 0; rcAt = 0; clearTimeout(rcT); rcT = 0; rcWait = false;
  au.src = src; au.playbackRate = rate;
  LS.set('lastT', { id: tr.id, ts: Date.now() });
  const p = pos[tr.id];
- au.addEventListener('loadedmetadata', () => { au.playbackRate = rate; if (p && p < au.duration - 5) au.currentTime = p; }, { once: true });
- if (play) au.play().catch(e => { if (!navigator.onLine && !DL.has(tsrc(tr))) toast(t('openErr'), 4000); });
+ au.addEventListener('loadedmetadata', () => { if (tok !== ldTok) return; au.playbackRate = rate; if (p && p < au.duration - 5) au.currentTime = p; }, { once: true });
+ if (play) { want = true; au.play().catch(e => { if (e && e.name === 'AbortError') return; if (!navigator.onLine && !DL.has(tsrc(tr))) toast(t('openErr'), 4000); }); }
  if ('mediaSession' in navigator) {
   const a = albumOf(tr.al);
   const art = [{ src: new URL('icons/app-512.png', location.href).href, sizes: '512x512', type: 'image/png' }];
@@ -1811,9 +1812,46 @@ au.addEventListener('timeupdate', () => {
  updTime();
 });
 au.addEventListener('ended', () => { const tr = Q[qi]; if (tr) { pos[tr.id] = 0; LS.set('pos', pos); } if (sleepEnd) { sleepEnd = false; updPlayer(); return; } if (qi < Q.length - 1) nextT(1); else if (radio) { const l = shuffled(playable()); if (l.length > 1 && l[0].id === tr.id) l.push(l.shift()); if (l.length) { Q = l; qi = 0; loadTrack(true); } else updPlayer(); } else updPlayer(); });
-au.addEventListener('play', () => { au.playbackRate = rate; updPlayer(); });
-au.addEventListener('pause', updPlayer);
-au.addEventListener('error', () => { if (Q[qi]) toast(t('openErr'), 4000); });
+au.addEventListener('play', () => { au.playbackRate = rate; want = true; updPlayer(); });
+au.addEventListener('pause', () => { if (!rcBusy) { want = false; rcWait = false; } updPlayer(); });
+au.addEventListener('error', () => {
+ const tr = Q[qi]; if (!tr) return;
+ const e = au.error, started = au.currentTime > 0 || rcAt > 0 || (pos[tr.id] || 0) > 0;
+ // a dropped connection: load it again from the same spot instead of stopping
+ if (want && /^https?:/.test(tsrc(tr)) && !DL.has(tsrc(tr)) && (started || (e && e.code === 2) || rcN < 2)) { recover(); return; }
+ want = false; toast(t('openErr'), 4000);
+});
+/* weak signal: the talks stream from far away (archive.org), so a stall or a dropped connection
+   used to stop the talk for good. Now the player waits a little, then loads the same talk again
+   from the same spot and goes on, a few times, before it gives up. */
+let want = false, rcN = 0, rcAt = 0, rcT = 0, rcBusy = false, rcWait = false, ldTok = 0, wdLast = -1, wdSince = 0;
+function recover(now) {
+ const tr = Q[qi]; if (!tr || !want) return;
+ if (rcT && !now) return;
+ if (!navigator.onLine) { rcWait = true; return; } // goes on by itself when the internet is back ('online')
+ rcWait = false;
+ if (rcN >= 8) { want = false; toast(t('openErr'), 4000); updPlayer(); return; }
+ const at = Math.max(au.currentTime || 0, rcAt, 0) || pos[tr.id] || 0;
+ rcAt = at; rcN++;
+ toast(t('reconn'), 3000);
+ clearTimeout(rcT);
+ rcT = setTimeout(() => {
+  rcT = 0; if (!want || Q[qi] !== tr) return;
+  const tok = ++ldTok; wdLast = -1; wdSince = Date.now();
+  au.addEventListener('loadedmetadata', () => { if (tok !== ldTok) return; au.playbackRate = rate; if (at && at < au.duration - 1) au.currentTime = at; }, { once: true });
+  rcBusy = true; au.src = tsrc(tr); au.play().catch(() => {}); rcBusy = false;
+ }, now ? 300 : Math.min(1500 * rcN, 8000));
+}
+// every 3 s while a talk should be playing: if the time has not moved for a while, reconnect
+setInterval(() => {
+ const tr = Q[qi];
+ if (!tr || !want || rcWait || au.ended || au.paused || !/^https?:/.test(tsrc(tr)) || DL.has(tsrc(tr))) { wdLast = -1; return; }
+ const c = au.currentTime || 0;
+ if (c !== wdLast) { if (wdLast >= 0 && c > rcAt + 20) rcN = 0; wdLast = c; wdSince = Date.now(); return; }
+ if (Date.now() - wdSince > (c > 0 ? 15000 : 25000)) { wdSince = Date.now(); recover(); }
+}, 3000);
+window.addEventListener('online', () => { if (want && Q[qi] && (rcWait || au.error || au.readyState < 3)) { rcN = 0; recover(true); } });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && want && Q[qi] && (au.error || rcWait)) recover(true); });
 function updTime() {
  const d = au.duration || 0, c = au.currentTime || 0;
  $('#miniBar').style.width = d ? (c / d * 100) + '%' : '0';
