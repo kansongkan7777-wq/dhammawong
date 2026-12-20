@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.19-47';
+const VER = '2026.12.21-48';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -1816,26 +1816,67 @@ function trackMenu(tid) {
 }
 
 /* player */
-const au = new Audio(); au.preload = 'metadata';
+/* v48: two players take turns. The next talk loads in the second one before this one ends, so the
+   talk after it starts at once, also with the screen locked (no gap where the phone thinks nothing plays). */
+let au = new Audio(); au.preload = 'metadata';
+let pre = null, preId = '', preTry = 0, showResume = false;
+const auH = [];
+function auOn(ty, fn) { auH.push([ty, fn]); au.addEventListener(ty, e => { if (e.target === au) fn(e); }); }
+function auWire(a) { auH.forEach(([ty, fn]) => a.addEventListener(ty, e => { if (e.target === au) fn(e); })); }
+function preDrop() { if (pre && preId) { preId = ''; pre.removeAttribute('src'); try { pre.load(); } catch (e) {} } }
+/* when an album ends, go on with the teacher's next album (same order as the teacher's page) */
+function albumAfter() {
+ const tr = Q[qi]; if (!tr || radio || !Q.every(x => x.al === tr.al)) return [];
+ const a = albumOf(tr.al); if (!a || !tName(a)) return [];
+ const als = C.albums.filter(x => tName(x) === tName(a)), i = als.findIndex(x => x.id === a.id);
+ for (let j = i + 1; j < als.length; j++) { const l = tracksOf(als[j].id).filter(x => tsrc(x) && (navigator.onLine || DL.has(tsrc(x)))); if (l.length) return l; }
+ return [];
+}
+function upNext() { if (qi < Q.length - 1) return Q[qi + 1]; const l = albumAfter(); return l[0] || null; }
+async function preloadNext() {
+ const nx = upNext(); if (!nx || preId === nx.id || preTry > 2) return;
+ const id = nx.id; preId = id; preTry++;
+ const src = await srcOf(tsrc(nx)); if (!src || preId !== id) return;
+ if (!pre) { pre = new Audio(); auWire(pre); }
+ pre.preload = 'auto'; pre.src = src; try { pre.load(); } catch (e) {}
+}
+function meta(tr) {
+ if (!('mediaSession' in navigator)) return;
+ const a = albumOf(tr.al);
+ const art = [{ src: new URL('icons/app-512.png', location.href).href, sizes: '512x512', type: 'image/png' }];
+ try { navigator.mediaSession.metadata = new MediaMetadata({ title: tr.t, artist: a ? (a.a || a.t) : '', album: a ? a.t : '', artwork: art }); } catch (e) {}
+}
+function msState(st) { try { if ('mediaSession' in navigator) navigator.mediaSession.playbackState = st; } catch (e) {} }
+function playErr(e, tr) { if (e && e.name === 'AbortError') return; if (e && e.name === 'NotAllowedError') { showResume = true; return; } if (!navigator.onLine && !DL.has(tsrc(tr))) toast(t('openErr'), 4000); }
+/* the next talk is already loaded in the second player: switch to it and play straight away */
+function swapPre() {
+ const tr = Q[qi]; if (!tr || !pre || preId !== tr.id || pre.error || pre.readyState < 2) return false;
+ const old = au; au = pre; pre = old; preId = ''; preTry = 0;
+ ++ldTok; rcN = 0; rcAt = 0; clearTimeout(rcT); rcT = 0; rcWait = false;
+ au.preload = 'metadata'; au.playbackRate = rate;
+ const p = pos[tr.id]; if (p && au.duration && p < au.duration - 5) au.currentTime = p;
+ want = true; au.play().catch(e => playErr(e, tr));
+ old.removeAttribute('src'); try { old.load(); } catch (e) {}
+ LS.set('lastT', { id: tr.id, ts: Date.now() }); meta(tr);
+ updPlayer(); const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
+ return true;
+}
 let Q = [], qi = -1, rate = LS.get('rate', 1), sleepAt = 0, sleepEnd = false, plSheet = null;
 async function playQueue(list, i, isRadio) { radio = !!isRadio; Q = list.slice(); qi = i; await loadTrack(true); }
 async function loadTrack(play) {
  const tr = Q[qi]; if (!tr) return;
  const src = await srcOf(tsrc(tr));
  const tok = ++ldTok; rcN = 0; rcAt = 0; clearTimeout(rcT); rcT = 0; rcWait = false;
+ preDrop(); preTry = 0;
  au.src = src; au.playbackRate = rate;
  LS.set('lastT', { id: tr.id, ts: Date.now() });
  const p = pos[tr.id];
  au.addEventListener('loadedmetadata', () => { if (tok !== ldTok) return; au.playbackRate = rate; if (p && p < au.duration - 5) au.currentTime = p; }, { once: true });
- if (play) { want = true; au.play().catch(e => { if (e && e.name === 'AbortError') return; if (!navigator.onLine && !DL.has(tsrc(tr))) toast(t('openErr'), 4000); }); }
- if ('mediaSession' in navigator) {
-  const a = albumOf(tr.al);
-  const art = [{ src: new URL('icons/app-512.png', location.href).href, sizes: '512x512', type: 'image/png' }];
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: tr.t, artist: a ? (a.a || a.t) : '', album: a ? a.t : '', artwork: art }); } catch (e) {}
- }
+ if (play) { want = true; au.play().catch(e => playErr(e, tr)); }
+ meta(tr);
  updPlayer(); const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
 }
-function nextT(d) { if (qi + d >= 0 && qi + d < Q.length) { qi += d; loadTrack(true); } }
+function nextT(d) { if (qi + d >= 0 && qi + d < Q.length) { qi += d; if (!(d === 1 && swapPre())) loadTrack(true); } }
 if ('mediaSession' in navigator) {
  const ms = navigator.mediaSession;
  try {
@@ -1846,15 +1887,17 @@ if ('mediaSession' in navigator) {
  } catch (e) {}
 }
 let lastSave = 0;
-au.addEventListener('timeupdate', () => {
- const tr = Q[qi]; if (tr && Date.now() - lastSave > 4000) { lastSave = Date.now(); pos[tr.id] = au.currentTime; LS.set('pos', pos); }
+auOn('timeupdate', () => {
+ const tr = Q[qi]; if (tr && Date.now() - lastSave > 4000) { lastSave = Date.now(); pos[tr.id] = au.currentTime; LS.set('pos', pos);
+  try { if ('mediaSession' in navigator && navigator.mediaSession.setPositionState && isFinite(au.duration) && au.duration > 0) navigator.mediaSession.setPositionState({ duration: au.duration, playbackRate: au.playbackRate || 1, position: Math.min(au.currentTime, au.duration) }); } catch (e) {} }
+ if (tr && want && !sleepEnd && isFinite(au.duration) && au.duration - au.currentTime < 90) preloadNext();
  if (sleepAt && Date.now() > sleepAt) { au.pause(); sleepAt = 0; }
  updTime();
 });
-au.addEventListener('ended', () => { const tr = Q[qi]; if (tr) { pos[tr.id] = 0; LS.set('pos', pos); } if (sleepEnd) { sleepEnd = false; updPlayer(); return; } if (qi < Q.length - 1) nextT(1); else if (radio) { const l = shuffled(playable()); if (l.length > 1 && l[0].id === tr.id) l.push(l.shift()); if (l.length) { Q = l; qi = 0; loadTrack(true); } else updPlayer(); } else updPlayer(); });
-au.addEventListener('play', () => { au.playbackRate = rate; want = true; updPlayer(); });
-au.addEventListener('pause', () => { if (!rcBusy) { want = false; rcWait = false; } updPlayer(); });
-au.addEventListener('error', () => {
+auOn('ended', () => { const tr = Q[qi]; if (tr) { pos[tr.id] = 0; LS.set('pos', pos); } if (sleepEnd) { sleepEnd = false; msState('paused'); updPlayer(); return; } if (qi >= Q.length - 1 && !radio) { const more = albumAfter(); if (more.length) Q = Q.concat(more); } if (qi < Q.length - 1) nextT(1); else if (radio) { const l = shuffled(playable()); if (l.length > 1 && l[0].id === tr.id) l.push(l.shift()); if (l.length) { Q = l; qi = 0; loadTrack(true); } else updPlayer(); } else updPlayer(); });
+auOn('play', () => { au.playbackRate = rate; want = true; showResume = false; msState('playing'); updPlayer(); });
+auOn('pause', () => { if (!rcBusy) { want = false; rcWait = false; } if (!au.ended) msState('paused'); updPlayer(); });
+auOn('error', () => {
  const tr = Q[qi]; if (!tr) return;
  const e = au.error, started = au.currentTime > 0 || rcAt > 0 || (pos[tr.id] || 0) > 0;
  // a dropped connection: load it again from the same spot instead of stopping
@@ -1891,7 +1934,7 @@ setInterval(() => {
  if (Date.now() - wdSince > (c > 0 ? 15000 : 25000)) { wdSince = Date.now(); recover(); }
 }, 3000);
 window.addEventListener('online', () => { if (want && Q[qi] && (rcWait || au.error || au.readyState < 3)) { rcN = 0; recover(true); } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && want && Q[qi] && (au.error || rcWait)) recover(true); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && want && Q[qi] && (au.error || rcWait)) recover(true); else if (!document.hidden && showResume && Q[qi] && au.paused) { showResume = false; au.play().catch(() => {}); } });
 function updTime() {
  const d = au.duration || 0, c = au.currentTime || 0;
  $('#miniBar').style.width = d ? (c / d * 100) + '%' : '0';
