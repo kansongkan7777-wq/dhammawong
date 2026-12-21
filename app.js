@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.21-48';
+const VER = '2026.12.21-49';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -1823,7 +1823,7 @@ let pre = null, preId = '', preTry = 0, showResume = false;
 const auH = [];
 function auOn(ty, fn) { auH.push([ty, fn]); au.addEventListener(ty, e => { if (e.target === au) fn(e); }); }
 function auWire(a) { auH.forEach(([ty, fn]) => a.addEventListener(ty, e => { if (e.target === au) fn(e); })); }
-function preDrop() { if (pre && preId) { preId = ''; pre.removeAttribute('src'); try { pre.load(); } catch (e) {} } }
+function preDrop() { if (pre && preId) { preId = ''; pre.muted = false; pre.removeAttribute('src'); try { pre.load(); } catch (e) {} } }
 /* when an album ends, go on with the teacher's next album (same order as the teacher's page) */
 function albumAfter() {
  const tr = Q[qi]; if (!tr || radio || !Q.every(x => x.al === tr.al)) return [];
@@ -1832,11 +1832,55 @@ function albumAfter() {
  for (let j = i + 1; j < als.length; j++) { const l = tracksOf(als[j].id).filter(x => tsrc(x) && (navigator.onLine || DL.has(tsrc(x)))); if (l.length) return l; }
  return [];
 }
+/* v49: with the screen off for a long time, the phone cuts the internet now and then, so a streamed talk stutters.
+   While the screen is off, the app keeps the whole talk (and the next one) in the phone's memory for a while,
+   then hands over to that copy without a break. Nothing is added to Downloads; it is let go when the talk changes. */
+const HELD = new Map(); let holdBusy = '';
+const heldSrc = async tr => HELD.get(tr.id) || await srcOf(tsrc(tr));
+function trimHeld() {
+ const keep = new Set([Q[qi] && Q[qi].id, (upNext() || {}).id]);
+ for (const [id, u] of HELD) if (!keep.has(id)) { HELD.delete(id); setTimeout(() => URL.revokeObjectURL(u), 5000); }
+}
+async function holdAhead() {
+ if (!document.hidden || !want || holdBusy || !Q[qi]) return;
+ trimHeld();
+ const tr = [Q[qi], upNext()].find(x => x && /^https?:/.test(tsrc(x)) && !DL.has(tsrc(x)) && !HELD.has(x.id) && !((x.sz || 0) > 200e6));
+ if (!tr) { handOver(); return; }
+ holdBusy = tr.id;
+ try { const r = await fetch(tsrc(tr)); if (!r.ok) throw new Error(r.status); const b = await r.blob(); if (b.size) HELD.set(tr.id, URL.createObjectURL(b)); }
+ catch (e) {} finally { holdBusy = ''; }
+ trimHeld(); handOver();
+ if (HELD.has(tr.id)) holdAhead();
+}
+/* switch the talk now playing over to the copy in memory, at the same spot: the copy starts silent, lines up, then takes over */
+function handOver() {
+ const tr = Q[qi], u = tr && HELD.get(tr.id);
+ if (!u || !want || au.paused || au.src === u || preId) return;
+ if (!isFinite(au.duration) || au.duration - au.currentTime < 120) return;
+ if (!pre) { pre = new Audio(); auWire(pre); }
+ const p = pre, ok = () => preId === '#hold' && Q[qi] === tr && want && !au.paused;
+ preId = '#hold'; p.preload = 'auto'; p.muted = true; p.src = u;
+ p.addEventListener('canplay', () => {
+  if (!ok()) { if (preId === '#hold') { p.muted = false; preDrop(); } return; }
+  p.playbackRate = rate; p.currentTime = au.currentTime + 0.3;
+  p.play().then(() => {
+   if (!ok()) { p.pause(); p.muted = false; if (preId === '#hold') preDrop(); return; }
+   p.addEventListener('seeked', () => {
+    if (!ok()) { p.pause(); p.muted = false; if (preId === '#hold') preDrop(); return; }
+    const old = au; au = p; pre = old; preId = '';
+    ++ldTok; rcN = 0; rcAt = 0; clearTimeout(rcT); rcT = 0; rcWait = false;
+    au.muted = false; old.removeAttribute('src'); try { old.load(); } catch (e) {}
+    updPlayer();
+   }, { once: true });
+   p.currentTime = au.currentTime + 0.05;
+  }).catch(() => { p.muted = false; if (preId === '#hold') preDrop(); });
+ }, { once: true });
+}
 function upNext() { if (qi < Q.length - 1) return Q[qi + 1]; const l = albumAfter(); return l[0] || null; }
 async function preloadNext() {
  const nx = upNext(); if (!nx || preId === nx.id || preTry > 2) return;
  const id = nx.id; preId = id; preTry++;
- const src = await srcOf(tsrc(nx)); if (!src || preId !== id) return;
+ const src = await heldSrc(nx); if (!src || preId !== id) return;
  if (!pre) { pre = new Audio(); auWire(pre); }
  pre.preload = 'auto'; pre.src = src; try { pre.load(); } catch (e) {}
 }
@@ -1865,7 +1909,7 @@ let Q = [], qi = -1, rate = LS.get('rate', 1), sleepAt = 0, sleepEnd = false, pl
 async function playQueue(list, i, isRadio) { radio = !!isRadio; Q = list.slice(); qi = i; await loadTrack(true); }
 async function loadTrack(play) {
  const tr = Q[qi]; if (!tr) return;
- const src = await srcOf(tsrc(tr));
+ const src = await heldSrc(tr);
  const tok = ++ldTok; rcN = 0; rcAt = 0; clearTimeout(rcT); rcT = 0; rcWait = false;
  preDrop(); preTry = 0;
  au.src = src; au.playbackRate = rate;
@@ -1895,7 +1939,7 @@ auOn('timeupdate', () => {
  updTime();
 });
 auOn('ended', () => { const tr = Q[qi]; if (tr) { pos[tr.id] = 0; LS.set('pos', pos); } if (sleepEnd) { sleepEnd = false; msState('paused'); updPlayer(); return; } if (qi >= Q.length - 1 && !radio) { const more = albumAfter(); if (more.length) Q = Q.concat(more); } if (qi < Q.length - 1) nextT(1); else if (radio) { const l = shuffled(playable()); if (l.length > 1 && l[0].id === tr.id) l.push(l.shift()); if (l.length) { Q = l; qi = 0; loadTrack(true); } else updPlayer(); } else updPlayer(); });
-auOn('play', () => { au.playbackRate = rate; want = true; showResume = false; msState('playing'); updPlayer(); });
+auOn('play', () => { au.playbackRate = rate; want = true; showResume = false; msState('playing'); updPlayer(); holdAhead(); });
 auOn('pause', () => { if (!rcBusy) { want = false; rcWait = false; } if (!au.ended) msState('paused'); updPlayer(); });
 auOn('error', () => {
  const tr = Q[qi]; if (!tr) return;
@@ -1927,14 +1971,15 @@ function recover(now) {
 }
 // every 3 s while a talk should be playing: if the time has not moved for a while, reconnect
 setInterval(() => {
+ holdAhead();
  const tr = Q[qi];
  if (!tr || !want || rcWait || au.ended || au.paused || !/^https?:/.test(tsrc(tr)) || DL.has(tsrc(tr))) { wdLast = -1; return; }
  const c = au.currentTime || 0;
  if (c !== wdLast) { if (wdLast >= 0 && c > rcAt + 20) rcN = 0; wdLast = c; wdSince = Date.now(); return; }
  if (Date.now() - wdSince > (c > 0 ? 15000 : 25000)) { wdSince = Date.now(); recover(); }
 }, 3000);
-window.addEventListener('online', () => { if (want && Q[qi] && (rcWait || au.error || au.readyState < 3)) { rcN = 0; recover(true); } });
-document.addEventListener('visibilitychange', () => { if (!document.hidden && want && Q[qi] && (au.error || rcWait)) recover(true); else if (!document.hidden && showResume && Q[qi] && au.paused) { showResume = false; au.play().catch(() => {}); } });
+window.addEventListener('online', () => { holdAhead(); if (want && Q[qi] && (rcWait || au.error || au.readyState < 3)) { rcN = 0; recover(true); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) holdAhead(); if (!document.hidden && want && Q[qi] && (au.error || rcWait)) recover(true); else if (!document.hidden && showResume && Q[qi] && au.paused) { showResume = false; au.play().catch(() => {}); } });
 function updTime() {
  const d = au.duration || 0, c = au.currentTime || 0;
  $('#miniBar').style.width = d ? (c / d * 100) + '%' : '0';
