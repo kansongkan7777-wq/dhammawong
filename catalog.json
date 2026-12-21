@@ -16371,35 +16371,14 @@
   ],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-19T06:33:34.908Z",
+ "updated": "2026-12-21T05:32:21.895Z",
  "cal": {
   "info": {},
   "dates": {},
   "extra": []
  },
  "chat": {},
- "donate": {
-  "acc": [
-   {
-    "id": "mxopmjox2zxz",
-    "cur": "ກີບ (LAK)",
-    "no": "018120001443240001",
-    "qr": "files/donate/qr-mxpqd0y9crqw.jpg"
-   },
-   {
-    "id": "mxoportfu1st",
-    "cur": "ບາດ (THB)",
-    "no": "018120200363089001",
-    "qr": "files/donate/qr-mxpqd0y968cb.jpg"
-   },
-   {
-    "id": "mxoportp7p10",
-    "cur": "ໂດລາ (USD)",
-    "no": "0181237044183",
-    "qr": "files/donate/qr-mxpqd0y9vbjo.jpg"
-   }
-  ]
- },
+ "donate": {},
  "teachers": {
   "ພຣະມະຫາ ແສງຄຳ ສິຣິທັມໂມ": {
    "cover": "files/covers/tmxrrgfyjtenn-mxrrgfyj.jpg"
