@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.22-60';
+const VER = '2026.12.22-61';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -543,8 +543,8 @@ function nextHoly() {
  if (up && (!ph || up.date <= ph.date)) return up; return ph;
 }
 const playable = () => C.tracks.filter(x => (x.file || x.url) && (navigator.onLine || DL.has(tsrc(x))));
-/* the radio keeps to one language: the audio language picked on the Audio tab, or the app's language until one is picked */
-const radioLang = () => { if (LS.get('auLang', '')) return auSel; return C.albums.some(a => albLang(a) === lang) ? lang : auSel; };
+/* the radio keeps to the language the listener chose for the app (English, which has no talks yet, uses the Audio tab's language) */
+const radioLang = () => C.albums.some(a => albLang(a) === lang) ? lang : auSel;
 const radioList = () => { const rl = radioLang(), al = new Map(C.albums.map(a => [a.id, a])); return playable().filter(x => { const a = al.get(x.al); return a && albLang(a) === rl; }); };
 function shuffled(l) { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }
 async function radioToggle() {
