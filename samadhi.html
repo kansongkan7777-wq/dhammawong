@@ -205,7 +205,7 @@ h3{font-size:22px;margin:0 0 10px;color:var(--gold)}
   <div class="times" id="times" role="group"></div>
   <button class="go" id="go"><span data-t="start">ເລີ່ມ</span></button>
   <p class="bgl" data-t="bgQ"></p><div class="bgs" id="bgs"></div>
-  <div class="opt"><button id="snd" aria-pressed="true"><i></i><span data-t="sound">ສຽງນຳຫາຍໃຈ</span></button></div>
+  
   </div>
 
   <div class="view" id="vBreath">
@@ -323,7 +323,6 @@ function paint(){
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
   $('lgLo').setAttribute('aria-pressed',lang==='lo');$('lgTh').setAttribute('aria-pressed',lang==='th');
   $('times').innerHTML=MINS.map(m=>`<button data-m="${m}" aria-pressed="${m===mins}"><b>${m}</b><small>${t('min')}</small></button>`).join('');
-  $('snd').setAttribute('aria-pressed',snd);
   stats();
 }
 function stats(){
@@ -422,7 +421,7 @@ $('pname').addEventListener('keydown',e=>{if(e.key==='Enter')$('padd').click()})
 let ac=null;
 function ctx(){try{if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}return ac}
 function bell(at){const a=ac;if(!a)return;const t0=a.currentTime+(at||0);[[1,.5,7],[2.01,.22,4],[2.98,.12,3],[4.07,.06,2]].forEach(([r,g,d])=>{const o=a.createOscillator(),v=a.createGain();o.frequency.value=262*r;o.type='sine';v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g*.6,t0+.01);v.gain.exponentialRampToValueAtTime(.0001,t0+d);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+d+.1)})}
-function breathTone(up,dur){const a=ac;if(!a||!snd)return;const t0=a.currentTime,o=a.createOscillator(),v=a.createGain();o.type='sine';o.frequency.setValueAtTime(up?196:262,t0);o.frequency.linearRampToValueAtTime(up?262:196,t0+dur);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(.06,t0+.6);v.gain.linearRampToValueAtTime(.05,t0+dur-.6);v.gain.linearRampToValueAtTime(0,t0+dur);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+function breathTone(up,dur){return;const a=ac;const t0=a.currentTime,o=a.createOscillator(),v=a.createGain();o.type='sine';o.frequency.setValueAtTime(up?196:262,t0);o.frequency.linearRampToValueAtTime(up?262:196,t0+dur);v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(.06,t0+.6);v.gain.linearRampToValueAtTime(.05,t0+dur-.6);v.gain.linearRampToValueAtTime(0,t0+dur);o.connect(v).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
 const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let lock=null;
 async function wake(on){try{if(on&&navigator.wakeLock)lock=await navigator.wakeLock.request('screen');else if(!on&&lock){await lock.release();lock=null}}catch(e){}}
@@ -463,7 +462,7 @@ $('times').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 $('go').onclick=begin;$('again').onclick=begin;
 $('back').onclick=()=>{$('done').classList.remove('on');show('')};
 $('stop').onclick=()=>{if(run)finish((Date.now()-run.start)/1000)};
-$('snd').onclick=()=>{snd=!snd;db.snd=snd;save();paint()};
+
 $('lgLo').onclick=()=>{lang='lo';db.lang=lang;save();paint()};
 $('lgTh').onclick=()=>{lang='th';db.lang=lang;save();paint()};
 $('reset').onclick=()=>$('ask').classList.add('on');
