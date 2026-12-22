@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.22-56';
+const VER = '2026.12.22-57';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -228,6 +228,8 @@ let C = null;
 const t = k => { const o = C && C.labels && C.labels[lang]; return (o && typeof o[k] === 'string' && o[k]) || (L[lang] && L[lang][k]) || L.lo[k] || k; }; // owner's own names for buttons come first
 const LANGS = [['lo', 'ພາສາລາວ', 'ລາວ'], ['th', 'ภาษาไทย', 'ไทย'], ['en', 'English', 'EN']];
 const nm = o => !o ? '' : typeof o === 'string' ? o : (o[lang] || o.lo || o.th || '');
+/* a count with its word; English says 1 item, 2 items */
+const pl = (n, k) => { const w = t(k); return n + ' ' + (lang === 'en' && String(n) === '1' ? w.replace(/s$/, '') : w); };
 const appNm = () => { const n = C && C.app && C.app.name; return (n && typeof n === 'object' ? n[lang] : typeof n === 'string' ? n : '') || APPNAME[lang]; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
@@ -552,7 +554,7 @@ function rHome() {
  const cont = cb.length ? `<div class="secT">${esc(t('contHead'))}</div>` +
   (cb.length ? `<div class="cr-h"><b>${esc(t('cont'))}</b>${allCb.length > 3 ? `<button class="lnk" data-h="contAll">${esc(t('seeAll'))} (${allCb.length}) ${IC.chev}</button>` : ''}</div><div class="grid hcont">${cb.map(contCard).join('')}</div>` : '') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
-  <div class="tiles">${tile('favs', IC.heart, 'favs', favCount() ? favCount() + ' ' + t('items') : '')}${tile('dls', IC.dl, 'downloads', dlCount() ? dlCount() + ' ' + t('items') : '')}
+  <div class="tiles">${tile('favs', IC.heart, 'favs', favCount() ? pl(favCount(), 'items') : '')}${tile('dls', IC.dl, 'downloads', dlCount() ? pl(dlCount(), 'items') : '')}
   ${tile('holy', IC.buddha, 'hNext', nh ? evName(nh) + ' · ' + relTxt(nh.date) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
  hydrate(b); updRadio();
 }
@@ -565,7 +567,7 @@ function searchAllHTML(q) {
  const ys = C.yt.filter(y => m(y.t || y.url)).slice(0, 20);
  const card = b => `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${bkFavHTML(b)}<div class="t">${esc(b.t)}</div>${bkDlHTML(b)}</button>`;
  const h = sec('books', bs.length ? `<div class="grid">${bs.map(card).join('')}</div>` : '') +
-  sec('sTeachers', ts.map(([n, als]) => `<button class="alb tch" data-tc="${esc(n)}">${coverHTML(tchIt(n), 'sm')}<span class="tt"><b>${esc(n)}</b><small>${als.length} ${esc(t('folders'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('')) +
+  sec('sTeachers', ts.map(([n, als]) => `<button class="alb tch" data-tc="${esc(n)}">${coverHTML(tchIt(n), 'sm')}<span class="tt"><b>${esc(n)}</b><small>${esc(pl(als.length, 'folders'))}</small></span><span class="chev">${IC.chev}</span></button>`).join('')) +
   sec('sFolders', as.map(albRow).join('')) +
   sec('sClips', tr.map(x => `<button class="row" data-st="${esc(x.id)}"><span class="ic">${IC.play}</span><span class="tt"><b>${esc(x.t)}</b><small>${esc((albumOf(x.al) || {}).t || '')}</small></span></button>`).join('')) +
   sec('yt', ys.map(y => `<button class="row" data-y="${esc(y.id)}"><span class="ic">${IC.yt}</span><span class="tt"><b>${esc(y.t || y.url)}</b></span></button>`).join(''));
@@ -819,14 +821,14 @@ function shelfHTML(bs) {
  bs = bs.slice().sort((a, b) => (a.vol || 0) - (b.vol || 0));
  const parts = []; for (const b of bs) { const k = b.part || ''; let g = parts.find(x => x[0] === k); if (!g) parts.push(g = [k, []]); g[1].push(b); }
  const card = b => { const pc = progPct(b.id); return `<button class="bk vb" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${bkFavHTML(b)}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${bkDlHTML(b)}</button>`; };
- return parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${xs.length} ${esc(t('vols'))}</small></div>` : '') + `<div class="grid vbg shf">${xs.map(card).join('')}</div>`).join('');
+ return parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${esc(pl(xs.length, 'vols'))}</small></div>` : '') + `<div class="grid vbg shf">${xs.map(card).join('')}</div>`).join('');
 }
 /* book sets (such as the 45 volumes of the Tipitaka): one card on the shelf, a page with its sections and volumes */
 const setBooks = n => C.books.filter(b => b.set === n).sort((a, b) => (a.vol || 0) - (b.vol || 0));
 const setIt = n => ({ id: 'set:' + n, t: n, h: 350 });
 function setCard(n) {
  const bs = setBooks(n), all = bs.length && bs.every(b => b.file && DL.has(b.file));
- return `<button class="bk set" data-set="${esc(n)}">${pdfCov(bs[0] || setIt(n))}<div class="pb e"></div><div class="t">${esc(n)}</div><span class="pg">${bs.length} ${esc(t('vols'))}</span>${all ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`;
+ return `<button class="bk set" data-set="${esc(n)}">${pdfCov(bs[0] || setIt(n))}<div class="pb e"></div><div class="t">${esc(n)}</div><span class="pg">${esc(pl(bs.length, 'vols'))}</span>${all ? `<div class="dl" role="img" aria-label="${esc(t('downloaded'))}">${IC.done}</div>` : ''}</button>`;
 }
 function openSet(n) {
  let pg = $('#setPage');
@@ -842,8 +844,8 @@ function rSet() {
  const card = b => { const pc = progPct(b.id); return `<button class="bk vb" data-b="${esc(b.id)}">${pdfCov(b)}${bkFavHTML(b)}${b.vol ? `<span class="vn">${esc(String(b.vol))}</span>` : ''}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${bkDlHTML(b)}</button>`; };
  const sc = pg.scrollTop;
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
-  <div class="shead"><div class="sh-t"><h2>${esc(n)}</h2><p class="note">${bs.length} ${esc(t('vols'))}${parts.length > 1 ? ' · ' + parts.length + ' ' + esc(t('parts')) : ''}${dn ? ' · ' + dn + ' ' + esc(t('downloaded')) : ''}</p></div></div>
-  <div style="padding:0 16px">${parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${xs.length} ${esc(t('vols'))}</small></div>` : '') + `<div class="grid vbg">${xs.map(card).join('')}</div>`).join('')}</div>`;
+  <div class="shead"><div class="sh-t"><h2>${esc(n)}</h2><p class="note">${esc(pl(bs.length, 'vols'))}${parts.length > 1 ? ' · ' + parts.length + ' ' + esc(t('parts')) : ''}${dn ? ' · ' + dn + ' ' + esc(t('downloaded')) : ''}</p></div></div>
+  <div style="padding:0 16px">${parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${esc(pl(xs.length, 'vols'))}</small></div>` : '') + `<div class="grid vbg">${xs.map(card).join('')}</div>`).join('')}</div>`;
  pg.scrollTop = sc;
  hydrate(pg);
  pg.querySelector('#pgX').onclick = () => history.back();
@@ -882,15 +884,15 @@ const tchCv = (n, als) => { const it = tchIt(n); return it.cover ? it : (als.fin
 /* one cover on the shelf for each teacher; tapping it opens the grid of their albums */
 const auCnt = s => `<span class="cnt">${IC.hpi}${esc(s)}</span>`;
 /* "45 เล่ม" when every folder of a set is a numbered volume, else "3 folders" */
-const foldN = als => als.length + ' ' + (als.length && als.every(a => volOf(a.t)) ? volOf(als[0].t).lab : t('folders'));
-const tcCard = (n, als) => `<button class="bk au st" data-tc="${esc(n)}"><div class="cw">${coverHTML(tchCv(n, als))}</div><div class="t">${esc(n)}</div>${auCnt(foldN(als) + ' · ' + als.reduce((s, a) => s + tracksOf(a.id).length, 0) + ' ' + t('clips'))}</button>`;
+const foldN = als => als.length + ' ' + (als.length && als.every(a => volOf(a.t)) ? volOf(als[0].t).lab : pl(als.length, 'folders').replace(/^\S+ /, ''));
+const tcCard = (n, als) => `<button class="bk au st" data-tc="${esc(n)}"><div class="cw">${coverHTML(tchCv(n, als))}</div><div class="t">${esc(n)}</div>${auCnt(foldN(als) + ' · ' + pl(als.reduce((s, a) => s + tracksOf(a.id).length, 0), 'clips'))}</button>`;
 /* an audio album as a cover in the catalog grid, marked MP3 so it is not taken for a book */
-const alCard = a => { const v = !a.cover && volOf(a.t); return `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a)}</div><div class="t">${esc(v ? v.name : a.t)}</div>${auCnt(tracksOf(a.id).length + ' ' + t('clips'))}</button>`; };
+const alCard = a => { const v = !a.cover && volOf(a.t); return `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a)}</div><div class="t">${esc(v ? v.name : a.t)}</div>${auCnt(pl(tracksOf(a.id).length, 'clips'))}</button>`; };
 const alGrid = als => `<div class="grid au">${als.map(alCard).join('')}</div>`;
 /* a collection page: big covers, 2 to a row, full title and clip count under each */
-const alBig = a => `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a)}</div><div class="t">${esc(a.t)}</div><div class="cn2">${tracksOf(a.id).length.toLocaleString()} ${esc(t('clips'))}</div></button>`;
+const alBig = a => `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a)}</div><div class="t">${esc(a.t)}</div><div class="cn2">${esc(pl(tracksOf(a.id).length.toLocaleString(), 'clips'))}</div></button>`;
 const bigGrid = als => `<div class="grid au big">${als.map(alBig).join('')}</div>`;
-const albRow = a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${IC.folder}${esc(a.t)}</b><small>${tracksOf(a.id).length} ${esc(t('clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
+const albRow = a => `<button class="alb" data-al="${esc(a.id)}">${coverHTML(a, 'sm')}<span class="tt"><b>${IC.folder}${esc(a.t)}</b><small>${esc(pl(tracksOf(a.id).length, 'clips'))}</small></span><span class="chev">${IC.chev}</span></button>`;
 function audioGroups() {
  const tl = teacherList().map(([n, as]) => [n, as.filter(a => albLang(a) === auSel)]).filter(([, as]) => as.length), loose = C.albums.filter(a => !tName(a) && albLang(a) === auSel);
  let h = '';
@@ -909,7 +911,7 @@ function rTeacher() {
  if (!als.length && !owner) { closeTop(); dropEntry(); return; }
  const nc = als.reduce((s, a) => s + tracksOf(a.id).length, 0);
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(n)}</h1></header>
-  <div class="shead"><div class="sh-t"><h2>${esc(n)}</h2><p class="note">${esc(t('kAudio'))} · ${esc(foldN(als))} · ${nc.toLocaleString()} ${esc(t('clips'))}</p></div>${nc ? `<button class="playbig" id="tP" aria-label="${esc(t('playAll'))}">${IC.play}</button>` : ''}</div>
+  <div class="shead"><div class="sh-t"><h2>${esc(n)}</h2><p class="note">${esc(t('kAudio'))} · ${esc(foldN(als))} · ${esc(pl(nc.toLocaleString(), 'clips'))}</p></div>${nc ? `<button class="playbig" id="tP" aria-label="${esc(t('playAll'))}">${IC.play}</button>` : ''}</div>
   ${als[0] && als[0].cr && als.every(x => x.cr === als[0].cr) ? `<p class="note cr shcr">${esc(als[0].cr)}</p>` : ''}
   ${owner ? `<div class="tools"><button class="btn pri" id="tU">${IC.upl} ${esc(t('upAudio'))}</button><button class="btn" id="tF">${esc(t('newFolder'))}</button><button class="btn" id="tE">${IC.edit} ${esc(t('editTeacher'))}</button></div>` : ''}
   <div style="padding:4px 16px 0">${als.length ? bigGrid(als) : `<div class="empty">${esc(t('noAlbums'))}</div>`}</div>`;
@@ -1430,7 +1432,7 @@ let posT; function savePosSoon() { clearTimeout(posT); posT = setTimeout(() => L
 function catsSheet() {
  const s = sheet(`<h2>${esc(t('manageCats'))}</h2><div id="cl"></div><button class="btn pri" id="ca">＋ ${esc(t('addCat'))}</button><button class="btn" id="cc">${esc(t('close'))}</button>`);
  const draw = () => {
-  s.q('#cl').innerHTML = C.cats.map((c, i) => `<div class="trk"><span class="tt"><b>${esc(nm(c.name))}</b><small>${C.books.filter(b => b.cat === c.id).length} ${esc(t('bookN'))}</small></span>
+  s.q('#cl').innerHTML = C.cats.map((c, i) => `<div class="trk"><span class="tt"><b>${esc(nm(c.name))}</b><small>${esc(pl(C.books.filter(b => b.cat === c.id).length, 'bookN'))}</small></span>
    <button class="ib" data-u="${i}" ${i ? '' : 'disabled style="opacity:.3"'}>${IC.up}</button><button class="ib" data-e="${i}">${IC.edit}</button><button class="ib" data-d="${i}" style="color:var(--red)">${IC.del}</button></div>`).join('');
   s.q('#cl').querySelectorAll('[data-e]').forEach(x => x.onclick = () => catForm(C.cats[+x.dataset.e].id, s));
   s.q('#cl').querySelectorAll('[data-u]').forEach(x => x.onclick = async () => { const id = C.cats[+x.dataset.u].id; await save(c => { const i = c.cats.findIndex(y => y.id === id); if (i > 0) c.cats.splice(i - 1, 0, c.cats.splice(i, 1)[0]); }, 'reorder categories'); draw(); });
@@ -1496,7 +1498,7 @@ function rShelf(pg, id, kind) {
   if (g.side === 'b') body = `<div class="grid dlg">${list.map(b => `<button class="bk" data-b="${esc(b.id)}">${pdfCov(b)}${bkFavHTML(b)}<div class="t">${esc(b.t)}</div>${bkDlHTML(b)}</button>`).join('')}</div>`;
   else {
    let last = null;
-   body = `<div class="abar dlbar"><span class="note">${list.length} ${esc(t('clips'))}</span><span class="sp"></span>${list.length > 1 ? `<button class="ib" id="hA" aria-label="shuffle">${IC.shuf}</button>` : ''}<button class="playbig" id="pA" aria-label="${esc(t('playAll'))}">${IC.play}</button></div>` +
+   body = `<div class="abar dlbar"><span class="note">${esc(pl(list.length, 'clips'))}</span><span class="sp"></span>${list.length > 1 ? `<button class="ib" id="hA" aria-label="shuffle">${IC.shuf}</button>` : ''}<button class="playbig" id="pA" aria-label="${esc(t('playAll'))}">${IC.play}</button></div>` +
     list.map((x, i) => { const al = albumOf(x.al), hd = x.al !== last ? `<div class="secT agh">${esc(al ? al.t : '')}</div>` : ''; last = x.al;
      return hd + `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b></button>${fav ? `<button class="ib fav" data-fv="${esc(x.id)}">${IC.heart}</button>` : ''}${tsrc(x) ? dlBtnHTML(x) : ''}</div>`; }).join('');
   }
@@ -1531,7 +1533,7 @@ function rAlbumPage(id, kind) {
  else {
   const a = albumOf(id); if (!a) { closeTop(); dropEntry(); return; }
   title = a.t; list = tracksOf(id);
-  head = `<div class="ahero"${a.cover ? '' : ` style="--h:${a.h != null ? a.h : COVH[hue(a.id) % COVH.length]}"`}>${coverHTML(a)}<h2>${esc(a.t)}</h2>${a.a ? `<p>${esc(a.a)}</p>` : ''}<p class="note">${list.length} ${esc(t('clips'))}</p></div>
+  head = `<div class="ahero"${a.cover ? '' : ` style="--h:${a.h != null ? a.h : COVH[hue(a.id) % COVH.length]}"`}>${coverHTML(a)}<h2>${esc(a.t)}</h2>${a.a ? `<p>${esc(a.a)}</p>` : ''}<p class="note">${esc(pl(list.length, 'clips'))}</p></div>
    <div class="abar">${list.some(x => tsrc(x) && !DL.has(tsrc(x))) ? `<button class="ib" id="dA" aria-label="${esc(t('download'))}" title="${esc(t('download'))}">${IC.dl}</button>` : ''}<button class="ib" id="sA" aria-label="${esc(t('shareIt'))}" title="${esc(t('shareIt'))}">${IC.share}</button><span class="sp"></span>
    ${list.length > 1 ? `<button class="ib" id="hA" aria-label="shuffle" title="shuffle">${IC.shuf}</button>` : ''}${list.length ? `<button class="playbig" id="pA" aria-label="${esc(t('playAll'))}">${IC.play}</button>` : ''}</div>
    ${a.cr ? `<p class="note cr shcr">${esc(a.cr)}</p>` : ''}
@@ -1655,7 +1657,7 @@ function iaImport() {
    for (const [, xs] of got.groups) for (const x of xs) { if (have.has(x.url)) skip++; else n++; }
    if (!n && !skip) { got = null; s.q('#iP').innerHTML = `<div class="note">${esc(t('impNone'))}</div>`; return; }
    s.q('#iP').innerHTML = `<div class="secT">${esc(got.title)}</div><div class="note">${esc(t('impSum').replace('{n}', n).replace('{a}', got.groups.size))}${skip ? ' · ' + esc(t('impSkip').replace('{n}', skip)) : ''}</div>` +
-    [...got.groups].map(([k, xs]) => `<div class="fi"><span>${esc(k)}</span><small>${xs.length} ${esc(t('clips'))}</small></div>`).join('');
+    [...got.groups].map(([k, xs]) => `<div class="fi"><span>${esc(k)}</span><small>${esc(pl(xs.length, 'clips'))}</small></div>`).join('');
    s.q('#ok').textContent = t('impSave'); return;
   }
   const groups = got; done(s);
@@ -1715,7 +1717,7 @@ function iaBooks() {
    for (const [, xs] of got.groups) for (const x of xs) { if (have.has(x.url)) skip++; else n++; }
    if (!n && !skip) { got = null; s.q('#iP').innerHTML = `<div class="note">${esc(t('impBkNone'))}</div>`; return; }
    s.q('#iP').innerHTML = `<div class="secT">${esc(got.title)}</div><div class="note">${esc(t('impBkSum').replace('{n}', n).replace('{a}', got.groups.size))}${skip ? ' · ' + esc(t('impBkSkip').replace('{n}', skip)) : ''}</div>` +
-    [...got.groups].map(([k, xs]) => `<div class="fi"><span>${esc(k || name)}</span><small>${xs.length} ${esc(t('vols'))}</small></div>`).join('');
+    [...got.groups].map(([k, xs]) => `<div class="fi"><span>${esc(k || name)}</span><small>${esc(pl(xs.length, 'vols'))}</small></div>`).join('');
    s.q('#ok').textContent = t('impSave'); return;
   }
   const g = got; done(s);
@@ -1754,7 +1756,7 @@ function audioUpload(tch) {
  sel.onchange = syncA; syncA();
  s.q('#fF').onchange = e => {
   files = [...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
-  s.q('#fFL').textContent = files.length ? files.length + ' ' + t('clips') : t('pickAudio');
+  s.q('#fFL').textContent = files.length ? pl(files.length, 'clips') : t('pickAudio');
   s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(fileTitle(f))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('') + (files.some(f => f.size > MAXMB * 1048576) ? `<div class="note">${esc(t('shrinkA'))}</div>` : '');
  };
  s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
@@ -1791,7 +1793,7 @@ function tracksForm(alId) {
  let files = [];
  s.q('#fF').onchange = e => {
   files = [...e.target.files].sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric: true }));
-  s.q('#fFL').textContent = files.length ? files.length + ' ' + t('clips') : t('pickAudio');
+  s.q('#fFL').textContent = files.length ? pl(files.length, 'clips') : t('pickAudio');
   s.q('#fl').innerHTML = files.map((f, i) => `<div class="fi"><input data-i="${i}" value="${esc(fileTitle(f))}"><small style="color:${f.size > MAXMB * 1048576 ? 'var(--red)' : ''}">${fmtMB(f.size)}</small></div>`).join('') + (files.some(f => f.size > MAXMB * 1048576) ? `<div class="note">${esc(t('shrinkA'))}</div>` : '');
  };
  s.q('#cx').onclick = () => done(s);
