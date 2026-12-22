@@ -686,7 +686,7 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 <script>/* meditation page opens over the app in a frame, so going back to a tab never reloads the app and a running sit keeps going */
 {const a=document.querySelector('nav a.navlink');let f=null;
  const close=()=>{if(!f)return;f.classList.add('hide');a.classList.remove('on');let k='home';try{k=JSON.parse(localStorage.getItem('dw.tab'))||'home'}catch(e){}const b=document.querySelector('nav button[data-tab="'+k+'"]');if(b)b.classList.add('on');document.body.style.overflow=''};
- if(a){a.addEventListener('click',e=>{e.preventDefault();if(!f){f=document.createElement('iframe');f.id='smFrame';f.title='ສະມາທິ';f.setAttribute('allow','screen-wake-lock; autoplay');f.src='samadhi.html';document.body.appendChild(f)}f.classList.remove('hide');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));a.classList.add('on');document.body.style.overflow='hidden'});
+ if(a){a.addEventListener('click',e=>{e.preventDefault();if(!f){f=document.createElement('iframe');f.id='smFrame';f.title=(typeof t==='function'?t('sm'):'ສະມາທິ');f.setAttribute('allow','screen-wake-lock; autoplay');f.src='samadhi.html';document.body.appendChild(f)}f.classList.remove('hide');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));a.classList.add('on');document.body.style.overflow='hidden'});
  document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',close));
  addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='dw-sm-close')close()});}}
 </script>
