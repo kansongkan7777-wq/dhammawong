@@ -124,6 +124,9 @@ nav button.on i{background:linear-gradient(180deg,rgba(231,194,74,.24),rgba(231,
 nav a.navlink{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9d917f;font-size:14px;text-decoration:none;-webkit-tap-highlight-color:transparent}
 nav a.navlink i{width:62px;height:32px;border-radius:16px;display:grid;place-items:center}
 nav a.navlink svg{width:24px;height:24px;fill:currentColor}
+#smFrame{position:fixed;left:0;right:0;top:0;width:100%;height:calc(100% - var(--nav) - env(safe-area-inset-bottom));border:0;z-index:29;background:#17130f;display:block}
+nav a.navlink.on{color:var(--gold2);font-weight:600}
+nav a.navlink.on i{background:linear-gradient(180deg,rgba(231,194,74,.24),rgba(231,194,74,.10));box-shadow:inset 0 0 0 1px rgba(231,194,74,.45),0 0 14px rgba(231,194,74,.18);color:var(--gold2)}
 #mini{position:fixed;left:8px;right:8px;bottom:calc(var(--nav) + env(safe-area-inset-bottom) + 6px);z-index:29;background:var(--s2);border-radius:14px;display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;box-shadow:0 6px 20px #0008}
 #mini .tt{flex:1;min-width:0;text-align:left}
 #mini .tt b{display:block;font-size:14px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -680,5 +683,12 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 <div id="toast" class="hide"></div>
 <div id="busy" class="hide"><div><i></i><span id="busyT"></span></div></div>
 <script src="app.js"></script>
+<script>/* meditation page opens over the app in a frame, so going back to a tab never reloads the app and a running sit keeps going */
+{const a=document.querySelector('nav a.navlink');let f=null;
+ const close=()=>{if(!f)return;f.classList.add('hide');a.classList.remove('on');let k='home';try{k=JSON.parse(localStorage.getItem('dw.tab'))||'home'}catch(e){}const b=document.querySelector('nav button[data-tab="'+k+'"]');if(b)b.classList.add('on');document.body.style.overflow=''};
+ if(a){a.addEventListener('click',e=>{e.preventDefault();if(!f){f=document.createElement('iframe');f.id='smFrame';f.title='ສະມາທິ';f.setAttribute('allow','screen-wake-lock; autoplay');f.src='samadhi.html';document.body.appendChild(f)}f.classList.remove('hide');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('on'));a.classList.add('on');document.body.style.overflow='hidden'});
+ document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',close));
+ addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='dw-sm-close')close()});}}
+</script>
 </body>
 </html>
