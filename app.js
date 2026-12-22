@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.22-57';
+const VER = '2026.12.22-58';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -38,7 +38,7 @@ const L = {
   appName:'ຊື່ແອັບ', nameLo:'ຊື່ພາສາລາວ', nameTh:'ຊື່ພາສາໄທ', storage:'ໄຟລ໌ທີ່ເກັບໃນເຄື່ອງນີ້', clearDl:'ລຶບໄຟລ໌ທີ່ດາວໂຫຼດທັງໝົດ',
   openYt:'ເປີດໃນ YouTube', clips:'ຄລິບ', speed:'ຄວາມໄວ', sleep:'ຕັ້ງເວລາປິດ', min:'ນາທີ', off:'ປິດ', endClip:'ຈົບຄລິບນີ້',
   page:'ໜ້າ', confirmDel:'ລຶບແທ້ບໍ?', tooBig:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB ກະລຸນາບີບໄຟລ໌ ຫຼື ໃສ່ເປັນລິ້ງແທນ', dlFail:'ດາວໂຫຼດບໍ່ໄດ້',
-  loading:'ກຳລັງໂຫຼດ…', openErr:'ເປີດບໍ່ໄດ້ ລອງເຊື່ອມອິນເຕີເນັດ ຫຼື ດາວໂຫຼດເກັບໄວ້ກ່ອນ', reconn:'ສັນຍານອ່ອນ ກຳລັງຕໍ່ສຽງຄືນ…', up:'ຍ້າຍຂຶ້ນ', down:'ຍ້າຍລົງ',
+  loading:'ກຳລັງໂຫຼດ…', dlFirst:'ປຶ້ມຫົວນີ້ ຕ້ອງດາວໂຫຼດກ່ອນ ຈຶ່ງອ່ານໄດ້', dlRead:'ດາວໂຫຼດ ແລ້ວອ່ານ', openErr:'ເປີດບໍ່ໄດ້ ລອງເຊື່ອມອິນເຕີເນັດ ຫຼື ດາວໂຫຼດເກັບໄວ້ກ່ອນ', reconn:'ສັນຍານອ່ອນ ກຳລັງຕໍ່ສຽງຄືນ…', up:'ຍ້າຍຂຶ້ນ', down:'ຍ້າຍລົງ',
   catNotEmpty:'ໝວດນີ້ຍັງມີປຶ້ມ ຍ້າຍປຶ້ມອອກກ່ອນ', need:'ກະລຸນາໃສ່', share:'ແບ່ງປັນແອັບ', version:'ເວີຊັນ',
   keySteps:'ວິທີສ້າງກະແຈ (ເຮັດຄັ້ງດຽວ)', keyNote:'ກະແຈເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ ຢ່າສົ່ງໃຫ້ໃຜ. ຄົນອື່ນທີ່ເປີດແອັບຈະເຫັນແຕ່ໜ້າເບິ່ງ.',
   linkCantDl:'ລິ້ງນີ້ເກັບໄວ້ໃນເຄື່ອງບໍ່ໄດ້ ຟັງໄດ້ຕອນມີເນັດ', fileBadType:'ໄຟລ໌ນີ້ບໍ່ແມ່ນ', words:'ຕົວອັກສອນ', ofTotal:'ຈາກ',
@@ -79,7 +79,7 @@ const L = {
   appName:'ชื่อแอป', nameLo:'ชื่อภาษาลาว', nameTh:'ชื่อภาษาไทย', storage:'ไฟล์ที่เก็บในเครื่องนี้', clearDl:'ลบไฟล์ที่ดาวน์โหลดทั้งหมด',
   openYt:'เปิดใน YouTube', clips:'คลิป', speed:'ความเร็ว', sleep:'ตั้งเวลาปิด', min:'นาที', off:'ปิด', endClip:'จบคลิปนี้',
   page:'หน้า', confirmDel:'ลบจริงไหม', tooBig:'ไฟล์ใหญ่เกิน '+MAXMB+' MB ลองบีบไฟล์ให้เล็กลง หรือใส่เป็นลิงก์แทน', dlFail:'ดาวน์โหลดไม่ได้',
-  loading:'กำลังโหลด…', openErr:'เปิดไม่ได้ ลองต่ออินเทอร์เน็ต หรือดาวน์โหลดเก็บไว้ก่อน', reconn:'สัญญาณอ่อน กำลังต่อเสียงใหม่…', up:'เลื่อนขึ้น', down:'เลื่อนลง',
+  loading:'กำลังโหลด…', dlFirst:'หนังสือเล่มนี้ ต้องดาวน์โหลดก่อน จึงจะอ่านได้', dlRead:'ดาวน์โหลด แล้วอ่าน', openErr:'เปิดไม่ได้ ลองต่ออินเทอร์เน็ต หรือดาวน์โหลดเก็บไว้ก่อน', reconn:'สัญญาณอ่อน กำลังต่อเสียงใหม่…', up:'เลื่อนขึ้น', down:'เลื่อนลง',
   catNotEmpty:'หมวดนี้ยังมีหนังสือ ย้ายหนังสือออกก่อน', need:'กรุณาใส่', share:'แชร์แอป', version:'เวอร์ชัน',
   keySteps:'วิธีสร้างกุญแจ (ทำครั้งเดียว)', keyNote:'กุญแจเก็บไว้ในเครื่องนี้เท่านั้น อย่าส่งให้ใคร คนอื่นที่เปิดแอปจะเห็นแค่หน้าผู้ชม',
   linkCantDl:'ลิงก์นี้เก็บไว้ในเครื่องไม่ได้ ฟังได้ตอนมีเน็ต', fileBadType:'ไฟล์นี้ไม่ใช่', words:'ตัวอักษร', ofTotal:'จาก',
@@ -120,7 +120,7 @@ const L = {
   appName:'App name', nameLo:'Lao name', nameTh:'Thai name', storage:'Files kept on this phone', clearDl:'Remove all downloaded files',
   openYt:'Open in YouTube', clips:'clips', speed:'Speed', sleep:'Sleep timer', min:'min', off:'Off', endClip:'End of this clip',
   page:'Page', confirmDel:'Delete this?', tooBig:'File is larger than '+MAXMB+' MB. Make it smaller or add it as a link', dlFail:'Could not download',
-  loading:'Loading…', openErr:'Cannot open. Connect to the internet or download it first', reconn:'Weak signal, reconnecting…', up:'Move up', down:'Move down',
+  loading:'Loading…', dlFirst:'Please download this book first to read it', dlRead:'Download and read', openErr:'Cannot open. Connect to the internet or download it first', reconn:'Weak signal, reconnecting…', up:'Move up', down:'Move down',
   catNotEmpty:'This category still has books. Move them out first', need:'Please enter', share:'Share app', version:'Version',
   keySteps:'How to make the key (once)', keyNote:'The key stays on this phone only. Do not send it to anyone. Others who open the app only see the viewer page.',
   linkCantDl:'This link cannot be kept on the phone. It plays when online', fileBadType:'This file is not', words:'characters', ofTotal:'of',
@@ -264,6 +264,7 @@ const IC = {
  hp: '<svg viewBox="0 0 44 32" aria-label="MP3"><path d="M7 19v-3a15 15 0 0 1 30 0v3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><rect x="2.5" y="16.5" width="7" height="13" rx="3.2"/><rect x="34.5" y="16.5" width="7" height="13" rx="3.2"/><text x="22" y="27.6" text-anchor="middle" font-family="system-ui,sans-serif" font-size="8.6" font-weight="800">MP3</text></svg>',
  radio: '<svg viewBox="0 0 24 24"><path d="M3.2 6.3 16.6 1l.7 1.9L8.9 6H20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8c0-.8.5-1.5 1.2-1.7zM7 11a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zm6 0v2h7v-2zm0 4v2h5v-2z"/></svg>',
  copy: '<svg viewBox="0 0 24 24"><path d="M16 1H5a2 2 0 0 0-2 2v13h2V3h11zm3 4H9a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H9V7h10z"/></svg>',
+ gear: '<svg viewBox="0 0 24 24"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.3 7.3 0 0 0-1.7-1L15 3.3h-4l-.3 2.6a7.3 7.3 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.3 7.3 0 0 0 1.7 1l.3 2.6h4l.3-2.6a7.3 7.3 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5A3.5 3.5 0 1 1 13 8.5a3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>',
  donbox: '<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 1.6a2.6 2.6 0 1 1 0 5.2 2.6 2.6 0 0 1 0-5.2zm0 1.4a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM3.6 7.6h16.8c.6 0 1.1.5 1.1 1.1v1.3c0 .6-.5 1.1-1.1 1.1H3.6c-.6 0-1.1-.5-1.1-1.1V8.7c0-.6.5-1.1 1.1-1.1zm5.4 1.05h6v.95H9zM4 11.8h16v8.1c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6zM12 19.9c-2.5-1.6-3.6-2.8-3.6-4.1 0-1 .8-1.7 1.7-1.7.8 0 1.4.4 1.9 1 .5-.6 1.1-1 1.9-1 .9 0 1.7.7 1.7 1.7 0 1.3-1.1 2.5-3.6 4.1z"/></svg>',
  gift: '<svg viewBox="0 0 24 24"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h7V7h2v5h7a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1zm5 0V6a1 1 0 1 1 1 1zM4 13v7a1 1 0 0 0 1 1h6v-8zm9 8h6a1 1 0 0 0 1-1v-7h-7z"/></svg>',
  search: '<svg viewBox="0 0 24 24"><path d="M10 3a7 7 0 0 1 5.6 11.2l5.1 5.1-1.4 1.4-5.1-5.1A7 7 0 1 1 10 3zm0 2a5 5 0 1 0 0 10 5 5 0 0 0 0-10z"/></svg>',
@@ -506,7 +507,7 @@ function render() {
  ['home', 'audio', 'books', 'yt'].forEach(v => $('#v-' + v).classList.toggle('hide', v !== tab));
  $('#fab').classList.toggle('hide', !owner || tab === 'home');
  if (reo && tab !== 'books') reoEnd(false);
- $('#donBtn').classList.toggle('hide', tab !== 'home'); $('#donBtn').setAttribute('aria-label', t('mDon')); $('#donBtn').title = t('mDon');
+ $('#donBtn').classList.add('hide'); $('#donTop').setAttribute('aria-label', t('mDon')); $('#donTop').title = t('mDon'); $('#donBtn').setAttribute('aria-label', t('mDon')); $('#donBtn').title = t('mDon');
  if (tab === 'home') rHome(); else if (tab === 'books') rBooks(); else if (tab === 'audio') rAudio(); else rYt();
  rTeacher(); rSet();
  const pg = $('#albumPage'); if (pg) rAlbumPage(pg.dataset.id, pg.dataset.kind);
@@ -520,11 +521,14 @@ function nextHoly() {
  if (up && (!ph || up.date <= ph.date)) return up; return ph;
 }
 const playable = () => C.tracks.filter(x => (x.file || x.url) && (navigator.onLine || DL.has(tsrc(x))));
+/* the radio keeps to one language: the audio language picked on the Audio tab, or the app's language until one is picked */
+const radioLang = () => { if (LS.get('auLang', '')) return auSel; return C.albums.some(a => albLang(a) === lang) ? lang : auSel; };
+const radioList = () => { const rl = radioLang(), al = new Map(C.albums.map(a => [a.id, a])); return playable().filter(x => { const a = al.get(x.al); return a && albLang(a) === rl; }); };
 function shuffled(l) { l = l.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }
 async function radioToggle() {
  if (radio && Q[qi]) { au.paused ? au.play() : au.pause(); return; }
- const l = shuffled(playable());
- if (!l.length) { toast(t(C.tracks.length && !navigator.onLine ? 'noRadioOff' : 'noRadio'), 3500); return; }
+ const l = shuffled(radioList());
+ if (!l.length) { toast(t(C.tracks.length && !navigator.onLine ? 'noRadioOff' : (playable().length ? 'noLangAu' : 'noRadio')), 3500); return; }
  await playQueue(l, 0, true);
 }
 function updRadio() {
@@ -1306,6 +1310,20 @@ function pinch(el, onMove, onEnd) {
  const end = e => { if (d0 && e.touches.length < 2) { const s = sc; d0 = 0; sc = 1; onEnd(s); } };
  el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
 }
+/* a book that cannot be read straight from the internet (big files): say so plainly and offer one button that downloads it, then opens it */
+function dlFirst(body, path, isAlive) {
+ return new Promise(res => {
+  const ask = msg => {
+   body.innerHTML = `<div id="rload">${esc(t('dlFirst'))}${msg ? `<br><small>${esc(msg)}</small>` : ''}<br><button class="btn pri" id="rDl" style="width:auto;margin-top:16px;padding:12px 22px">${IC.dl} ${esc(t('dlRead'))}</button></div>`;
+   body.querySelector('#rDl').onclick = async () => {
+    const el = body.querySelector('#rload'); el.textContent = t('loading');
+    try { await download(path, p => { if (isAlive()) el.textContent = t('loading') + ' ' + Math.round(p * 100) + '%'; }); const bl = await fget(path); if (!bl) throw new Error(''); res(bl); }
+    catch (e) { if (isAlive()) ask(t('dlFail') + (e.message ? ' · ' + e.message : '')); }
+   };
+  };
+  ask('');
+ });
+}
 async function openBook(b) {
  if (b.type === 'link') { window.open(b.url, '_blank', 'noopener'); return; }
  const r = document.createElement('div'); r.id = 'reader';
@@ -1324,7 +1342,7 @@ async function openBook(b) {
  const body = r.querySelector('#rbody'), key = 'b:' + b.id;
  const remote = isPdf && /^https?:/i.test(b.file || '') && !DL.has(b.file);
  let blob = null;
- if (!remote) { try { blob = await blobOf(b.file); } catch (e) { body.innerHTML = `<div id="rload">${esc(t('openErr'))}</div>`; return; } if (!alive) return; }
+ if (!remote) { try { blob = await blobOf(b.file); } catch (e) { blob = await dlFirst(body, b.file, () => alive); } if (!alive || !blob) return; }
  if (!isPdf) {
   let fs = LS.get('fs', 22);
   body.innerHTML = `<div class="txt"></div>`;
@@ -2128,7 +2146,7 @@ function menuDrawer() {
  const show = k => owner || k === 'news' || (k === 'contact' ? !!m.contact.trim() : m[k].length > 0);
  const it = (id, ic, k, sub) => `<button class="dr-it" data-m="${id}">${ic}<span><b>${esc(t(k))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</span></button>`;
  const nsub = up && (!nw || (nw.at || 0) < Date.now() - 3 * DAYMS) ? evName(up) + ' · ' + relTxt(up.date) : nw ? nw.t : '';
- const items = [show('news') && it('news', IC.news, 'mNews', nsub), show('contact') && it('contact', IC.phone, 'mContactOnly'), show('groups') && it('groups', IC.chat, 'mGroupOnly'), it('set', IC.globe, 'settings', t('language') + ' · ' + t('fontSize') + ' · ' + t('mUpd'))].filter(Boolean);
+ const items = [show('news') && it('news', IC.news, 'mNews', nsub), show('contact') && it('contact', IC.phone, 'mContactOnly'), show('groups') && it('groups', IC.chat, 'mGroupOnly'), it('set', IC.gear, 'settings', t('language') + ' · ' + t('fontSize') + ' · ' + t('mUpd'))].filter(Boolean);
  const ln = (LANGS.find(x => x[0] === lang) || LANGS[0])[1], td = dOf(todayISO());
  const s = sheet(`<div class="dr-hd"><div class="dr-logo"><img src="icons/logo.png" alt=""></div><b>${esc(appNm())}</b><div class="orn"><i></i>${IC.lotus}<i></i></div><small lang="${lang}" class="dtag">${TAGLINE[lang].map(x => `<span>${esc(x)}</span>`).join('')}</small>${owner ? `<span class="badge">${esc(t('owner'))}</span>` : ''}</div>
   ${items.join('')}<div class="dr-sep"></div>
@@ -2386,7 +2404,8 @@ async function checkUpd() {
  if (newer) { if (confirm(t('newerQ'))) location.reload(); } else toast(t('updated'));
 }
 /* ---------- settings ---------- */
-async function settingsSheet() {
+async function settingsSheet(showKey) {
+ if (showKey !== true) showKey = false;
  let used = 0; try { for (const k of DL) { const b = await fget(k); if (b) used += b.size; } } catch (e) {}
  const steps = KEYSTEPS[lang].map(x => '<li>' + x.replace('REPO', esc(R.r)) + '</li>').join('');
  const s = sheet(`<h2>${esc(t('settings'))}</h2>
@@ -2395,14 +2414,14 @@ async function settingsSheet() {
   <button class="btn" id="sU">${IC.sync} ${esc(t('mUpd'))}</button>
   <div class="fld"><label>${esc(t('storage'))}</label><div>${DL.size} · ${fmtMB(used)}</div>${DL.size ? `<button class="btn red" id="sC">${esc(t('clearDl'))}</button>` : ''}</div>
   ${navigator.share ? `<button class="btn" id="sS">${IC.share} ${esc(t('share'))}</button>` : ''}
-  <div class="secT">${esc(t('ownerMode'))}</div>
+  ${owner || showKey ? `<div class="secT">${esc(t('ownerMode'))}</div>` : ''}
   ${owner ? `<div class="fld"><label>${esc(t('appName'))}</label><input id="aL" placeholder="${esc(t('nameLo'))}" value="${esc(C.app.name.lo || '')}" style="margin-bottom:8px"><input id="aT" placeholder="${esc(t('nameTh'))}" value="${esc(C.app.name.th || '')}"><button class="btn" id="aS">${esc(t('save'))}</button></div>
      <button class="btn red" id="oOff">${esc(t('ownerOff'))}</button>`
    : `<div class="fld"><label>${esc(t('ownerKey'))}</label><input id="oK" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_..."><button class="btn pri" id="oIn">${esc(t('ownerIn'))}</button><div class="note">${esc(t('keyNote'))}</div></div>
-     <details><summary style="color:var(--tx2)">${esc(t('keySteps'))}</summary><ol class="steps">${steps}</ol></details>`}
+     <details><summary style="color:var(--tx2)">${esc(t('keySteps'))}</summary><ol class="steps">${steps}</ol></details>`.repeat(showKey ? 1 : 0)}
   <div class="note" style="margin-top:18px">${esc(t('version'))} ${VER}</div>
   <button class="btn" id="cC">${esc(t('close'))}</button>`);
- s.querySelectorAll('#sL button').forEach(b => { b.classList.toggle('on', b.dataset.l === lang); b.onclick = () => { lang = b.dataset.l; LS.set('lang', lang); done(s); render(); settingsSheet(); }; });
+ s.querySelectorAll('#sL button').forEach(b => { b.classList.toggle('on', b.dataset.l === lang); b.onclick = () => { lang = b.dataset.l; LS.set('lang', lang); done(s); render(); settingsSheet(showKey); }; });
  s.querySelectorAll('#sZ button').forEach(b => { b.classList.toggle('on', +b.dataset.z === LS.get('tsz', 0)); b.onclick = () => { setTsz(+b.dataset.z); s.querySelectorAll('#sZ button').forEach(x => x.classList.toggle('on', x === b)); }; });
  s.q('#sU').onclick = () => { done(s); checkUpd(); };
  const sC = s.q('#sC'); if (sC) sC.onclick = async () => { if (!confirmDel(t('clearDl'))) return; for (const k of [...DL]) await undownload(k); done(s); render(); };
@@ -2411,7 +2430,7 @@ async function settingsSheet() {
  if (owner) {
   s.q('#aS').onclick = async () => { const lo = s.q('#aL').value.trim(), th = s.q('#aT').value.trim(); if (!lo && !th) return; done(s); await save(c => { c.app.name = { lo: lo || th, th: th || lo }; }, 'app name'); };
   s.q('#oOff').onclick = () => { tok = ''; owner = false; LS.del('tok'); done(s); render(); };
- } else {
+ } else if (showKey) {
   s.q('#oIn').onclick = async () => {
    const k = s.q('#oK').value.trim(); if (!k) return;
    busy(t('checking')); let ok = false; try { ok = await verifyKey(k); } catch (e) {} busy(false);
@@ -2430,7 +2449,12 @@ $('#hBody').onclick = homeClick;
 $('#hq').oninput = rHome;
 const hGo = () => { const i = $('#hq'); if (!i.value.trim()) { i.focus(); return; } rHome(); i.blur(); window.scrollTo(0, 0); };
 $('#hGo').onclick = hGo; $('#hq').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); hGo(); } };
-$('#setBtn').onclick = settingsSheet;
+$('#donTop').innerHTML = IC.donbox; $('#donTop').onclick = () => donIntent();
+/* the owner holds the logo for 2 seconds to see the owner-key box; everyone else never sees it */
+{ const br = $('#hd .brand'); let lt = 0; const stop = () => { clearTimeout(lt); lt = 0; };
+  if (br) { br.addEventListener('contextmenu', e => e.preventDefault());
+   br.addEventListener('pointerdown', () => { stop(); lt = setTimeout(() => { lt = 0; try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} settingsSheet(true); }, 2000); });
+   ['pointerup', 'pointerleave', 'pointercancel'].forEach(k => br.addEventListener(k, stop)); } }
 $('#donBtn').innerHTML = IC.donbox + `<span id="donLbl" lang="${lang}">${esc(DANA[lang])}</span>`; $('#donBtn').onclick = () => donIntent();
 $('#menuBtn').onclick = menuDrawer;
 addEventListener('storage', e => { if (e.key !== 'dw.lang') return; const v = LS.get('lang', lang); if (BLANG.includes(v) && v !== lang) { lang = v; render(); const f = $('#smFrame'); if (f && !f.classList.contains('hide')) qa('nav button').forEach(b => b.classList.remove('on')); } });
