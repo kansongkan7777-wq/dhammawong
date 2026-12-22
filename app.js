@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.21-49';
+const VER = '2026.12.22-50';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -22,7 +22,7 @@ const L = {
   mChat:"ຂໍ້ຄວາມ ແລະ ຄຳຄິດເຫັນ", chatSub:"ພິມຫາເຈົ້າຂອງແອັບ ແລະ ອ່ານຄຳຕອບ", chatPriv:"ຂໍ້ຄວາມຂອງທ່ານ ມີແຕ່ເຈົ້າຂອງແອັບທີ່ອ່ານໄດ້", chatPh:"ພິມຂໍ້ຄວາມ...", yourName:"ຊື່ຂອງທ່ານ (ບໍ່ໃສ່ກໍ່ໄດ້)", send:"ສົ່ງ", chatEmpty:"ຍັງບໍ່ມີຂໍ້ຄວາມ. ຖາມ ຫຼື ສະແດງຄຳຄິດເຫັນໄດ້ເລີຍ", chatOff:"ຫ້ອງສົນທະນາຍັງບໍ່ເປີດ", chatErr:"ສົ່ງບໍ່ໄດ້. ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່", chatSlow:"ລໍຖ້າບຶດໜຶ່ງ ແລ້ວສົ່ງໃໝ່", chatLoadErr:"ໂຫຼດຂໍ້ຄວາມບໍ່ໄດ້. ກວດອິນເຕີເນັດ", inbox:"ກ່ອງຂໍ້ຄວາມ", noThreads:"ຍັງບໍ່ມີໃຜສົ່ງຂໍ້ຄວາມມາ", guest:"ຜູ້ຊົມ", ownerName:"ເຈົ້າຂອງແອັບ", delThread:"ລຶບການສົນທະນານີ້", chatSet:"ຕັ້ງຄ່າຫ້ອງສົນທະນາ", chatUrl:"ລິ້ງ Web app (https://script.google.com/...)", chatKey:"ລະຫັດເຈົ້າຂອງ", chatKeyNote:"ລະຫັດນີ້ເກັບໄວ້ໃນເຄື່ອງນີ້ເທົ່ານັ້ນ. ໃຊ້ມັນເມື່ອຕັ້ງຫ້ອງສົນທະນາໃນໂທລະສັບເຄື່ອງອື່ນ. ຢ່າສົ່ງໃຫ້ຄົນອື່ນ.", chatHow:"ວິທີເປີດຫ້ອງສົນທະນາ (ເຮັດຄັ້ງດຽວ, ໃນຄອມງ່າຍກວ່າ)", chatS1:"ເປີດ script.google.com ດ້ວຍບັນຊີ Google ຂອງທ່ານ, ກົດ New project", chatS2:"ລຶບໂຄດທີ່ມີຢູ່ ແລ້ວວາງໂຄດທີ່ກ໊ອບຈາກປຸ່ມລຸ່ມນີ້, ກົດບັນທຶກ", chatS3:"ກົດ Deploy › New deployment › ເລືອກ Web app. Execute as: Me, Who has access: Anyone. ກົດ Deploy ແລ້ວກົດ Authorize ເພື່ອອະນຸຍາດ", chatS4:"ກ໊ອບລິ້ງ Web app ມາວາງໃນຊ່ອງນີ້ ແລ້ວກົດບັນທຶກ", copyCode:"ກ໊ອບໂຄດ", copied:"ກ໊ອບແລ້ວ", chatBadUrl:"ລິ້ງບໍ່ຖືກ. ຕ້ອງເປັນລິ້ງ Web app ທີ່ລົງທ້າຍດ້ວຍ /exec", chatNoReach:"ເຊື່ອມຕໍ່ລິ້ງນີ້ບໍ່ໄດ້. ກວດວ່າເລືອກ Who has access: Anyone", chatTaken:"ຫ້ອງນີ້ຕັ້ງໄວ້ໃນເຄື່ອງອື່ນແລ້ວ. ໃສ່ລະຫັດເຈົ້າຂອງຈາກເຄື່ອງນັ້ນ", chatOn:"ເປີດຫ້ອງສົນທະນາແລ້ວ", chatNoKey:"ເຄື່ອງນີ້ຍັງບໍ່ມີລະຫັດເຈົ້າຂອງ. ເປີດ ຕັ້ງຄ່າຫ້ອງສົນທະນາ",
   teachers:"ພຣະອາຈານ", folders:"ໂຟນເດີ", folder:"ໂຟນເດີ", newFolder:"＋ ໂຟນເດີໃໝ່", otherFolders:"ໂຟນເດີອື່ນໆ", teacherN:"ຊື່ພຣະອາຈານ", editTeacher:"ແກ້ໄຂຊື່ ແລະ ປົກພຣະອາຈານ", cvTeacher:"ຮູບພຣະອາຈານ (ບໍ່ໃສ່ = ໃຊ້ປົກສີທອງ)", folderN:"ຊື່ໂຟນເດີ (ຫົວຂໍ້)", addFolder:"ເພີ່ມໂຟນເດີ", editFolder:"ແກ້ໄຂໂຟນເດີ",
   cvAuto:"ຖ້າບໍ່ໃສ່ຮູບປົກ ແອັບຈະໃຊ້ໜ້າທຳອິດຂອງ PDF ເປັນປົກ ຕາມຂະໜາດເດີມ", mkCover:"ກຳລັງສ້າງປົກຈາກ PDF", upAudio:"ອັບໂຫຼດສຽງ", upAudioS:"ເລືອກໄຟລ໌ສຽງຈາກໂທລະສັບ, ເລືອກພຣະອາຈານ ແລະ ໂຟນເດີ", albumN2:"ໃສ່ໃນໂຟນເດີ", newAlbum:"＋ ໂຟນເດີໃໝ່", newAlbumN:"ຊື່ໂຟນເດີໃໝ່", cvAlbum:"ຮູບປົກໂຟນເດີ (ບໍ່ໃສ່ = ແອັບສ້າງປົກສີທອງຈາກຊື່ໃຫ້)", cvKeep:"ບໍ່ເລືອກ = ໃຊ້ປົກເດີມ", changeCover:"ປ່ຽນປົກ",
-  audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ', bkLo:'ປຶ້ມລາວ', bkTh:'ປຶ້ມໄທ', bkEn:'ປຶ້ມອັງກິດ', bkLang:'ພາສາຂອງປຶ້ມ', langAuto:'ແອັບເລືອກໃຫ້ເອງຕາມຊື່ປຶ້ມ ປ່ຽນໄດ້', noLangBk:'ຍັງບໍ່ມີປຶ້ມພາສານີ້',
+  audio:'ສຽງ', books:'ປຶ້ມ', yt:'ຢູທູບ', searchBooks:'ຊອກຫາປຶ້ມ', searchAlbums:'ຊອກຫາອັລບັ້ມ', all:'ທັງໝົດ', bkLo:'ປຶ້ມລາວ', bkTh:'ປຶ້ມໄທ', bkEn:'ປຶ້ມອັງກິດ', bkTpl:'ພຣະໄຕຣປິດົກລາວ', bkLang:'ພາສາຂອງປຶ້ມ', langAuto:'ແອັບເລືອກໃຫ້ເອງຕາມຊື່ປຶ້ມ ປ່ຽນໄດ້', noLangBk:'ຍັງບໍ່ມີປຶ້ມພາສານີ້',
   qList:'ລາຍການທີ່ຈະຫຼິ້ນ', items:'ລາຍການ', favAdd:'ເພີ່ມໃນລາຍການທີ່ມັກ', favRm:'ເອົາອອກຈາກລາຍການທີ່ມັກ', kBooks:'ປຶ້ມ', kMp3:'ສຽງ MP3', kAudio:'ສຽງ', dlNone:'ຍັງບໍ່ມີລາຍການທີ່ດາວໂຫຼດ', favEmpty:'ກົດຮູບຫົວໃຈຢູ່ປຶ້ມ ຫຼື ສຽງ ເພື່ອເກັບໄວ້ທີ່ນີ້', favs:'ລາຍການທີ່ມັກ', downloads:'ດາວໂຫຼດ', noBooks:'ຍັງບໍ່ມີປຶ້ມ', noAlbums:'ຍັງບໍ່ມີອັລບັ້ມ', noYt:'ຍັງບໍ່ມີລິ້ງຢູທູບ',
   noFound:'ບໍ່ພົບ', ownerAdd:'ກົດປຸ່ມ ＋ ເພື່ອເພີ່ມ', noTracks:'ຍັງບໍ່ມີຄລິບສຽງ', read:'ອ່ານ', open:'ເປີດ',
   download:'ດາວໂຫຼດເກັບໄວ້ໃນເຄື່ອງ', downloaded:'ຢູ່ໃນເຄື່ອງແລ້ວ', removeDl:'ລຶບອອກຈາກເຄື່ອງ', edit:'ແກ້ໄຂ', del:'ລຶບ',
@@ -63,7 +63,7 @@ const L = {
   mChat:"ข้อความและความคิดเห็น", chatSub:"พิมพ์หาเจ้าของแอป และอ่านคำตอบ", chatPriv:"ข้อความของคุณ มีแต่เจ้าของแอปที่อ่านได้", chatPh:"พิมพ์ข้อความ...", yourName:"ชื่อของคุณ (ไม่ใส่ก็ได้)", send:"ส่ง", chatEmpty:"ยังไม่มีข้อความ ถามหรือแสดงความคิดเห็นได้เลย", chatOff:"ห้องสนทนายังไม่เปิด", chatErr:"ส่งไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่", chatSlow:"รอสักครู่ แล้วส่งใหม่", chatLoadErr:"โหลดข้อความไม่ได้ ตรวจอินเทอร์เน็ต", inbox:"กล่องข้อความ", noThreads:"ยังไม่มีใครส่งข้อความมา", guest:"ผู้ชม", ownerName:"เจ้าของแอป", delThread:"ลบการสนทนานี้", chatSet:"ตั้งค่าห้องสนทนา", chatUrl:"ลิงก์ Web app (https://script.google.com/...)", chatKey:"รหัสเจ้าของ", chatKeyNote:"รหัสนี้เก็บไว้ในเครื่องนี้เท่านั้น ใช้เมื่อตั้งห้องสนทนาในโทรศัพท์เครื่องอื่น อย่าส่งให้คนอื่น", chatHow:"วิธีเปิดห้องสนทนา (ทำครั้งเดียว ทำในคอมง่ายกว่า)", chatS1:"เปิด script.google.com ด้วยบัญชี Google ของคุณ กด New project", chatS2:"ลบโค้ดที่มีอยู่ แล้ววางโค้ดที่ก๊อปจากปุ่มด้านล่าง กดบันทึก", chatS3:"กด Deploy › New deployment › เลือก Web app ตั้ง Execute as: Me และ Who has access: Anyone กด Deploy แล้วกด Authorize เพื่ออนุญาต", chatS4:"ก๊อปลิงก์ Web app มาวางในช่องนี้ แล้วกดบันทึก", copyCode:"ก๊อปโค้ด", copied:"ก๊อปแล้ว", chatBadUrl:"ลิงก์ไม่ถูก ต้องเป็นลิงก์ Web app ที่ลงท้ายด้วย /exec", chatNoReach:"เชื่อมต่อลิงก์นี้ไม่ได้ ตรวจว่าเลือก Who has access: Anyone", chatTaken:"ห้องนี้ตั้งไว้ในเครื่องอื่นแล้ว ใส่รหัสเจ้าของจากเครื่องนั้น", chatOn:"เปิดห้องสนทนาแล้ว", chatNoKey:"เครื่องนี้ยังไม่มีรหัสเจ้าของ เปิด ตั้งค่าห้องสนทนา",
   teachers:"พระอาจารย์", folders:"โฟลเดอร์", folder:"โฟลเดอร์", newFolder:"＋ โฟลเดอร์ใหม่", otherFolders:"โฟลเดอร์อื่นๆ", teacherN:"ชื่อพระอาจารย์", editTeacher:"แก้ไขชื่อและปกพระอาจารย์", cvTeacher:"รูปพระอาจารย์ (ไม่ใส่ = ใช้ปกสีทอง)", folderN:"ชื่อโฟลเดอร์ (หัวข้อ)", addFolder:"เพิ่มโฟลเดอร์", editFolder:"แก้ไขโฟลเดอร์",
   cvAuto:"ถ้าไม่ใส่รูปปก แอปจะใช้หน้าแรกของ PDF เป็นปก ตามขนาดเดิม", mkCover:"กำลังสร้างปกจาก PDF", upAudio:"อัปโหลดเสียง", upAudioS:"เลือกไฟล์เสียงจากโทรศัพท์ เลือกพระอาจารย์และโฟลเดอร์", albumN2:"ใส่ในโฟลเดอร์", newAlbum:"＋ โฟลเดอร์ใหม่", newAlbumN:"ชื่อโฟลเดอร์ใหม่", cvAlbum:"รูปปกโฟลเดอร์ (ไม่ใส่ = แอปสร้างปกสีทองจากชื่อให้)", cvKeep:"ไม่เลือก = ใช้ปกเดิม", changeCover:"เปลี่ยนปก",
-  audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด', bkLo:'หนังสือลาว', bkTh:'หนังสือไทย', bkEn:'หนังสืออังกฤษ', bkLang:'ภาษาของหนังสือ', langAuto:'แอปเลือกให้เองตามชื่อหนังสือ เปลี่ยนได้', noLangBk:'ยังไม่มีหนังสือภาษานี้',
+  audio:'เสียง', books:'หนังสือ', yt:'ยูทูบ', searchBooks:'ค้นหาหนังสือ', searchAlbums:'ค้นหาอัลบั้ม', all:'ทั้งหมด', bkLo:'หนังสือลาว', bkTh:'หนังสือไทย', bkEn:'หนังสืออังกฤษ', bkTpl:'ພຣະໄຕຣປິດົກລາວ', bkLang:'ภาษาของหนังสือ', langAuto:'แอปเลือกให้เองตามชื่อหนังสือ เปลี่ยนได้', noLangBk:'ยังไม่มีหนังสือภาษานี้',
   qList:'รายการที่จะเล่น', items:'รายการ', favAdd:'เพิ่มในรายการโปรด', favRm:'เอาออกจากรายการโปรด', kBooks:'หนังสือ', kMp3:'เสียง MP3', kAudio:'เสียง', dlNone:'ยังไม่มีรายการที่ดาวน์โหลด', favEmpty:'แตะรูปหัวใจที่หนังสือหรือเสียง เพื่อเก็บไว้ที่นี่', favs:'รายการโปรด', downloads:'ดาวน์โหลด', noBooks:'ยังไม่มีหนังสือ', noAlbums:'ยังไม่มีอัลบั้ม', noYt:'ยังไม่มีลิงก์ยูทูบ',
   noFound:'ไม่พบ', ownerAdd:'กดปุ่ม ＋ เพื่อเพิ่ม', noTracks:'ยังไม่มีคลิปเสียง', read:'อ่าน', open:'เปิด',
   download:'ดาวน์โหลดเก็บไว้ในเครื่อง', downloaded:'อยู่ในเครื่องแล้ว', removeDl:'ลบออกจากเครื่อง', edit:'แก้ไข', del:'ลบ',
@@ -104,7 +104,7 @@ const L = {
   mChat:"Messages & comments", chatSub:"Write to the app owner and read replies", chatPriv:"Only the app owner can read your messages", chatPh:"Type a message...", yourName:"Your name (optional)", send:"Send", chatEmpty:"No messages yet. Ask a question or leave a comment", chatOff:"The chat room is not open yet", chatErr:"Could not send. Check the internet and try again", chatSlow:"Wait a moment, then send again", chatLoadErr:"Could not load messages. Check the internet", inbox:"Inbox", noThreads:"Nobody has written yet", guest:"Viewer", ownerName:"App owner", delThread:"Delete this conversation", chatSet:"Chat room settings", chatUrl:"Web app link (https://script.google.com/...)", chatKey:"Owner key", chatKeyNote:"This key stays on this phone. Use it to set up the chat room on another phone. Do not share it.", chatHow:"How to open the chat room (once; easier on a computer)", chatS1:"Open script.google.com with your Google account and tap New project", chatS2:"Delete the code there, paste the code from the button below, and save", chatS3:"Deploy › New deployment › Web app. Execute as: Me, Who has access: Anyone. Tap Deploy, then Authorize", chatS4:"Copy the Web app link, paste it here and save", copyCode:"Copy code", copied:"Copied", chatBadUrl:"Wrong link. It must be a Web app link ending in /exec", chatNoReach:"Cannot reach this link. Check Who has access: Anyone", chatTaken:"This chat room was set up on another phone. Enter the owner key from that phone", chatOn:"Chat room is open", chatNoKey:"This phone has no owner key yet. Open chat room settings",
   teachers:"Teachers", folders:"folders", folder:"Folder", newFolder:"＋ New folder", otherFolders:"Other folders", teacherN:"Teacher name", editTeacher:"Edit teacher name and picture", cvTeacher:"Teacher picture (none = gold cover)", folderN:"Folder name (topic)", addFolder:"Add folder", editFolder:"Edit folder",
   cvAuto:"No cover picture? The app uses the first page of the PDF, at its own size", mkCover:"Making the cover from the PDF", upAudio:"Upload audio", upAudioS:"Choose audio files from your phone, a teacher and a folder", albumN2:"Put in folder", newAlbum:"＋ New folder", newAlbumN:"New folder name", cvAlbum:"Folder cover picture (none = the app makes a gold title cover)", cvKeep:"Nothing chosen = keep the current cover", changeCover:"Change cover",
-  audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All', bkLo:'Lao books', bkTh:'Thai books', bkEn:'English books', bkLang:'Book language', langAuto:'Picked from the title. You can change it.', noLangBk:'No books in this language yet',
+  audio:'Audio', books:'Books', yt:'YouTube', searchBooks:'Search books', searchAlbums:'Search albums', all:'All', bkLo:'Lao books', bkTh:'Thai books', bkEn:'English books', bkTpl:'Lao Tipitaka', bkLang:'Book language', langAuto:'Picked from the title. You can change it.', noLangBk:'No books in this language yet',
   qList:'Play queue', items:'items', favAdd:'Add to favorites', favRm:'Remove from favorites', kBooks:'Books', kMp3:'MP3 audio', kAudio:'Audio', dlNone:'Nothing downloaded yet', favEmpty:'Tap the heart on a book or a talk to keep it here', favs:'Favorites', downloads:'Downloads', noBooks:'No books yet', noAlbums:'No albums yet', noYt:'No YouTube links yet',
   noFound:'Nothing found', ownerAdd:'Tap ＋ to add', noTracks:'No audio clips yet', read:'Read', open:'Open',
   download:'Download to this phone', downloaded:'On this phone', removeDl:'Remove from phone', edit:'Edit', del:'Delete',
@@ -206,6 +206,8 @@ let owner = !!tok;
 let tab = 'home';
 let radio = false;
 const BLANG = ['lo', 'th', 'en'], LANGK = { lo: 'bkLo', th: 'bkTh', en: 'bkEn' };
+/* extra shelves next to the language chips (the Lao Tipitaka, 45 volumes); their books carry shelf:'tpl' and show only there. The owner renames the chip in button names */
+const SHELF = { tpl: 'bkTpl' }, isChip = c => BLANG.includes(c) || !!SHELF[c];
 // book language from the script of its title: Lao, Thai or Latin letters; the most letters wins
 function langOf(str) {
  let lo = 0, th = 0, en = 0;
@@ -214,7 +216,7 @@ function langOf(str) {
  return lo >= th && lo >= en ? 'lo' : th >= en ? 'th' : 'en';
 }
 const bookLang = b => BLANG.includes(b.lang) ? b.lang : (langOf(b.t) || langOf(b.a) || 'lo');
-let catSel = LS.get('bkLang', 'lo'); if (!BLANG.includes(catSel)) catSel = 'lo';
+let catSel = LS.get('bkLang', 'lo'); if (!isChip(catSel)) catSel = 'lo';
 let favs = new Set(LS.get('favs', []));
 let pos = LS.get('pos', {});
 let DL = new Set();
@@ -737,7 +739,7 @@ function donateForm() {
  };
 }
 // owner renames the home buttons, the donation icon and the side-menu items; saved in the catalog so every viewer sees them (per language)
-const LBL_KEYS = [['home', ['radio', 'hListen', 'hRead', 'hNext', 'mDon']], ['menu', ['mNews', 'mContactOnly', 'mGroupOnly', 'settings']]];
+const LBL_KEYS = [['home', ['radio', 'hListen', 'hRead', 'hNext', 'mDon']], ['books', ['bkTpl']], ['menu', ['mNews', 'mContactOnly', 'mGroupOnly', 'settings']]];
 const defLbl = k => (L[lang] && L[lang][k]) || L.lo[k] || k;
 function labelsForm() {
  if (!owner) return;
@@ -760,15 +762,17 @@ let reo = false; // owner is rearranging books
 function rBooks() {
  if (reo) return; // keep the order the owner is dragging until they tap Done
  const cats = $('#cats');
- if (!BLANG.includes(catSel)) catSel = 'lo';
- cats.innerHTML = BLANG.map(l => `<button class="chip ${catSel === l ? 'on' : ''}" data-c="${l}">${esc(t(LANGK[l]))} <span class="cn">${C.books.filter(b => bookLang(b) === l).length}</span></button>`).join('');
+ if (!isChip(catSel)) catSel = 'lo';
+ cats.innerHTML = BLANG.map(l => `<button class="chip ${catSel === l ? 'on' : ''}" data-c="${l}">${esc(t(LANGK[l]))} <span class="cn">${C.books.filter(b => !b.shelf && bookLang(b) === l).length}</span></button>`).join('')
+  + Object.keys(SHELF).map(k => `<button class="chip ${catSel === k ? 'on' : ''}" data-c="${k}">${esc(t(SHELF[k]))} <span class="cn">${C.books.filter(b => b.shelf === k).length}</span></button>`).join('');
  const q = ($('#bq').value || '').trim().toLowerCase();
- const list = C.books.filter(b => q ? (b.t + ' ' + (b.a || '')).toLowerCase().includes(q) : bookLang(b) === catSel);
+ const list = C.books.filter(b => q ? (b.t + ' ' + (b.a || '')).toLowerCase().includes(q) : SHELF[catSel] ? b.shelf === catSel : !b.shelf && bookLang(b) === catSel);
  const body = $('#bBody');
  const own = owner ? `<button class="row" data-impb="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impBk'))}</b><small>${esc(t('impBkS'))}</small></span><span class="chev">${IC.chev}</span></button>` : '';
  if (!C.books.length) { body.innerHTML = own + emptyHTML('noBooks'); return; }
  if (!list.length) { body.innerHTML = own + `<div class="empty">${esc(t(q ? 'noFound' : 'noLangBk'))}</div>`; return; }
  const card = b => { const pc = progPct(b.id); return `<button class="bk" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${bkFavHTML(b)}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${bkDlHTML(b)}</button>`; };
+ if (!q && SHELF[catSel]) { body.innerHTML = own + shelfHTML(list); hydrate(body); return; }
  const items = [], seenSet = new Set();
  for (const b of list) { if (!q && b.set) { if (!seenSet.has(b.set)) { seenSet.add(b.set); items.push(setCard(b.set)); } } else items.push(card(b)); }
  body.innerHTML = own + `<div class="grid">${items.join('')}</div>`;
@@ -803,6 +807,13 @@ function pdfCovers(root) {
  const els = root.querySelectorAll('[data-pc]'); if (!els.length) return;
  if (!pcIO) pcIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { pcIO.unobserve(e.target); pcLoad(e.target); } }), { rootMargin: '300px' }) : null;
  els.forEach(el => pcIO ? pcIO.observe(el) : pcLoad(el));
+}
+/* a shelf of numbered volumes (Lao Tipitaka): grouped by part, in volume order, each with its own cover */
+function shelfHTML(bs) {
+ bs = bs.slice().sort((a, b) => (a.vol || 0) - (b.vol || 0));
+ const parts = []; for (const b of bs) { const k = b.part || ''; let g = parts.find(x => x[0] === k); if (!g) parts.push(g = [k, []]); g[1].push(b); }
+ const card = b => { const pc = progPct(b.id); return `<button class="bk vb" data-b="${esc(b.id)}">${coverHTML(b, 'book')}${bkFavHTML(b)}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${bkDlHTML(b)}</button>`; };
+ return parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${xs.length} ${esc(t('vols'))}</small></div>` : '') + `<div class="grid vbg shf">${xs.map(card).join('')}</div>`).join('');
 }
 /* book sets (such as the 45 volumes of the Tipitaka): one card on the shelf, a page with its sections and volumes */
 const setBooks = n => C.books.filter(b => b.set === n).sort((a, b) => (a.vol || 0) - (b.vol || 0));
@@ -1085,7 +1096,7 @@ async function bookForm(id) {
   }
   const fields = { t: title, a: s.q('#fA').value.trim() }, pick = s.q('#fC').value, guess = langOf(title) || langOf(fields.a) || 'lo';
   const langFix = BLANG.includes(pick) && pick !== guess ? pick : null;
-  catSel = BLANG.includes(pick) ? pick : guess; LS.set('bkLang', catSel); $('#bq').value = ''; // show the shelf the book lands on
+  catSel = b && SHELF[b.shelf] ? b.shelf : BLANG.includes(pick) ? pick : guess; LS.set('bkLang', catSel); $('#bq').value = ''; // show the shelf the book lands on
   done(s);
   await save(c => {
    const files = [];
@@ -2841,7 +2852,7 @@ function calNotice() {
 }
 
 $('#bq').oninput = rBooks; $('#aq').oninput = rAudio;
-$('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } if (!BLANG.includes(b.dataset.c)) return; catSel = b.dataset.c; LS.set('bkLang', catSel); rBooks(); };
+$('#cats').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; if (b.dataset.c === '+') { catsSheet(); return; } if (!isChip(b.dataset.c)) return; catSel = b.dataset.c; LS.set('bkLang', catSel); rBooks(); };
 $('#bBody').onclick = e => { if (reo || reoJust) { e.preventDefault(); return; } const st = e.target.closest('[data-set]'); if (st) { openSet(st.dataset.set); return; } if (e.target.closest('[data-impb]')) { iaBooks(); return; } const b = e.target.closest('[data-b]'); if (b) openBookId(b.dataset.b); };
 /* owner: press and hold a book, then drag it to a new place, like icons on a phone's home screen */
 let reoJust = false, reoDrag = null, reoTimer = 0, reoStart = null;
@@ -2883,7 +2894,7 @@ function reoMove(x, y) {
 function reoDrop() { const d = reoDrag; if (!d) return; d.fly.remove(); d.card.classList.remove('reo-src'); reoDrag = null; reoJust = true; setTimeout(() => { reoJust = false; }, 350); }
 $('#bBody').addEventListener('pointerdown', e => {
  if (!owner || (e.button && e.button !== 0)) return;
- const card = e.target.closest('.grid .bk[data-b]'); if (!card) return;
+ const card = e.target.closest('.grid .bk[data-b]'); if (!card || card.closest('.shf')) return; // shelf volumes stay in volume order
  reoStart = { x: e.clientX, y: e.clientY, card };
  if (reo) { e.preventDefault(); reoPick(card, e.clientX, e.clientY); return; }
  clearTimeout(reoTimer);
