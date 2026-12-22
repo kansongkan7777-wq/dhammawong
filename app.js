@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.22-64';
+const VER = '2026.12.22-65';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -333,11 +333,13 @@ function sheet(html, opts = {}) {
 const stack = [];
 function closeTop() { const s = stack.pop(); if (s) { s.close ? s.close() : s.remove(); return true; } return false; }
 /* history: each open layer owns one history entry so the phone's back button closes it.
-   Closing in code drops the entry a moment later; a layer opened right after reuses it instead. */
-let skipPop = 0, pendBack = 0, pendT = 0;
-window.addEventListener('popstate', () => { if (skipPop > 0) { skipPop--; return; } closeTop(); });
-function dropEntry() { pendBack++; if (!pendT) pendT = setTimeout(() => { const n = pendBack; pendBack = 0; pendT = 0; if (n > 0) { skipPop++; history.go(-n); } }, 0); }
-function pushH(st) { if (pendBack > 0) { pendBack--; history.replaceState(st, ''); return; } history.pushState(st, ''); }
+   Closing in code drops the entry a moment later; a layer opened right after reuses it instead.
+   A layer that opens while that step back is still on its way waits for it, so the two never cross and the app is never left by mistake. */
+let skipPop = 0, pendBack = 0, pendT = 0, goingBack = 0, waitPush = [];
+function flushPush() { clearTimeout(goingBack); goingBack = 0; const q = waitPush; waitPush = []; q.forEach(st => history.pushState(st, '')); }
+window.addEventListener('popstate', () => { if (skipPop > 0) { skipPop--; if (goingBack) flushPush(); return; } closeTop(); });
+function dropEntry() { pendBack++; if (!pendT) pendT = setTimeout(() => { const n = pendBack; pendBack = 0; pendT = 0; if (n > 0) { skipPop++; goingBack = setTimeout(flushPush, 800); history.go(-n); } }, 0); }
+function pushH(st) { if (pendBack > 0) { pendBack--; history.replaceState(st, ''); return; } if (goingBack) { waitPush.push(st); return; } history.pushState(st, ''); }
 function done(s) { const i = stack.indexOf(s); if (i >= 0) { stack.splice(i, 1); s.close ? s.close() : s.remove(); dropEntry(); } }
 function confirmDel(name) { return confirm(t('confirmDel') + (name ? '\n' + name : '')); }
 function fileBox(id, label, accept, multiple) { return `<div class="filebox" id="${id}Box"><span id="${id}L">${esc(label)}</span><input type="file" id="${id}" accept="${accept}" ${multiple ? 'multiple' : ''}></div>`; }
