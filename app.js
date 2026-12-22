@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.22-55';
+const VER = '2026.12.22-56';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -2431,7 +2431,7 @@ $('#hGo').onclick = hGo; $('#hq').onkeydown = e => { if (e.key === 'Enter') { e.
 $('#setBtn').onclick = settingsSheet;
 $('#donBtn').innerHTML = IC.donbox + `<span id="donLbl" lang="${lang}">${esc(DANA[lang])}</span>`; $('#donBtn').onclick = () => donIntent();
 $('#menuBtn').onclick = menuDrawer;
-addEventListener('storage', e => { if (e.key !== 'dw.lang') return; const v = LS.get('lang', lang); if (BLANG.includes(v) && v !== lang) { lang = v; render(); } });
+addEventListener('storage', e => { if (e.key !== 'dw.lang') return; const v = LS.get('lang', lang); if (BLANG.includes(v) && v !== lang) { lang = v; render(); const f = $('#smFrame'); if (f && !f.classList.contains('hide')) qa('nav button').forEach(b => b.classList.remove('on')); } });
 function langSheet() {
  const s = sheet(`<h2>${esc(t('chooseLang'))}</h2><div class="langs">${LANGS.map(([k, n]) => `<button class="lrow ${k === lang ? 'on' : ''}" data-l="${k}"><span>${n}</span><span class="tick">${k === lang ? '✓' : ''}</span></button>`).join('')}</div>`);
  s.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { lang = b.dataset.l; LS.set('lang', lang); done(s); render(); });
