@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.22-58';
+const VER = '2026.12.22-59';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -209,6 +209,20 @@ let tok = LS.get('tok', '');
 let owner = !!tok;
 let tab = 'home';
 let radio = false;
+/* search key: Lao letters become their Thai twins, letters that sound alike are merged and vowel/tone marks dropped,
+   so ອານາປານະສະຕິ finds อานาปานสติ and ທັມ finds ธรรม */
+const FOLDC = { 'ฆ': 'ค', 'ธ': 'ท', 'ถ': 'ท', 'ภ': 'พ', 'ศ': 'ส', 'ษ': 'ส', 'ฎ': 'ด', 'ฏ': 'ด', 'ต': 'ด', 'ฐ': 'ท', 'ฑ': 'ท', 'ฒ': 'ท', 'ณ': 'น', 'ญ': 'ย', 'ฬ': 'ล', 'ร': 'ล', 'ฌ': 'ช', 'ฃ': 'ข', 'ฅ': 'ค' };
+function fold(x) {
+ let o = '';
+ for (const ch of String(x || '').toLowerCase()) {
+  const c = ch.codePointAt(0);
+  if (c === 0x0EDC) o += 'หน'; else if (c === 0x0EDD) o += 'หม'; else if (c === 0x0EBC) o += 'ล'; else if (c === 0x0EBD) o += 'ย';
+  else if (c >= 0x0E81 && c <= 0x0EDF) o += String.fromCodePoint(c - 0x80); else o += ch;
+ }
+ o = o.replace(/รร/g, '').replace(/[ะั็่้๊๋์ํฺ\u0E3B]/g, '');
+ return o.replace(/[\u0E01-\u0E2E]/g, ch => FOLDC[ch] || ch).replace(/([\u0E01-\u0E2E])\1+/g, '$1').replace(/\s+/g, ' ');
+}
+const fHas = (hay, q) => fold(hay).includes(fold(q));
 const BLANG = ['lo', 'th', 'en'], LANGK = { lo: 'bkLo', th: 'bkTh', en: 'bkEn' };
 /* extra shelves next to the language chips (the Lao Tipitaka, 45 volumes); their books carry shelf:'tpl' and show only there. The owner renames the chip in button names */
 const SHELF = { tpl: 'bkTpl' }, isChip = c => BLANG.includes(c) || !!SHELF[c];
@@ -341,9 +355,17 @@ async function srcOf(path) {
  }
  return path;
 }
-async function blobOf(path) {
+/* the home tiles (favourites, downloads) redraw as soon as a heart or a download changes */
+function homeSoon() { if (tab === 'home') try { rHome(); } catch (e) {} }
+/* onp gets 0..1 while a book comes in, so the reader can show how far it has loaded */
+async function blobOf(path, onp) {
  if (DL.has(path)) { const b = await fget(path).catch(() => null); if (b) return b; }
- const r = await fetch(path); if (!r.ok) throw new Error(r.status); return r.blob();
+ const r = await fetch(path); if (!r.ok) throw new Error(r.status);
+ const tot = onp && r.headers ? +r.headers.get('content-length') || 0 : 0;
+ if (!tot || !r.body || !r.body.getReader) return r.blob();
+ const rd = r.body.getReader(), parts = []; let got = 0;
+ for (;;) { const { done: d, value } = await rd.read(); if (d) break; parts.push(value); got += value.length; onp(Math.min(1, got / tot)); }
+ return new Blob(parts, { type: r.headers.get('content-type') || '' });
 }
 // one download for books and talks (own files or links such as archive.org); onp gets 0..1
 const tsrc = x => (x && (x.file || x.url)) || '';
@@ -356,10 +378,10 @@ async function download(path, onp) {
   for (;;) { const { done: d, value } = await rd.read(); if (d) break; parts.push(value); got += value.length; onp(Math.min(1, got / tot)); }
   b = new Blob(parts, { type: r.headers.get('content-type') || '' });
  } else b = await r.blob();
- await fput(path, b); DL.add(path);
+ await fput(path, b); DL.add(path); homeSoon();
  try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 }
-async function undownload(path) { await fdel(path); DL.delete(path); const u = urlCache.get(path); if (u) { URL.revokeObjectURL(u); urlCache.delete(path); } }
+async function undownload(path) { await fdel(path); DL.delete(path); homeSoon(); const u = urlCache.get(path); if (u) { URL.revokeObjectURL(u); urlCache.delete(path); } }
 function hydrate(root = document) {
  if (typeof pdfCovers === 'function') pdfCovers(root);
  root.querySelectorAll('img[data-p]').forEach(async im => { const p = im.dataset.p; im.removeAttribute('data-p'); im.src = await srcOf(p); });
@@ -563,7 +585,7 @@ function rHome() {
  hydrate(b); updRadio();
 }
 function searchAllHTML(q) {
- const m = s => String(s || '').toLowerCase().includes(q), sec = (k, h) => h ? `<div class="secT">${esc(t(k))}</div>${h}` : '';
+ const m = s => fHas(s, q), sec = (k, h) => h ? `<div class="secT">${esc(t(k))}</div>${h}` : '';
  const bs = C.books.filter(b => m(b.t + ' ' + (b.a || ''))).slice(0, 30);
  const ts = teacherList().filter(([n]) => m(n));
  const as = C.albums.filter(a => m(a.t)).slice(0, 30);
@@ -775,10 +797,11 @@ function rBooks() {
  if (reo) return; // keep the order the owner is dragging until they tap Done
  const cats = $('#cats');
  if (!isChip(catSel)) catSel = 'lo';
- cats.innerHTML = BLANG.map(l => `<button class="chip ${catSel === l ? 'on' : ''}" data-c="${l}">${esc(t(LANGK[l]))} <span class="cn">${C.books.filter(b => !b.shelf && bookLang(b) === l).length}</span></button>`).join('')
+ if (catSel === 'en' && !owner && !C.books.some(b => !b.shelf && bookLang(b) === 'en')) catSel = 'lo';
+ cats.innerHTML = BLANG.filter(l => l !== 'en' || owner || C.books.some(b => !b.shelf && bookLang(b) === 'en')).map(l => `<button class="chip ${catSel === l ? 'on' : ''}" data-c="${l}">${esc(t(LANGK[l]))} <span class="cn">${C.books.filter(b => !b.shelf && bookLang(b) === l).length}</span></button>`).join('')
   + Object.keys(SHELF).map(k => `<button class="chip ${catSel === k ? 'on' : ''}" data-c="${k}">${esc(t(SHELF[k]))} <span class="cn">${C.books.filter(b => b.shelf === k).length}</span></button>`).join('');
  const q = ($('#bq').value || '').trim().toLowerCase();
- const list = C.books.filter(b => q ? (b.t + ' ' + (b.a || '')).toLowerCase().includes(q) : SHELF[catSel] ? b.shelf === catSel : !b.shelf && bookLang(b) === catSel);
+ const list = C.books.filter(b => q ? fHas(b.t + ' ' + (b.a || ''), q) : SHELF[catSel] ? b.shelf === catSel : !b.shelf && bookLang(b) === catSel);
  const body = $('#bBody');
  const own = owner ? `<button class="row" data-impb="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impBk'))}</b><small>${esc(t('impBkS'))}</small></span><span class="chev">${IC.chev}</span></button>` : '';
  if (!C.books.length) { body.innerHTML = own + emptyHTML('noBooks'); return; }
@@ -860,7 +883,7 @@ function rAudio() {
  let h = `${owner ? `<button class="row upa" data-up="1"><span class="ic">${IC.upl}</span><span class="tt"><b>${esc(t('upAudio'))}</b><small>${esc(t('upAudioS'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}
   ${owner ? `<button class="row" data-imp="1"><span class="ic">${IC.globe}</span><span class="tt"><b>${esc(t('impIA'))}</b><small>${esc(t('impIAs'))}</small></span><span class="chev">${IC.chev}</span></button>` : ''}`;
  if (C.albums.length && !q) h += auChips();
- const list = C.albums.filter(a => !q || (a.t + ' ' + (a.a || '') + ' ' + tracksOf(a.id).map(x => x.t).join(' ')).toLowerCase().includes(q));
+ const list = C.albums.filter(a => !q || fHas(a.t + ' ' + (a.a || '') + ' ' + tracksOf(a.id).map(x => x.t).join(' '), q));
  if (!C.albums.length) h += emptyHTML('noAlbums');
  else if (!list.length) h += `<div class="empty">${esc(t('noFound'))}</div>`;
  else if (!q) h += audioGroups();
@@ -1015,7 +1038,7 @@ async function savePdf(b) {
 // heart pinned on the top corner of each book cover: tap = add to / take out of favourites
 function bkFavHTML(b) { const on = favs.has('b:' + b.id); return `<span class="bfv ${on ? 'on' : ''}" role="button" data-bfv="${esc(b.id)}" aria-label="${esc(t(on ? 'favRm' : 'favAdd'))}" title="${esc(t(on ? 'favRm' : 'favAdd'))}">${on ? IC.heart : IC.heartO}</span>`; }
 function bkFav(id) {
- const k = 'b:' + id; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]);
+ const k = 'b:' + id; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]); homeSoon();
  const on = favs.has(k); toast(t(on ? 'favAdd' : 'favRm'));
  document.querySelectorAll('[data-bfv]').forEach(x => { if (x.dataset.bfv !== id) return; x.classList.toggle('on', on); x.innerHTML = on ? IC.heart : IC.heartO; x.setAttribute('aria-label', t(on ? 'favRm' : 'favAdd')); x.title = t(on ? 'favRm' : 'favAdd'); });
  render(); if ($('#setPage')) rSet();
@@ -1041,7 +1064,7 @@ function bookSheet(id, inReader) {
  hydrate(s);
  const rd = s.q('#rd'); if (rd) rd.onclick = () => { done(s); openBook(b); };
  s.q('#shb').onclick = () => shareItem('b', b.id, b.t);
- s.q('#fvb').onclick = () => { const k = 'b:' + b.id; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]); toast(t(favs.has(k) ? 'favAdd' : 'favRm')); done(s); render(); const ap = $('#albumPage'); if (ap && ap.dataset.kind !== 'album') rAlbumPage(ap.dataset.id, ap.dataset.kind); };
+ s.q('#fvb').onclick = () => { const k = 'b:' + b.id; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]); homeSoon(); toast(t(favs.has(k) ? 'favAdd' : 'favRm')); done(s); render(); const ap = $('#albumPage'); if (ap && ap.dataset.kind !== 'album') rAlbumPage(ap.dataset.id, ap.dataset.kind); };
  const dlb = s.q('#dlb');
  if (dlb) dlb.onclick = () => { done(s); bookDl(b); };
  if (owner) {
@@ -1342,7 +1365,7 @@ async function openBook(b) {
  const body = r.querySelector('#rbody'), key = 'b:' + b.id;
  const remote = isPdf && /^https?:/i.test(b.file || '') && !DL.has(b.file);
  let blob = null;
- if (!remote) { try { blob = await blobOf(b.file); } catch (e) { blob = await dlFirst(body, b.file, () => alive); } if (!alive || !blob) return; }
+ if (!remote) { try { blob = await blobOf(b.file, p => { const el = body.querySelector('#rload'); if (el && alive) el.textContent = t('loading') + ' ' + Math.round(p * 100) + '%'; }); } catch (e) { blob = await dlFirst(body, b.file, () => alive); } if (!alive || !blob) return; }
  if (!isPdf) {
   let fs = LS.get('fs', 22);
   body.innerHTML = `<div class="txt"></div>`;
@@ -1369,7 +1392,7 @@ async function openBook(b) {
  if (!alive) return;
  const n = doc.numPages, p1 = await doc.getPage(1), vp1 = p1.getViewport({ scale: 1 }), ratio = vp1.height / vp1.width;
  const ZMIN = 1, ZMAX = 3, clampZ = z => Math.max(ZMIN, Math.min(ZMAX, +(+z || 1).toFixed(2)));
- let zoom = clampZ(LS.get('zoom', 1)), mode = LS.get('rmode', 'v'); LS.set('zoom', zoom);
+ let zoom = 1, mode = LS.get('rmode', 'v'); LS.set('zoom', zoom);
  body.innerHTML = '<div id="rin"></div>';
  const rin = body.firstChild, slots = [], pages = [];
  for (let i = 1; i <= n; i++) { const s = document.createElement('div'); s.className = 'slot'; const d = document.createElement('div'); d.className = 'pg'; d.dataset.n = i; d.innerHTML = `<span class="pn">${i}</span>`; s.appendChild(d); rin.appendChild(s); slots.push(s); pages.push(d); }
@@ -1518,7 +1541,7 @@ function rShelf(pg, id, kind) {
    let last = null;
    body = `<div class="abar dlbar"><span class="note">${esc(pl(list.length, 'clips'))}</span><span class="sp"></span>${list.length > 1 ? `<button class="ib" id="hA" aria-label="shuffle">${IC.shuf}</button>` : ''}<button class="playbig" id="pA" aria-label="${esc(t('playAll'))}">${IC.play}</button></div>` +
     list.map((x, i) => { const al = albumOf(x.al), hd = x.al !== last ? `<div class="secT agh">${esc(al ? al.t : '')}</div>` : ''; last = x.al;
-     return hd + `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b></button>${fav ? `<button class="ib fav" data-fv="${esc(x.id)}">${IC.heart}</button>` : ''}${tsrc(x) ? dlBtnHTML(x) : ''}</div>`; }).join('');
+     return hd + `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars + `<em>${i + 1}</em>` : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b></button>${fav ? `<button class="ib fav" data-fv="${esc(x.id)}">${IC.heart}</button>` : ''}${tsrc(x) ? dlBtnHTML(x) : ''}</div>`; }).join('');
   }
  }
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header><div class="dlwrap">${body}</div>`;
@@ -1527,7 +1550,7 @@ function rShelf(pg, id, kind) {
  pg.querySelectorAll('[data-fg]').forEach(x => x.onclick = () => subPage(x.dataset.fg, fav ? 'fvf' : 'dlf'));
  pg.querySelectorAll('[data-b]').forEach(x => x.onclick = () => openBookId(x.dataset.b));
  pg.querySelectorAll('[data-pl]').forEach(x => x.onclick = () => playQueue(list, +x.dataset.pl));
- pg.querySelectorAll('[data-fv]').forEach(x => x.onclick = () => { favs.delete(x.dataset.fv); LS.set('favs', [...favs]); toast(t('favRm')); re(); });
+ pg.querySelectorAll('[data-fv]').forEach(x => x.onclick = () => { favs.delete(x.dataset.fv); LS.set('favs', [...favs]); homeSoon(); toast(t('favRm')); re(); });
  pg.querySelectorAll('[data-dl]').forEach(x => x.onclick = async () => { const tr = C.tracks.find(y => y.id === x.dataset.dl); if (!tr) return; await dlToggle(tsrc(tr), tr.t); re(); });
  const pA = pg.querySelector('#pA'); if (pA) pA.onclick = () => playQueue(list, 0);
  const hA = pg.querySelector('#hA'); if (hA) hA.onclick = () => playQueue(shuffled(list), 0);
@@ -1561,7 +1584,7 @@ function rAlbumPage(id, kind) {
  const mixed = kind === 'favs' || kind === 'dls';
  if (mixed) head = bks.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kBooks'))} · ${bks.length}</div><div class="grid dlg">${bks.map(b => `<button class="bk" data-b="${esc(b.id)}"><div class="cw">${pdfCov(b)}<span class="mp3">${IC.bkb}</span></div>${bkFavHTML(b)}<div class="t">${esc(b.t)}</div>${bkDlHTML(b)}</button>`).join('')}</div></div>` + (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '') : (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '');
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header>${head}<div style="padding:0 16px">` +
-  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
+  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars + `<em>${i + 1}</em>` : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
    <button class="ib ${favs.has(x.id) ? 'fav' : ''}" data-fv="${esc(x.id)}">${favs.has(x.id) ? IC.heart : IC.heartO}</button>
    ${tsrc(x) ? dlBtnHTML(x) : ''}
    ${owner && kind === 'album' ? `<button class="ib" data-tm="${esc(x.id)}">${IC.more}</button>` : ''}</div>`).join('')
@@ -1571,7 +1594,7 @@ function rAlbumPage(id, kind) {
  pg.querySelectorAll('[data-pl]').forEach(x => x.onclick = () => playQueue(list, +x.dataset.pl));
  pg.querySelectorAll('[data-b]').forEach(x => x.onclick = () => openBookId(x.dataset.b));
  const sA = pg.querySelector('#sA'); if (sA) sA.onclick = () => { const al = albumOf(id); if (al) shareItem('al', al.id, al.t); };
- pg.querySelectorAll('[data-fv]').forEach(x => x.onclick = () => { const k = x.dataset.fv; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]); rAlbumPage(id, kind); });
+ pg.querySelectorAll('[data-fv]').forEach(x => x.onclick = () => { const k = x.dataset.fv; favs.has(k) ? favs.delete(k) : favs.add(k); LS.set('favs', [...favs]); homeSoon(); rAlbumPage(id, kind); });
  pg.querySelectorAll('[data-dl]').forEach(x => x.onclick = async () => {
   const tr = C.tracks.find(y => y.id === x.dataset.dl); if (!tr) return;
   await dlToggle(tsrc(tr), tr.t); rAlbumPage(id, kind);
@@ -2035,7 +2058,7 @@ function updPlayer() {
   /* a title too long for the bar scrolls slowly, like a music app */
   requestAnimationFrame(() => { const sp = mt.firstChild; if (sp && sp.scrollWidth > mt.clientWidth + 4) { mt.innerHTML = `<span>${esc(tr.t)}\u2003\u2003${esc(tr.t)}\u2003\u2003</span>`; mt.style.setProperty('--mqd', Math.max(8, tr.t.length / 3) + 's'); mt.classList.add('mq'); } });
  }
- $('#miniPlay').innerHTML = au.paused ? IC.play : IC.pause;
+ $('#miniPlay').innerHTML = au.paused ? IC.play : IC.pause; document.body.classList.toggle('auPaused', au.paused);
  $('#miniPrev').disabled = qi <= 0 && !(au.currentTime > 5); $('#miniNext').disabled = qi >= Q.length - 1;
  updRadio();
  if (plSheet) drawPlayer();
@@ -2412,7 +2435,7 @@ async function settingsSheet(showKey) {
   <div class="fld"><label>${esc(t('language'))}</label><div class="seg" id="sL">${LANGS.map(([k, n]) => `<button data-l="${k}">${n}</button>`).join('')}</div></div>
   <div class="fld"><label>${esc(t('fontSize'))}</label><div class="seg tzs" id="sZ">${[0, 1, 2].map(z => `<button data-z="${z}" class="z${z}">${esc(t('tz' + z))}</button>`).join('')}</div></div>
   <button class="btn" id="sU">${IC.sync} ${esc(t('mUpd'))}</button>
-  <div class="fld"><label>${esc(t('storage'))}</label><div>${DL.size} · ${fmtMB(used)}</div>${DL.size ? `<button class="btn red" id="sC">${esc(t('clearDl'))}</button>` : ''}</div>
+  <div class="fld"><label>${esc(t('storage'))}</label><div>${esc(pl(dlCount(), 'items'))} · ${fmtMB(used)}</div>${DL.size ? `<button class="btn red" id="sC">${esc(t('clearDl'))}</button>` : ''}</div>
   ${navigator.share ? `<button class="btn" id="sS">${IC.share} ${esc(t('share'))}</button>` : ''}
   ${owner || showKey ? `<div class="secT">${esc(t('ownerMode'))}</div>` : ''}
   ${owner ? `<div class="fld"><label>${esc(t('appName'))}</label><input id="aL" placeholder="${esc(t('nameLo'))}" value="${esc(C.app.name.lo || '')}" style="margin-bottom:8px"><input id="aT" placeholder="${esc(t('nameTh'))}" value="${esc(C.app.name.th || '')}"><button class="btn" id="aS">${esc(t('save'))}</button></div>
@@ -2950,6 +2973,20 @@ $('#miniCv').onclick = openPlayer;
 $('#miniPrev').onclick = () => au.currentTime > 5 ? (au.currentTime = 0) : nextT(-1);
 $('#miniNext').onclick = () => nextT(1);
 $('#miniQ').onclick = queueSheet;
+/* the bar can be put away: the x on its corner, or a sideways swipe; nothing plays until a talk is picked again */
+function closePlayer() {
+ want = false; radio = false; sleepAt = 0;
+ try { au.pause(); } catch (e) {} try { if (pre) pre.pause(); } catch (e) {}
+ Q = []; qi = -1; LS.del('lastT'); msState('none');
+ try { if ('mediaSession' in navigator) navigator.mediaSession.metadata = null; } catch (e) {}
+ updPlayer(); homeSoon();
+}
+$('#miniX').innerHTML = '<svg viewBox="0 0 24 24"><path d="M19 6.4 17.6 5 12 10.6 6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12z"/></svg>';
+$('#miniX').onclick = e => { e.stopPropagation(); closePlayer(); };
+{ let x0 = null, y0 = 0, swiped = 0; const m = $('#mini');
+  m.addEventListener('touchstart', e => { const p = e.touches[0]; x0 = p.clientX; y0 = p.clientY; }, { passive: true });
+  m.addEventListener('touchend', e => { if (x0 == null) return; const p = e.changedTouches[0], dx = p.clientX - x0, dy = p.clientY - y0; x0 = null; if (Math.abs(dx) > 90 && Math.abs(dy) < 50) { swiped = Date.now(); closePlayer(); } }, { passive: true });
+  m.addEventListener('click', e => { if (Date.now() - swiped < 500) { e.stopPropagation(); e.preventDefault(); } }, true); }
 $('#miniPrev').innerHTML = IC.prev; $('#miniNext').innerHTML = IC.next; $('#miniQ').innerHTML = IC.queue;
 /* the bar stays on every page: above a page it sits where the tab bar would be */
 new MutationObserver(() => document.body.classList.toggle('pgOn', !!document.querySelector('body > .page'))).observe(document.body, { childList: true });
