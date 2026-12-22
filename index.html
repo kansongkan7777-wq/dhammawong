@@ -40,7 +40,7 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;bac
 .brand{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:9px}
 header img{width:36px;height:36px;object-fit:contain;flex:none;filter:drop-shadow(0 0 8px rgba(231,194,74,.35))}
 header h1{margin:0;min-width:0;font-family:var(--serif);font-size:clamp(21px,6.6vw,27px);font-weight:700;line-height:1.5;letter-spacing:.4px;background:linear-gradient(180deg,#fbe9a6 10%,#e2b648 55%,#b88a2c);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 0 rgba(0,0,0,.01)}
-#setBtn{position:relative}
+#setBtn,#menuBtn{position:relative}
 .odot{position:absolute;top:9px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 2px #17130f,0 0 8px rgba(231,194,74,.8)}
 .ib{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#d8c39a;flex:none}
 .ib:active{background:var(--s2)}
@@ -644,7 +644,7 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 <div id="decor" aria-hidden="true"><i class="crn tl"></i><i class="crn tr"></i><i class="crn bl"></i><i class="crn br"></i></div>
 <div id="offbar" class="off hide" data-t="offline"></div>
 <header id="hd">
-  <button class="ib" id="menuBtn" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  <button class="ib" id="menuBtn" aria-label="menu"><svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span id="ownerBadge" class="odot hide"></span></button>
   <div class="brand"><img src="icons/logo.png" alt="" onerror="this.style.display='none'"><h1 id="appName">ທັມມະວົງສ໌</h1></div>
   <button class="ib" id="donTop" aria-label="donate"></button>
 </header>
