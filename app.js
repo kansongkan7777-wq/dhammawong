@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-86';
+const VER = '2026.12.23-87';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -2289,8 +2289,10 @@ function menuDrawer() {
    if (d.cy) { done(s); return openCal('year', +d.cy); }
    if (d.cmo) { const [y, mm] = d.cmo.split('-').map(Number); done(s); return openCal('month', y, mm); }
   }
-  const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m; done(s);
-  if (k === 'stats') location.href = 'stats.html'; else if (k === 'news') newsSheet(); else if (k === 'chat') openChat(); else if (k === 'groups' || k === 'contact') linksSheet(k); else if (k === 'set') settingsSheet(); else if (k === 'lang') langSheet(); else checkUpd();
+  const b = e.target.closest('[data-m]'); if (!b) return; const k = b.dataset.m;
+  if (k === 'stats') { location.href = 'stats.html'; return; } /* v87: leave before closing the menu: its step back in history cancelled the page load */
+  done(s);
+  if (k === 'news') newsSheet(); else if (k === 'chat') openChat(); else if (k === 'groups' || k === 'contact') linksSheet(k); else if (k === 'set') settingsSheet(); else if (k === 'lang') langSheet(); else checkUpd();
  };
 }
 
