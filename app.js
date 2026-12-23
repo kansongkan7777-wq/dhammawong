@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-82';
+const VER = '2026.12.23-83';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -582,7 +582,7 @@ function rHome() {
  const cont = cb.length ? `<div class="secT">${esc(t('contHead'))}</div>` +
   (cb.length ? `<div class="cr-h"><b>${esc(t('cont'))}</b>${allCb.length > 3 ? `<button class="lnk" data-h="contAll">${esc(t('seeAll'))} (${allCb.length}) ${IC.chev}</button>` : ''}</div><div class="grid hcont">${cb.map(contCard).join('')}</div>` : '') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
-  <div class="tiles">${tile('favs', IC.heart, 'favs', favCount() ? pl(favCount(), 'items') : '')}${tile('dls', IC.dl, 'downloads', dlCount() ? pl(dlCount(), 'items') : '')}
+  <div class="tiles">${tile('favs', IC.heart, 'favs', pl(favCount(), 'items'))}${tile('dls', IC.dl, 'downloads', pl(dlCount(), 'items'))}
   ${tile('holy', IC.buddha, 'hNext', nh ? (nh.type === 'phra' ? '' : evName(nh) + ' · ') + relTxt(nh.date) + ' · ' + fmtD(nh.date, { weekday: 'short', day: 'numeric', month: 'short' }) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
  hydrate(b); updRadio();
 }
@@ -602,7 +602,7 @@ function searchAllHTML(q) {
  return h || `<div class="empty">${esc(t('noFound'))}</div>`;
 }
 function playTrackIn(id) { const tr = C.tracks.find(x => x.id === id); if (!tr) return; const l = tracksOf(tr.al); playQueue(l.length ? l : [tr], Math.max(0, l.findIndex(x => x.id === id))); }
-function goTab(k) { tab = k; LS.set('tab', tab); render(); window.scrollTo(0, 0); }
+function goTab(k) { if (k === 'home') { const q = $('#hq'); if (q) q.value = ''; } /* v83: Home starts clean, without the last search */ tab = k; LS.set('tab', tab); render(); window.scrollTo(0, 0); }
 function homeClick(e) {
  const g = s => e.target.closest(s);
  let x;
@@ -1677,7 +1677,7 @@ function rAlbumPage(id, kind) {
  const mixed = kind === 'favs' || kind === 'dls';
  if (mixed) head = bks.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kBooks'))} · ${bks.length}</div><div class="grid dlg">${bks.map(b => `<button class="bk" data-b="${esc(b.id)}"><div class="cw">${pdfCov(b)}<span class="mp3">${IC.bkb}</span></div><div class="t">${esc(b.t)}</div>${bkAct(b)}</button>`).join('')}</div></div>` + (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '') : (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '');
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header>${head}<div style="padding:0 16px">` +
-  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars + `<em>${i + 1}</em>` : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}${x.sz ? ' · ' + fmtMB(x.sz) : ''}</small></button>
+  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars + `<em>${i + 1}</em>` : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}</small></button>
    <button class="ib ${favs.has(x.id) ? 'fav' : ''}" data-fv="${esc(x.id)}">${favs.has(x.id) ? IC.heart : IC.heartO}</button>
    ${tsrc(x) ? dlBtnHTML(x) : ''}
    ${owner && kind === 'album' ? `<button class="ib" data-tm="${esc(x.id)}">${IC.more}</button>` : ''}</div>`).join('')
@@ -2258,6 +2258,13 @@ const LOC = () => lang === 'th' ? 'th-TH' : lang === 'en' ? 'en-GB' : 'lo-LA';
 function fmtD(s, o = { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) { try { return new Date(s + 'T00:00:00').toLocaleDateString(LOC(), o); } catch (e) { return s; } }
 const okUrl = u => /^https?:\/\/[^\s]+$/i.test(String(u || '').trim());
 const hostOf = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; } };
+/* v83: contact links show as big buttons with the site's name (Facebook) instead of a bare address */
+const LKN = [[/facebook\.com|fb\.(com|me)/i, 'Facebook'], [/wa\.me|whatsapp/i, 'WhatsApp'], [/line\.me/i, 'LINE'], [/youtube\.com|youtu\.be/i, 'YouTube'], [/tiktok\.com/i, 'TikTok'], [/t\.me|telegram/i, 'Telegram']];
+function ctcHTML(c) {
+ const urls = c.match(/https?:\/\/[^\s<]+/g) || [], rest = c.replace(/https?:\/\/[^\s<]+/g, '').replace(/[ \t]+\n/g, '\n').replace(/\n{2,}/g, '\n').trim();
+ const nm = u => { const f = LKN.find(([r]) => r.test(u)); return f ? f[1] : hostOf(u); };
+ return (rest ? `<div class="ctc">${linkify(rest)}</div>` : '') + urls.map(u => `<a class="btn pri ctb" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(nm(u))}</a>`).join('');
+}
 function linkify(x) { return esc(x).replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`); }
 function menuDrawer() {
  const m = C.menu, nw = [...m.news].sort((a, b) => (b.at || 0) - (a.at || 0))[0], up = calUpcoming(1)[0];
@@ -2456,7 +2463,7 @@ function newsSheet() {
 function linksSheet(kind) {
  if (kind === 'contact') {
   const c = C.menu.contact.trim();
-  const s = sheet(`<h2>${esc(t('mContactOnly'))}</h2>${c ? `<div class="ctc">${linkify(c)}</div>` : `<div class="note">${esc(t('noContact'))}</div>`}
+  const s = sheet(`<h2>${esc(t('mContactOnly'))}</h2>${c ? `${ctcHTML(c)}` : `<div class="note">${esc(t('noContact'))}</div>`}
    ${owner ? `<button class="btn" id="cE">${IC.edit} ${esc(t('editContact'))}</button>` : ''}<button class="btn" id="cC">${esc(t('close'))}</button>`);
   s.q('#cC').onclick = () => done(s);
   const e = s.q('#cE'); if (e) e.onclick = () => { done(s); contactEdit(); };
