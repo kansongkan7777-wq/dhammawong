@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-97';
+const VER = '2026.12.23-98';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -411,7 +411,11 @@ function fixName(n) {
 const fileTitle = f => fixName(f.name).replace(/\.[a-z0-9]{1,5}$/i, '').replace(/_/g, ' ');
 /* "เล่ม 1 · name" -> the volume label, number and name, so the cover can show a big number */
 function volOf(x) { const m = /^\s*(เล่ม|ເຫຼັ້ມ|ເຫລັ້ມ|Vol\.?|Volume)\s*([0-9๐-๙໐-໙]+)\s*[·•:\-–]\s*(.+)$/u.exec(String(x || '')); return m ? { lab: m[1], n: m[2], name: m[3].trim() } : null; }
+/* the Thai Royal Edition volumes: a drawn yellow cloth cover (no picture file) with a plain Dhamma wheel */
+const TPT_SET = 'พระไตรปิฎก ฉบับหลวง', isRoyal = it => it.shelf === 'tpt' && it.set === TPT_SET;
+const TPW = '<svg class="tpw" viewBox="0 0 100 100" aria-hidden="true" fill="none" stroke="currentColor"><circle cx="50" cy="50" r="40" stroke-width="7"/><circle cx="50" cy="50" r="31" stroke-width="2"/><path d="M50 19V81M19 50H81M28 28L72 72M72 28L28 72" stroke-width="5"/><circle cx="50" cy="50" r="11" fill="#f7da20" stroke-width="5"/><path d="M50 10V3M50 90V97M10 50H3M90 50H97M21.7 21.7L16.8 16.8M78.3 21.7L83.2 16.8M21.7 78.3L16.8 83.2M78.3 78.3L83.2 83.2" stroke-width="7" stroke-linecap="round"/></svg>';
 function coverHTML(it, cls = '') {
+ if (!it.cover && isRoyal(it)) return `<div class="cv tp ${cls}"><div class="tph"><span class="tp1">พระไตรปิฎกภาษาไทย</span><span class="tp2">ฉบับหลวง</span></div>${TPW}<div class="tpf"><span class="tp3">${esc(it.part || '')}</span><span class="tp4">${esc(it.t)}</span></div></div>`;
  if (it.cover) return `<div class="cv pic ${cls}"${+it.cr > .2 && +it.cr < 5 ? ` style="aspect-ratio:${+it.cr}"` : ''}><img class="cvi" data-p="${esc(it.cover)}" alt="" loading="lazy"></div>`;
  const hh = it.h != null ? it.h : COVH[hue(it.id) % COVH.length], v = volOf(it.t);
  if (v) return `<div class="cv auto vol ${cls}" style="--h:${hh}"><span class="vl">${esc(v.lab)}</span><b class="vnum${v.n.length > 1 ? ' d2' : ''}">${esc(v.n)}</b><span class="ct">${esc(v.name)}</span><img class="em" src="icons/logo.png" alt=""></div>`;
@@ -839,7 +843,7 @@ function rBooks() {
 }
 /* A PDF book with no cover picture shows the first page of its own file as its cover.
    Only the first page is read (range requests), drawn small, and kept on the phone so it is read once. */
-const pdfCov = b => !b ? coverHTML(setIt(''), 'book') : !b.cover && b.type === 'pdf' && b.file ? coverHTML(b, 'book').replace('<div class="cv ', `<div data-pc="${esc(b.id)}" class="cv `) : coverHTML(b, 'book');
+const pdfCov = b => !b ? coverHTML(setIt(''), 'book') : !b.cover && !isRoyal(b) && b.type === 'pdf' && b.file ? coverHTML(b, 'book').replace('<div class="cv ', `<div data-pc="${esc(b.id)}" class="cv `) : coverHTML(b, 'book');
 let pcQ = [], pcN = 0, pcIO = null;
 const PCC = 'dw-pdfcov-1';
 async function pcShow(el, blob) { const u = URL.createObjectURL(blob); el.classList.remove('auto'); el.classList.add('pic'); el.innerHTML = `<img class="cvi" src="${u}" alt="">`; }
