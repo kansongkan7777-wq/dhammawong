@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-96';
+const VER = '2026.12.23-97';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -577,8 +577,7 @@ function lastTrack() { const l = LS.get('lastT', null), tr = l && C.tracks.find(
 /* home calendar box (v96, long and low like the old tile): every day shows weekday, date, month, year and the lunar day; a holy or important day gets the gold look with a turning Dhamma wheel */
 let boxDay = '';
 function dayBoxHTML() {
- const q = new URLSearchParams(location.search), qd = q.get('day') || '', qw = +q.get('w') || 0;
- const td = /^\d{4}-\d\d-\d\d$/.test(qd) ? qd : todayISO(), d = dOf(td), y = d.getFullYear(), its = dayItems(td), [a, b] = lunarParts(lunarOf(td));
+ const td = todayISO(), d = dOf(td), y = d.getFullYear(), its = dayItems(td), [a, b] = lunarParts(lunarOf(td));
  const holy = its.length > 0, evs = its.filter(e => e.type !== 'phra'), ph = its.find(e => e.type === 'phra'), wd = WD[lang][d.getDay()];
  const y2 = lang === 'th' ? y + 543 : y, date = `${d.getDate()} ${GM[lang][d.getMonth()]} ${y2}`, moon = a ? `<span class="db-l"><span>${esc(a)}</span> <span>${esc(b)}</span></span>` : '';
  let head = `${wd} ${date}`, lines = moon;
@@ -589,8 +588,8 @@ function dayBoxHTML() {
   const nh = nextHoly();
   if (nh) lines += `<small>${esc((nh.type === 'phra' ? t('hNext') : evName(nh)) + ' · ' + relTxt(nh.date))}</small>`;
  }
- boxDay = todayISO();
- return `<button class="tile dbox${holy ? ' holy' : ''}" data-h="holy"${qw ? ` style="width:${qw}px"` : ''}><span class="ti">${holy ? IC.wheel : IC.buddha}</span><span class="db-t"><b>${esc(head)}</b>${lines}</span></button>`;
+ boxDay = td;
+ return `<button class="tile dbox${holy ? ' holy' : ''}" data-h="holy"><span class="ti">${holy ? IC.wheel : IC.buddha}</span><span class="db-t"><b>${esc(head)}</b>${lines}</span></button>`;
 }
 /* the box follows the date even when the app stays open past midnight */
 const dayRoll = () => { if (tab === 'home' && boxDay && boxDay !== todayISO() && !($('#hq').value || '').trim()) rHome(); };
