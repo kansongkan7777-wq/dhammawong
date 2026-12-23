@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-83';
+const VER = '2026.12.23-84';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -36,7 +36,7 @@ const L = {
   ownerIn:'ເຂົ້າໂໝດເຈົ້າຂອງ', ownerOn:'ເປີດໂໝດເຈົ້າຂອງແລ້ວ', ownerOff:'ອອກຈາກໂໝດເຈົ້າຂອງ', keyBad:'ກະແຈນີ້ໃຊ້ບໍ່ໄດ້ ຫຼື ບໍ່ມີສິດແກ້ໄຂແອັບນີ້',
   checking:'ກຳລັງກວດ…', offline:'ບໍ່ມີອິນເຕີເນັດ · ເປີດໄດ້ສະເພາະທີ່ດາວໂຫຼດໄວ້', needOnline:'ຕ້ອງເຊື່ອມອິນເຕີເນັດກ່ອນຈຶ່ງບັນທຶກໄດ້',
   appName:'ຊື່ແອັບ', nameLo:'ຊື່ພາສາລາວ', nameTh:'ຊື່ພາສາໄທ', storage:'ໄຟລ໌ທີ່ເກັບໃນເຄື່ອງນີ້', clearDl:'ລຶບໄຟລ໌ທີ່ດາວໂຫຼດທັງໝົດ',
-  openYt:'ເປີດໃນ YouTube', openDrive:'ເປີດໃນ Google Drive', vAlbNew:'ອັລບັ້ມວິດີໂອໃໝ່', vAlbEdit:'ແກ້ໄຂຊື່ ແລະ ປົກອັລບັ້ມ', vNet:'ຕ້ອງຕໍ່ອິນເຕີເນັດຈຶ່ງເບິ່ງວິດີໂອໄດ້', clips:'ຄລິບ', speed:'ຄວາມໄວ', sleep:'ຕັ້ງເວລາປິດ', min:'ນາທີ', off:'ປິດ', endClip:'ຈົບຄລິບນີ້',
+  openYt:'ເປີດໃນ YouTube', openDrive:'ເປີດໃນ Google Drive', vBack:'ກັບຄືນ', vAlbNew:'ອັລບັ້ມວິດີໂອໃໝ່', vAlbEdit:'ແກ້ໄຂຊື່ ແລະ ປົກອັລບັ້ມ', vNet:'ຕ້ອງຕໍ່ອິນເຕີເນັດຈຶ່ງເບິ່ງວິດີໂອໄດ້', clips:'ຄລິບ', speed:'ຄວາມໄວ', sleep:'ຕັ້ງເວລາປິດ', min:'ນາທີ', off:'ປິດ', endClip:'ຈົບຄລິບນີ້',
   page:'ໜ້າ', confirmDel:'ລຶບແທ້ບໍ?', tooBig:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB ກະລຸນາບີບໄຟລ໌ ຫຼື ໃສ່ເປັນລິ້ງແທນ', dlFail:'ດາວໂຫຼດບໍ່ໄດ້',
   loading:'ກຳລັງໂຫຼດ…', dlFirst:'ປຶ້ມຫົວນີ້ ຕ້ອງດາວໂຫຼດກ່ອນ ຈຶ່ງອ່ານໄດ້', dlRead:'ດາວໂຫຼດ ແລ້ວອ່ານ', openErr:'ເປີດບໍ່ໄດ້ ລອງເຊື່ອມອິນເຕີເນັດ ຫຼື ດາວໂຫຼດເກັບໄວ້ກ່ອນ', reconn:'ສັນຍານອ່ອນ ກຳລັງຕໍ່ສຽງຄືນ…', up:'ຍ້າຍຂຶ້ນ', down:'ຍ້າຍລົງ',
   catNotEmpty:'ໝວດນີ້ຍັງມີປຶ້ມ ຍ້າຍປຶ້ມອອກກ່ອນ', need:'ກະລຸນາໃສ່', share:'ແບ່ງປັນແອັບ', version:'ເວີຊັນ',
@@ -77,7 +77,7 @@ const L = {
   ownerIn:'เข้าโหมดเจ้าของ', ownerOn:'เปิดโหมดเจ้าของแล้ว', ownerOff:'ออกจากโหมดเจ้าของ', keyBad:'กุญแจนี้ใช้ไม่ได้ หรือไม่มีสิทธิ์แก้ไขแอปนี้',
   checking:'กำลังตรวจ…', offline:'ไม่มีอินเทอร์เน็ต · เปิดได้เฉพาะที่ดาวน์โหลดไว้', needOnline:'ต้องต่ออินเทอร์เน็ตก่อนจึงบันทึกได้',
   appName:'ชื่อแอป', nameLo:'ชื่อภาษาลาว', nameTh:'ชื่อภาษาไทย', storage:'ไฟล์ที่เก็บในเครื่องนี้', clearDl:'ลบไฟล์ที่ดาวน์โหลดทั้งหมด',
-  openYt:'เปิดใน YouTube', openDrive:'เปิดใน Google Drive', vAlbNew:'อัลบั้มวิดีโอใหม่', vAlbEdit:'แก้ชื่อและปกอัลบั้ม', vNet:'ต้องต่ออินเทอร์เน็ตจึงดูวิดีโอได้', clips:'คลิป', speed:'ความเร็ว', sleep:'ตั้งเวลาปิด', min:'นาที', off:'ปิด', endClip:'จบคลิปนี้',
+  openYt:'เปิดใน YouTube', openDrive:'เปิดใน Google Drive', vBack:'กลับ', vAlbNew:'อัลบั้มวิดีโอใหม่', vAlbEdit:'แก้ชื่อและปกอัลบั้ม', vNet:'ต้องต่ออินเทอร์เน็ตจึงดูวิดีโอได้', clips:'คลิป', speed:'ความเร็ว', sleep:'ตั้งเวลาปิด', min:'นาที', off:'ปิด', endClip:'จบคลิปนี้',
   page:'หน้า', confirmDel:'ลบจริงไหม', tooBig:'ไฟล์ใหญ่เกิน '+MAXMB+' MB ลองบีบไฟล์ให้เล็กลง หรือใส่เป็นลิงก์แทน', dlFail:'ดาวน์โหลดไม่ได้',
   loading:'กำลังโหลด…', dlFirst:'หนังสือเล่มนี้ ต้องดาวน์โหลดก่อน จึงจะอ่านได้', dlRead:'ดาวน์โหลด แล้วอ่าน', openErr:'เปิดไม่ได้ ลองต่ออินเทอร์เน็ต หรือดาวน์โหลดเก็บไว้ก่อน', reconn:'สัญญาณอ่อน กำลังต่อเสียงใหม่…', up:'เลื่อนขึ้น', down:'เลื่อนลง',
   catNotEmpty:'หมวดนี้ยังมีหนังสือ ย้ายหนังสือออกก่อน', need:'กรุณาใส่', share:'แชร์แอป', version:'เวอร์ชัน',
@@ -118,7 +118,7 @@ const L = {
   ownerIn:'Enter owner mode', ownerOn:'Owner mode is on', ownerOff:'Leave owner mode', keyBad:'This key does not work or cannot edit this app',
   checking:'Checking…', offline:'No internet · only downloaded items open', needOnline:'Connect to the internet to save',
   appName:'App name', nameLo:'Lao name', nameTh:'Thai name', storage:'Files kept on this phone', clearDl:'Remove all downloaded files',
-  openYt:'Open in YouTube', openDrive:'Open in Google Drive', vAlbNew:'New video album', vAlbEdit:'Edit album name and cover', vNet:'Connect to the internet to watch', clips:'clips', speed:'Speed', sleep:'Sleep timer', min:'min', off:'Off', endClip:'End of this clip',
+  openYt:'Open in YouTube', openDrive:'Open in Google Drive', vBack:'Back', vAlbNew:'New video album', vAlbEdit:'Edit album name and cover', vNet:'Connect to the internet to watch', clips:'clips', speed:'Speed', sleep:'Sleep timer', min:'min', off:'Off', endClip:'End of this clip',
   page:'Page', confirmDel:'Delete this?', tooBig:'File is larger than '+MAXMB+' MB. Make it smaller or add it as a link', dlFail:'Could not download',
   loading:'Loading…', dlFirst:'Please download this book first to read it', dlRead:'Download and read', openErr:'Cannot open. Connect to the internet or download it first', reconn:'Weak signal, reconnecting…', up:'Move up', down:'Move down',
   catNotEmpty:'This category still has books. Move them out first', need:'Please enter', share:'Share app', version:'Version',
@@ -1054,14 +1054,18 @@ function openVAlbum(id) {
 function vPlay(v, i) {
  if (!navigator.onLine) { toast(t('vNet'), 4000); return; }
  if (!au.paused) au.pause();
+ /* v84: a clip opens on a full black screen with a big back button; the Drive player is drawn wider and scaled down so its buttons fit a phone */
  const u = 'https://drive.google.com/file/d/' + encodeURIComponent(v.drive);
- /* v82: one tap plays: the clip starts in the app's own player; if Drive will not stream it, the Drive player shows as before */
- const vsrc = 'https://drive.usercontent.google.com/download?export=download&confirm=t&id=' + encodeURIComponent(v.drive);
- const s = sheet(`<h2 style="font-size:17px">${esc(vClipName(v, i))}</h2><div class="ytv drv"><video controls autoplay playsinline preload="auto" src="${vsrc}" style="width:100%;height:100%;background:#000"></video></div>
-  <a class="btn" href="${u}/view" target="_blank" rel="noopener" style="text-decoration:none">${esc(t('openDrive'))}</a><button class="btn pri" id="cC">${esc(t('close'))}</button>`);
- const vd = s.q('video'), drvF = () => { const w = s.q('.ytv'); if (w && w.querySelector('video')) w.innerHTML = `<iframe src="${u}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`; };
- vd.addEventListener('error', drvF); const pp = vd.play(); if (pp && pp.catch) pp.catch(e => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') drvF(); });
- s.q('#cC').onclick = () => { try { vd.pause(); } catch (e) {} done(s); };
+ const L = document.createElement('div'); L.className = 'vfs';
+ L.innerHTML = `<div class="vfb"><button class="vfx">${IC.back}<span>${esc(t('vBack'))}</span></button><b>${esc(vClipName(v, i))}</b></div><div class="vfw"><iframe src="${u}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>`;
+ document.body.appendChild(L);
+ const w = L.querySelector('.vfw'), f = L.querySelector('iframe');
+ const fit = () => { const bw = w.clientWidth, bh = w.clientHeight, W = Math.max(bw, 520), k = bw / W; f.style.width = W + 'px'; f.style.height = (bh / k) + 'px'; f.style.transform = 'scale(' + k + ')'; };
+ fit(); addEventListener('resize', fit);
+ try { if (L.requestFullscreen && !document.fullscreenElement) L.requestFullscreen().catch(() => {}); } catch (e) {}
+ L.close = () => { removeEventListener('resize', fit); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} L.remove(); };
+ pushH({ vf: 1 }); stack.push(L);
+ L.querySelector('.vfx').onclick = () => done(L);
 }
 function vAlbumForm(id) {
  if (!owner) return;
