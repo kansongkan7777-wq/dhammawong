@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-87';
+const VER = '2026.12.23-88';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -851,7 +851,8 @@ function shelfHTML(bs, k) {
  bs = bs.slice().sort((a, b) => (a.vol || 0) - (b.vol || 0));
  const parts = []; for (const b of bs) { const k = b.part || ''; let g = parts.find(x => x[0] === k); if (!g) parts.push(g = [k, []]); g[1].push(b); }
  const card = b => { const pc = progPct(b.id); return `<button class="bk vb" data-b="${esc(b.id)}">${ALBUM_SHELF[k] ? pdfCov(b) + (b.vol ? `<span class="vn">${esc(String(b.vol))}</span>` : '') : coverHTML(b, 'book')}${pc ? `<div class="pb"><i style="width:${pc}%"></i></div>` : '<div class="pb e"></div>'}<div class="t">${esc(b.t)}</div>${bkAct(b)}</button>`; };
- return (ALBUM_SHELF[k] ? albumHead(k, bs) : '') + parts.map(([k, xs]) => (k ? `<div class="secT">${esc(k)} <small>${esc(pl(xs.length, 'vols'))}</small></div>` : '') + `<div class="grid vbg shf">${xs.map(card).join('')}</div>`).join('');
+ const sk = k; /* v88: on a Tipitaka shelf each part (Vinaya, Sutta, Abhidhamma) sits in its own framed area with a clear header band */
+ return (ALBUM_SHELF[k] ? albumHead(k, bs) : '') + parts.map(([k, xs]) => ALBUM_SHELF[sk] && k ? `<section class="psec"><div class="psh"><b>${esc(k)}</b><span class="psn">${esc(pl(xs.length, 'vols'))}</span></div><div class="grid vbg shf">${xs.map(card).join('')}</div></section>` : (k ? `<div class="secT">${esc(k)} <small>${esc(pl(xs.length, 'vols'))}</small></div>` : '') + `<div class="grid vbg shf">${xs.map(card).join('')}</div>`).join('');
 }
 /* the album cover of a shelf: saved in the catalog (shelves.<key>.cover); a gold cover with the set name until the owner picks a picture */
 const albumName = (k, bs) => (bs[0] && bs[0].set) || t(SHELF[k]);
