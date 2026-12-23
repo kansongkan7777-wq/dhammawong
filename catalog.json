@@ -2003,6 +2003,17 @@
    "vol": 28,
    "src": "suttacentral.net editions (CC0)",
    "sz": 1164916
+  },
+  {
+   "id": "my0cd2j65s2g",
+   "added": 1798042974738,
+   "t": "Ānāpānasati",
+   "a": "วัดนาป่าพง",
+   "file": "files/books/my0cd2j65s2g-my0cd2j6.pdf",
+   "type": "pdf",
+   "cover": "files/covers/my0cd2j65s2g-my0cd2j6.jpg",
+   "autoCover": true,
+   "cr": 0.7353
   }
  ],
  "albums": [
@@ -17539,7 +17550,7 @@
   ],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-23T07:36:20.000Z",
+ "updated": "2026-12-23T16:22:54.738Z",
  "cal": {
   "info": {},
   "dates": {},
