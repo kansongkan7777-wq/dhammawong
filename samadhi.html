@@ -202,7 +202,6 @@ h3{font-size:22px;margin:0 0 10px;color:var(--gold)}
 <main>
   <header>
     <a class="brand" href="./" id="toApp" aria-label="back"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15.5 4.5 8 12l7.5 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <div class="lang" role="group"><button id="lgLo" aria-pressed="true">ລາວ</button><button id="lgTh" aria-pressed="false">ไทย</button><button id="lgEn" aria-pressed="false">EN</button></div>
   </header>
   <div id="vHome">
   <h1 data-t="title">ນັ່ງສະມາທິ</h1>
@@ -368,7 +367,6 @@ $('orbIdle').style.transform='scale(.8)';
 function paint(){
   document.documentElement.lang=lang;document.title=t('title')+' · '+({lo:'ທັມມະວົງສ໌',th:'ธรรมะวงศ์',en:'Dhammawong'})[lang];
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
-  $('lgLo').setAttribute('aria-pressed',lang==='lo');$('lgTh').setAttribute('aria-pressed',lang==='th');$('lgEn').setAttribute('aria-pressed',lang==='en');
   $('times').innerHTML=MINS.map(m=>`<button data-m="${m}" aria-pressed="${m===mins}"><b>${m}</b><small>${t('min')}</small></button>`).join('');
   stats();
 }
@@ -607,9 +605,7 @@ $('go').onclick=begin;$('again').onclick=begin;
 $('back').onclick=()=>{$('done').classList.remove('on');show('')};
 $('stop').onclick=()=>{if(run)finish((Date.now()-run.start)/1000)};
 
-/* one language for the whole app: a choice here changes the app too, and a choice in the app changes this page */
-const setLang=l=>{lang=l;delete db.lang;save();try{localStorage.setItem('dw.lang',JSON.stringify(l))}catch(e){}paint()};
-$('lgLo').onclick=()=>setLang('lo');$('lgTh').onclick=()=>setLang('th');$('lgEn').onclick=()=>setLang('en');
+/* the page follows the language chosen in the app; a change in the app updates this page */
 addEventListener('storage',e=>{if(e.key==='dw.lang'){const l=appLang();if(l!==lang){lang=l;paint()}}});
 $('reset').onclick=()=>$('ask').classList.add('on');
 $('askN').onclick=()=>$('ask').classList.remove('on');
