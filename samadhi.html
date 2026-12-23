@@ -350,6 +350,7 @@ h3{font-size:22px;margin:0 0 10px;color:var(--gold)}
   <button class="back" id="back" data-t="home">ກັບຄືນ</button>
 </div>
 
+<script src="backend.js"></script>
 <script>
 {
 const T={
@@ -366,8 +367,8 @@ Object.assign(T.lo,{rkJoin:'ເຂົ້າຮ່ວມອັນດັບລວ�
 Object.assign(T.th,{rkJoin:'เข้าร่วมอันดับรวม',rkWhy:'ดูอันดับร่วมกับคนอื่นที่ใช้แอป ส่งแค่ชื่อที่คุณพิมพ์ เวลา และจำนวนครั้งที่นั่ง คนอื่นจะเห็น',rkName:'ชื่อที่จะให้คนอื่นเห็น',rkOk:'ตกลง เข้าร่วม',rkNeed:'กรุณาใส่ชื่อก่อน',rkWait:'กำลังโหลด...',rkFail:'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่',rkOld:'เชื่อมต่อไม่ได้ นี่คือข้อมูลครั้งก่อน',rkPpl:'คนเข้าร่วม',rkRen:'แก้ชื่อ',rkLeave:'ออกจากอันดับ',rkLeaveQ:'ชื่อและเวลาของคุณจะถูกลบออกจากอันดับ',rkLeft:'ออกจากอันดับแล้ว',rkHid:'ชื่อของคุณถูกเจ้าของแอปซ่อนไว้'});
 Object.assign(T.en,{rkJoin:'Join the shared ranking',rkWhy:'See the ranking with others who use the app. Only the name you type, your minutes and number of sits are sent. Others will see them.',rkName:'Name others will see',rkOk:'Yes, join',rkNeed:'Please type a name first',rkWait:'Loading...',rkFail:'Could not connect. Check the internet and try again',rkOld:'Could not connect. This is the last saved list',rkPpl:'joined',rkRen:'Change name',rkLeave:'Leave the ranking',rkLeaveQ:'Your name and time will be removed from the ranking',rkLeft:'You left the ranking',rkHid:'The app owner has hidden your name'});
 
-/* web app address of tools/rank-backend.gs; while empty the shared ranking is not shown */
-const RANK_URL='';
+/* address comes from backend.js; while empty the shared ranking is not shown */
+const RANK_URL=window.DW_API||'';
 if(RANK_URL){T.lo.note='ລຸ້ນທົດລອງ: ຂໍ້ມູນເກັບໃນໂທລະສັບນີ້. ຖ້າເຂົ້າຮ່ວມອັນດັບລວມ ຈະສົ່ງແຕ່ຊື່ ເວລາ ແລະ ຈຳນວນຄັ້ງ';T.th.note='รุ่นทดลอง: ข้อมูลเก็บในโทรศัพท์เครื่องนี้ ถ้าเข้าร่วมอันดับรวม จะส่งแค่ชื่อ เวลา และจำนวนครั้ง';T.en.note='Trial version: data is kept on this phone. If you join the shared ranking, only your name, minutes and sits are sent';}
 const MINS=[1,5,10,15,30],INH=4000,EXH=6000,CYC=INH+EXH,KEY='dw.samadhi';
 const $=i=>document.getElementById(i);
