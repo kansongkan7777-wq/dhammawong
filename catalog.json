@@ -17091,7 +17091,7 @@
   ],
   "contact": "https://www.facebook.com/share/1DRoj2fkHf/"
  },
- "updated": "2026-12-23T06:11:11.684Z",
+ "updated": "2026-12-23T07:07:19.000Z",
  "cal": {
   "info": {},
   "dates": {},
@@ -17114,24 +17114,5 @@
    "mDon": "ຈາຄະ"
   }
  },
- "valbums": [
-  {
-   "id": "va01",
-   "t": "ປັນຍາວັດຖະໂນ ພິກຂຸ",
-   "added": 1798005061074,
-   "videos": [
-    {
-     "id": "va01a",
-     "t": "",
-     "drive": "1JyWjc0EAysL88cOXIBFRHv9AQf_gzjcS"
-    },
-    {
-     "id": "va01b",
-     "t": "",
-     "drive": "1Z3SPujqPj5DTA4ARLZKyqOXS-Zq7I9T7"
-    }
-   ],
-   "cover": "files/covers/va-va01-mxzqie9w.jpg"
-  }
- ]
+ "valbums": []
 }
