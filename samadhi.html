@@ -173,6 +173,13 @@ h1{font-size:36px;line-height:1.1;margin:18px 0 2px;color:var(--gold)}
 .pph{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pph button{min-height:52px;padding:0 18px;border-radius:26px;border:1px solid var(--gold);color:var(--gold2);font-size:16px}
 .rank .ri{display:flex;align-items:center;gap:8px}.rank .ri .pav{width:34px;height:34px}
+.rank .ri span{overflow-wrap:anywhere}.rank li>b{text-align:end;line-height:1.3}.rank li>b small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
+.rkinfo{margin:0 0 8px}.rkbox{margin-top:10px;text-align:center}.rkbox:empty,.rkinfo:empty{display:none}
+.rkbox .go{font-size:22px;min-height:68px;padding:8px 18px}.rkbox p{color:var(--mut);margin:8px 4px}
+.rkbox label{display:block;text-align:start;font-size:17px;color:var(--mut)}
+.rkbox input{display:block;width:100%;min-height:58px;margin:6px 0 12px;border-radius:16px;border:1px solid var(--gold);background:#0f0c09;color:var(--tx);font:inherit;font-size:20px;padding:0 14px}
+.rkbox .sec{display:inline-block;min-height:52px;margin:8px 4px 0;padding:0 20px;border-radius:26px;border:1px solid var(--line);color:var(--mut);font-size:17px}
+.rkbox .sec.danger{background:#5a2a22;border-color:#7a3a2f;color:var(--tx)}
 /* pond + stats */
 section{margin-top:28px}
 h3{font-size:22px;margin:0 0 10px;color:var(--gold)}
@@ -299,7 +306,9 @@ h3{font-size:22px;margin:0 0 10px;color:var(--gold)}
 
   <section>
     <h3 data-t="rk"></h3>
+    <p class="small rkinfo" id="rkInfo"></p>
     <ol class="rank" id="rank"></ol>
+    <div class="rkbox" id="rkBox"></div>
   </section>
 
   <section>
@@ -353,6 +362,13 @@ v:['ความไม่ประมาทเป็นทางแห่งค�
 en:{title:'Meditation',sub:'Breathe with the circle',min:'min',start:'Start',inn:'Breathe in',inW:'Bud',out:'Breathe out',outW:'Dho',stop:'Stop',done:'Anumodana',got:'You earned 1 lotus',short:'Less than 1 minute is not counted',sat:'You sat',pond:'Your lotus pond',days:'Days sat',todayY:'You sat today',todayN:'Not yet today',weeks:'Last 4 weeks',marks:'Milestones',hr:'hours',day:'days',sound:'Breathing sound',again:'Sit again',home:'Back',note:'Trial version: data is kept on this phone only',reset:'Clear trial data',confirm:'Delete all lotuses and times?',yes:'Delete',no:'No',empty:'Sit for the first time and your first lotus will bloom here',tMood:'Check your mood',intro:'Introduction',outro:'Benefits',edit:'Edit',saveB:'Save',cancel:'Cancel',saving:'Saving...',savedAll:'Saved. Others will see it in 1 to 2 minutes',saveErr:'Could not save. Check the internet and try again',bgQ:'Sound while sitting',B:{off:'Silent',tick:'Tick-tock',music:'Soft music',chant:'Chanting'},soon:'Coming soon',rec:'Recommended for you',chantB:'View the chant',chantNote:'From the book Anapanasati (Buddhavacana, Lao edition) in the app, back cover',chant16:'16 steps, made simple',stressT:'Stress today',stress:'Stress, 7 days',stressS:'From the moods you tapped · tap to record',hi:'High',lo:'Relaxed',ana:'Anapanasati',anaS:'The 16 steps of mindful breathing',anaIntro:'The full text from the book Anapanasati, in 16 steps',anaGo:'Practise for 5 minutes',anaSrc:'Buddhavacana: Anapanasati (Lao edition), chapter 1',
 G:[['Body',['Breathing in long, know it is long','Breathing in short, know it is short','Feel the whole body','Calm the body']],['Feelings',['Feel joy (piti)','Feel happiness','Know thoughts and feelings in the mind','Calm those thoughts and feelings']],['Mind',['Know your own mind','Gladden the mind','Steady the mind','Set the mind free']],['Dhamma',['See that all things are impermanent','See the fading of attachment','See cessation','Let go']]],hold:'Hold',secW:'seconds',patSub:'Choose a pattern, 5 minutes each',P1:'Buddho',P1s:'Calm the mind',P2:'Box',P2s:'Relax',P3:'4-7-8',P3s:'Before sleep',P4:'Even',P4s:'Sitting meditation',minWk:'min this week',lotusN:'lotuses',seeAll:'See all statistics ›',tBreath:'Breathing practice',tBreathS:'4 patterns',moodQ:'How do you feel right now?',saved:'Saved',close:'Close',month:'Monthly summary',sits:'sits',w7:'Last 7 days',topMood:'Most common mood',topPlace:'Most common place',none:'None yet',delQ:'Delete?',F:{m5:'Very good',m4:'Good',m3:'Okay',m2:'Not good',m1:'Very bad',calm:'Calm',joy:'Joyful',sleepy:'Sleepy',rest:'Restless'},feelQ:'How do you feel?',fph:'A short note (optional)',rk:'This week’s ranking',rkNote:'Other people’s names and minutes are only examples',you:'You',sample:'Example',where:'Where did you sit?',ok:'OK',other:'+ Other place',P:{home:'Home',temple:'Temple',work:'Work'},tl:'Timeline',tlEmpty:'Nothing yet',ph:'Place name, e.g. forest temple...',noP:'No place given',chAdd:'+ Add a chant',chName:'Chant name',chFile:'Choose an audio file on this phone',chLink:'Or paste a link to the audio file (Google Drive, shared with anyone)',chBig:'The file is over 25 MB, add it as a link instead',chNeed:'Add a name, and a file or a link',chPick:'Tap to choose a chant',
 v:['Heedfulness is the path to the Deathless','A well-trained mind brings happiness','There is no happiness higher than peace']}};
+Object.assign(T.lo,{rkJoin:'ເຂົ້າຮ່ວມອັນດັບລວມ',rkWhy:'ເບິ່ງອັນດັບນຳຄົນອື່ນທີ່ໃຊ້ແອັບ. ສົ່ງແຕ່ຊື່ທີ່ທ່ານພິມ ເວລາ ແລະ ຈຳນວນຄັ້ງທີ່ນັ່ງ. ຄົນອື່ນຈະເຫັນ.',rkName:'ຊື່ທີ່ຈະໃຫ້ຄົນອື່ນເຫັນ',rkOk:'ຕົກລົງ ເຂົ້າຮ່ວມ',rkNeed:'ກະລຸນາໃສ່ຊື່ກ່ອນ',rkWait:'ກຳລັງໂຫຼດ...',rkFail:'ເຊື່ອມຕໍ່ບໍ່ໄດ້ ກວດອິນເຕີເນັດແລ້ວລອງໃໝ່',rkOld:'ເຊື່ອມຕໍ່ບໍ່ໄດ້ ນີ້ແມ່ນຂໍ້ມູນຄັ້ງກ່ອນ',rkPpl:'ຄົນເຂົ້າຮ່ວມ',rkRen:'ແກ້ຊື່',rkLeave:'ອອກຈາກອັນດັບ',rkLeaveQ:'ຊື່ ແລະ ເວລາຂອງທ່ານຈະຖືກລຶບອອກຈາກອັນດັບ',rkLeft:'ອອກຈາກອັນດັບແລ້ວ',rkHid:'ຊື່ຂອງທ່ານຖືກເຈົ້າຂອງແອັບເຊື່ອງໄວ້'});
+Object.assign(T.th,{rkJoin:'เข้าร่วมอันดับรวม',rkWhy:'ดูอันดับร่วมกับคนอื่นที่ใช้แอป ส่งแค่ชื่อที่คุณพิมพ์ เวลา และจำนวนครั้งที่นั่ง คนอื่นจะเห็น',rkName:'ชื่อที่จะให้คนอื่นเห็น',rkOk:'ตกลง เข้าร่วม',rkNeed:'กรุณาใส่ชื่อก่อน',rkWait:'กำลังโหลด...',rkFail:'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่',rkOld:'เชื่อมต่อไม่ได้ นี่คือข้อมูลครั้งก่อน',rkPpl:'คนเข้าร่วม',rkRen:'แก้ชื่อ',rkLeave:'ออกจากอันดับ',rkLeaveQ:'ชื่อและเวลาของคุณจะถูกลบออกจากอันดับ',rkLeft:'ออกจากอันดับแล้ว',rkHid:'ชื่อของคุณถูกเจ้าของแอปซ่อนไว้'});
+Object.assign(T.en,{rkJoin:'Join the shared ranking',rkWhy:'See the ranking with others who use the app. Only the name you type, your minutes and number of sits are sent. Others will see them.',rkName:'Name others will see',rkOk:'Yes, join',rkNeed:'Please type a name first',rkWait:'Loading...',rkFail:'Could not connect. Check the internet and try again',rkOld:'Could not connect. This is the last saved list',rkPpl:'joined',rkRen:'Change name',rkLeave:'Leave the ranking',rkLeaveQ:'Your name and time will be removed from the ranking',rkLeft:'You left the ranking',rkHid:'The app owner has hidden your name'});
+
+/* web app address of tools/rank-backend.gs; while empty the shared ranking is not shown */
+const RANK_URL='';
+if(RANK_URL){T.lo.note='ລຸ້ນທົດລອງ: ຂໍ້ມູນເກັບໃນໂທລະສັບນີ້. ຖ້າເຂົ້າຮ່ວມອັນດັບລວມ ຈະສົ່ງແຕ່ຊື່ ເວລາ ແລະ ຈຳນວນຄັ້ງ';T.th.note='รุ่นทดลอง: ข้อมูลเก็บในโทรศัพท์เครื่องนี้ ถ้าเข้าร่วมอันดับรวม จะส่งแค่ชื่อ เวลา และจำนวนครั้ง';T.en.note='Trial version: data is kept on this phone. If you join the shared ranking, only your name, minutes and sits are sent';}
 const MINS=[1,5,10,15,30],INH=4000,EXH=6000,CYC=INH+EXH,KEY='dw.samadhi';
 const $=i=>document.getElementById(i);
 const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch(e){return {}}};
@@ -566,9 +582,47 @@ $('pCancel').onclick=()=>{pd=null;$('profEd').classList.remove('on')};
 $('pSave').onclick=()=>{if(!pd)return;const old=db.p;db.p={fn:pd.fn.trim().slice(0,30),ln:pd.ln.trim().slice(0,30),icon:pd.icon,col:pd.col||AVS.DEF[pd.icon],photo:pd.photo||'',use:pd.photo&&pd.use==='photo'?'photo':'icon'};
   try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){db.p=old;toast('⚠');return}
   pd=null;$('profEd').classList.remove('on');stats();toast(t('saved'))};
-function rank(){const wk=Date.now()-7*864e5,mine=Math.round(db.s.filter(x=>x.end>=wk).reduce((a,x)=>a+x.sec,0)/60);
-  const rows=[[pFull(db.p)||t('you'),mine,1]];
-  $('rank').innerHTML=rows.map((r,i)=>`<li class="${r[2]?'me':''}"><span class="no">${i+1}</span><span class="ri">${r[2]?avHTML(db.p):''}<span>${esc(r[0])}</span></span><b>${r[1]} ${t('min')}</b></li>`).join('')}
+/* ranking: this phone only, until the reader chooses to join the shared one (only name, minutes and sits are sent) */
+let rkView='',rkBusy=false,rkErr=false,rkSig='',rkAt=0,rkQ=Promise.resolve();
+const rkOn=()=>!!(RANK_URL&&db.rk&&db.rk.on);
+function rkDays(){const out={},now=new Date();for(let i=0;i<7;i++){const k=dayKey(new Date(now.getFullYear(),now.getMonth(),now.getDate()-i,12).getTime()),xs=db.s.filter(x=>dayKey(x.end)===k);
+  const m=Math.round(xs.reduce((a,x)=>a+x.sec,0)/60);if(m>0)out[k]=[m,xs.length]}return out}
+const rkId=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+async function rkCall(body){const c=new AbortController(),to=setTimeout(()=>c.abort(),20000);
+  try{const r=await fetch(RANK_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal}),j=await r.json();if(!j||!j.ok)throw new Error((j&&j.err)||'bad');return j}
+  finally{clearTimeout(to)}}
+/* one request at a time, so that a late update can never bring back an entry that was just removed */
+const rkRun=f=>{const p=rkQ.then(f);rkQ=p.catch(()=>{});return p};
+const rkKeep=j=>{db.rk.last={list:j.list,total:j.total,hidden:!!j.hidden};save()};
+function rkSync(){if(!rkOn())return;const sig=JSON.stringify([db.rk.name,rkDays()]);
+  if(sig===rkSig&&Date.now()-rkAt<60000)return;rkSig=sig;rkAt=Date.now();
+  rkRun(async()=>{if(!rkOn())return;try{rkKeep(await rkCall({a:'put',id:db.rk.id,name:db.rk.name,days:rkDays()}));rkErr=false}catch(e){rkErr=true;rkSig=''}rkDraw()})}
+function rank(){rkDraw();rkSync()}
+function rkDraw(){const wk=Date.now()-7*864e5,mine=Math.round(db.s.filter(x=>x.end>=wk).reduce((a,x)=>a+x.sec,0)/60);
+  const last=rkOn()&&db.rk.last;
+  const rows=last?last.list:[{r:1,n:pFull(db.p)||t('you'),m:mine,me:true}];
+  $('rank').innerHTML=rows.map(r=>`<li class="${r.me?'me':''}"><span class="no">${+r.r}</span><span class="ri">${r.me?avHTML(db.p):''}<span>${esc(r.n)}</span></span><b>${+r.m} ${t('min')}${last?`<small>${+r.s} ${t('sits')}</small>`:''}</b></li>`).join('');
+  $('rkInfo').textContent=!rkOn()?'':rkErr?t(last?'rkOld':'rkFail'):!last?t('rkWait'):last.hidden?t('rkHid'):last.total+' '+t('rkPpl');
+  if(!RANK_URL)return;
+  /* the form is only rebuilt when the view changes, so typing is never wiped */
+  const view=(rkOn()?(rkView==='leave'?'leave':rkView==='name'?'name':'in'):(rkView==='name'?'name':'out'))+lang+(rkBusy?'-b':'');
+  const box=$('rkBox');if(box.dataset.v===view)return;const typed=$('rkName')&&$('rkName').value;box.dataset.v=view;const v=view.replace(/(lo|th|en)(-b)?$/,''),d=rkBusy?' disabled':'';
+  box.innerHTML=v==='out'?`<button class="go" data-rk="open">${esc(t('rkJoin'))}</button><p>${esc(t('rkWhy'))}</p>`
+    :v==='name'?`<label for="rkName">${esc(t('rkName'))}</label><input id="rkName" maxlength="40" autocomplete="nickname"><p>${esc(t('rkWhy'))}</p><button class="go" data-rk="join"${d}>${esc(t(rkBusy?'rkWait':'rkOk'))}</button><button class="sec" data-rk="close"${d}>${esc(t('cancel'))}</button>`
+    :v==='leave'?`<p>${esc(t('rkLeaveQ'))}</p><button class="sec danger" data-rk="leave"${d}>${esc(t(rkBusy?'rkWait':'rkLeave'))}</button><button class="sec" data-rk="close"${d}>${esc(t('cancel'))}</button>`
+    :`<button class="sec" data-rk="open">✎ ${esc(t('rkRen'))}</button><button class="sec" data-rk="askLeave">${esc(t('rkLeave'))}</button>`;
+  if($('rkName'))$('rkName').value=typed||(db.rk&&db.rk.name)||pFull(db.p)}
+$('rkBox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||rkBusy)return;const a=b.dataset.rk;
+  if(a==='open'){rkView='name';rkDraw();$('rkName').focus();return}
+  if(a==='askLeave'){rkView='leave';rkDraw();return}
+  if(a==='close'){rkView='';$('rkBox').innerHTML='';$('rkBox').dataset.v='';rkDraw();return}
+  if(a==='join'){const name=$('rkName').value.replace(/\s+/g,' ').trim().replace(/^[=+\-@' ]+/,'').slice(0,40);if(!name){toast(t('rkNeed'));return}
+    /* the random id is kept before sending, so a retry reuses the same entry */
+    db.rk=Object.assign({},db.rk,{id:(db.rk&&db.rk.id)||rkId()});save();rkBusy=true;rkDraw();
+    rkRun(async()=>{try{const j=await rkCall({a:'put',id:db.rk.id,name,days:rkDays()});db.rk.on=true;db.rk.name=name;rkKeep(j);rkErr=false;rkSig=JSON.stringify([name,rkDays()]);rkAt=Date.now();rkView=''}
+      catch(err){toast(t('rkFail'))}rkBusy=false;rkDraw()});return}
+  if(a==='leave'){rkBusy=true;rkDraw();
+    rkRun(async()=>{try{await rkCall({a:'leave',id:db.rk.id});db.rk={id:db.rk.id};save();rkSig='';rkErr=false;rkView='';toast(t('rkLeft'))}catch(err){toast(t('rkFail'))}rkBusy=false;rkDraw()})}});
 function chips(){const cur=db.s.length?db.s[db.s.length-1].place:'';const ks=['p:home','p:temple','p:work',...(db.places||[])];
   $('chips').innerHTML=ks.map((k,i)=>`<button data-i="${i}" aria-pressed="${k===cur}">${esc(pname(k))}</button>`).join('')+`<button data-i="new">${t('other')}</button>`;$('chips').dataset.k=JSON.stringify(ks);$('pname').placeholder=t('ph')}
 function setPlace(k){const x=db.s[db.s.length-1];if(!x)return;x.place=k;db.lastPlace=k;save();chips();stats()}
