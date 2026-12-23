@@ -706,7 +706,9 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 </nav>
 <div id="toast" class="hide"></div>
 <div id="busy" class="hide"><div><i></i><span id="busyT"></span></div></div>
+<script src="backend.js"></script>
 <script src="app.js"></script>
+<script src="count.js"></script>
 <script>/* meditation page opens over the app in a frame, so going back to a tab never reloads the app and a running sit keeps going.
    It owns one history step like the app's other layers, so the phone's back button closes it and returns to the app. */
 {const a=document.querySelector('nav a.navlink');let f=null,L=null;
