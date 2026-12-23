@@ -650,6 +650,10 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 /* v80: show the whole book title, never cut with … */
 .bk:not(.au) .t,.grid.vbg .bk:not(.au) .t{display:block;-webkit-line-clamp:unset;overflow:visible;height:auto}
 #reader .rbar b{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.3;font-size:14px}
+/* v81: heart under the cover, next to download */
+.bk .bact{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px}.grid.vbg .bk .bact{justify-content:flex-start}
+.bk .bact .bfv{position:static;width:44px;height:36px;border-radius:18px;background:none;box-shadow:none;color:var(--tx3)}.bk .bact .bfv.on{color:var(--gold)}.bk .bact .bfv:active{background:var(--s2)}.bk .bact .bfv svg{width:22px;height:22px}
+.bk .bact .dl.bdl{margin:0}
 </style>
 </head>
 <body>
