@@ -98,7 +98,7 @@
   {
    "id": "mxn7dnmn1dkk",
    "added": 1797248543711,
-   "t": "ສະຕິປັດຖານ໔",
+   "t": "ສະຕິປັດຖານ ໔",
    "a": "",
    "cat": "lao",
    "file": "files/books/mxn7dnmn1dkk-mxn7dnmn.pdf",
@@ -218,7 +218,7 @@
   {
    "id": "mxo779zf3iaw",
    "added": 1797308712267,
-   "t": "ຄາຖາທຳມະບົທ",
+   "t": "ຄາຖາທັມມະບົທ",
    "a": "",
    "cat": "lao",
    "file": "files/books/mxo779zf3iaw-mxo779zf.pdf",
@@ -263,7 +263,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระวินัยปิฎก",
    "sz": 3127381,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 8
   },
   {
    "id": "mxqbyyitm5lt1",
@@ -277,11 +278,12 @@
    "src": "archive.org/Tri4501",
    "part": "พระวินัยปิฎก",
    "sz": 2548521,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 8
   },
   {
    "id": "mxqbyyitfwv02",
-   "t": "ภิกขุนี วิภังค์",
+   "t": "ภิกขุนีวิภังค์",
    "type": "pdf",
    "file": "https://archive.org/download/Tri4501/Tri45_03%20%E0%B8%A0%E0%B8%B4%E0%B8%81%E0%B8%82%E0%B8%B8%E0%B8%93%E0%B8%B5%20%E0%B8%A7%E0%B8%B4%E0%B8%A0%E0%B8%B1%E0%B8%87%E0%B8%84%E0%B9%8C.pdf",
    "lang": "th",
@@ -291,7 +293,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระวินัยปิฎก",
    "sz": 1192212,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 8
   },
   {
    "id": "mxqbyyitvvhb3",
@@ -305,7 +308,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระวินัยปิฎก",
    "sz": 1281854,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 8
   },
   {
    "id": "mxqbyyitbea74",
@@ -319,7 +323,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระวินัยปิฎก",
    "sz": 1263997,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 8
   },
   {
    "id": "mxqbyyiu5sb05",
@@ -333,7 +338,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระวินัยปิฎก",
    "sz": 1396832,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 8
   },
   {
    "id": "mxqbyyiu49nv6",
@@ -347,7 +353,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระวินัยปิฎก",
    "sz": 1326547,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 8
   },
   {
    "id": "mxqbyyiu61ds7",
@@ -361,7 +368,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระวินัยปิฎก",
    "sz": 1811386,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 8
   },
   {
    "id": "mxqbyyiuj7o48",
@@ -375,7 +383,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1834811,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiu1uir9",
@@ -389,7 +398,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1330405,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiu7msi10",
@@ -403,7 +413,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1332598,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuzrsd11",
@@ -417,7 +428,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 2067457,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuexij12",
@@ -431,7 +443,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 2375063,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiunof913",
@@ -445,7 +458,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1865003,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuvtgy14",
@@ -459,7 +473,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1203030,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiupmq615",
@@ -473,7 +488,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1218020,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiudrsm16",
@@ -487,7 +503,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1288755,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiu1hqn17",
@@ -501,7 +518,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1632426,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuej1v18",
@@ -515,7 +533,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1940584,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiu5xqy19",
@@ -529,7 +548,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1307601,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuy5qv20",
@@ -543,7 +563,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1112869,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiusgvy21",
@@ -557,7 +578,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1757526,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuhu5u22",
@@ -571,7 +593,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1662271,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiueqm523",
@@ -585,7 +608,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1420770,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiurftq24",
@@ -599,7 +623,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1813789,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiu3pie25",
@@ -613,7 +638,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1772692,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiu3js526",
@@ -627,7 +653,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1748096,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuxcfd27",
@@ -641,7 +668,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1463248,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiu7zrb28",
@@ -655,7 +683,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 2306376,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuugor29",
@@ -669,7 +698,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1555866,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuxc7h30",
@@ -683,7 +713,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1625446,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiup3r831",
@@ -697,7 +728,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1732343,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiuy88432",
@@ -711,7 +743,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระสุตตันตปิฎก",
    "sz": 1641978,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 28
   },
   {
    "id": "mxqbyyiusve933",
@@ -725,7 +758,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1258938,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiu5qvn34",
@@ -739,7 +773,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1948704,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiu7csb35",
@@ -753,7 +788,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 651753,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiuvrxw36",
@@ -767,7 +803,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 2303920,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiuh1ky37",
@@ -781,7 +818,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 2457151,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiuybax38",
@@ -795,7 +833,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1761491,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiu3kxw39",
@@ -809,7 +848,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 2210004,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiuixa540",
@@ -823,7 +863,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1990737,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiuj18141",
@@ -837,7 +878,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1403294,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiulq9642",
@@ -851,7 +893,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1818316,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiufl5643",
@@ -865,7 +908,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1621636,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "mxqbyyiu9g9144",
@@ -879,7 +923,8 @@
    "src": "archive.org/Tri4501",
    "part": "พระอภิธรรมปิฎก",
    "sz": 1215221,
-   "shelf": "tpt"
+   "shelf": "tpt",
+   "h": 215
   },
   {
    "id": "tpl01",
@@ -1346,168 +1391,168 @@
   {
    "id": "tpl34",
    "added": 1797932422679,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 34",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 34",
    "type": "pdf",
    "file": "files/books/tpl-34.pdf",
    "cover": "files/covers/tpl-34.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 34,
    "sz": 2976104
   },
   {
    "id": "tpl35",
    "added": 1797932422680,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 35",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 35",
    "type": "pdf",
    "file": "files/books/tpl-35.pdf",
    "cover": "files/covers/tpl-35.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 35,
    "sz": 4174378
   },
   {
    "id": "tpl36",
    "added": 1797932422681,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 36",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 36",
    "type": "pdf",
    "file": "files/books/tpl-36.pdf",
    "cover": "files/covers/tpl-36.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 36,
    "sz": 1719702
   },
   {
    "id": "tpl37",
    "added": 1797932422682,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 37",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 37",
    "type": "pdf",
    "file": "files/books/tpl-37.pdf",
    "cover": "files/covers/tpl-37.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 37,
    "sz": 4257163
   },
   {
    "id": "tpl38",
    "added": 1797932422683,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 38",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 38",
    "type": "pdf",
    "file": "files/books/tpl-38.pdf",
    "cover": "files/covers/tpl-38.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 38,
    "sz": 5058425
   },
   {
    "id": "tpl39",
    "added": 1797932422684,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 39",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 39",
    "type": "pdf",
    "file": "files/books/tpl-39.pdf",
    "cover": "files/covers/tpl-39.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 39,
    "sz": 3841832
   },
   {
    "id": "tpl40",
    "added": 1797932422685,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 40",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 40",
    "type": "pdf",
    "file": "files/books/tpl-40.pdf",
    "cover": "files/covers/tpl-40.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 40,
    "sz": 6150336
   },
   {
    "id": "tpl41",
    "added": 1797932422686,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 41",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 41",
    "type": "pdf",
    "file": "files/books/tpl-41.pdf",
    "cover": "files/covers/tpl-41.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 41,
    "sz": 4803115
   },
   {
    "id": "tpl42",
    "added": 1797932422687,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 42",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 42",
    "type": "pdf",
    "file": "files/books/tpl-42.pdf",
    "cover": "files/covers/tpl-42.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 42,
    "sz": 3577179
   },
   {
    "id": "tpl43",
    "added": 1797932422688,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 43",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 43",
    "type": "pdf",
    "file": "files/books/tpl-43.pdf",
    "cover": "files/covers/tpl-43.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 43,
    "sz": 4810819
   },
   {
    "id": "tpl44",
    "added": 1797932422689,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 44",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 44",
    "type": "pdf",
    "file": "files/books/tpl-44.pdf",
    "cover": "files/covers/tpl-44.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 44,
    "sz": 6536835
   },
   {
    "id": "tpl45",
    "added": 1797932422690,
-   "t": "ພຣະອະພິທຳ ເຫຼັ້ມທີ 45",
+   "t": "ພຣະອະພິທັມ ເຫຼັ້ມທີ 45",
    "type": "pdf",
    "file": "files/books/tpl-45.pdf",
    "cover": "files/covers/tpl-45.jpg",
    "cr": 0.7074,
    "lang": "lo",
    "shelf": "tpl",
-   "part": "ພຣະອະພິທຳ",
+   "part": "ພຣະອະພິທັມ",
    "vol": 45,
    "sz": 5355820
   }
@@ -1722,7 +1767,7 @@
   },
   {
    "id": "tpm03",
-   "t": "เล่ม 3 · ภิกขุนี วิภังค์",
+   "t": "เล่ม 3 · ภิกขุนีวิภังค์",
    "a": "พระไตรปิฎก ฉบับมหาจุฬาฯ (เสียงอ่าน)",
    "added": 1797489520571,
    "src": "archive.org/thaitripidok-mahachula-reading-project",
@@ -2110,14 +2155,14 @@
   {
    "id": "chk01",
    "t": "ສຽງອ່ານທັມມະ",
-   "a": "ພຣະອາຈານ ກົງໃຈ ຊາຄະໂຣ",
+   "a": "ພຣະອາຈາຣຍ໌ ກົງໃຈ ຊາຄະໂຣ",
    "added": 1797522069380,
    "cover": "files/covers/chk01-mxwuqscy.jpg"
   },
   {
    "id": "chk02",
    "t": "ທັມມະບັນຍາຍ",
-   "a": "ພຣະອາຈານ ກົງໃຈ ຊາຄະໂຣ",
+   "a": "ພຣະອາຈາຣຍ໌ ກົງໃຈ ຊາຄະໂຣ",
    "added": 1797522962499,
    "cover": "files/covers/chk02-mxwur98n.jpg"
   },
@@ -17058,13 +17103,13 @@
   "ພຣະມະຫາ ຄຳແສງ ສິຣິທັມໂມ": {
    "cover": "files/covers/tmxrrgfyjtenn-mxrrgfyj.jpg"
   },
-  "ພຣະອາຈານ ກົງໃຈ ຊາຄະໂຣ": {
+  "ພຣະອາຈາຣຍ໌ ກົງໃຈ ຊາຄະໂຣ": {
    "cover": "files/covers/tmxrrj7g933dz-kongjai2.jpg"
   }
  },
  "labels": {
   "lo": {
-   "hListen": "ທັມມະMp3",
+   "hListen": "ທັມມະ MP3",
    "hNext": "ວັນພຣະ",
    "mDon": "ຈາຄະ"
   }

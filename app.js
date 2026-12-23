@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-74';
+const VER = '2026.12.23-75';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -583,7 +583,7 @@ function rHome() {
   (cb.length ? `<div class="cr-h"><b>${esc(t('cont'))}</b>${allCb.length > 3 ? `<button class="lnk" data-h="contAll">${esc(t('seeAll'))} (${allCb.length}) ${IC.chev}</button>` : ''}</div><div class="grid hcont">${cb.map(contCard).join('')}</div>` : '') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
   <div class="tiles">${tile('favs', IC.heart, 'favs', favCount() ? pl(favCount(), 'items') : '')}${tile('dls', IC.dl, 'downloads', dlCount() ? pl(dlCount(), 'items') : '')}
-  ${tile('holy', IC.buddha, 'hNext', nh ? evName(nh) + ' · ' + relTxt(nh.date) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
+  ${tile('holy', IC.buddha, 'hNext', nh ? (nh.type === 'phra' ? '' : evName(nh) + ' · ') + relTxt(nh.date) + ' · ' + fmtD(nh.date, { weekday: 'short', day: 'numeric', month: 'short' }) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
  hydrate(b); updRadio();
 }
 function searchAllHTML(q) {
@@ -660,7 +660,7 @@ const DON_B = 'แอปธรรมะวงศ์เปิดให้ฟั�
 // default donation text for each language; Thai is the approved text, Lao and English say the same
 const DON = {
  th: { t: DON_T, b: DON_B, n: 'ผู้จัดทำแอปธรรมะวงศ์เป็นฆราวาสธรรมดา ไม่ใช่พระภิกษุ และไม่ใช่วัด ปัจจัยที่ท่านร่วมบุญจะนำไปใช้เผยแผ่ธรรมะผ่านแอปนี้\nขอให้ท่านตั้งเจตนาของท่านเองก่อนให้ ให้ด้วยความเต็มใจ ไม่เดือดร้อน ตามกำลังศรัทธา', i: 'ข้าพเจ้าขอสละทรัพย์นี้เป็นจาคะ ด้วยศรัทธาและใจที่บริสุทธิ์ เพื่อการเผยแผ่พระธรรม ขอบุญกุศลนี้จงเป็นปัจจัยให้ข้าพเจ้าและสรรพสัตว์ทั้งหลาย พ้นจากทุกข์ ถึงซึ่งพระนิพพานในอนาคตกาลเทอญ' },
- lo: { t: 'ຮ່ວມບຸນເຜີຍແຜ່ທັມມະ', n: 'ຜູ້ຈັດທຳແອັບທັມມະວົງສ໌ ເປັນຄະລາວາດທຳມະດາ ບໍ່ແມ່ນພຣະສົງ ແລະ ບໍ່ແມ່ນວັດ. ປັດໄຈທີ່ທ່ານຮ່ວມບຸນ ຈະນຳໄປໃຊ້ເຜີຍແຜ່ທັມມະຜ່ານແອັບນີ້.\nຂໍໃຫ້ທ່ານຕັ້ງເຈດຕະນາຂອງທ່ານເອງກ່ອນໃຫ້ ໃຫ້ດ້ວຍຄວາມເຕັມໃຈ ບໍ່ເດືອດຮ້ອນ ຕາມກຳລັງສັດທາ.', b: 'ແອັບທັມມະວົງສ໌ ເປີດໃຫ້ຟັງ ແລະ ອ່ານທັມມະຟຣີ ສຳລັບທຸກຄົນ. ເງິນບໍລິຈາກຈະນຳໄປໃຊ້ເຜີຍແຜ່ທັມມະ ເຊັ່ນ ຄ່າດູແລແອັບ, ຄ່າບັນທຶກສຽງ ແລະ ຈັດທຳປຶ້ມ, ແລະ ຊ່ວຍໃຫ້ຜູ້ຈັດທຳເຮັດວຽກນີ້ຕໍ່ໄປໄດ້. ຮ່ວມບຸນໄດ້ຕາມກຳລັງສັດທາ. ອະນຸໂມທະນາບຸນ.', i: 'ຂ້າພະເຈົ້າ ຂໍສະລະຊັບນີ້ເປັນຈາຄະ ດ້ວຍສັດທາ ແລະ ໃຈທີ່ບໍລິສຸດ ເພື່ອການເຜີຍແຜ່ພຣະທັມ. ຂໍໃຫ້ບຸນກຸສົນນີ້ ເປັນປັດໄຈໃຫ້ຂ້າພະເຈົ້າ ແລະ ສັບພະສັດທັງຫຼາຍ ພົ້ນຈາກທຸກ ເຖິງພຣະນິບພານ ໃນອະນາຄົດກາລ ເທີ້ນ.' },
+ lo: { t: 'ຮ່ວມບຸນເຜີຍແຜ່ທັມມະ', n: 'ຜູ້ຈັດທຳແອັບທັມມະວົງສ໌ ເປັນຄາລະວາດທຳມະດາ ບໍ່ແມ່ນພຣະສົງ ແລະ ບໍ່ແມ່ນວັດ. ປັດໄຈທີ່ທ່ານຮ່ວມບຸນ ຈະນຳໄປໃຊ້ເຜີຍແຜ່ທັມມະຜ່ານແອັບນີ້.\nຂໍໃຫ້ທ່ານຕັ້ງເຈດຕະນາຂອງທ່ານເອງກ່ອນໃຫ້ ໃຫ້ດ້ວຍຄວາມເຕັມໃຈ ບໍ່ເດືອດຮ້ອນ ຕາມກຳລັງສັດທາ.', b: 'ແອັບທັມມະວົງສ໌ ເປີດໃຫ້ຟັງ ແລະ ອ່ານທັມມະຟຣີ ສຳລັບທຸກຄົນ. ເງິນບໍລິຈາກຈະນຳໄປໃຊ້ເຜີຍແຜ່ທັມມະ ເຊັ່ນ ຄ່າດູແລແອັບ, ຄ່າບັນທຶກສຽງ ແລະ ຈັດທຳປຶ້ມ, ແລະ ຊ່ວຍໃຫ້ຜູ້ຈັດທຳເຮັດວຽກນີ້ຕໍ່ໄປໄດ້. ຮ່ວມບຸນໄດ້ຕາມກຳລັງສັດທາ. ອະນຸໂມທະນາບຸນ.', i: 'ຂ້າພະເຈົ້າ ຂໍສະລະຊັບນີ້ເປັນຈາຄະ ດ້ວຍສັດທາ ແລະ ໃຈທີ່ບໍລິສຸດ ເພື່ອການເຜີຍແຜ່ພຣະທັມ. ຂໍໃຫ້ບຸນກຸສົນນີ້ ເປັນປັດໄຈໃຫ້ຂ້າພະເຈົ້າ ແລະ ສັບພະສັດທັງຫຼາຍ ພົ້ນຈາກທຸກຂ໌ ເຖິງພຣະນິບພານ ໃນອະນາຄົດກາລ ເທີ້ນ.' },
  en: { t: 'Support the spreading of the Dhamma', n: 'The maker of the Dhammawong app is an ordinary lay person, not a monk and not a temple. What you give is used to spread the Dhamma through this app.\nPlease set your own intention before you give, and give willingly, without hardship, as your faith allows.', b: 'The Dhammawong app lets everyone listen to and read the Dhamma for free. Donations are used to spread the Dhamma, such as looking after the app, recording talks and making books, and they help the makers keep doing this work. Give as your faith allows. Anumodana.', i: 'With faith and a pure heart, I give this as Dana for the spreading of the Dhamma. May this merit be a condition for me and all beings to be free from suffering and to reach Nibbana in the future.' }
 };
 const DON_L = ['lo', 'th', 'en'];
@@ -930,7 +930,7 @@ const albLang = a => BLANG.includes(a.lang) ? a.lang : (langOf(a.a) || langOf(a.
 let auSel = LS.get('auLang', 'lo'); if (!BLANG.includes(auSel)) auSel = 'lo';
 function auChips() {
  const n = l => C.albums.filter(a => albLang(a) === l).length;
- return `<div class="chips" id="auC">${BLANG.filter(l => l !== 'en' || n('en')).map(l => `<button class="chip ${auSel === l ? 'on' : ''}" data-al-l="${l}">${esc(t(AUK[l]))} <span class="cn">${n(l)}</span></button>`).join('')}</div>`;
+ return `<div class="chips" id="auC">${BLANG.filter(l => l !== 'en' || n('en')).map(l => `<button class="chip ${auSel === l ? 'on' : ''}" data-al-l="${l}">${esc(t(AUK[l]))}</button>`).join('')}</div>`;
 }
 const tName = a => (a.a || '').trim();
 function teacherList() { const m = new Map(); for (const a of C.albums) { const k = tName(a); if (!k) continue; if (!m.has(k)) m.set(k, []); m.get(k).push(a); } return [...m.entries()]; }
@@ -943,7 +943,7 @@ const tchCv = (n, als) => { const it = tchIt(n); return it.cover ? it : (als.fin
 /* one cover on the shelf for each teacher; tapping it opens the grid of their albums */
 const auCnt = s => `<span class="cnt">${IC.hpi}${esc(s)}</span>`;
 /* "45 เล่ม" when every folder of a set is a numbered volume, else "3 folders" */
-const foldN = als => als.length + ' ' + (als.length && als.every(a => volOf(a.t)) ? volOf(als[0].t).lab : pl(als.length, 'folders').replace(/^\S+ /, ''));
+const foldN = als => als.length + ' ' + (als.length && als.every(a => volOf(a.t)) ? t('vols') : pl(als.length, 'folders').replace(/^\S+ /, ''));
 const tcCard = (n, als) => `<button class="bk au st" data-tc="${esc(n)}"><div class="cw">${coverHTML(tchCv(n, als))}</div><div class="t">${esc(n)}</div>${auCnt(foldN(als) + ' · ' + pl(als.reduce((s, a) => s + tracksOf(a.id).length, 0), 'clips'))}</button>`;
 /* an audio album as a cover in the catalog grid, marked MP3 so it is not taken for a book */
 const alCard = a => { const v = !a.cover && volOf(a.t); return `<button class="bk au" data-al="${esc(a.id)}"><div class="cw">${coverHTML(a)}</div><div class="t">${esc(v ? v.name : a.t)}</div>${auCnt(pl(tracksOf(a.id).length, 'clips'))}</button>`; };
@@ -2619,13 +2619,13 @@ function relTxt(iso) {
 }
 /* the days themselves: default text (owner can change it), the lunar rule, and the related sutta */
 const L3 = (lo, th, en) => ({ lo, th, en });
-const W_BUCHA = L3('ເຊົ້າ: ຕັກບາດ ຟັງທຳ · ແລງ: ວຽນທຽນ 3 ຮອບ', 'เช้า: ตักบาตร ฟังธรรม · ค่ำ: เวียนเทียน 3 รอบ', 'Morning: alms and a Dhamma talk · Evening: candle procession three times around the temple');
+const W_BUCHA = L3('ເຊົ້າ: ຕັກບາດ ຟັງທັມ · ແລງ: ວຽນທຽນ 3 ຮອບ', 'เช้า: ตักบาตร ฟังธรรม · ค่ำ: เวียนเทียน 3 รอบ', 'Morning: alms and a Dhamma talk · Evening: candle procession three times around the temple');
 const CT = {
  phra: { name: L3('ວັນພຣະ', 'วันพระ', 'Uposatha day'),
-  info: L3('ວັນສິນ ມີເດືອນລະ 4 ເທື່ອ: ຂຶ້ນ 8 ຄ່ຳ, ຂຶ້ນ 15 ຄ່ຳ, ແຮມ 8 ຄ່ຳ ແລະ ແຮມ 14 ຫຼື 15 ຄ່ຳ (ທ້າຍເດືອນ). ຊາວພຸດໄປວັດ ຕັກບາດ ຮັກສາສິນ 5 ຫຼື ສິນ 8 ຟັງທຳ ແລະ ພາວະນາ.',
+  info: L3('ວັນສິນ ມີເດືອນລະ 4 ເທື່ອ: ຂຶ້ນ 8 ຄ່ຳ, ຂຶ້ນ 15 ຄ່ຳ, ແຮມ 8 ຄ່ຳ ແລະ ແຮມ 14 ຫຼື 15 ຄ່ຳ (ທ້າຍເດືອນ). ຊາວພຸດໄປວັດ ຕັກບາດ ຮັກສາສິນ 5 ຫຼື ສິນ 8 ຟັງທັມ ແລະ ພາວະນາ.',
    'วันพระมีเดือนละ 4 ครั้ง คือ ขึ้น 8 ค่ำ ขึ้น 15 ค่ำ แรม 8 ค่ำ และแรม 14 หรือ 15 ค่ำ (สิ้นเดือน) ชาวพุทธไปวัด ตักบาตร รักษาศีล 5 หรือศีล 8 ฟังธรรม และเจริญภาวนา',
    'The Uposatha comes four times each lunar month: the 8th and 15th days of the waxing moon, the 8th day of the waning moon and the last day of the month. Buddhists go to the temple, give alms, keep the five or eight precepts, listen to the Dhamma and meditate.'),
-  when: L3('ເຊົ້າ: ຕັກບາດ ຮັບສິນ · ກາງເວັນ: ຟັງທຳ · ແລງ: ສູດມົນ ພາວະນາ', 'เช้า: ตักบาตร รับศีล · กลางวัน: ฟังธรรม · เย็น: สวดมนต์ เจริญภาวนา', 'Morning: alms and precepts · Day: Dhamma talk · Evening: chanting and meditation'),
+  when: L3('ເຊົ້າ: ຕັກບາດ ຮັບສິນ · ກາງເວັນ: ຟັງທັມ · ແລງ: ສູດມົນ ພາວະນາ', 'เช้า: ตักบาตร รับศีล · กลางวัน: ฟังธรรม · เย็น: สวดมนต์ เจริญภาวนา', 'Morning: alms and precepts · Day: Dhamma talk · Evening: chanting and meditation'),
   sn: L3('ອຸໂປສະຖະສູດ', 'อุโปสถสูตร', 'Uposatha Sutta'), ref: 'AN 3.70' },
  newyear: { name: L3('ບຸນປີໃໝ່ລາວ', 'ปีใหม่ลาว (สงกรานต์)', 'Lao New Year (Pi Mai)'),
   info: L3('ບຸນປີໃໝ່ລາວ ຫຼື ບຸນສົງການ ປົກກະຕິວັນທີ 14–16 ເມສາ (ລັດຖະບານປະກາດວັນພັກແຕ່ລະປີ). ສົງນ້ຳພຣະພຸດທະຮູບ ແລະ ພຣະສົງ, ຢາດນ້ຳຂໍພອນຜູ້ໃຫຍ່, ກໍ່ພຣະທາດຊາຍ ແລະ ປ່ອຍສັດ ເພື່ອຄວາມເປັນສິລິມົງຄຸນ.',
@@ -2653,7 +2653,7 @@ const CT = {
   info: L3('ວັນເພັງເດືອນ 8 (ປີທີ່ມີເດືອນ 8 ສອງຫົນ ແມ່ນເດືອນ 8 ຫຼັງ). ລະນຶກເຖິງວັນທີ່ພຣະພຸດທະເຈົ້າສະແດງປະຖົມເທດສະໜາ ແກ່ປັນຈະວັກຄີ ທີ່ປ່າອິສິປະຕະນະມິຄະທາຍະວັນ. ພຣະອັນຍາໂກນທັນຍະ ໄດ້ບວດເປັນພຣະສົງອົງທຳອິດ ພຣະຣັດຕະນະໄຕຈຶ່ງຄົບ.',
    'วันเพ็ญเดือน 8 (ปีที่มีเดือน 8 สองหน เป็นเดือน 8 หลัง) ระลึกถึงวันที่พระพุทธเจ้าทรงแสดงปฐมเทศนาแก่ปัญจวัคคีย์ ณ ป่าอิสิปตนมฤคทายวัน พระอัญญาโกณฑัญญะบวชเป็นพระสงฆ์รูปแรก พระรัตนตรัยจึงครบ',
    'Full moon of the 8th lunar month (the second 8th month in leap years). It recalls the Buddha\'s first sermon to the five ascetics in the Deer Park at Isipatana. Aññā Koṇḍañña became the first monk, completing the Triple Gem.'),
-  when: W_BUCHA, sn: L3('ທຳມະຈັກກັປປະວັດຕະນະສູດ', 'ธัมมจักกัปปวัตตนสูตร', 'Dhammacakkappavattana Sutta'), ref: 'SN 56.11' },
+  when: W_BUCHA, sn: L3('ທັມມະຈັກກັປປະວັດຕະນະສູດ', 'ธัมมจักกัปปวัตตนสูตร', 'Dhammacakkappavattana Sutta'), ref: 'SN 56.11' },
  khaophansa: { name: L3('ວັນເຂົ້າພັນສາ', 'วันเข้าพรรษา', 'Khao Phansa (Rains Retreat begins)'),
   info: L3('ພຣະສົງເລີ່ມຈຳພັນສາ ຢູ່ວັດໃດວັດໜຶ່ງຕະຫຼອດ 3 ເດືອນລະດູຝົນ ຈົນຮອດວັນອອກພັນສາ. ຢູ່ລາວແມ່ນວັນດຽວກັບວັນອາສາລະຫະບູຊາ. ຊາວພຸດຖວາຍທຽນພັນສາ ແລະ ເຄື່ອງໃຊ້ແກ່ພຣະສົງ, ຫຼາຍຄົນຕັ້ງໃຈຮັກສາສິນ ແລະ ເລີກອົບາຍມຸກຕະຫຼອດພັນສາ.',
    'พระสงฆ์เริ่มจำพรรษาอยู่ประจำวัดตลอด 3 เดือนฤดูฝน จนถึงวันออกพรรษา ในลาวตรงกับวันอาสาฬหบูชา (ในไทยเป็นวันถัดไป) ชาวพุทธถวายเทียนพรรษาและเครื่องใช้แด่พระสงฆ์ หลายคนตั้งใจรักษาศีลและเลิกอบายมุขตลอดพรรษา',
