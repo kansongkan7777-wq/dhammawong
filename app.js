@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-93';
+const VER = '2026.12.23-94';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -522,7 +522,7 @@ function applyLang() {
  qa('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
  qa('[data-tp]').forEach(e => e.placeholder = t(e.dataset.tp));
  const an = appNm(); $('#appName').textContent = an; document.title = an;
- const dl = $('#donLbl'); if (dl) { dl.textContent = DANA[lang]; dl.lang = lang; }
+ qa('#donLbl, #donTopLbl').forEach(dl => { dl.textContent = DANA[lang]; dl.lang = lang; });
 }
 function render() {
  applyLang();
@@ -2587,7 +2587,7 @@ $('#hBody').onclick = homeClick;
 $('#hq').oninput = rHome;
 const hGo = () => { const i = $('#hq'); if (!i.value.trim()) { i.focus(); return; } rHome(); i.blur(); window.scrollTo(0, 0); };
 $('#hGo').onclick = hGo; $('#hq').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); hGo(); } };
-$('#donTop').innerHTML = IC.donbox; $('#donTop').onclick = () => donIntent();
+$('#donTop').innerHTML = IC.donbox + `<span id="donTopLbl" lang="${lang}">${esc(DANA[lang])}</span>`; $('#donTop').onclick = () => donIntent();
 /* the owner holds the logo for 2 seconds to see the owner-key box; everyone else never sees it */
 { const br = $('#hd .brand'); let lt = 0; const stop = () => { clearTimeout(lt); lt = 0; };
   if (br) { br.addEventListener('contextmenu', e => e.preventDefault());
