@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-92';
+const VER = '2026.12.23-93';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -1142,6 +1142,12 @@ function bkFav(id) {
  render(); if ($('#setPage')) rSet();
  const ap = $('#albumPage'); if (ap && ap.dataset.kind !== 'album') rAlbumPage(ap.dataset.id, ap.dataset.kind);
 }
+/* a tap on a shortened book title shows it in full (another tap folds it); the cover still opens the book */
+document.addEventListener('click', e => {
+ const tt = e.target && e.target.closest && e.target.closest('.bk:not(.au) .t'); if (!tt || document.body.classList.contains('reord')) return;
+ if (!tt.classList.contains('open') && tt.scrollWidth <= tt.clientWidth) return;
+ e.stopPropagation(); e.preventDefault(); tt.classList.toggle('open');
+}, true);
 document.addEventListener('click', e => {
  const fv = e.target && e.target.closest && e.target.closest('[data-bfv]');
  if (fv) { e.stopPropagation(); e.preventDefault(); if (!document.body.classList.contains('reord')) bkFav(fv.dataset.bfv); return; }

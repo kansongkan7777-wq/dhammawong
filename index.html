@@ -648,8 +648,12 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 @media(min-width:760px){#hBody .grid.hcont,.grid.hcont{grid-template-columns:repeat(4,1fr)}.grid.au.two{grid-template-columns:repeat(3,1fr)}.grid.vbg,.grid.au.big{grid-template-columns:repeat(4,1fr)}}
 @media(min-width:1100px){.grid.au.two{grid-template-columns:repeat(4,1fr)}.grid.vbg,.grid.au.big{grid-template-columns:repeat(5,1fr)}}
 @media(min-width:1100px){.grid,.grid.hcont,#hBody .grid.hcont{grid-template-columns:repeat(6,1fr)}}
-/* v80: show the whole book title, never cut with … */
-.bk:not(.au) .t,.grid.vbg .bk:not(.au) .t{display:block;-webkit-line-clamp:unset;overflow:visible;height:auto}
+/* v93: a long book title stays on one line with … so the books line up; a tap on the title shows all of it */
+.bk:not(.au) .t,.grid.vbg .bk:not(.au) .t{display:block;-webkit-line-clamp:unset;height:auto;min-height:0;padding:3px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk:not(.au) .t.open,.grid.vbg .bk:not(.au) .t.open{white-space:normal;overflow:visible;text-overflow:clip}
+.grid .bk:not(.au){align-self:start}
+/* the English Tipitaka keeps its edition cover's own shape */
+.grid:not(.hcont) .bk[data-b^="tpe"] .cv{aspect-ratio:2/3!important}
 #reader .rbar b{white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;line-height:1.3;font-size:14px}
 /* v81: heart under the cover, next to download */
 .bk .bact{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:2px}.grid.vbg .bk .bact{justify-content:flex-start}
