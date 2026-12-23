@@ -54,6 +54,12 @@ main{padding:10px 16px 24px}
 .chip.on{background:linear-gradient(180deg,#f3d272,#d4a63c);color:#1d160c;border-color:transparent;font-weight:700;box-shadow:0 2px 10px rgba(214,169,58,.35)}
 .chip .cn{font-size:.82em;opacity:.65;margin-left:3px;font-weight:600}
 .chip.add{border-style:dashed;color:var(--gold);background:none}
+/* book shelves: big buttons in two columns, Lao on one row and Thai on the next */
+#cats.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cats .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:8px 6px;border-radius:16px;font-size:16px;font-weight:700;white-space:normal;line-height:1.4;text-align:center}
+#cats .chip .cn{margin:0;font-size:13px}
+#cats .chip:nth-child(5){grid-column:1/-1}
+@media(min-width:760px){#cats.chips{grid-template-columns:repeat(4,1fr)}}
 .pl .opts .chip,.chips .chip{line-height:1.5}
 .secT{font-family:var(--serif);font-size:16px;font-weight:700;color:#d6b25a;letter-spacing:.3px;margin:18px 0 10px;display:flex;align-items:center;gap:10px}
 .secT:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(231,194,74,.4),transparent)}
@@ -550,6 +556,7 @@ body.pgOn #mini{bottom:calc(env(safe-area-inset-bottom) + 8px)}
 .shead{display:flex;align-items:center;gap:14px;padding:6px 16px 10px}
 .shead .cv{width:72px;flex:none;aspect-ratio:1;border-radius:10px}
 .shead .sh-t{flex:1;min-width:0}
+.shead.alhead{padding:2px 0 8px}.shead .alcv{flex:none;width:104px;padding:0}.shead.alhead .alcv .cv{width:104px;aspect-ratio:3/4.1}.shead.alhead .btn{display:inline-flex;width:auto;margin-top:10px;padding:8px 14px;font-size:15px}
 .shead h2{margin:0;font-family:var(--serif);font-size:22px;line-height:1.35;word-break:break-word;color:var(--tx)}
 .shead .note{margin:4px 0 0;color:#c8aa5a;font-size:14px}
 .shcr{padding:0 16px;margin:0 0 10px;font-size:12.5px;color:var(--tx3)}
