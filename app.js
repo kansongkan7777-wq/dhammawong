@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-95';
+const VER = '2026.12.23-96';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -574,22 +574,23 @@ function contAll() {
 }
 const contBooks = () => C.books.filter(b => prog[b.id] && progPct(b.id) < 100 && prog[b.id].p > 1).sort((x, y) => prog[y.id].ts - prog[x.id].ts);
 function lastTrack() { const l = LS.get('lastT', null), tr = l && C.tracks.find(x => x.id === l.id); return tr && pos[tr.id] > 5 ? tr : null; }
-/* home calendar box (v95): every day shows weekday, date, month, year and the lunar day; a holy or important day gets the gold look with a turning Dhamma wheel */
+/* home calendar box (v96, long and low like the old tile): every day shows weekday, date, month, year and the lunar day; a holy or important day gets the gold look with a turning Dhamma wheel */
 let boxDay = '';
 function dayBoxHTML() {
  const q = new URLSearchParams(location.search), qd = q.get('day') || '', qw = +q.get('w') || 0;
  const td = /^\d{4}-\d\d-\d\d$/.test(qd) ? qd : todayISO(), d = dOf(td), y = d.getFullYear(), its = dayItems(td), [a, b] = lunarParts(lunarOf(td));
  const holy = its.length > 0, evs = its.filter(e => e.type !== 'phra'), ph = its.find(e => e.type === 'phra'), wd = WD[lang][d.getDay()];
- let head = wd, foot = '';
+ const y2 = lang === 'th' ? y + 543 : y, date = `${d.getDate()} ${GM[lang][d.getMonth()]} ${y2}`, moon = a ? `<span class="db-l"><span>${esc(a)}</span> <span>${esc(b)}</span></span>` : '';
+ let head = `${wd} ${date}`, lines = moon;
  if (holy) {
   head = evs.length ? evs.map(evName).join(' · ') : t('today') + (lang === 'en' ? ': ' : '') + evName(ph);
-  foot = wd + (evs.length && ph ? ' · ' + evName(ph) : '');
+  lines = `<span class="db-w">${esc(wd + ' ' + date + (evs.length && ph ? ' · ' + evName(ph) : ''))}</span>${moon}`;
  } else {
   const nh = nextHoly();
-  if (nh) foot = (nh.type === 'phra' ? t('hNext') : evName(nh)) + ' · ' + relTxt(nh.date);
+  if (nh) lines += `<small>${esc((nh.type === 'phra' ? t('hNext') : evName(nh)) + ' · ' + relTxt(nh.date))}</small>`;
  }
  boxDay = todayISO();
- return `<button class="tile dbox${holy ? ' holy' : ''}" data-h="holy"${qw ? ` style="width:${qw}px"` : ''}><span class="db-top"><span class="ti">${holy ? IC.wheel : IC.buddha}</span><span class="db-t"><b>${esc(head)}</b>${a ? `<span class="db-l"><span>${esc(a)}</span> <span>${esc(b)}</span></span>` : ''}</span></span><span class="db-bot"><span class="db-d"><strong>${d.getDate()}</strong><span><span>${esc(GM[lang][d.getMonth()])} ${y}</span><span>${esc(t('be'))} ${y + 543}</span></span></span>${foot ? `<small>${esc(foot)}</small>` : ''}</span></button>`;
+ return `<button class="tile dbox${holy ? ' holy' : ''}" data-h="holy"${qw ? ` style="width:${qw}px"` : ''}><span class="ti">${holy ? IC.wheel : IC.buddha}</span><span class="db-t"><b>${esc(head)}</b>${lines}</span></button>`;
 }
 /* the box follows the date even when the app stays open past midnight */
 const dayRoll = () => { if (tab === 'home' && boxDay && boxDay !== todayISO() && !($('#hq').value || '').trim()) rHome(); };
