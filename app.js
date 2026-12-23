@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-69';
+const VER = '2026.12.23-70';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -36,7 +36,7 @@ const L = {
   ownerIn:'ເຂົ້າໂໝດເຈົ້າຂອງ', ownerOn:'ເປີດໂໝດເຈົ້າຂອງແລ້ວ', ownerOff:'ອອກຈາກໂໝດເຈົ້າຂອງ', keyBad:'ກະແຈນີ້ໃຊ້ບໍ່ໄດ້ ຫຼື ບໍ່ມີສິດແກ້ໄຂແອັບນີ້',
   checking:'ກຳລັງກວດ…', offline:'ບໍ່ມີອິນເຕີເນັດ · ເປີດໄດ້ສະເພາະທີ່ດາວໂຫຼດໄວ້', needOnline:'ຕ້ອງເຊື່ອມອິນເຕີເນັດກ່ອນຈຶ່ງບັນທຶກໄດ້',
   appName:'ຊື່ແອັບ', nameLo:'ຊື່ພາສາລາວ', nameTh:'ຊື່ພາສາໄທ', storage:'ໄຟລ໌ທີ່ເກັບໃນເຄື່ອງນີ້', clearDl:'ລຶບໄຟລ໌ທີ່ດາວໂຫຼດທັງໝົດ',
-  openYt:'ເປີດໃນ YouTube', clips:'ຄລິບ', speed:'ຄວາມໄວ', sleep:'ຕັ້ງເວລາປິດ', min:'ນາທີ', off:'ປິດ', endClip:'ຈົບຄລິບນີ້',
+  openYt:'ເປີດໃນ YouTube', openDrive:'ເປີດໃນ Google Drive', vAlbNew:'ອັລບັ້ມວິດີໂອໃໝ່', vAlbEdit:'ແກ້ໄຂຊື່ ແລະ ປົກອັລບັ້ມ', vNet:'ຕ້ອງຕໍ່ອິນເຕີເນັດຈຶ່ງເບິ່ງວິດີໂອໄດ້', clips:'ຄລິບ', speed:'ຄວາມໄວ', sleep:'ຕັ້ງເວລາປິດ', min:'ນາທີ', off:'ປິດ', endClip:'ຈົບຄລິບນີ້',
   page:'ໜ້າ', confirmDel:'ລຶບແທ້ບໍ?', tooBig:'ໄຟລ໌ໃຫຍ່ເກີນ '+MAXMB+' MB ກະລຸນາບີບໄຟລ໌ ຫຼື ໃສ່ເປັນລິ້ງແທນ', dlFail:'ດາວໂຫຼດບໍ່ໄດ້',
   loading:'ກຳລັງໂຫຼດ…', dlFirst:'ປຶ້ມຫົວນີ້ ຕ້ອງດາວໂຫຼດກ່ອນ ຈຶ່ງອ່ານໄດ້', dlRead:'ດາວໂຫຼດ ແລ້ວອ່ານ', openErr:'ເປີດບໍ່ໄດ້ ລອງເຊື່ອມອິນເຕີເນັດ ຫຼື ດາວໂຫຼດເກັບໄວ້ກ່ອນ', reconn:'ສັນຍານອ່ອນ ກຳລັງຕໍ່ສຽງຄືນ…', up:'ຍ້າຍຂຶ້ນ', down:'ຍ້າຍລົງ',
   catNotEmpty:'ໝວດນີ້ຍັງມີປຶ້ມ ຍ້າຍປຶ້ມອອກກ່ອນ', need:'ກະລຸນາໃສ່', share:'ແບ່ງປັນແອັບ', version:'ເວີຊັນ',
@@ -77,7 +77,7 @@ const L = {
   ownerIn:'เข้าโหมดเจ้าของ', ownerOn:'เปิดโหมดเจ้าของแล้ว', ownerOff:'ออกจากโหมดเจ้าของ', keyBad:'กุญแจนี้ใช้ไม่ได้ หรือไม่มีสิทธิ์แก้ไขแอปนี้',
   checking:'กำลังตรวจ…', offline:'ไม่มีอินเทอร์เน็ต · เปิดได้เฉพาะที่ดาวน์โหลดไว้', needOnline:'ต้องต่ออินเทอร์เน็ตก่อนจึงบันทึกได้',
   appName:'ชื่อแอป', nameLo:'ชื่อภาษาลาว', nameTh:'ชื่อภาษาไทย', storage:'ไฟล์ที่เก็บในเครื่องนี้', clearDl:'ลบไฟล์ที่ดาวน์โหลดทั้งหมด',
-  openYt:'เปิดใน YouTube', clips:'คลิป', speed:'ความเร็ว', sleep:'ตั้งเวลาปิด', min:'นาที', off:'ปิด', endClip:'จบคลิปนี้',
+  openYt:'เปิดใน YouTube', openDrive:'เปิดใน Google Drive', vAlbNew:'อัลบั้มวิดีโอใหม่', vAlbEdit:'แก้ชื่อและปกอัลบั้ม', vNet:'ต้องต่ออินเทอร์เน็ตจึงดูวิดีโอได้', clips:'คลิป', speed:'ความเร็ว', sleep:'ตั้งเวลาปิด', min:'นาที', off:'ปิด', endClip:'จบคลิปนี้',
   page:'หน้า', confirmDel:'ลบจริงไหม', tooBig:'ไฟล์ใหญ่เกิน '+MAXMB+' MB ลองบีบไฟล์ให้เล็กลง หรือใส่เป็นลิงก์แทน', dlFail:'ดาวน์โหลดไม่ได้',
   loading:'กำลังโหลด…', dlFirst:'หนังสือเล่มนี้ ต้องดาวน์โหลดก่อน จึงจะอ่านได้', dlRead:'ดาวน์โหลด แล้วอ่าน', openErr:'เปิดไม่ได้ ลองต่ออินเทอร์เน็ต หรือดาวน์โหลดเก็บไว้ก่อน', reconn:'สัญญาณอ่อน กำลังต่อเสียงใหม่…', up:'เลื่อนขึ้น', down:'เลื่อนลง',
   catNotEmpty:'หมวดนี้ยังมีหนังสือ ย้ายหนังสือออกก่อน', need:'กรุณาใส่', share:'แชร์แอป', version:'เวอร์ชัน',
@@ -118,7 +118,7 @@ const L = {
   ownerIn:'Enter owner mode', ownerOn:'Owner mode is on', ownerOff:'Leave owner mode', keyBad:'This key does not work or cannot edit this app',
   checking:'Checking…', offline:'No internet · only downloaded items open', needOnline:'Connect to the internet to save',
   appName:'App name', nameLo:'Lao name', nameTh:'Thai name', storage:'Files kept on this phone', clearDl:'Remove all downloaded files',
-  openYt:'Open in YouTube', clips:'clips', speed:'Speed', sleep:'Sleep timer', min:'min', off:'Off', endClip:'End of this clip',
+  openYt:'Open in YouTube', openDrive:'Open in Google Drive', vAlbNew:'New video album', vAlbEdit:'Edit album name and cover', vNet:'Connect to the internet to watch', clips:'clips', speed:'Speed', sleep:'Sleep timer', min:'min', off:'Off', endClip:'End of this clip',
   page:'Page', confirmDel:'Delete this?', tooBig:'File is larger than '+MAXMB+' MB. Make it smaller or add it as a link', dlFail:'Could not download',
   loading:'Loading…', dlFirst:'Please download this book first to read it', dlRead:'Download and read', openErr:'Cannot open. Connect to the internet or download it first', reconn:'Weak signal, reconnecting…', up:'Move up', down:'Move down',
   catNotEmpty:'This category still has books. Move them out first', need:'Please enter', share:'Share app', version:'Version',
@@ -1023,14 +1023,69 @@ function ytParse(u) {
  return { kind: 'link' };
 }
 function rYt() {
- const b = $('#yBody');
- if (!C.yt.length) { b.innerHTML = emptyHTML('noYt'); return; }
- b.innerHTML = C.yt.map(y => {
+ const b = $('#yBody'), va = vAlbums();
+ if (!C.yt.length && !va.length) { b.innerHTML = emptyHTML('noYt'); return; }
+ b.innerHTML = (va.length ? `<div class="grid au big" style="margin:12px 0">${va.map(vCard).join('')}</div>` : '') + C.yt.map(y => {
   const p = ytParse(y.url);
   const th = p.vid ? `<span class="th" style="background-image:url('https://i.ytimg.com/vi/${esc(p.vid)}/hqdefault.jpg')">${IC.yt}</span>` : `<span class="th ${p.kind === 'channel' ? 'ch' : ''}">${IC.yt}</span>`;
   const kind = p.kind === 'video' ? t('video') : p.kind === 'channel' ? t('channel') : p.kind === 'playlist' ? t('playlist') : 'YouTube';
   return `<div class="yt"><button style="display:flex;gap:12px;align-items:center;flex:1;min-width:0" data-y="${esc(y.id)}">${th}<span class="tt"><b>${esc(y.t || y.url)}</b><small>${esc(kind)}</small></span></button>${owner ? `<button class="ib" data-ym="${esc(y.id)}">${IC.more}</button>` : ''}</div>`;
  }).join('');
+ hydrate(b);
+}
+
+/* ---------- video albums: the clips stay in Google Drive (shared by link) and play inside the app; the owner sets the name and cover ---------- */
+const vAlbums = () => Array.isArray(C.valbums) ? C.valbums : [];
+const vName = a => a.t || t('vAlbNew');
+const vClipName = (v, i) => v.t || t('video') + ' ' + (i + 1);
+const vIt = a => ({ id: a.id, t: vName(a), cover: a.cover });
+const vCard = a => `<button class="bk au" data-va="${esc(a.id)}"><div class="cw">${coverHTML(vIt(a))}</div><div class="t">${esc(vName(a))}</div><div class="cn2">${esc(pl((a.videos || []).length, 'clips'))}</div></button>`;
+function openVAlbum(id) {
+ const a = vAlbums().find(x => x.id === id); if (!a) return;
+ const vs = a.videos || [];
+ const s = sheet(`<div class="vhead">${coverHTML(vIt(a), 'sm')}<h2>${esc(vName(a))}</h2></div>
+  ${vs.map((v, i) => `<button class="vclip" data-vc="${i}"><span class="vth" style="background-image:url('https://drive.google.com/thumbnail?id=${encodeURIComponent(v.drive)}&amp;sz=w640')"><span class="vpl">${IC.play}</span></span><b>${esc(vClipName(v, i))}</b></button>`).join('')}
+  ${owner ? `<button class="btn" id="vE">${IC.edit} ${esc(t('vAlbEdit'))}</button>` : ''}<button class="btn" id="cC">${esc(t('close'))}</button>`);
+ hydrate(s);
+ s.addEventListener('click', e => { const x = e.target.closest('[data-vc]'); if (x) vPlay(vs[+x.dataset.vc], +x.dataset.vc); });
+ s.q('#cC').onclick = () => done(s);
+ if (owner) s.q('#vE').onclick = () => { done(s); vAlbumForm(id); };
+}
+function vPlay(v, i) {
+ if (!navigator.onLine) { toast(t('vNet'), 4000); return; }
+ if (!au.paused) au.pause();
+ const u = 'https://drive.google.com/file/d/' + encodeURIComponent(v.drive);
+ const s = sheet(`<h2 style="font-size:17px">${esc(vClipName(v, i))}</h2><div class="ytv drv"><iframe src="${u}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  <a class="btn" href="${u}/view" target="_blank" rel="noopener" style="text-decoration:none">${esc(t('openDrive'))}</a><button class="btn pri" id="cC">${esc(t('close'))}</button>`);
+ s.q('#cC').onclick = () => done(s);
+}
+function vAlbumForm(id) {
+ if (!owner) return;
+ const a = vAlbums().find(x => x.id === id); if (!a) return;
+ const vs = a.videos || [];
+ const s = sheet(`<h2>${esc(t('vAlbEdit'))}</h2>
+  <div class="fld"><label>${esc(t('title'))}</label><input id="vN" value="${esc(a.t || '')}" placeholder="${esc(t('vAlbNew'))}"></div>
+  <div class="fld"><label>${esc(t('cover'))}</label>${fileBox('fV', t('pickImg'), 'image/*')}<div id="fVp" style="margin-top:8px"></div>${a.cover ? `<label style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="fVx" style="width:auto"> ${esc(t('noCover'))}</label>` : ''}</div>
+  ${vs.map((v, i) => `<div class="fld"><label>${esc(t('video') + ' ' + (i + 1))}</label><input data-vt="${esc(v.id)}" value="${esc(v.t || '')}"></div>`).join('')}
+  <div class="btns"><button class="btn" id="cx">${esc(t('cancel'))}</button><button class="btn pri" id="ok">${esc(t('save'))}</button></div>`, { sticky: true });
+ s.q('#fV').onchange = e => { const f = e.target.files[0]; s.q('#fVp').innerHTML = f ? `<img src="${URL.createObjectURL(f)}" style="width:90px;border-radius:8px">` : ''; s.q('#fVL').textContent = f ? f.name : t('pickImg'); };
+ s.q('#cx').onclick = () => done(s);
+ s.q('#ok').onclick = async () => {
+  const name = s.q('#vN').value.trim(), clips = {};
+  s.querySelectorAll('[data-vt]').forEach(x => clips[x.dataset.vt] = x.value.trim());
+  const vf = s.q('#fV').files[0]; let cv = null; if (vf) { try { cv = await resizeImg(vf); } catch (e) {} }
+  const noCv = s.q('#fVx') && s.q('#fVx').checked;
+  done(s);
+  const ok = await save(c => {
+   const files = [], x = (c.valbums || []).find(z => z.id === id); if (!x) return files;
+   x.t = name;
+   for (const v of x.videos || []) if (v.id in clips) v.t = clips[v.id];
+   if (cv) { if (x.cover) files.push({ path: x.cover, del: true }); x.cover = 'files/covers/va-' + id + '-' + Date.now().toString(36) + '.jpg'; files.push({ path: x.cover, blob: cv, name: 'cover' }); }
+   else if (noCv && x.cover) { files.push({ path: x.cover, del: true }); delete x.cover; }
+   return files;
+  }, 'video album');
+  if (ok) openVAlbum(id);
+ };
 }
 
 /* ---------- books ---------- */
@@ -2997,7 +3052,7 @@ window.addEventListener('pointerup', reoUp); window.addEventListener('pointercan
 document.addEventListener('touchmove', e => { if (reoDrag) e.preventDefault(); }, { passive: false });
 $('#bBody').addEventListener('contextmenu', e => { if (owner && e.target.closest('.bk')) e.preventDefault(); });
 $('#aBody').onclick = e => { if (e.target.closest('[data-up]')) return audioUpload(); const tc = e.target.closest('[data-tc]'); if (tc) return openTeacher(tc.dataset.tc); const a = e.target.closest('[data-al]'); if (a) return openAlbum(a.dataset.al, 'album'); const o = e.target.closest('[data-open]'); if (o) openAlbum('', o.dataset.open); };
-$('#yBody').onclick = e => { const m = e.target.closest('[data-ym]'); if (m) return ytMenu(m.dataset.ym); const y = e.target.closest('[data-y]'); if (y) ytOpen(y.dataset.y); };
+$('#yBody').onclick = e => { const va = e.target.closest('[data-va]'); if (va) return openVAlbum(va.dataset.va); const m = e.target.closest('[data-ym]'); if (m) return ytMenu(m.dataset.ym); const y = e.target.closest('[data-y]'); if (y) ytOpen(y.dataset.y); };
 $('#fab').onclick = () => { if (tab === 'books') bookForm(); else if (tab === 'audio') { const pg = $('#albumPage'); if (pg && pg.dataset.kind === 'album' && pg.dataset.id) tracksForm(pg.dataset.id); else audioUpload($('#tchPage') ? $('#tchPage').dataset.n : ''); } else ytForm(); };
 $('#miniOpen').onclick = openPlayer;
 $('#miniPlay').onclick = () => au.paused ? au.play() : au.pause();
