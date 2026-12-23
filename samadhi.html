@@ -296,7 +296,6 @@ h3{font-size:22px;margin:0 0 10px;color:var(--gold)}
   <section>
     <h3 data-t="rk"></h3>
     <ol class="rank" id="rank"></ol>
-    <p class="small" data-t="rkNote"></p>
   </section>
 
   <section>
@@ -550,7 +549,7 @@ $('pSave').onclick=()=>{if(!pd)return;const old=db.p;db.p={fn:pd.fn.trim().slice
   try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){db.p=old;toast('⚠');return}
   pd=null;$('profEd').classList.remove('on');stats();toast(t('saved'))};
 function rank(){const wk=Date.now()-7*864e5,mine=Math.round(db.s.filter(x=>x.end>=wk).reduce((a,x)=>a+x.sec,0)/60);
-  const rows=[[t('sample')+' 1',212],[t('sample')+' 2',150],[t('sample')+' 3',95],[t('sample')+' 4',60],[t('sample')+' 5',25],[pFull(db.p)||t('you'),mine,1]].sort((a,b)=>b[1]-a[1]);
+  const rows=[[pFull(db.p)||t('you'),mine,1]];
   $('rank').innerHTML=rows.map((r,i)=>`<li class="${r[2]?'me':''}"><span class="no">${i+1}</span><span class="ri">${r[2]?avHTML(db.p):''}<span>${esc(r[0])}</span></span><b>${r[1]} ${t('min')}</b></li>`).join('')}
 function chips(){const cur=db.s.length?db.s[db.s.length-1].place:'';const ks=['p:home','p:temple','p:work',...(db.places||[])];
   $('chips').innerHTML=ks.map((k,i)=>`<button data-i="${i}" aria-pressed="${k===cur}">${esc(pname(k))}</button>`).join('')+`<button data-i="new">${t('other')}</button>`;$('chips').dataset.k=JSON.stringify(ks);$('pname').placeholder=t('ph')}
