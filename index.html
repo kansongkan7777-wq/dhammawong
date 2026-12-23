@@ -58,7 +58,7 @@ main{padding:10px 16px 24px}
 #cats.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #cats .chip{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:62px;padding:8px 6px;border-radius:16px;font-size:16px;font-weight:700;white-space:normal;line-height:1.4;text-align:center}
 #cats .chip .cn{margin:0;font-size:13px}
-#cats .chip:nth-child(5){grid-column:1/-1}
+#cats .chip:last-child:nth-child(odd){grid-column:1/-1}
 @media(min-width:760px){#cats.chips{grid-template-columns:repeat(4,1fr)}}
 .pl .opts .chip,.chips .chip{line-height:1.5}
 .secT{font-family:var(--serif);font-size:16px;font-weight:700;color:#d6b25a;letter-spacing:.3px;margin:18px 0 10px;display:flex;align-items:center;gap:10px}
