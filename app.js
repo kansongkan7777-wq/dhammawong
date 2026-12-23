@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-94';
+const VER = '2026.12.23-95';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -313,6 +313,7 @@ const IC = {
  globe: '<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.9a15.7 15.7 0 0 0-1.4-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.4a16.5 16.5 0 0 0 0 4zm.8 2h2.9c.3 1.3.8 2.5 1.4 3.6A8 8 0 0 1 5.1 16zM8 8H5.1a8 8 0 0 1 4.3-3.6C8.8 5.5 8.3 6.7 8 8zm4 12c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.7 14.7 0 0 1 0 4zm.3 5.6c.6-1.1 1.1-2.3 1.4-3.6h2.9a8 8 0 0 1-4.3 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.4a8.2 8.2 0 0 1 0 4z"/></svg>',
  sync: '<svg viewBox="0 0 24 24"><path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.2 9l1.5 1.5A8 8 0 0 0 12 4zm0 14a6 6 0 0 1-5.2-9L5.3 7.5A8 8 0 0 0 12 20v3l4-4-4-4z"/></svg>',
  add: '<svg viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>',
+ wheel: '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 3v16M24 29v16M3 24h16M29 24h16M9.2 9.2l11.3 11.3M27.5 27.5l11.3 11.3M38.8 9.2L27.5 20.5M20.5 27.5L9.2 38.8"/></svg>',
  buddha: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="3.1" r="1.1"/><circle cx="12" cy="6.3" r="2.4"/><path d="M12 9.3c-2.6 0-4 1.6-4.4 4l-.8 4.2c-2 .3-3.4 1.1-3.4 2.2 0 1.3 4.1 2.3 8.6 2.3s8.6-1 8.6-2.3c0-1.1-1.4-1.9-3.4-2.2l-.8-4.2c-.4-2.4-1.8-4-4.4-4z"/></svg>',
  cal: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 16H5V10h14zM7 12h5v5H7z"/></svg>',
  clock: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16zm.5-13H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg>',
@@ -573,17 +574,37 @@ function contAll() {
 }
 const contBooks = () => C.books.filter(b => prog[b.id] && progPct(b.id) < 100 && prog[b.id].p > 1).sort((x, y) => prog[y.id].ts - prog[x.id].ts);
 function lastTrack() { const l = LS.get('lastT', null), tr = l && C.tracks.find(x => x.id === l.id); return tr && pos[tr.id] > 5 ? tr : null; }
+/* home calendar box (v95): every day shows weekday, date, month, year and the lunar day; a holy or important day gets the gold look with a turning Dhamma wheel */
+let boxDay = '';
+function dayBoxHTML() {
+ const q = new URLSearchParams(location.search), qd = q.get('day') || '', qw = +q.get('w') || 0;
+ const td = /^\d{4}-\d\d-\d\d$/.test(qd) ? qd : todayISO(), d = dOf(td), y = d.getFullYear(), its = dayItems(td), [a, b] = lunarParts(lunarOf(td));
+ const holy = its.length > 0, evs = its.filter(e => e.type !== 'phra'), ph = its.find(e => e.type === 'phra'), wd = WD[lang][d.getDay()];
+ let head = wd, foot = '';
+ if (holy) {
+  head = evs.length ? evs.map(evName).join(' · ') : t('today') + (lang === 'en' ? ': ' : '') + evName(ph);
+  foot = wd + (evs.length && ph ? ' · ' + evName(ph) : '');
+ } else {
+  const nh = nextHoly();
+  if (nh) foot = (nh.type === 'phra' ? t('hNext') : evName(nh)) + ' · ' + relTxt(nh.date);
+ }
+ boxDay = todayISO();
+ return `<button class="tile dbox${holy ? ' holy' : ''}" data-h="holy"${qw ? ` style="width:${qw}px"` : ''}><span class="db-top"><span class="ti">${holy ? IC.wheel : IC.buddha}</span><span class="db-t"><b>${esc(head)}</b>${a ? `<span class="db-l"><span>${esc(a)}</span> <span>${esc(b)}</span></span>` : ''}</span></span><span class="db-bot"><span class="db-d"><strong>${d.getDate()}</strong><span><span>${esc(GM[lang][d.getMonth()])} ${y}</span><span>${esc(t('be'))} ${y + 543}</span></span></span>${foot ? `<small>${esc(foot)}</small>` : ''}</span></button>`;
+}
+/* the box follows the date even when the app stays open past midnight */
+const dayRoll = () => { if (tab === 'home' && boxDay && boxDay !== todayISO() && !($('#hq').value || '').trim()) rHome(); };
+setInterval(dayRoll, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) dayRoll(); });
 function rHome() {
  const b = $('#hBody'), q = ($('#hq').value || '').trim().toLowerCase();
  if (q) { b.innerHTML = searchAllHTML(q); hydrate(b); return; }
- const nh = nextHoly();
  const tile = (k, ic, lab, sub, cls = '') => `<button class="tile ${cls}" data-h="${k}"><span class="ti">${ic}</span><b>${esc(t(lab))}</b>${sub ? `<small>${esc(sub)}</small>` : ''}</button>`;
  const allCb = contBooks(), cb = allCb.slice(0, 3);
  const cont = cb.length ? `<div class="secT">${esc(t('contHead'))}</div>` +
   (cb.length ? `<div class="cr-h"><b>${esc(t('cont'))}</b>${allCb.length > 3 ? `<button class="lnk" data-h="contAll">${esc(t('seeAll'))} (${allCb.length}) ${IC.chev}</button>` : ''}</div><div class="grid hcont">${cb.map(contCard).join('')}</div>` : '') : '';
  b.innerHTML = `<button class="radio" id="hRadio" data-h="radio"><span class="ri">${IC.radio}</span><span class="tt"><b>${esc(t('radio'))}</b><small></small></span><span class="rp"></span></button>
   <div class="tiles">${tile('favs', IC.heart, 'favs', pl(favCount(), 'items'))}${tile('dls', IC.dl, 'downloads', pl(dlCount(), 'items'))}
-  ${tile('holy', IC.buddha, 'hNext', nh ? (nh.type === 'phra' ? '' : evName(nh) + ' · ') + relTxt(nh.date) + ' · ' + fmtD(nh.date, { weekday: 'short', day: 'numeric', month: 'short' }) : '', 'span')}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
+  ${dayBoxHTML()}</div>${cont}${owner ? `<button class="btn" data-h="lbl" id="hLbl">${IC.edit} ${esc(t('lblEdit'))}</button>` : ''}`;
  hydrate(b); updRadio();
 }
 function searchAllHTML(q) {
