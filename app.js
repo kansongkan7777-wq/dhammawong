@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-81';
+const VER = '2026.12.23-82';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -1055,9 +1055,13 @@ function vPlay(v, i) {
  if (!navigator.onLine) { toast(t('vNet'), 4000); return; }
  if (!au.paused) au.pause();
  const u = 'https://drive.google.com/file/d/' + encodeURIComponent(v.drive);
- const s = sheet(`<h2 style="font-size:17px">${esc(vClipName(v, i))}</h2><div class="ytv drv"><iframe src="${u}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+ /* v82: one tap plays: the clip starts in the app's own player; if Drive will not stream it, the Drive player shows as before */
+ const vsrc = 'https://drive.usercontent.google.com/download?export=download&confirm=t&id=' + encodeURIComponent(v.drive);
+ const s = sheet(`<h2 style="font-size:17px">${esc(vClipName(v, i))}</h2><div class="ytv drv"><video controls autoplay playsinline preload="auto" src="${vsrc}" style="width:100%;height:100%;background:#000"></video></div>
   <a class="btn" href="${u}/view" target="_blank" rel="noopener" style="text-decoration:none">${esc(t('openDrive'))}</a><button class="btn pri" id="cC">${esc(t('close'))}</button>`);
- s.q('#cC').onclick = () => done(s);
+ const vd = s.q('video'), drvF = () => { const w = s.q('.ytv'); if (w && w.querySelector('video')) w.innerHTML = `<iframe src="${u}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`; };
+ vd.addEventListener('error', drvF); const pp = vd.play(); if (pp && pp.catch) pp.catch(e => { if (e && e.name !== 'NotAllowedError' && e.name !== 'AbortError') drvF(); });
+ s.q('#cC').onclick = () => { try { vd.pause(); } catch (e) {} done(s); };
 }
 function vAlbumForm(id) {
  if (!owner) return;
@@ -2864,14 +2868,38 @@ function wireCal(pg) {
  });
 }
 function markNote(iso) { const has = !!dNotes()[iso]; document.querySelectorAll(`.cd[data-day="${iso}"]`).forEach(c => c.classList.toggle('nt', has)); }
+/* v82: write a sutta source in full words, not shorthand like AN 3.70 */
+const REFN = {
+ AN: [L3('ອັງຄຸດຕະຣະນິກາຍ', 'อังคุตตรนิกาย', 'Aṅguttara Nikāya'), { '3': L3('ຕິກະນິບາດ', 'ติกนิบาต', '') }],
+ DN: [L3('ທີຄະນິກາຍ', 'ทีฆนิกาย', 'Dīgha Nikāya'), { '*': L3('ມະຫາວັກ', 'มหาวรรค', '') }],
+ MN: [L3('ມັດຊິມະນິກາຍ', 'มัชฌิมนิกาย', 'Majjhima Nikāya'), { '142': L3('ອຸປະຣິປັນນາດ', 'อุปริปัณณาสก์', '') }],
+ SN: [L3('ສັງຍຸດຕະນິກາຍ', 'สังยุตตนิกาย', 'Saṃyutta Nikāya'), { '56': L3('ມະຫາວານວັກ', 'มหาวารวรรค', ''), '8': L3('ສະຄາຖະວັກ', 'สคาถวรรค', '') }],
+ Dhp: [L3('ຂຸດທະກະນິກາຍ', 'ขุททกนิกาย', ''), { '*': L3('ທັມມະບົທ', 'ธรรมบท', 'Dhammapada') }],
+ Khp: [L3('ຂຸດທະກະນິກາຍ', 'ขุททกนิกาย', ''), { '*': L3('ຂຸດທະກະປາຖະ', 'ขุททกปาฐะ', 'Khuddakapāṭha') }],
+ Snp: [L3('ຂຸດທະກະນິກາຍ', 'ขุททกนิกาย', ''), { '*': L3('ສຸດຕະນິບາດ', 'สุตตนิบาต', 'Sutta Nipāta') }],
+ Pv: [L3('ຂຸດທະກະນິກາຍ', 'ขุททกนิกาย', ''), { '*': L3('ເປຕະວັດຖຸ', 'เปตวัตถุ', 'Petavatthu') }],
+ Vin: [L3('ພຣະວິໄນ', 'พระวินัย', 'Vinaya'), { '*': L3('ມະຫາວັກ', 'มหาวรรค', 'Mahāvagga') }]
+};
+function refFull(ref) {
+ let prev = ''; const out = [];
+ for (const part of String(ref || '').split(';')) {
+  const m = /^\s*(AN|DN|MN|SN|Dhp|Khp|Snp|Pv|Vin)\s+(?:Mv\s+)?([\dIVX]+)?[.\s]?([\d–-]*)\s*$/.exec(part);
+  if (!m) return ref; /* an owner's own wording stays as written */
+  const [nk, bks] = REFN[m[1]], bk = bks[m[2]] || bks['*'], L = lang in nk ? lang : 'th';
+  if (L === 'en') { out.push([nk.en, bk && bk.en].filter(Boolean).join(', ') + ' ' + part.trim().replace(/^\S+\s+(Mv\s+)?/, '')); continue; }
+  const n = nk[L], b = bk ? bk[L] : '';
+  out.push(n === prev ? b : [n, b].filter(Boolean).join(' ')); prev = n;
+ }
+ return out.join(' / ');
+}
 function daySheet(iso) {
  const d = dOf(iso), Y = d.getFullYear(), l = lunarOf(iso), its = dayItems(iso), [a, b] = lunarParts(l, iso);
  const evH = e => {
   const info = evF(e, 'info'), when = evF(e, 'when'), sn = evF(e, 'sn'), ref = evF(e, 'ref'), tx = evF(e, 'text');
   return `<div class="dev"><div class="dev-h">${IC.buddha}<b>${esc(evName(e))}</b>${owner ? `<button class="ib" data-ev="${esc(e.key)}" aria-label="more">${IC.more}</button>` : ''}</div>
    ${info ? `<p>${esc(info)}</p>` : ''}${when ? `<div class="dwhen">${IC.clock}<span><b>${esc(t('timeL'))}</b> ${esc(when)}</span></div>` : ''}
-   ${sn || ref || tx ? `<div class="sut"><div class="sut-h">${IC.book}<span><b>${esc(t('sutta'))}: ${esc(sn)}</b>${ref ? `<small>${esc(t('source'))}: ${esc(ref)}</small>` : ''}</span></div>
-    ${tx ? `<details><summary>${esc(t('readSutta'))}</summary><div class="stx">${esc(tx)}</div></details>` : `<div class="note">${esc(owner ? t('suttaOwner') : t('suttaSoon'))}</div>`}</div>` : ''}</div>`;
+   ${sn || ref || tx ? `<div class="sut"><div class="sut-h">${IC.book}<span><b>${esc(t('sutta'))}: ${esc(sn)}</b>${ref ? `<small>${esc(t('source'))}: ${esc(refFull(ref))}</small>` : ''}</span></div>
+    ${tx ? `<details><summary>${esc(t('readSutta'))}</summary><div class="stx">${esc(tx)}</div></details>` : (owner ? `<div class="note">${esc(t('suttaOwner'))}</div>` : '')}</div>` : ''}</div>`;
  };
  const rel = relTxt(iso);
  const s = sheet(`<div class="dhero"><div class="ch-n">${d.getDate()}</div><div class="ch-t"><b>${esc(WD[lang][d.getDay()])}</b><span>${esc(GM[lang][d.getMonth()])} ${Y} · ${esc(t('be'))} ${Y + 543}</span>${a ? `<span>${esc(a)} ${esc(b)}</span>` : `<span>${esc(yearTxt(iso))}</span>`}<em class="rel">${esc(rel)}</em></div></div>
