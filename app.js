@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-78';
+const VER = '2026.12.23-79';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -179,7 +179,7 @@ if (!['lo', 'th', 'en'].includes(lang)) lang = 'lo';
 /* ---------- opening splash: gold logo, app name, the owner's tagline in Lao ---------- */
 const APPNAME = { lo: 'ທັມມະວົງສ໌', th: 'ธรรมะวงศ์', en: 'Dhammawong' };
 /* the owner's tagline and the homage to the Buddha, each in the chosen language (two parts: the drawer shows them on two lines) */
-const TAGLINE = { lo: ['ລວບລວມ ເຜີຍແຜ່ ຊົງຈຳໄວ້', 'ຊຶ່ງຄຳສອນຂອງພຣະພຸດທະເຈົ້າ'], th: ['รวบรวม เผยแผ่ ทรงจำไว้', 'ซึ่งคำสอนของพระพุทธเจ้า'], en: ['Gathering, spreading and keeping', 'the teachings of the Buddha'] };
+const TAGLINE = { lo: ['ລວບລວມ ເຜີຍແຜ່ ຊົງຈຳໄວ້', 'ຊຶ່ງຄຳສອນຂອງພຣະພຸດທະເຈົ້າ'], th: ['รวบรวม เผยแผ่ ทรงจำไว้', 'ซึ่งคำสอนของพระพุทธเจ้า'], en: ['Gathering, spreading', 'and keeping the Buddha’s teachings'] };
 const NAMO = { lo: ['ນະໂມ ຕັສສະ', 'ພະຄະວະໂຕ', 'ອະຣະຫະໂຕ', 'ສັມມາສັມພຸດທັສສະ'], th: ['นะโม ตัสสะ', 'ภะคะวะโต', 'อะระหะโต', 'สัมมาสัมพุทธัสสะ'], en: ['Namo tassa', 'Bhagavato', 'Arahato', 'Samma-sambuddhassa'] };
 const DANA = { lo: 'ຈາຄະ', th: 'จาคะ', en: 'Dana' };
 (function splash() {
@@ -846,7 +846,7 @@ function pdfCovers(root) {
  els.forEach(el => pcIO ? pcIO.observe(el) : pcLoad(el));
 }
 /* a shelf of numbered volumes (Tipitaka): grouped by part, in volume order, each with its own cover */
-const ALBUM_SHELF = { tpt: 1 }; // shelves with an album cover on top that the owner can change
+const ALBUM_SHELF = { tpt: 1, tpl: 1 }; // shelves with an album cover on top that the owner can change
 function shelfHTML(bs, k) {
  bs = bs.slice().sort((a, b) => (a.vol || 0) - (b.vol || 0));
  const parts = []; for (const b of bs) { const k = b.part || ''; let g = parts.find(x => x[0] === k); if (!g) parts.push(g = [k, []]); g[1].push(b); }
@@ -2598,7 +2598,7 @@ const GM = {
  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
 };
 const WD = { lo: ['ວັນອາທິດ', 'ວັນຈັນ', 'ວັນອັງຄານ', 'ວັນພຸດ', 'ວັນພະຫັດ', 'ວັນສຸກ', 'ວັນເສົາ'], th: ['วันอาทิตย์', 'วันจันทร์', 'วันอังคาร', 'วันพุธ', 'วันพฤหัสบดี', 'วันศุกร์', 'วันเสาร์'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
-const WS = { lo: ['ຈັນ', 'ຄານ', 'ພຸດ', 'ພະຫັດ', 'ສຸກ', 'ເສົາ', 'ທິດ'], th: ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'], en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] };
+const WS = { lo: ['ຈັນ', 'ອັງຄານ', 'ພຸດ', 'ພະຫັດ', 'ສຸກ', 'ເສົາ', 'ທິດ'], th: ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'], en: ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'] };
 const ANIMAL = { lo: ['ຊວດ', 'ສະຫຼູ', 'ຂານ', 'ເຖາະ', 'ມະໂລງ', 'ມະເສງ', 'ມະເມຍ', 'ມະແມ', 'ວອກ', 'ລະກາ', 'ຈໍ', 'ກຸນ'], th: ['ชวด', 'ฉลู', 'ขาล', 'เถาะ', 'มะโรง', 'มะเส็ง', 'มะเมีย', 'มะแม', 'วอก', 'ระกา', 'จอ', 'กุน'], en: ['Rat', 'Ox', 'Tiger', 'Rabbit', 'Dragon', 'Snake', 'Horse', 'Goat', 'Monkey', 'Rooster', 'Dog', 'Pig'] };
 // the animal year turns at Lao New Year (14 April)
 function animalOf(iso) { const [y, m, d] = iso.split('-').map(Number); const yy = (m < 4 || (m === 4 && d < 14)) ? y - 1 : y; return ANIMAL[lang][((yy - 2020) % 12 + 12) % 12]; }
@@ -2611,7 +2611,7 @@ function lunarParts(l, iso) {
  return [(l.wax ? 'ຂຶ້ນ ' : 'ແຮມ ') + l.k + ' ຄ່ຳ', 'ເດືອນ ' + mo + (iso ? ' ' + yearTxt(iso) : '')];
 }
 const lunarTxt = (l, iso) => lunarParts(l, iso).filter(Boolean).join(' ');
-const monthTitle = (Y, M) => `${GM[lang][M]} ${Y} | ${lang === 'en' ? 'BE ' : ''}${Y + 543}`;
+const monthTitle = (Y, M) => `${GM[lang][M]} ${Y} | ${Y + 543}`;
 function relTxt(iso) {
  const n = dnum(iso) - dnum(todayISO());
  if (n === 0) return t('today'); if (n === 1) return t('tomorrow'); if (n === -1) return t('yesterday');
@@ -2822,7 +2822,7 @@ function rCal() {
  let body;
  if (mode === 'year') {
   const ev = calYear(Y).filter(e => owner || !e.hidden);
-  body = `<div class="cm yr"><button data-yn="${Y - 1}" ${Y - 1 < CAL_Y0 ? 'disabled' : ''}>‹</button><b>${Y} | ${lang === 'en' ? 'BE ' : ''}${Y + 543}</b><button data-yn="${Y + 1}" ${Y + 1 > CAL_Y1 ? 'disabled' : ''}>›</button></div>
+  body = `<div class="cm yr"><button data-yn="${Y - 1}" ${Y - 1 < CAL_Y0 ? 'disabled' : ''}>‹</button><b>${Y} | ${Y + 543}</b><button data-yn="${Y + 1}" ${Y + 1 > CAL_Y1 ? 'disabled' : ''}>›</button></div>
    <div class="yg">${GM[lang].map((mn, m) => `<div class="ym" role="button" tabindex="0" data-ym="${m}"><h4>${esc(mn)}</h4><div class="cg">${monthGrid(Y, m, true)}</div></div>`).join('')}</div>
    <div class="secT">${esc(t('importantDays'))} ${Y}</div><div class="cevs">${ev.map(evRow).join('') || `<div class="note">${esc(t('calRange'))}</div>`}</div>
    <button class="btn pri allph" data-icsall="1">${IC.bell}<span><b>${esc(t('icsAll'))}</b><small>${esc(t('icsAllSub').replace('{y}', CAL_Y1))}</small></span></button><div class="note">${esc(t('icsAllNote'))}</div>
