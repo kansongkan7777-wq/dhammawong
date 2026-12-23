@@ -147,6 +147,28 @@ h1{font-size:36px;line-height:1.1;margin:18px 0 2px;color:var(--gold)}
 #chant p{margin:0 0 12px}
 #toastS{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2a2117;border:1px solid var(--gold);color:var(--tx);padding:10px 16px;border-radius:20px;font-size:15px;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}#toastS.on{opacity:1}
 @keyframes bloom{from{transform:scale(.2) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+/* profile */
+.pbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:start;background:var(--bg2);border:1px solid var(--gold);border-radius:24px;padding:12px 14px}
+.pav{flex:none;width:76px;height:76px;border-radius:50%;overflow:hidden;display:block;background:#40605a}
+.pav svg,.pav img{width:100%;height:100%;display:block;object-fit:cover}
+.pav.big{width:120px;height:120px;margin:0 auto 12px;border:3px solid var(--gold)}
+.pnm{flex:1}.pnm b{display:block;font-size:22px;line-height:1.3;color:var(--tx);overflow-wrap:anywhere}.pnm b.e{color:var(--mut);font-size:18px;font-weight:600}.pnm small{display:block;color:var(--mut);font-size:15px}
+.ped{flex:none;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold);font-size:22px}
+.pedit{display:none;background:var(--bg2);border:1px solid var(--gold);border-radius:24px;padding:16px 14px;margin-top:10px}.pedit.on{display:block}
+.pedit label{display:block;margin-bottom:10px;font-size:16px;color:var(--mut)}
+.pedit input[type=text]{display:block;width:100%;min-height:54px;margin-top:4px;border-radius:16px;border:1px solid var(--line);background:#0f0c09;color:var(--tx);font:inherit;font-size:19px;padding:0 14px}
+.pl{margin:14px 0 8px;font-size:16px;color:var(--mut)}
+.picons{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.picons button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px;border-radius:18px;border:2px solid transparent;font-size:13px;line-height:1.2;color:var(--mut)}
+.picons .pav{width:64px;height:64px}
+.picons button[aria-pressed=true]{border-color:var(--gold);background:#3a2e12;color:var(--gold2)}
+.pcols{display:flex;flex-wrap:wrap;gap:10px}
+.pcols button{width:46px;height:46px;border-radius:50%;border:2px solid #0f0c09;box-shadow:0 0 0 1px var(--line)}
+.pcols button[aria-pressed=true]{box-shadow:0 0 0 3px var(--gold2)}
+.pcols:has(button:disabled){opacity:.35}
+.pph{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pph button{min-height:52px;padding:0 18px;border-radius:26px;border:1px solid var(--gold);color:var(--gold2);font-size:16px}
+.rank .ri{display:flex;align-items:center;gap:8px}.rank .ri .pav{width:34px;height:34px}
 /* pond + stats */
 section{margin-top:28px}
 h3{font-size:22px;margin:0 0 10px;color:var(--gold)}
@@ -224,6 +246,20 @@ h3{font-size:22px;margin:0 0 10px;color:var(--gold)}
 
   <div class="view" id="vStats">
   <button class="backb" data-back>‹ <span data-t="home"></span></button>
+
+  <section id="profS">
+    <button class="pbtn" id="profBtn"><span class="pav" id="pAv"></span><span class="pnm"><b id="pName"></b><small id="pSub"></small></span><span class="ped" aria-hidden="true">✎</span></button>
+    <div class="pedit" id="profEd">
+      <span class="pav big" id="pAvE"></span>
+      <label><span data-t="fn"></span><input type="text" id="pFn" maxlength="30" autocomplete="given-name"></label>
+      <label><span data-t="ln"></span><input type="text" id="pLn" maxlength="30" autocomplete="family-name"></label>
+      <p class="pl" data-t="pIcon"></p><div class="picons" id="pIcons"></div>
+      <p class="pl" data-t="pCol"></p><div class="pcols" id="pCols"></div>
+      <div class="pph"><button id="pPhoto"></button><button id="pNoPhoto" data-t="pNoPhoto"></button><input type="file" id="pFile" accept="image/*" hidden></div>
+      <div class="ebtn" style="margin-top:16px"><button class="sv" id="pSave" data-t="saveB"></button><button id="pCancel" data-t="cancel"></button></div>
+      <p class="emsg" data-t="pLocal"></p>
+    </div>
+  </section>
 
   <section>
     <h3 data-t="pond">ສະລອຍບົວຂອງທ່ານ</h3>
@@ -351,7 +387,7 @@ function stats(){
   const M=[[7,'day',days.size],[30,'day',days.size],[100,'day',days.size],[365,'day',days.size],[1,'hr',tot/3600],[10,'hr',tot/3600],[50,'hr',tot/3600],[100,'hr',tot/3600]];
   const lst=s.map((x,i)=>[x,i]).slice(-30).reverse();
   $('tl').innerHTML=lst.length?lst.map(([x,ix])=>{const d=new Date(x.start);return `<li><span class="d">${d.toLocaleDateString(({lo:'lo-LA',th:'th-TH',en:'en-GB'})[lang],{day:'numeric',month:'short'})} · ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</span><br>${x.feel?`<span class="f">${face(x.feel)}</span> `:''}${esc(pname(x.place)||t('noP'))} <span class="r">· ${Math.round(x.sec/60)} ${t('min')}</span>${x.note?`<span class="n">${esc(x.note)}</span>`:''}<button class="del" data-i="${ix}" aria-label="delete">×</button></li>`}).join(''):`<p>${t('tlEmpty')}</p>`;
-  rank();month();week7();home();bgs();stressG();if($('vAna').classList.contains('on'))ana();if($('vBreath').classList.contains('on'))pats();
+  profile();rank();month();week7();home();bgs();stressG();if($('vAna').classList.contains('on'))ana();if($('vBreath').classList.contains('on'))pats();
   $('marks').innerHTML=M.map(([v,u,cur],i)=>{const c=COL[i%3];return `<div class="mark${cur>=v?' got':''}">${lotus(c[0],c[1])}<b>${v}</b><span>${t(u)}</span></div>`}).join('');
 }
 
@@ -442,9 +478,82 @@ function bgStart(k){bgStop();const a=ac;if(!a||k==='off')return;
     [110,164.8,220].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),l=a.createOscillator(),lg=a.createGain();o.type='sine';o.frequency.value=f;g.gain.value=.5;l.frequency.value=.07+i*.03;lg.gain.value=.35;l.connect(lg).connect(g.gain);o.connect(g).connect(out);o.start();l.start();bgNodes.push(o,l)});
     const sc=[440,494,554,659,740,880];bgNodes.push({stop:()=>{out.gain.cancelScheduledValues(0);out.disconnect()}});
     bgT=setInterval(()=>{const t0=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=sc[Math.floor(Math.random()*sc.length)];g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.35,t0+.05);g.gain.exponentialRampToValueAtTime(.0001,t0+3.5);o.connect(g).connect(out);o.start(t0);o.stop(t0+3.6)},3200)}}
+/* profile avatars: chibi Lao-style people + a few animals; c = chosen colour */
+const AVS=(()=>{
+const hex=c=>{c=c.replace('#','');if(c.length===3)c=c.replace(/./g,'$&$&');return [0,2,4].map(i=>parseInt(c.substr(i,2),16))};
+const mix=(c,w,a)=>{const x=hex(c),y=hex(w);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*a).toString(16).padStart(2,'0')).join('')};
+const lum=c=>{const [r,g,b]=hex(c);return (0.299*r+0.587*g+0.114*b)/255};
+const SK='#f2c9a0',SK2='#e3ad7f',HR='#2b2118',WT='#f7f1e6';
+const face=(y,old)=>`<g fill="none" stroke="#4a2e1c" stroke-width="1.6" stroke-linecap="round"><path d="M26.6 ${y}q2 1.8 4 0M33.4 ${y}q2 1.8 4 0"/><path d="M29.6 ${y+4.6}q2.4 1.8 4.8 0"/>${old?`<path d="M24.6 ${y-3.4}q2-1 4 0M35.4 ${y-3.4}q2-1 4 0" stroke-width="1.1" opacity=".55"/>`:''}</g><circle cx="25" cy="${y+3.2}" r="2" fill="#f19a9a" opacity=".55"/><circle cx="39" cy="${y+3.2}" r="2" fill="#f19a9a" opacity=".55"/>`;
+const head=(cy,r=11.5)=>`<circle cx="${32-r+0.3}" cy="${cy+1}" r="2.6" fill="${SK}"/><circle cx="${32+r-0.3}" cy="${cy+1}" r="2.6" fill="${SK}"/><circle cx="32" cy="${cy}" r="${r}" fill="${SK}"/>`;
+const hands=y=>`<path d="M30 ${y+5}c-1.2-3-1-6.6 2-8.6 3 2 3.2 5.6 2 8.6z" fill="${SK}" stroke="${SK2}" stroke-width=".7"/>`;
+/* lower body: sinh with tin-sinh hem, or men's trousers */
+const sinh=(c,y0)=>{const d=mix(c,'#000',.45),g='#e7c24a';return `<path d="M20.5 ${y0}h23l1.8 ${62-y0}h-26.6z" fill="${d}"/><path d="M19.6 ${57.4}h24.8l.5 4.6H19.1z" fill="${mix(d,'#000',.25)}"/><path d="M19.8 58.8l2.2-1.6 2.2 1.6 2.2-1.6 2.2 1.6 2.2-1.6 2.2 1.6 2.2-1.6 2.2 1.6 2.2-1.6 2.2 1.6 2.2-1.6 2.2 1.6" fill="none" stroke="${g}" stroke-width="1"/><path d="M19.4 61h25.2" stroke="${g}" stroke-width="1"/><path d="M20.4 ${y0+4}h23.2" stroke="${g}" stroke-width=".8" opacity=".6"/>`};
+const pants=y0=>`<path d="M21 ${y0}h22l1.4 ${62-y0}h-9.8L32 ${y0+5}l-2.6 ${57-y0}h-9.8z" fill="#3a3a48"/>`;
+/* top: blouse + pha biang over the left shoulder (viewer's right) */
+const top=(c,y0,y1,shirt)=>{const s=lum(c)>.85?mix(c,'#000',.18):'none';return `<path d="M20.5 ${y1}c-1-7 .5-13 4-15 2.2-1 4.6-1.4 7.5-1.4s5.3.4 7.5 1.4c3.5 2 5 8 4 15z" fill="${shirt}"/><path d="M41.6 ${y0+2.4}c1.8.8 2.6 2 3 3.6L26 ${y1}h-6.4z" fill="${c}" stroke="${s}" stroke-width=".8"/><path d="M44.6 ${y0+6}c.6 3 .4 6 .3 8.4l-2.6 1.2c.6-3 .8-6 .2-8.4z" fill="${c}" stroke="${s}" stroke-width=".8"/>`};
+const P={
+woman:c=>`${top(c,30,47,WT)}${sinh(c,47)}${hands(36.6)}${head(19)}<path d="M20.6 19.4c0-8 5-12.2 11.4-12.2s11.4 4.2 11.4 12.2c-2-4.4-6-6.8-11.4-6.8s-9.4 2.4-11.4 6.8z" fill="${HR}"/><circle cx="32" cy="6.6" r="4.6" fill="${HR}"/><circle cx="36.4" cy="5.2" r="1.8" fill="#f3d97a"/><circle cx="34.8" cy="3.6" r="1.3" fill="#fff"/>${face(21)}`,
+man:c=>`${top(c,30,46,WT)}${pants(46)}${hands(36.6)}${head(19)}<path d="M20.6 18.6c-.4-7 4.4-11.4 11.4-11.4s11.8 4.4 11.4 11.4c-1.6-2.6-3.2-4-5.6-4.6-1.8 1-5.4 1.6-9.4.6-3.4.6-6.2 1.6-7.8 4z" fill="${HR}"/>${face(21)}`,
+girl:c=>`<g transform="translate(5.3 9) scale(.835)">${top(c,30,47,WT)}${sinh(c,47)}${hands(36.6)}${head(19,12.2)}<path d="M20 19.6c0-8.4 5.2-12.6 12-12.6s12 4.2 12 12.6c-1.4-2.6-3-4-4.8-4.6-1.6 1.4-4 2.2-7.2 2.2s-5.6-.8-7.2-2.2c-1.8.6-3.4 2-4.8 4.6z" fill="${HR}"/><circle cx="32" cy="6.4" r="4.2" fill="${HR}"/><circle cx="35.8" cy="5" r="1.7" fill="#e9a3b4"/>${face(21.4)}</g>`,
+boy:c=>`<g transform="translate(5.3 9) scale(.835)">${top(c,30,46,WT)}${pants(46)}${hands(36.6)}${head(19,12.2)}<path d="M20 18.8c-.4-7.4 4.6-11.8 12-11.8s12.4 4.4 12 11.8c-1.6-2.2-3.4-3.6-5.4-4l-1.2 2.2-1.4-2.4c-2.6.6-5.4.6-8 0l-1.4 2.4-1.2-2.2c-2 .4-3.8 1.8-5.4 4z" fill="${HR}"/>${face(21.4)}</g>`,
+grandma:c=>`${top(c,30,47,WT)}${sinh(c,47)}${hands(36.6)}${head(19)}<path d="M20.6 19.4c0-8 5-12.2 11.4-12.2s11.4 4.2 11.4 12.2c-2-4.4-6-6.8-11.4-6.8s-9.4 2.4-11.4 6.8z" fill="#d9d6d0"/><circle cx="32" cy="6.6" r="4.6" fill="#d9d6d0"/><circle cx="36.4" cy="5.2" r="1.7" fill="#fff"/>${face(21,1)}<g fill="none" stroke="#6b5230" stroke-width="1"><circle cx="28.6" cy="21.6" r="3"/><circle cx="35.4" cy="21.6" r="3"/><path d="M31.6 21.4h.8"/></g>`,
+grandpa:c=>`${top(c,30,46,WT)}${pants(46)}${hands(36.6)}${head(19)}<path d="M20.6 20c-.6-4.4.8-7.6 3-9.2.4 2.4 1 4 2 5.2-1.6 1-3.6 2.4-5 4zM43.4 20c.6-4.4-.8-7.6-3-9.2-.4 2.4-1 4-2 5.2 1.6 1 3.6 2.4 5 4z" fill="#e4e1db"/><path d="M28.4 25.4q3.6-1.6 7.2 0" stroke="#e4e1db" stroke-width="2" fill="none" stroke-linecap="round"/>${face(21,1)}<g fill="none" stroke="#6b5230" stroke-width="1"><circle cx="28.6" cy="21.6" r="3"/><circle cx="35.4" cy="21.6" r="3"/><path d="M31.6 21.4h.8"/></g>`,
+monk:c=>{const d=mix(c,'#000',.25);return `<path d="M19 62c-1.2-12-.6-24 4.4-29.4 2.4-1.6 5.2-2.2 8.6-2.2s6.2.6 8.6 2.2c5 5.4 5.6 17.4 4.4 29.4z" fill="${c}"/><path d="M23.4 32.6c-2.6 1.4-3.8 4.4-4 8 1.6.6 3.2.6 4.8 0l1.6-7.4z" fill="${SK}"/><path d="M23.6 41c3 1 6.4 1.4 10 1.2l11-1" fill="none" stroke="${d}" stroke-width="1.1"/><path d="M28 44l-1.6 18M37 44l1 18" fill="none" stroke="${d}" stroke-width=".9" opacity=".7"/>${hands(35)}${head(19)}<path d="M20.8 17.4c1.4-5.6 5.6-8.8 11.2-8.8s9.8 3.2 11.2 8.8c-3-2.6-6.8-3.8-11.2-3.8s-8.2 1.2-11.2 3.8z" fill="${SK2}" opacity=".45"/>${face(21)}`},
+nun:c=>`${top(c,30,47,WT)}<path d="M20.5 47h23l1.8 15h-26.6z" fill="${WT}" stroke="#cfc6b4" stroke-width=".8"/><path d="M20.5 47c-1-7 .5-13 4-15" fill="none" stroke="#cfc6b4" stroke-width=".8"/><path d="M43.5 47c1-7-.5-13-4-15" fill="none" stroke="#cfc6b4" stroke-width=".8"/>${hands(36.6)}${head(19)}<path d="M20.8 17.4c1.4-5.6 5.6-8.8 11.2-8.8s9.8 3.2 11.2 8.8c-3-2.6-6.8-3.8-11.2-3.8s-8.2 1.2-11.2 3.8z" fill="${SK2}" opacity=".45"/>${face(21)}<path d="M25.4 27.4q1-1 2 0M36.6 27.4q1-1 2 0" stroke="#4a2e1c" stroke-width=".9" fill="none" opacity="0"/>`,
+elephant:(c,k)=>`<ellipse cx="15.5" cy="30" rx="11" ry="13" fill="${mix(c,'#000',.15)}"/><ellipse cx="48.5" cy="30" rx="11" ry="13" fill="${mix(c,'#000',.15)}"/><ellipse cx="16.5" cy="30" rx="6.5" ry="8.5" fill="#f2b8c2" opacity=".7"/><ellipse cx="47.5" cy="30" rx="6.5" ry="8.5" fill="#f2b8c2" opacity=".7"/><circle cx="32" cy="29" r="15" fill="${c}"/><path d="M28 37c0 9 1.2 15.4 6.6 17.4 2.2.8 3.4-1.4 2-2.4-3.4-2-3.2-7.8-3.2-15z" fill="${c}"/><circle cx="26" cy="27" r="2.1" fill="${k}"/><circle cx="38" cy="27" r="2.1" fill="${k}"/><circle cx="23.4" cy="32" r="2.2" fill="#f19a9a" opacity=".55"/><circle cx="40.6" cy="32" r="2.2" fill="#f19a9a" opacity=".55"/>`,
+cat:(c,k)=>`<path d="M16 26l3.4-15.4 10.4 8.6zM48 26l-3.4-15.4-10.4 8.6z" fill="${c}"/><path d="M19.6 22l1.6-7 4.6 3.8zM44.4 22l-1.6-7-4.6 3.8z" fill="#f2b8c2"/><ellipse cx="32" cy="34" rx="17.5" ry="15.5" fill="${c}"/><circle cx="25.4" cy="32" r="2.2" fill="${k}"/><circle cx="38.6" cy="32" r="2.2" fill="${k}"/><path d="M30.4 37h3.2L32 38.8z" fill="#e98a9a"/><g fill="none" stroke="${k}" stroke-width="1.2" stroke-linecap="round"><path d="M32 38.8v1.4M29 41.4q3 2 3-1.2q0 3.2 3 1.2"/><path d="M15 34.6l7 .8M15 38.6l7-.8M49 34.6l-7 .8M49 38.6l-7-.8" opacity=".6"/></g>`,
+rabbit:(c,k)=>`<ellipse cx="25" cy="15" rx="5" ry="13" fill="${c}"/><ellipse cx="39" cy="15" rx="5" ry="13" fill="${c}"/><ellipse cx="25" cy="16" rx="2.4" ry="9" fill="#f2b8c2"/><ellipse cx="39" cy="16" rx="2.4" ry="9" fill="#f2b8c2"/><circle cx="32" cy="39" r="16" fill="${c}"/><circle cx="26" cy="37" r="2.1" fill="${k}"/><circle cx="38" cy="37" r="2.1" fill="${k}"/><ellipse cx="32" cy="42" rx="2" ry="1.5" fill="#e98a9a"/><path d="M29.4 45q2.6 2 2.6-1.4q0 3.4 2.6 1.4" fill="none" stroke="${k}" stroke-width="1.2" stroke-linecap="round"/><circle cx="23.4" cy="42" r="2.2" fill="#f19a9a" opacity=".55"/><circle cx="40.6" cy="42" r="2.2" fill="#f19a9a" opacity=".55"/>`,
+lotus:c=>{const d=mix(c,'#000',.25);return `<g transform="translate(4 6) scale(.875)" fill="${c}" stroke="${d}" stroke-width="1.2"><path d="M32 8c6 8 7 18 0 30-7-12-6-22 0-30z"/><path d="M14 18c9 2 15 10 18 20-11 0-18-8-18-20z"/><path d="M50 18c-9 2-15 10-18 20 11 0 18-8 18-20z"/><path d="M4 32c10-2 20 2 28 8-10 4-21 2-28-8z"/><path d="M60 32c-10-2-20 2-28 8 10 4 21 2 28-8z"/></g><ellipse cx="32" cy="50" rx="18" ry="4" fill="#4f8a6a"/>`}
+};
+const KIND={monk:'p',nun:'p',woman:'p',man:'p',grandma:'p',grandpa:'p',girl:'p',boy:'p',elephant:'a',cat:'a',rabbit:'a',lotus:'l'};
+const DEF={monk:'#7a4b1f',nun:'#f4f1ea',woman:'#e7c24a',man:'#f4f1ea',grandma:'#a98bd6',grandpa:'#e7c24a',girl:'#e9a3b4',boy:'#7fb7e0',elephant:'#9aa0a6',cat:'#e7c24a',rabbit:'#f4f1ea',lotus:'#e9a3b4'};
+const COLS=['#7a4b1f','#f4f1ea','#d9822b','#e7c24a','#e9a3b4','#c0392b','#7fb7e0','#2e6fa7','#86c38a','#a98bd6','#9aa0a6'];
+const bg=(id,c)=>KIND[id]==='p'?'#40605a':KIND[id]==='l'?'#1f3433':lum(c)>.62?'#3a2e12':lum(c)<.3?'#efe2c0':'#2a2117';
+const svg=(id,c)=>{c=c||DEF[id];const k=lum(c)<.35?'#fff7e0':'#2a1d12';return `<svg viewBox="0 0 64 64" aria-hidden="true">${(P[id]||P.lotus)(c,k)}</svg>`};
+return {IDS:Object.keys(P),DEF,COLS,bg,svg};
+})();
+
+Object.assign(T.lo,{fn:'ຊື່',ln:'ນາມສະກຸນ',pIcon:'ເລືອກຮູບ',pCol:'ເລືອກສີ',pPhoto:'ໃຊ້ຮູບຂອງຕົນເອງ',pPhoto2:'ປ່ຽນຮູບ',pNoPhoto:'ເອົາຮູບອອກ',myPhoto:'ຮູບຂອງທ່ານ',pLocal:'ເກັບໄວ້ໃນໂທລະສັບນີ້ເທົ່ານັ້ນ ຄົນອື່ນບໍ່ເຫັນ',profSet:'ແຕະເພື່ອໃສ່ຊື່ ແລະ ຮູບ',
+ A:{monk:'ພຣະ',nun:'ແມ່ຂາວ',woman:'ຜູ້ຍິງ',man:'ຜູ້ຊາຍ',grandma:'ແມ່ເຖົ້າ',grandpa:'ພໍ່ເຖົ້າ',girl:'ເດັກຍິງ',boy:'ເດັກຊາຍ',elephant:'ຊ້າງ',cat:'ແມວ',rabbit:'ກະຕ່າຍ',lotus:'ດອກບົວ'}});
+Object.assign(T.th,{fn:'ชื่อ',ln:'นามสกุล',pIcon:'เลือกรูป',pCol:'เลือกสี',pPhoto:'ใช้รูปของตัวเอง',pPhoto2:'เปลี่ยนรูป',pNoPhoto:'เอารูปออก',myPhoto:'รูปของคุณ',pLocal:'เก็บไว้ในโทรศัพท์นี้เท่านั้น คนอื่นไม่เห็น',profSet:'แตะเพื่อใส่ชื่อและรูป',
+ A:{monk:'พระ',nun:'แม่ชี',woman:'ผู้หญิง',man:'ผู้ชาย',grandma:'ยาย',grandpa:'ตา',girl:'เด็กหญิง',boy:'เด็กชาย',elephant:'ช้าง',cat:'แมว',rabbit:'กระต่าย',lotus:'ดอกบัว'}});
+Object.assign(T.en,{fn:'First name',ln:'Last name',pIcon:'Choose a picture',pCol:'Choose a colour',pPhoto:'Use my own photo',pPhoto2:'Change photo',pNoPhoto:'Remove photo',myPhoto:'Your photo',pLocal:'Kept on this phone only. Others can’t see it.',profSet:'Tap to add your name and picture',
+ A:{monk:'Monk',nun:'Nun',woman:'Woman',man:'Man',grandma:'Grandma',grandpa:'Grandpa',girl:'Girl',boy:'Boy',elephant:'Elephant',cat:'Cat',rabbit:'Rabbit',lotus:'Lotus'}});
+/* profile: kept in dw.samadhi on this phone only */
+const avHTML=(p,cls)=>{p=p||{};const use=p.use==='photo'&&p.photo;const id=AVS.IDS.includes(p.icon)?p.icon:'lotus',c=p.col||AVS.DEF[id];
+  return use?`<span class="pav ${cls||''}"><img src="${esc(p.photo)}" alt=""></span>`:`<span class="pav ${cls||''}" style="background:${AVS.bg(id,c)}">${AVS.svg(id,c)}</span>`};
+const pFull=p=>p?[p.fn,p.ln].map(x=>(x||'').trim()).filter(Boolean).join(' '):'';
+let pd=null;
+function profile(){const p=db.p,nm=pFull(p);$('pAv').outerHTML=avHTML(p).replace('class="pav ','id="pAv" class="pav ');
+  $('pName').textContent=nm||t('profSet');$('pName').className=nm?'':'e';
+  const days=new Set(db.s.map(x=>dayKey(x.end))).size;$('pSub').textContent=db.s.length+' '+t('lotusN')+' · '+days+' '+t('days');
+  $('profBtn').setAttribute('aria-label',(nm||t('profSet'))+', '+t('edit'));if(pd)pdraw()}
+function pdraw(){$('pAvE').outerHTML=avHTML(pd,'big').replace('class="pav ','id="pAvE" class="pav ');
+  const tiles=(pd.photo?[`<button data-ic="photo" aria-pressed="${pd.use==='photo'}">${avHTML({use:'photo',photo:pd.photo})}<span>${esc(t('myPhoto'))}</span></button>`]:[]).concat(AVS.IDS.map(id=>`<button data-ic="${id}" aria-pressed="${pd.use!=='photo'&&pd.icon===id}">${avHTML({icon:id,col:pd.icon===id?pd.col:AVS.DEF[id]})}<span>${esc(t('A')[id])}</span></button>`));
+  $('pIcons').innerHTML=tiles.join('');
+  const cur=pd.col||AVS.DEF[pd.icon];$('pCols').innerHTML=AVS.COLS.map(c=>`<button data-c="${c}" style="background:${c}" aria-pressed="${pd.use!=='photo'&&c===cur}" aria-label="${c}"${pd.use==='photo'?' disabled':''}></button>`).join('');
+  $('pPhoto').textContent=t(pd.photo?'pPhoto2':'pPhoto');$('pNoPhoto').style.display=pd.photo?'':'none'}
+$('profBtn').onclick=()=>{if($('profEd').classList.contains('on')){pd=null;$('profEd').classList.remove('on');return}
+  const p=db.p||{};pd={fn:p.fn||'',ln:p.ln||'',icon:AVS.IDS.includes(p.icon)?p.icon:'lotus',col:p.col||'',photo:p.photo||'',use:p.use||'icon'};if(!p.icon&&!p.photo){pd.icon='lotus'}
+  $('pFn').value=pd.fn;$('pLn').value=pd.ln;$('profEd').classList.add('on');pdraw()};
+$('pFn').addEventListener('input',()=>{if(pd)pd.fn=$('pFn').value});$('pLn').addEventListener('input',()=>{if(pd)pd.ln=$('pLn').value});
+$('pIcons').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!pd)return;const k=b.dataset.ic;if(k==='photo')pd.use='photo';else{pd.use='icon';if(pd.icon!==k){pd.icon=k;pd.col=AVS.DEF[k]}}pdraw()});
+$('pCols').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!pd||b.disabled)return;pd.col=b.dataset.c;pdraw()});
+$('pPhoto').onclick=()=>$('pFile').click();
+$('pNoPhoto').onclick=()=>{if(!pd)return;pd.photo='';pd.use='icon';pdraw()};
+$('pFile').addEventListener('change',()=>{const f=$('pFile').files[0];$('pFile').value='';if(!f||!pd)return;const u=URL.createObjectURL(f),im=new Image();
+  im.onload=()=>{const S=240,cv=document.createElement('canvas');cv.width=cv.height=S;const m=Math.min(im.naturalWidth,im.naturalHeight);
+    cv.getContext('2d').drawImage(im,(im.naturalWidth-m)/2,(im.naturalHeight-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(u);
+    try{pd.photo=cv.toDataURL('image/jpeg',.82);pd.use='photo'}catch(e){}pdraw()};
+  im.onerror=()=>URL.revokeObjectURL(u);im.src=u});
+$('pCancel').onclick=()=>{pd=null;$('profEd').classList.remove('on')};
+$('pSave').onclick=()=>{if(!pd)return;const old=db.p;db.p={fn:pd.fn.trim().slice(0,30),ln:pd.ln.trim().slice(0,30),icon:pd.icon,col:pd.col||AVS.DEF[pd.icon],photo:pd.photo||'',use:pd.photo&&pd.use==='photo'?'photo':'icon'};
+  try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){db.p=old;toast('⚠');return}
+  pd=null;$('profEd').classList.remove('on');stats();toast(t('saved'))};
 function rank(){const wk=Date.now()-7*864e5,mine=Math.round(db.s.filter(x=>x.end>=wk).reduce((a,x)=>a+x.sec,0)/60);
-  const rows=[[t('sample')+' 1',212],[t('sample')+' 2',150],[t('sample')+' 3',95],[t('sample')+' 4',60],[t('sample')+' 5',25],[t('you'),mine,1]].sort((a,b)=>b[1]-a[1]);
-  $('rank').innerHTML=rows.map((r,i)=>`<li class="${r[2]?'me':''}"><span class="no">${i+1}</span><span>${esc(r[0])}</span><b>${r[1]} ${t('min')}</b></li>`).join('')}
+  const rows=[[t('sample')+' 1',212],[t('sample')+' 2',150],[t('sample')+' 3',95],[t('sample')+' 4',60],[t('sample')+' 5',25],[pFull(db.p)||t('you'),mine,1]].sort((a,b)=>b[1]-a[1]);
+  $('rank').innerHTML=rows.map((r,i)=>`<li class="${r[2]?'me':''}"><span class="no">${i+1}</span><span class="ri">${r[2]?avHTML(db.p):''}<span>${esc(r[0])}</span></span><b>${r[1]} ${t('min')}</b></li>`).join('')}
 function chips(){const cur=db.s.length?db.s[db.s.length-1].place:'';const ks=['p:home','p:temple','p:work',...(db.places||[])];
   $('chips').innerHTML=ks.map((k,i)=>`<button data-i="${i}" aria-pressed="${k===cur}">${esc(pname(k))}</button>`).join('')+`<button data-i="new">${t('other')}</button>`;$('chips').dataset.k=JSON.stringify(ks);$('pname').placeholder=t('ph')}
 function setPlace(k){const x=db.s[db.s.length-1];if(!x)return;x.place=k;db.lastPlace=k;save();chips();stats()}
