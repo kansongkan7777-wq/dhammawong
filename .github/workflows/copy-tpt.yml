@@ -1,0 +1,45 @@
+name: Copy Thai Tipitaka PDFs
+on:
+  push:
+    branches: [books-th]
+    paths: ['.github/workflows/copy-tpt.yml']
+permissions:
+  contents: write
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and check the PDFs
+        run: |
+          python3 - <<'EOF'
+          import json, hashlib, time, urllib.request, urllib.parse
+          meta = json.load(urllib.request.urlopen('https://archive.org/metadata/Tri4501', timeout=120))
+          md5 = {f['name']: f.get('md5') for f in meta['files']}
+          total = 0
+          for line in open('list.tsv', encoding='utf-8'):
+              out, url = line.rstrip('\n').split('\t')
+              name = urllib.parse.unquote(url.rsplit('/', 1)[1])
+              for attempt in range(5):
+                  try:
+                      data = urllib.request.urlopen(url, timeout=300).read()
+                      assert data[:5] == b'%PDF-', 'not a PDF'
+                      assert hashlib.md5(data).hexdigest() == md5[name], 'checksum differs'
+                      break
+                  except Exception as e:
+                      print(out, 'retry', e)
+                      time.sleep(10)
+              else:
+                  raise SystemExit('failed: ' + out)
+              open(out, 'wb').write(data)
+              total += len(data)
+              print(out, len(data))
+          print('total', total)
+          EOF
+      - name: Save the files on this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tpt-*.pdf
+          git commit -m "Thai Tipitaka PDFs, 45 volumes, copied from archive.org item Tri4501"
+          git push
