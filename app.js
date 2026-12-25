@@ -2,7 +2,7 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.23-99';
+const VER = '2026.12.25-100';
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -243,7 +243,7 @@ const t = k => { const o = C && C.labels && C.labels[lang]; return (o && typeof 
 const LANGS = [['lo', 'ພາສາລາວ', 'ລາວ'], ['th', 'ภาษาไทย', 'ไทย'], ['en', 'English', 'EN']];
 const nm = o => !o ? '' : typeof o === 'string' ? o : (o[lang] || o.lo || o.th || '');
 /* a count with its word; English says 1 item, 2 items */
-const pl = (n, k) => { const w = t(k); return n + ' ' + (lang === 'en' && String(n) === '1' ? w.replace(/s$/, '') : w); };
+const pl = (n, k) => { const w = t(k); return (typeof n === 'number' ? n.toLocaleString() : n) + ' ' + (lang === 'en' && String(n) === '1' ? w.replace(/s$/, '') : w); };
 const appNm = () => { const n = C && C.app && C.app.name; return (n && typeof n === 'object' ? n[lang] : typeof n === 'string' ? n : '') || APPNAME[lang]; };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 function hue(s) { let h = 0; for (const c of String(s)) h = (h * 31 + c.charCodeAt(0)) % 360; return h; }
@@ -1715,7 +1715,7 @@ function rAlbumPage(id, kind) {
  const mixed = kind === 'favs' || kind === 'dls';
  if (mixed) head = bks.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kBooks'))} · ${bks.length}</div><div class="grid dlg">${bks.map(b => `<button class="bk" data-b="${esc(b.id)}"><div class="cw">${pdfCov(b)}<span class="mp3">${IC.bkb}</span></div><div class="t">${esc(b.t)}</div>${bkAct(b)}</button>`).join('')}</div></div>` + (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '') : (list.length ? `<div style="padding:0 16px"><div class="secT">${esc(t('kMp3'))} · ${list.length}</div></div>` : '');
  pg.innerHTML = `<header><button class="ib" id="pgX">${IC.back}</button><h1>${esc(title)}</h1></header>${head}<div style="padding:0 16px">` +
-  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars + `<em>${i + 1}</em>` : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${kind !== 'album' && albumOf(x.al) ? esc(albumOf(x.al).t) + ' · ' : ''}${pos[x.id] > 5 ? fmtT(pos[x.id]) : ''}${x.url && !DL.has(x.url) ? ' · ' + esc(t('kLink')) : ''}</small></button>
+  (mixed && !list.length && bks.length ? '' : list.length ? list.map((x, i) => `<div class="trk ${cur && cur.id === x.id ? 'on' : ''}"><span class="n">${cur && cur.id === x.id ? IC.bars + `<em>${i + 1}</em>` : i + 1}</span><button class="tt" data-pl="${i}"><b>${esc(x.t)}</b><small>${esc([kind !== 'album' && albumOf(x.al) ? albumOf(x.al).t : '', pos[x.id] > 5 ? fmtT(pos[x.id]) : '', x.url && !DL.has(x.url) ? t('kLink') : ''].filter(Boolean).join(' · '))}</small></button>
    <button class="ib ${favs.has(x.id) ? 'fav' : ''}" data-fv="${esc(x.id)}">${favs.has(x.id) ? IC.heart : IC.heartO}</button>
    ${tsrc(x) ? dlBtnHTML(x) : ''}
    ${owner && kind === 'album' ? `<button class="ib" data-tm="${esc(x.id)}">${IC.more}</button>` : ''}</div>`).join('')
