@@ -2,7 +2,9 @@
 /* ທັມມະວົງສ໌ / ธรรมะวงศ์ — dhamma library PWA.
    Everyone reads catalog.json from this site. Owner mode (a GitHub key kept only on the owner's phone)
    writes books/audio/links straight into the GitHub repo that hosts the site. No secrets in this file. */
-const VER = '2026.12.25-100';
+const VER = '2026.12.25-101';
+// Opened from the Google Play app (Trusted Web Activity): Chrome gives the first page this referrer. ?play=1 does the same, for testing.
+const PLAY = (() => { try { if (/^android-app:\/\/io\.github\.kansongkan7777wq\.dhammawong/.test(document.referrer) || /[?&]play=1\b/.test(location.search)) sessionStorage.setItem('dw.play', '1'); return sessionStorage.getItem('dw.play') === '1'; } catch (e) { return false; } })();
 const $ = s => document.querySelector(s), qa = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MAXMB = 50;
@@ -703,6 +705,7 @@ async function saveQr(p) {
 }
 // the giver states their intention first, then sees the donation details
 function donIntent() {
+ if (PLAY) return; // Google Play rules: no donation in the Play app; the web keeps it
  const ii = donI(), nn = donN();
  if (!ii && !nn) return donateSheet();
  const s = sheet(`<div class="don don-int"><div class="don-ic">${IC.lotus}</div><h2>${esc(t('donInt'))}</h2><div class="orn"><i></i>${IC.lotus}<i></i></div>
@@ -2614,7 +2617,7 @@ $('#hBody').onclick = homeClick;
 $('#hq').oninput = rHome;
 const hGo = () => { const i = $('#hq'); if (!i.value.trim()) { i.focus(); return; } rHome(); i.blur(); window.scrollTo(0, 0); };
 $('#hGo').onclick = hGo; $('#hq').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); hGo(); } };
-$('#donTop').innerHTML = IC.donbox + `<span id="donTopLbl" lang="${lang}">${esc(DANA[lang])}</span>`; $('#donTop').onclick = () => donIntent();
+$('#donTop').innerHTML = IC.donbox + `<span id="donTopLbl" lang="${lang}">${esc(DANA[lang])}</span>`; $('#donTop').onclick = () => donIntent(); if (PLAY) { $('#donTop').classList.add('play'); $('#donTop').setAttribute('aria-hidden', 'true'); $('#donTop').tabIndex = -1; }
 /* the owner holds the logo for 2 seconds to see the owner-key box; everyone else never sees it */
 { const br = $('#hd .brand'); let lt = 0; const stop = () => { clearTimeout(lt); lt = 0; };
   if (br) { br.addEventListener('contextmenu', e => e.preventDefault());
